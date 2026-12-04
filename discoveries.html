@@ -1989,7 +1989,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     }
     // the longest single move (a big number for every branch, even one with few crossings)
     var MV = (window.DISCOVERY_MOVES || []).filter(function (m) { return has(m[0]) && m[2] >= 100; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; });
-    if (MV.length) f(MV[0][2], 'miles as the crow flies: ' + esc(MV[0][5]) + ' from ' + esc(MV[0][3]) + ' to ' + esc(MV[0][4]) + ' in ' + MV[0][1] + ', the longest single move' + (SEL().length === 1 ? ' in the ' + BRNAME[SEL()[0]] + ' branch' : ' in the family') + '. <a href="discoveries.html?view=numbers&amp;chart=miles" data-view="numbers">See every mile</a>.');
+    if (MV.length) f(MV[0][2], 'miles as the crow flies: ' + esc(MV[0][5]) + ' from ' + esc(MV[0][3]) + ' to ' + esc(MV[0][4]) + ' in ' + MV[0][1] + ', the longest single move' + (SEL().length === 1 ? ' in the ' + BRNAME[SEL()[0]] + ' branch' : ' in the family') + '.' + (VIEWS.numbers ? ' <a href="discoveries.html?view=numbers&amp;chart=miles" data-view="numbers">See every mile</a>.' : ''));
     if (St.length > 3) {
       var sy = {}; St.forEach(function (x) { sy[x.y] = (sy[x.y] || 0) + 1; }); var syk = Object.keys(sy).sort(function (a, b) { return sy[b] - sy[a]; });
       if (sy[syk[0]] > 1) f(sy[syk[0]], 'family stories come from ' + syk[0] + ' alone, the busiest year on the Bookshelf.');
@@ -2507,7 +2507,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 Dec 2026).
   // Remove a page's name from this list when it is ready to show there. Staging shows everything.
   (function () {
-    var NOT_LIVE_YET = [];
+    var NOT_LIVE_YET = ['numbers', 'subway'];   // Numbers and Subway map not finished (owner, 4 Dec 2026)
     if (!/(^|\.)fourfrogs\.family$/.test(location.hostname)) return;
     NOT_LIVE_YET.forEach(function (v) { delete VIEWS[v]; Array.prototype.forEach.call(document.querySelectorAll('[data-view="' + v + '"]'), function (el) { el.remove(); }); });
   })();
