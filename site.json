@@ -1,0 +1,15 @@
+{
+  "site": "mustermann-vandersample",
+  "img_dir": "",
+  "branches": {
+    "Mustermann": "Grandpa Walt • Mustermann • Weber • Brandt",
+    "Lefaux": "Grandma June • Lefaux • Rousseau • Thill",
+    "Vandersample": "Grandpa Hank • Vandersample • Desmet",
+    "Tresample": "Grandma Rose • Tresample • Penrose • Gerlach"
+  },
+  "site_name": "Mustermann &amp; Vandersample",
+  "git_branches": [
+    "main"
+  ],
+  "note": "This site's own settings (the fictional demo family). tools/site_own.py checks every page against them. Never copy this file between sites."
+}

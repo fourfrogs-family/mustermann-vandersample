@@ -121,17 +121,38 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 }
 @media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
 /* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
-@media (min-width: 1200px) { body > header.shrink-0 { min-height:58px; } }
-@media (max-width: 1199px) { body > header.shrink-0 { min-height:98px; } }
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
 /* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
    the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
-@media (min-width: 900px) and (max-width: 1199px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
 /* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
-@media (min-width: 900px) and (max-width: 1199px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
 </style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css" />
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
 <script src="brand.js" defer></script>
+<style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
 </head>
 <body>

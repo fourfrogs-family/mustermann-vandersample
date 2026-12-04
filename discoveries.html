@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Family Discoveries</title>
+<title>Discoveries: Mustermann &amp; Vandersample Family Archive</title>
 <link rel="icon" href="favicon.ico" sizes="48x48" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Family Discoveries" />
+<meta property="og:title" content="Discoveries: Mustermann &amp; Vandersample Family Archive" />
 <meta property="og:description" content="A sample family archive with a fictional family: a family wheel, a migration StoryMap, a timeline, a calendar and Discoveries. All people, places and records are fictional." />
 <meta property="og:url" content="https://fourfrogs.family/mustermann-vandersample/discoveries.html" />
 <meta property="og:image" content="https://fourfrogs.family/mustermann-vandersample/site-preview.png" />
@@ -49,7 +49,7 @@
   .sub { margin:0 0 22px; font:400 15px/1.55 Inter,sans-serif; color:var(--muted); max-width:680px; }
 
   /* The page of cards */
-  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:22px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:22px; }
   .card { display:flex; flex-direction:column; padding:26px; border:1px solid var(--hair); border-radius:16px; background:#fff; text-decoration:none; transition:transform .15s, border-color .15s; }
   .card:hover { border-color:var(--ink); transform:translateY(-2px); }
   .card svg { width:100%; height:110px; margin-bottom:16px; }
@@ -155,7 +155,9 @@
   #age-range { display:block; width:100%; height:28px; margin:2px 0 12px; accent-color:#1E2421; cursor:pointer; }
   #age-rows .row .nm b a { font-weight:700; }
   .agek { flex:none; font:600 11px/1 Inter,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .age-ext { margin-top:12px; }
+  .age-ext { margin-top:14px; }   /* one fact per line, read as sentences (Halley, 4 Dec 2026) */
+  .age-ext p { margin:0 0 6px; font:500 15px/1.45 Inter,sans-serif; color:var(--ink); }
+  .age-ext a { font-weight:600; }
   .linkbtn { padding:0; border:0; background:none; font:inherit; font-weight:600; color:inherit; text-decoration:underline; cursor:pointer; }
   /* Branch trading cards */
   .tcards { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:14px; padding-top:14px; }
@@ -778,17 +780,38 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 }
 @media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
 /* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
-@media (min-width: 1200px) { body > header.shrink-0 { min-height:58px; } }
-@media (max-width: 1199px) { body > header.shrink-0 { min-height:98px; } }
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
 /* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
    the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
-@media (min-width: 900px) and (max-width: 1199px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
 /* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
-@media (min-width: 900px) and (max-width: 1199px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
 </style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css" />
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
 <script src="brand.js" defer></script>
+<style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
 </head>
 <body>
@@ -2031,7 +2054,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     return '<span class="slot" role="img" aria-label="' + txt + '">' + h + '</span>';
   }
   /* The eyebrow counts down how many facts are left. After the last one the number rolls to zero and says so;
-     the next press starts again. New facts are added at the front of the list, so a returning visitor meets them first. */
+     the next press starts again. The list is shuffled each time the page opens. */
+  /* A new order each time the page opens (Halley, 4 Dec 2026): the first fact is random and "Another fact" never repeats one. */
+  function shuffled(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function showFact() {
     var box = document.getElementById('num-fact'); if (!box) return;
     if (!factList.length) { box.hidden = true; return; }
@@ -2111,7 +2136,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       '<button type="button" class="charrow" data-age-step="1" aria-label="One year older">+</button></div><p class="age-head" id="age-head"></p></div>' +
       '<svg id="age-chart" viewBox="0 0 1000 150" role="img" aria-label="Things our ancestors did, by age"></svg>' +
       '<input type="range" id="age-range" min="0" max="100" step="1" value="' + ageS.a + '" aria-label="Age">' +
-      '<div class="rows" id="age-rows"></div>' + (ext.length ? '<p class="legend age-ext">' + ext.join(' ') + '</p>' : '') + '</div></section>';
+      '<div class="rows" id="age-rows"></div>' + (ext.length ? '<div class="age-ext">' + ext.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>' : '') + '</div></section>';
   }
   function drawAgeChart() {
     var svg = document.getElementById('age-chart'); if (!svg) return;
@@ -2468,7 +2493,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   }
 
   function renderFact() {   // the fun-fact card on the Discoveries front page
-    factList = facts(pick()); if (state.factFor !== state.branch) { state.fact = 0; state.factFor = state.branch; } showFact();
+    if (state.factFor !== state.branch || !factList.length) { factList = shuffled(facts(pick())); state.fact = 0; state.factFor = state.branch; } showFact();   // one shuffle per open (and per branch), so coming back to this page mid-visit never repeats a fact
   }
   function renderNumbers() {
     var P = pick();
@@ -2488,7 +2513,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   })();
   function renderPills() {
     var h = '<button type="button" class="pill all' + (isAll() ? ' on' : '') + '" data-b="all" aria-pressed="' + isAll() + '"><span>All<span class="pl-long"> branches</span></span></button>';
-    BR.forEach(function (b) { h += '<button type="button" class="pill' + (isAll() || has(b[0]) ? ' on' : '') + '" style="--c:' + col(b[0]) + '" data-b="' + b[0] + '" aria-pressed="' + (isAll() || has(b[0])) + '"><span class="dot"></span>' + b[1] + '</button>'; });
+    BR.forEach(function (b) { h += '<button type="button" class="pill' + (!isAll() && has(b[0]) ? ' on' : '') + '" style="--c:' + col(b[0]) + '" data-b="' + b[0] + '" aria-pressed="' + (!isAll() && has(b[0])) + '"><span class="dot"></span>' + b[1] + '</button>'; });
     document.getElementById('pills').innerHTML = h;
   }
   function shareLink(kind, id) { return 'discoveries.html?view=' + (kind === 'book' ? 'stories&book=' : 'crossings&boat=') + encodeURIComponent(id); }
@@ -2591,7 +2616,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   var saved = null; try { saved = JSON.parse(sessionStorage.getItem('familySiteDiscoveries') || 'null'); } catch (e) { saved = null; }
   var qs0 = new URLSearchParams(location.search);
   if (saved && saved.view === state.view && state.view !== 'cards' && !qs0.get('branch') && !qs0.get('book') && !qs0.get('boat') && !qs0.get('chart')) {
-    state.branch = saved.branch || 'all'; state.chart = saved.chart || state.chart; state.fact = saved.fact || 0; state.factFor = saved.factFor;
+    state.branch = saved.branch || 'all'; state.chart = saved.chart || state.chart; state.fact = 0; state.factFor = saved.factFor;   // facts start fresh on each open; the order is new each time
     if (saved.book !== null && saved.book !== undefined) state.book = saved.book;
     if (saved.boat) state.boat = saved.boat;
     if (saved.t !== null && saved.t !== undefined) { race.t = saved.t; race.started = true; }

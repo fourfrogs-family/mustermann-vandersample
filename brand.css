@@ -52,3 +52,130 @@ html.ff-has-band footer { display: none !important; }
 @media (max-width: 380px) {
   .fam-phone a, #pills .pill, #all-branches-tab, .branch-tab, #branch-pills > button { padding-left: 7px !important; padding-right: 7px !important; gap: 4px !important; }
 }
+
+/* a11y Round 7 (Dec 2026). A7.1: a visible focus ring for keyboard users on every control, whatever the page set.
+   Shows only when moving with the keyboard (and in text fields), so taps and clicks look as before. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+summary:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid #351f38 !important; outline-offset: 2px !important;
+}
+.ff-band :focus-visible, .zoom-box :focus-visible, #photo-lightbox [class*="bg-ink"] :focus-visible { outline-color: #cad942 !important; }
+/* A7.8: text for screen readers only. */
+.ff-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* A7.2: the phone's "reduce motion" setting turns off CSS movement on every page. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Bigger text (Dec 2026, Halley's calls; brief-bigger-text-button-3dec). Whole page 25% bigger, remembered in this browser. */
+html.ff-big { zoom: 1.25; }
+.ff-textsize { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 140px; height: 38px; padding: 0 12px; border: 1px solid #DDD6C8; border-radius: 999px; background: #fff; color: #1E2421; font: 600 14px/1 Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; flex: none; touch-action: manipulation; }
+.ff-textsize .aa { font: 700 13px/1 Georgia, serif; letter-spacing: -.5px; } .ff-textsize .aa span { font-size: 18px; }
+.ff-textsize:hover { border-color: var(--ff-purple); }
+.ff-textsize[aria-pressed="true"] { background: var(--ff-purple); color: #fff; border-color: var(--ff-purple); }
+@media (min-width: 900px) {
+  /* right after Home (Home: 24 px from the left, 89 px wide); the pills start 15 px after it, as they did after Home */
+  .ff-textsize { position: absolute !important; top: 9px; left: 121px; z-index: 45; }
+  body > header, .sitebar { padding-left: 276px !important; }
+  .fam-phone { padding-left: 276px !important; }
+}
+@media (max-width: 899px) {
+  /* three rows on every page: Home and Bigger text; the section switch; the branch pills */
+  .ff-textsize { order: -3 !important; margin-left: auto !important; height: 44px; }
+  html nav.site-nav { order: -2 !important; flex: 0 0 100% !important; max-width: none !important; height: 46px !important; }
+  html nav.site-nav > .site-tab { font-size: 14px !important; }   /* 'html' so it outranks older phone squeezes (Clint's 400 px rule) */
+  html :is(header > div > div:has(> nav.site-nav), .sitebar) { flex-wrap: wrap !important; }
+  header > div > div:has(> nav.site-nav) { row-gap: 12px !important; }   /* the Wheel's and Home's rows let the switch drop */
+  .sitebar { height: auto !important; padding-top: 9px !important; padding-bottom: 9px !important; row-gap: 12px !important; }
+  html :is(#pills, #branch-pills, [aria-label="Grandparent Branches"], .fam-phone) { flex-wrap: wrap !important; row-gap: 6px !important; column-gap: 5px !important; }
+  html :is(#pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab, .fam-phone a) { flex: 1 1 auto !important; font-size: 13px !important; padding-left: 7px !important; padding-right: 7px !important; gap: 4px !important; margin: 0 !important; max-width: calc(50% - 3px); }
+}
+/* Bigger text: the header keeps its normal on-screen size at every width (so nothing in it moves or wraps); only the page below grows */
+html.ff-big body > header, html.ff-big .sitebar, html.ff-big .fam-phone { zoom: .8; }
+/* the full-screen picture viewers size themselves to the screen and have their own Zoom in, so they keep their normal size too */
+html.ff-big #lightbox-modal, html.ff-big #photo-lightbox { zoom: .8; }
+/* full-screen pages (Wheel, StoryMap) size the page to the screen; under the zoom that box must shrink by the same 1.25 */
+html.ff-big body.w-screen { width: 80vw !important; }
+html.ff-big body.h-screen { height: 80vh !important; height: 80dvh !important; }
+/* screen-width sums (100vw) come out 25% too wide under the zoom: the Wheel's Colour by button */
+@media (max-width: 700px) { html.ff-big #wh-bar #lens-btn { width: calc(80vw - 110px) !important; } }
+
+/* With the button, the pills and the switch no longer fit one row below 1280 px, so the narrow-computer layout
+   (pills on their own row under Home, as at 900-1199 px) runs up to 1279 px on every page. */
+@media (max-width: 0px) { /* switched off 4 Dec 2026: one header row from 1152 px (tools/header_one_row.py) */
+  body > header.shrink-0 { min-height: 98px !important; }
+  header.top > .lead { order: 3; flex: 0 0 100% !important; } header.top > nav.site-nav { order: 2; margin-left: auto; }
+  .sitebar > .fam { display: none !important; } .sitebar > nav.site-nav { margin-left: auto; flex: none; }
+  .fam-phone { display: flex !important; justify-content: flex-start; flex-wrap: wrap; gap: 6px; padding: 10px 24px 0 276px; }
+  .fam.fam-phone { padding-top: 3px !important; }
+  body > header.shrink-0 { height: 98px !important; box-sizing: border-box !important; align-content: flex-start; }
+  header.shrink-0:has(> .site-nav-spacer) { padding-right: 24px !important; }
+  body > header.shrink-0 > [aria-label="Grandparent Branches"] { flex: 0 0 auto !important; margin: 50px 0 0 0 !important; flex-wrap: nowrap !important; }
+  body > header.shrink-0 #branch-pills { margin-top: 50px !important; flex-wrap: nowrap !important; max-width: none !important; width: auto !important; flex: 0 0 auto !important; }
+  body > header.shrink-0 > div > div:has(> nav.site-nav) { display: contents !important; }
+}
+
+/* a11y B3 (Halley, 3 Dec 2026): no label smaller than 13 px outside the header. Reading text is unchanged. */
+:is([class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"], [class*="text-[11.5px]"],
+  [class*="text-[12px]"], [class*="text-[12.5px]"], .text-xs,
+  .eyebrow, .dow, .mo, .segb, .seg-btn, .speed-btn, .basemap-btn, .lens-chip, .pl-long,
+  #wh-reset, #chart-hint, #day-title, #ov-info, label[for="gen-select"], #wh-bar .whb-box > span,
+  #lens-btn > span, .dseg .site-tab, .wn-log h3, .wn-tally span, .ev .k,
+  [style*=" 9px Inter"], [style*=" 9px/"], [style*="font-size:9px"], [style*="font-size: 9px"], [style*=" 10px Inter"], [style*=" 10px/"], [style*="font-size:10px"], [style*="font-size: 10px"], [style*=" 10.5px Inter"], [style*=" 10.5px/"], [style*="font-size:10.5px"], [style*="font-size: 10.5px"], [style*=" 11px Inter"], [style*=" 11px/"], [style*="font-size:11px"], [style*="font-size: 11px"], [style*=" 11.2px Inter"], [style*=" 11.2px/"], [style*="font-size:11.2px"], [style*="font-size: 11.2px"], [style*=" 11.5px Inter"], [style*=" 11.5px/"], [style*="font-size:11.5px"], [style*="font-size: 11.5px"], [style*=" 12px Inter"], [style*=" 12px/"], [style*="font-size:12px"], [style*="font-size: 12px"], [style*=" 12.5px Inter"], [style*=" 12.5px/"], [style*="font-size:12.5px"], [style*="font-size: 12.5px"]):not(header *, .sitebar *, nav.site-nav *, .fam *, .fam-phone *, .ff-band *, .ff-sr-only) {
+  font-size: 13px !important;
+}
+
+/* a11y B4 (Halley, 3 Dec 2026): small buttons reach the 44 px rule. StoryMap play bar and map, Wheel zoom and dock. */
+.speed-btn { min-height: 44px !important; padding: 0 14px !important; display: inline-flex !important; align-items: center; }
+#ov-play, #play-pause-btn { width: 44px !important; height: 44px !important; }
+#ov-info { width: 44px !important; height: 44px !important; font-size: 19px !important; }
+.basemap-btn { min-height: 44px !important; padding-left: 12px !important; padding-right: 12px !important; }
+.leaflet-control-zoom a { display: block !important; width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 22px !important; text-align: center; }
+input[type="range"].time-slider { height: 44px !important; background: linear-gradient(#E2DDD3, #E2DDD3) center / 100% 10px no-repeat !important; }   /* 44 px to grab, 10 px track drawn */
+input[type="range"].time-slider::-webkit-slider-thumb { width: 30px !important; height: 30px !important; }
+input[type="range"].time-slider::-moz-range-thumb { width: 30px !important; height: 30px !important; }
+#zoom-in, #zoom-out { width: auto !important; min-width: 44px; height: 44px !important; padding: 0 12px !important; gap: 6px; font: 600 14px Inter, system-ui, sans-serif !important; }
+#zoom-reset { display: none !important; }
+:has(> #zoom-in) { bottom: 72px !important; }
+#geom-210, #geom-360, #wh-reset { min-height: 44px !important; }
+@media (max-width: 640px) {
+  :has(> #ov-play), :has(> #play-pause-btn) { flex-wrap: wrap !important; row-gap: 8px; }
+  :has(> #ov-play) > div:last-child, :has(> #play-pause-btn) > div.flex-1 { flex: 1 1 100% !important; }
+}
+
+/* a11y B4b (Halley, 3 Dec 2026): every page's control row is 44 px tall. */
+#wh-bar #lens-prev, #wh-bar #lens-next, #wh-bar .lens-pick > #lens-btn, #wh-bar .lens-pick > .whb-box, #wh-bar .whb-box,
+#wh-bar [aria-label="Fewer generations"], #wh-bar [aria-label="More generations"] { height: 44px !important; min-height: 44px; }
+:has(> #search-input) { height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; display: flex !important; align-items: center; box-sizing: border-box; }
+#search-input { min-height: 0 !important; height: 100% !important; align-self: stretch; }   /* the whole box takes the tap */
+#wh-bar #wh-lens-row, #wh-bar #wh-keys #wh-country-row.is-shown { height: 46px !important; }
+.lens-chip { min-height: 44px !important; }
+.segb { min-height: 44px !important; }
+[aria-label="What the map shows"] button { min-height: 44px !important; }
+
+/* Discoveries page row 44 px (brief call 6, from a11y B4b, Halley 3 Dec 2026): Crossings · Bookshelf · Numbers · Subway map.
+   On a phone it sits inside the shared header, so it grows with the header here. */
+.dseg .site-tab { min-height: 44px !important; box-sizing: border-box; }
+
+/* N22-PILLS (Halley's pick B and rule 1A, 4 Dec 2026; tools/pills_one_rule.py). One look for every branch pill:
+   only a pill that is on is solid purple; with All on, only All. A pill that is off is white and fully readable,
+   and keeps its colour dot as the key. */
+:is(#pills .pill, #branch-pills > button, #legend-items > button, #all-branches-tab, .branch-tab, .fam a, .fam-phone a) {
+  background: #fff !important; border-color: #E2DDD3 !important; box-shadow: none !important; color: #1E2421 !important; opacity: 1 !important; }
+:is(#pills .pill, #branch-pills > button, #legend-items > button, #all-branches-tab, .branch-tab, .fam a, .fam-phone a):is([aria-pressed="true"], .all) {
+  background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; color: #fff !important; }
+:is(#pills .pill, #branch-pills > button, #legend-items > button, .branch-tab)[aria-pressed="true"] :is(.dot, span[style*="border-radius:999px"], span[style*="border-radius: 999px"]) {
+  box-shadow: 0 0 0 1.5px #fff; }
+/* the line under the pills naming what is on (brand.js) */
+.ff-showing { flex: 0 0 100%; display: block; margin: 4px 0 0; font: 500 13px/18px Inter, system-ui, sans-serif; color: #3D4541; white-space: normal; }
+.ff-showing b { font-weight: 600; color: #1E2421; }
+/* every two-way switch and colour key: the same purple "on"; nothing unselected fades */
+.seg-btn.active, [data-ov-mode][aria-pressed="true"], .speed-btn[aria-pressed="true"], .tl-layout-btn.bg-ink,
+.tl-line-pill[aria-pressed="true"], .lens-chip.on {
+  background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; color: #fff !important; box-shadow: none !important; }
+.tl-line-pill[aria-pressed="false"] { background: #fff !important; color: #1E2421 !important; border: 1px solid #E2DDD3 !important; }
+.lens-chip.on b { color: #fff !important; }
+.lens-chip.off { opacity: 1 !important; }
+/* the Wheel's key row closes up when it has nothing in it (coloured by branch, the header pills are the key) */
+#wh-row2:not(:has(#wh-lens-row:not([style*="none"]))):not(:has(#wh-country-row.is-shown)) { display: none !important; }
+/* /N22-PILLS */

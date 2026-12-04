@@ -159,6 +159,9 @@
     .lore-icon { background: none; border: 0; }
     .lore-star { width: 19px; height: 19px; transform-origin: 50% 60%; transition: transform .3s ease, filter .3s ease; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); cursor: pointer; }
     .lore-star.is-lit { transform: scale(1.7); filter: drop-shadow(0 0 5px #F2C14E) drop-shadow(0 0 12px rgba(242,193,78,.9)); }
+    /* a stop pinned to a country, not a town (Halley, 3 Dec 2026): a wide hollow ring instead of a dot; the Map key says so */
+    .era-pin-wrapper.era-pin-area .era-pin-dot { width: 30px; height: 30px; margin: -3px; background-color: transparent; border-width: 2.5px; box-shadow: 0 0 0 1px rgba(255,255,255,.9); }
+    .era-pin-wrapper.era-pin-area.active .era-pin-dot { background-color: color-mix(in srgb, var(--pin, var(--branch-color)) 22%, transparent); transform: scale(1.3); }
     .era-pin-dot {
       width: 14px;
       height: 14px;
@@ -313,7 +316,7 @@
 @media (min-width: 900px) { nav.site-nav { right:70px !important; } .site-home { position:fixed; top:9px; right:24px; z-index:45; } }
 header > div:has(> #branch-emblem) { display:none !important; }
 body > header { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; }
-@media (max-width: 899px) { header > nav.site-nav { order:-2; } header > .site-home { order:-1; margin-left:-4px; } header > div[role="tablist"] { flex:0 0 100%; } }
+@media (max-width: 899px) { header > nav.site-nav { order:-2; } header > .site-home { order:-1; margin-left:-4px; } header > div[aria-label="Grandparent Branches"] { flex:0 0 100%; } }
 </style>
 <style id="site-home-left-css">
 /* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
@@ -336,13 +339,13 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 }
 @media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
 /* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
-@media (min-width: 1200px) { body > header.shrink-0 { min-height:58px; } }
-@media (max-width: 1199px) { body > header.shrink-0 { min-height:98px; } }
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
 /* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
    the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
-@media (min-width: 900px) and (max-width: 1199px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
 /* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
-@media (min-width: 900px) and (max-width: 1199px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
 </style>
 <style id="lb-steady-css">
   /* The viewer keeps one size from picture to picture, so its buttons and caption never move (owner, 3 Dec 2026). */
@@ -358,22 +361,64 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 </style>
 <style id="hdr-steady-css">
   /* pills sit where they sit on the Wheel, so switching pages does not hop */
-  @media(max-width:1199px){body>header.shrink-0{align-content:flex-start}}
-  @media(min-width:1200px){body>header.shrink-0>[role=tablist]{margin-top:-2px}}
+  @media(max-width:1151px){body>header.shrink-0{align-content:flex-start}}
+  @media(min-width:1152px){body>header.shrink-0>[aria-label="Grandparent Branches"]{margin-top:-2px}}
 </style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css" />
 <script src="brand.js" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
-  @media (min-width:900px) and (max-width:1199px) {
+  @media (min-width:900px) and (max-width:1151px) {
     body > header.shrink-0 { height:98px !important; box-sizing:border-box !important; }
     /* StoryMap */
     header.shrink-0:has(> .site-nav-spacer) { padding-right:24px !important; }
-    body > header.shrink-0 > [role=tablist] { flex:0 0 auto !important; margin:50px 0 0 0 !important; flex-wrap:nowrap !important; }
+    body > header.shrink-0 > [aria-label="Grandparent Branches"] { flex:0 0 auto !important; margin:50px 0 0 0 !important; flex-wrap:nowrap !important; }
     /* Wheel */
     body > header.shrink-0 #branch-pills { margin-top:50px !important; flex-wrap:nowrap !important; max-width:none !important; width:auto !important; flex:0 0 auto !important; }
     body > header.shrink-0 > div > div:has(> nav.site-nav) { display:contents !important; }
   }
+</style>
+<style id="viewer-taps-css">
+  #photo-lightbox, #lightbox-modal { touch-action: manipulation; }
+  #lb-prev, #lb-next { width: 48px !important; height: 48px !important; }
+  #lb-prev svg, #lb-next svg { width: 22px; height: 22px; }
+</style>
+<style id="viewer-round2-css">
+  /* Page QC 3 Dec 2026 (H10.1): on a phone the viewer's top is three rows: Back and the count; the type · year ·
+     place line; the heading (two lines, longer scrolls). Nothing runs under the count. */
+  @media (max-width: 640px) {
+    #photo-lightbox > div > div:first-child { flex-wrap: wrap !important; row-gap: 6px; }
+    #photo-lightbox > div > div:first-child > div:first-child { order: 3; flex: 0 0 100% !important; }
+    #lightbox-close-btn { order: 1 !important; margin-right: 0 !important; }
+    #lightbox-nav { order: 2 !important; margin-left: auto !important; }
+    #lightbox-meta { min-height: 3em; line-height: 1.5; margin-bottom: 2px !important; }   /* room for two lines, so the heading never moves */
+    #lightbox-title { -webkit-line-clamp: unset !important; display: block !important; overflow-y: auto !important; }
+  }
+</style>
+<style id="family-zoom-css">
+  /* Phone: a wide record opens zoomed onto the family's own lines (tools/viewer_family_zoom.py) */
+  .zoomable.is-zoomed.zoom-family { width: var(--zf, 240%) !important; }
+</style>
+<style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
 </head>
@@ -403,7 +448,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     </div>
 
     <!-- 4-Branch Collection Switcher -->
-    <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Grandparent Branches">
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Grandparent Branches">
       <button type="button" id="all-branches-tab" title="Show all four branches on the Timeline" class="hidden px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 border whitespace-nowrap"><span>All<span class="pl-long">&nbsp;branches</span></span></button>
       <button type="button" data-branch="mustermann" class="branch-tab px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 border">
         <span class="w-2 h-2 rounded-full bg-mustermann"></span>
@@ -491,6 +536,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 
     <!-- RIGHT MAP CANVAS (62% on Desktop) -->
     <main class="flex-1 flex flex-col h-[54vh] lg:h-full bg-[#E5E9EC] min-h-0">
+      <h1 class="ff-sr-only">StoryMap</h1>
 
       <!-- MAP TOOLBAR (sits above the canvas, never over it) -->
       <div class="shrink-0 flex items-center justify-between gap-2 px-3 py-1.5 bg-parchment border-b border-hairline z-[410]">
@@ -548,6 +594,10 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full inline-block ml-1" style="box-sizing:border-box;background:#fff;border:3px solid var(--branch-color)"></span>
           <span id="legend-era-label">A place in their story</span>
+        </div>
+        <div id="legend-area-row" class="flex items-center gap-2" style="display:none">
+          <span class="inline-block rounded-full" style="box-sizing:border-box;width:20px;height:20px;border:2.5px solid var(--branch-color)"></span>
+          <span>Wide ring: only the country is known</span>
         </div>
         <div id="legend-lore-row" class="flex items-center gap-2" style="display:none">
           <span style="display:inline-flex;width:20px;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="#EDB73C" stroke="#1E2421" stroke-width="1.6"/><path d="M12 8.3v8.4M12 8.3c-1.9-1.4-4.2-1.4-5.6-.5v8.4c1.4-.9 3.7-.9 5.6.5M12 8.3c1.9-1.4 4.2-1.4 5.6-.5v8.4c-1.4-.9-3.7-.9-5.6.5" fill="none" stroke="#1E2421" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
@@ -693,7 +743,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <span id="lightbox-nav" class="hidden text-xs font-semibold text-inkMuted whitespace-nowrap"><span id="lightbox-count"></span></span>
-          <button type="button" id="lightbox-close-btn" class="w-8 h-8 rounded-full bg-parchmentDark text-ink hover:bg-hairline flex items-center justify-center text-lg leading-none transition shrink-0">&times;</button>
+          <button type="button" id="lightbox-close-btn" aria-label="Close" class="w-8 h-8 rounded-full bg-parchmentDark text-ink hover:bg-hairline flex items-center justify-center text-lg leading-none transition shrink-0">&times;</button>
         </div>
       </div>
       <div class="zoom-box relative flex-1 bg-[#181C1A] flex items-center justify-center overflow-auto p-3 sm:p-5 min-h-[260px]">
@@ -1207,7 +1257,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         src: src ? '<h4>Where this comes from</h4><p style="font-family:Inter,system-ui,sans-serif;font-size:14px">' + esc(src.replace(/^Source: /, '')) + '</p>' : '',
         read: d.tx ? txHtml(d.tx) : ''
       };
-      const labels = { ppl: ' ' + ppl.length, src: ' Source', read: ' Read the text' };
+      const labels = { ppl: ' People ' + ppl.length, src: ' Source', read: ' Read the text' };
       let open = null;
       panel.style.display = 'none'; panel.innerHTML = '';
       Object.keys(parts).forEach((k) => {
@@ -1230,8 +1280,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       const raw = docLightbox.list[docLightbox.pos];
       const d = typeof raw === 'number' ? DOCS[raw] : raw;   // a document from the list, or a loose picture
       if (!d) return;
-      document.getElementById('lightbox-meta').textContent = `${d.k}${(d.kd !== undefined ? d.kd : d.y) ? ' • ' + (d.kd !== undefined ? d.kd : d.y) : ''}${d.sh ? ' • Shared by family' : ''}`;   // d.sh: sent in by a relative (tools/submissions/accept.py)
-      document.getElementById('lightbox-title').textContent = d.t;
+      document.getElementById('lightbox-meta')[d.hk ? 'innerHTML' : 'textContent'] = d.hk ? ((h) => h.split(' · ').map((x) => '<span style="display:inline-block">' + x.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</span>').join(' · '))(d.hk) + (d.sh ? ' · Shared by family' : '') : `${d.k}${(d.kd !== undefined ? d.kd : d.y) ? ' • ' + (d.kd !== undefined ? d.kd : d.y) : ''}${d.sh ? ' • Shared by family' : ''}`;   // d.sh: sent in by a relative (tools/submissions/accept.py)
+      document.getElementById('lightbox-title').textContent = d.hh || d.t;
       setDocZoom('lightbox-img', false);
       setDocPanels('lightbox', d);
       document.getElementById('lightbox-img').src = d.u;
@@ -1253,6 +1303,9 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       return w(ph, 'photo', 'photos') + ' and ' + w(dc, 'document', 'documents');
     };
     window.openDocs = function (list, pos) {
+      // date order, oldest first, undated last; keep the picture that was tapped (doc_order.py)
+      const yr = (i) => { const d = typeof i === 'number' ? DOCS[i] : i; const y = d && parseInt(d.y, 10); return Number.isFinite(y) ? y : (d && d.gy) || 99999; };
+      const tapped = list[pos || 0]; list = list.slice().sort((a, b) => yr(a) - yr(b)); pos = Math.max(0, list.indexOf(tapped));
       docLightbox.list = list; docLightbox.pos = pos || 0;
       showDocInLightbox();
       document.getElementById('photo-lightbox').classList.remove('hidden');
@@ -1889,6 +1942,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       document.querySelectorAll('.branch-tab').forEach((btn) => {
         const isActive = state.view === 'timeline' && state.tlBranches.size ? state.tlBranches.has(btn.dataset.branch) : (state.overview ? ovList().includes(btn.dataset.branch) : btn.dataset.branch === branchKey);
         const bMeta = BRANCH_META[btn.dataset.branch];
+        { const allOn = state.view === 'timeline' ? state.tlBranches.size === Object.keys(BRANCH_META).length : (!!state.overview && ovIsAll()); btn.setAttribute('aria-pressed', String(isActive && !allOn)); }   // N22
         if (isActive) {
           btn.style.backgroundColor = bMeta.soft || '#F3EFE6';
           btn.style.borderColor = bMeta.color;
@@ -1912,7 +1966,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       const on = state.view === 'timeline' ? state.tlBranches.size === Object.keys(BRANCH_META).length : (!!state.overview && ovIsAll());
       all.style.backgroundColor = on ? '#351f38' : '#FFFFFF';   // brand purple, like every page
       all.style.borderColor = on ? '#351f38' : '#E2DDD3';
-      all.style.color = on ? '#FFFFFF' : '#1E2421';
+      all.style.color = on ? '#FFFFFF' : '#1E2421'; all.setAttribute('aria-pressed', String(on));
     }
     // The Wheel link carries the branch only when the visitor picked one.
     function syncWheelLink() {
@@ -2198,12 +2252,13 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       const cardsContainer = document.getElementById('era-cards-list');
       cardsContainer.innerHTML = '';
 
+      { const ar = document.getElementById('legend-area-row'); if (ar) ar.style.display = branchEras.some((e) => e.area) ? '' : 'none'; }   // wide ring key
       branchEras.forEach((era, localIdx) => {
         if (!Number.isFinite(era.lat) || !Number.isFinite(era.lng)) return;
 
         const makeIcon = () => L.divIcon({
           className: 'custom-era-icon',
-          html: `<div class="era-pin-wrapper era-pin-idx-${localIdx}"><div class="era-pin-ring"></div><div class="era-pin-dot"></div></div>`,
+          html: `<div class="era-pin-wrapper era-pin-idx-${localIdx}${era.area ? ' era-pin-area' : ''}"><div class="era-pin-ring"></div><div class="era-pin-dot"></div></div>`,
           iconSize: [24, 24],
           iconAnchor: [12, 12],
           popupAnchor: [0, -10]
@@ -3266,8 +3321,13 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     function tlToggleBranch(k) {
       const s = state.tlBranches;
       if (!s.size) s.add(state.branch);
+      if (s.size === Object.keys(BRANCH_META).length) {   // N22 rule 1A: from All, a tap shows just that branch
+        state.tlBranches = new Set([k]); state.tlLines = new Set();
+        if (state.branch !== k) { buildBranchExperience(k); state.tlBranches = new Set([k]); }
+        paintBranchTabs(); renderTimeline(); syncWheelLink(); return;
+      }
       if (s.has(k)) {
-        if (s.size === 1) return;
+        if (s.size === 1) { tlAllBranches(); return; }   // the last one off: everything again
         s.delete(k);
         [...state.tlLines].forEach((x) => { if (x.startsWith(k + '|')) state.tlLines.delete(x); });
         if (state.branch === k) { buildBranchExperience([...s][0]); return; }
@@ -3281,8 +3341,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     }
     function tlAllBranches() {
       const all = Object.keys(BRANCH_META);
-      if (state.tlBranches.size === all.length) {
-        state.tlBranches = new Set([state.branch]);
+      if (state.tlBranches.size === all.length) {   // N22: All when everything already shows changes nothing
         state.tlLines = new Set();
       } else {
         state.tlBranches = new Set(all);
@@ -3301,12 +3360,12 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         const meta = BRANCH_META[b];
         const picked = tlLinesOf(b);
         meta.lineFilters.filter((f) => f.key !== 'ALL').forEach((f) => {
-          const on = picked.includes(f.key) || !state.tlLines.size;   // lit means shown; with no picks, every line shows
-          pills.push(`<button type="button" data-b="${b}" data-line="${f.key}" title="${meta.name.split(' ')[0]} branch" class="tl-line-pill px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1.5 ${on ? 'font-semibold text-white' : 'font-medium bg-parchmentDark text-ink border border-hairline hover:border-ink'} transition" style="${on ? `background:${lineTintsFor(b)[f.key] || meta.color};color:${readableOn(lineTintsFor(b)[f.key] || meta.color)}` : ''}">${on ? '' : `<span class="w-1.5 h-1.5 rounded-full" style="background:${lineTintsFor(b)[f.key] || meta.color}"></span>`}${f.label}</button>`);
+          const on = picked.includes(f.key);   // N22: lit only when picked; All lines is on otherwise   // lit means shown; with no picks, every line shows
+          pills.push(`<button type="button" data-b="${b}" data-line="${f.key}" aria-pressed="${on}" title="${meta.name.split(' ')[0]} branch" class="tl-line-pill px-2.5 py-1 rounded-full text-xs inline-flex items-center gap-1.5 ${on ? 'font-semibold text-white' : 'font-medium bg-parchmentDark text-ink border border-hairline hover:border-ink'} transition" style="${on ? `background:${lineTintsFor(b)[f.key] || meta.color};color:${readableOn(lineTintsFor(b)[f.key] || meta.color)}` : ''}">${on ? '' : `<span class="w-1.5 h-1.5 rounded-full" style="background:${lineTintsFor(b)[f.key] || meta.color}"></span>`}${f.label}</button>`);
         });
       });
       const none = !state.tlLines.size;
-      pills.unshift(`<button type="button" data-line="ALL" class="tl-line-pill px-2.5 py-1 rounded-full text-xs ${none ? 'font-semibold bg-ink text-white' : 'font-medium bg-parchmentDark text-ink border border-hairline hover:border-ink'} transition">All lines</button>`);
+      pills.unshift(`<button type="button" data-line="ALL" aria-pressed="${none}" class="tl-line-pill px-2.5 py-1 rounded-full text-xs ${none ? 'font-semibold bg-ink text-white' : 'font-medium bg-parchmentDark text-ink border border-hairline hover:border-ink'} transition">All lines</button>`);
       el.innerHTML = pills.join('');
       el.querySelectorAll('.tl-line-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3457,10 +3516,13 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       renderTimelinePills();
 
       const tag = (b, text) => (many ? `${short(b)} • ${text}` : text);
+      // T1 (Halley, 3 Dec 2026): the line under a headline says what kind of entry it is, then only years the badge doesn't show.
+      const tlRest = (era, y) => { era = String(era || '').trim(); if (!era || era === String(y)) return '';
+        const m = era.match(/^(?:by |about |c\.\s*)?(\d{4})\s*[–-]\s*(.+)$/); return m && +m[1] === +y ? 'to ' + m[2] : era; };
       const items = [];
       ALL_ERAS.forEach((e, g) => {
         if (!branches.includes(e.branch) || !tlInLine(e.branch, e.lines)) return;
-        items.push({ year: e.s, title: e.loc, place: e.era, category: tag(e.branch, e.lines), desc: e.hook, lat: e.lat, lng: e.lng, isHist: false, docs: eraDocs[g] || [], b: e.branch, col: BRANCH_META[e.branch].color, kind: 'e', idx: g });
+        items.push({ year: e.s, title: e.loc, place: e.era, category: tag(e.branch, e.lines), kl: 'Lived here', rest: tlRest(e.era, e.s), desc: e.hook, lat: e.lat, lng: e.lng, isHist: false, docs: eraDocs[g] || [], b: e.branch, col: BRANCH_META[e.branch].color, kind: 'e', idx: g });
       });
       if (state.tlShowDocs) {
         // The stand-out documents get a block of their own, at their year.
@@ -3476,6 +3538,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           const b = branches.find((x) => d.b.includes(x));
           items.push({
             year: d.y, title: d.t, place: d.n.join('; '), category: tag(b, `Featured ${d.k === 'Homestead/Place' || d.k === 'Portrait' ? 'photo' : 'document'}`),
+            kl: d.k === 'Homestead/Place' || d.k === 'Portrait' ? 'Featured photo' : 'Featured document', rest: d.n.join('; '),
             desc: d.c, lat: era ? era.lat : NaN, lng: era ? era.lng : NaN, isHist: false, isDoc: true, doc: d, docList: featured, docPos: pos, b, col: '#1E2421', kind: d.g != null ? 'e' : '', idx: d.g
           });
         });
@@ -3489,9 +3552,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           title: `${m.who}: ${m.from} → ${m.to}`,
           place: m.yL === m.yA ? `${m.yL}` : `${m.yL}–${m.yA}`,
           category: tag(m.branch, isUncertain ? `${statusText} • ${m.lines}` : `Migration (${m.lines})`),
-          desc: m.storyNote || (isUncertain
-            ? `${statusText}: move from ${m.from} to ${m.to}.`
-            : `Moved from ${m.from} to ${m.to}.`),
+          kl: 'Moved', rest: m.yA && m.yA !== m.yL ? 'arrived ' + m.yA : '', dashed: isUncertain,   // T1, T2
+          desc: m.storyNote || `Moved from ${m.from} to ${m.to}.`,
           lat: m.tLat,
           lng: m.tLng,
           isHist: false,
@@ -3507,7 +3569,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           const id = `${h.year}|${h.title}`;
           if (seen.has(id)) return;
           seen.add(id);
-          items.push({ year: h.year, title: h.title, place: h.place, category: 'Historical Context', desc: h.desc, isHist: true });
+          items.push({ year: h.year, title: h.title, place: h.place, category: 'Historical Context', kl: 'Historical context', rest: h.place, desc: h.desc, isHist: true });
         }));
       }
 
@@ -3518,7 +3580,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           if (keys.length && !keys.includes(L.lk)) return;
           const di = L.f ? DOCS.findIndex((d) => d.f === L.f && !d.x) : -1;
           const more = (L.more || []).map((f) => DOCS.findIndex((d) => d.f === f && !d.x)).filter((x) => x >= 0);
-          items.push({ year: L.year, title: L.title, place: L.place, category: 'Family lore', desc: L.desc, isHist: false, isLore: true, docs: (di >= 0 ? [di] : []).concat(more), b: L.b, col: '#3E7C73' });
+          items.push({ year: L.year, title: L.title, place: L.place, category: 'Family lore', kl: 'Family lore', rest: L.place, desc: L.desc, isHist: false, isLore: true, docs: (di >= 0 ? [di] : []).concat(more), b: L.b, col: '#3E7C73' });
         });
       }
 
@@ -3561,13 +3623,13 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       }
 
       if (state.tlLayout === 'compact') {
-        container.innerHTML = `<div class="space-y-2.5">${filtered.map((it) => `
-          <div data-year="${it.year}" class="rounded-xl border p-3.5 flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 ${it.isHist ? 'bg-[#FDF6E9] border-[#B47B2B]/40' : it.isDoc ? 'bg-white border-ink/50 border-l-4' : 'bg-white border-hairline'}">
+        container.innerHTML = `${filtered.some((i) => i.dashed) ? `<p class="text-sm text-inkMuted mb-3"><span style="display:inline-block;width:22px;height:12px;border:2px dashed #545E58;border-radius:4px;vertical-align:-1px;margin-right:6px"></span>A dashed edge: the move rests on a family tree or a best guess, not on a record.</p>` : ''}<div class="space-y-2.5">${filtered.map((it) => `
+          <div data-year="${it.year}" class="rounded-xl border p-3.5 flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 ${it.isHist ? 'bg-[#FDF6E9] border-[#B47B2B]/40' : it.isDoc ? 'bg-white border-ink/50 border-l-4' : 'bg-white border-hairline'}" style="${it.dashed ? `border:2px dashed ${it.col}` : ''}">
             <div class="flex items-start gap-3">
               <span class="font-serif text-base font-bold px-2.5 py-0.5 rounded-lg shrink-0 ${it.isHist ? 'bg-[#B47B2B] text-white' : it.isDoc ? 'bg-ink text-white' : 'text-white'}" style="${it.isHist || it.isDoc ? '' : `background:${it.col}`}">${it.year}</span>
               <div>
                 <div class="text-sm font-serif font-bold text-ink">${it.title}</div>
-                <div class="text-[11px] text-inkMuted mb-1">${it.place} &bull; ${it.category}</div>
+                ${(it.kl || it.rest) ? `<div class="text-[11px] text-inkMuted mb-1">${[it.kl, it.rest].filter(Boolean).join(' &bull; ')}</div>` : ''}
                 <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
                 ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-ink hover:underline"><img src="${escAttr(it.doc.u)}" alt="" loading="lazy" class="w-10 h-10 rounded object-cover border border-hairline" />View document &rarr;</button>` : docStripHtml(it.docs)}
               </div>
@@ -3578,21 +3640,21 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         return;
       }
 
-      container.innerHTML = `
+      container.innerHTML = `${filtered.some((i) => i.dashed) ? `<p class="text-sm text-inkMuted mb-3"><span style="display:inline-block;width:22px;height:12px;border:2px dashed #545E58;border-radius:4px;vertical-align:-1px;margin-right:6px"></span>A dashed edge: the move rests on a family tree or a best guess, not on a record.</p>` : ''}
         <div class="timeline-spine"></div>
         <div class="space-y-6 relative">
           ${filtered.map((it, idx) => `
             <div data-year="${it.year}" class="relative pl-12 md:pl-0 md:grid md:grid-cols-2 md:gap-8 items-center">
               <div class="absolute left-[13px] md:left-1/2 md:-translate-x-1/2 top-5 w-4 h-4 rounded-full border-2 border-white shadow ${it.isHist ? 'bg-[#B47B2B]' : it.isDoc ? 'bg-ink' : ''}" style="${it.isHist || it.isDoc ? '' : `background:${it.col}`}"></div>
               <div class="${idx % 2 === 0 ? 'md:col-start-1 md:pr-4' : 'md:col-start-2 md:pl-4'}">
-                <article class="rounded-xl border p-4 shadow-sm ${it.isHist ? 'bg-[#FDF6E9] border-[#B47B2B]/40' : it.isDoc ? 'bg-white border-ink/50 border-l-4' : 'bg-white border-hairline'}" style="${it.isLore ? 'background:#EEF5F3;border-color:#9CC1BA' : ''}">
+                <article class="rounded-xl border p-4 shadow-sm ${it.isHist ? 'bg-[#FDF6E9] border-[#B47B2B]/40' : it.isDoc ? 'bg-white border-ink/50 border-l-4' : 'bg-white border-hairline'}" style="${it.isLore ? 'background:#EEF5F3;border-color:#9CC1BA' : ''}${it.dashed ? `border:2px dashed ${it.col}` : ''}">
                   <div class="flex items-center justify-between gap-2 mb-1">
                     <span class="font-serif text-sm font-bold px-2.5 py-0.5 rounded-full ${it.isHist ? 'bg-[#B47B2B] text-white' : it.isDoc ? 'bg-ink text-white' : 'text-white'}" style="${it.isHist || it.isDoc ? '' : `background:${it.col}`}">${it.year}</span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider ${it.isHist ? 'text-[#7A5117]' : 'text-inkMuted'}">${it.category}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider ${it.isHist ? 'text-[#7A5117]' : 'text-inkMuted'}">${it.kl || it.category}</span>
                   </div>
                   ${docHeroHtml(it)}
                   <h3 class="font-serif text-base font-bold text-ink mt-1">${it.title}</h3>
-                  <div class="text-[11px] font-medium text-inkMuted mb-2">${it.place}</div>
+                  ${it.rest ? `<div class="text-[11px] font-medium text-inkMuted mb-2">${it.rest}</div>` : ''}
                   <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
                   <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
                     ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-xs font-semibold text-branch hover:underline">Locate on Map &rarr;</a>` : ''}
@@ -4324,8 +4386,9 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     function ovIsAll() { return ovList().length === Object.keys(BRANCH_META).length; }
     function ovPick(k) {
       state.branchExplicit = true;
-      if (!state.overview && k === state.branch) { buildBranchExperience(k); { const allL = BRANCH_META[k].lineFilters.map((f) => f.key).filter((x) => x !== 'ALL'); if (allL.length > 1) { state.multiLines = allL; setActiveLine('MULTI'); } } syncWheelLink(); return; }
+      if (!state.overview && k === state.branch) { ovShow(Object.keys(BRANCH_META)); syncWheelLink(); return; }   // N22: the last branch off shows everything
       const sel = state.overview ? new Set(ovList()) : new Set([state.branch]);
+      if (state.overview && sel.size === Object.keys(BRANCH_META).length) sel.clear();   // N22 rule 1A: from All, a tap shows just that branch
       if (sel.has(k)) { if (sel.size === 1) return; sel.delete(k); } else sel.add(k);
       if (sel.size === 1) { ovOpenBranch([...sel][0]); return; }
       ovShow(sel);
@@ -4466,8 +4529,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         for (let guard = 0; guard < 12 && placed.some((q) => Math.abs(q.x - p.x) < 190 && Math.abs(q.y - (p.y + dy)) < 22); guard++) dy += 23;
         placed.push({ x: p.x, y: p.y + dy });
         const left = p.x > map.getSize().x - 170;
-        const html = `<button type="button" style="transform:translate(${left ? 'calc(-100% - 11px)' : '11px'},${dy}px);white-space:nowrap;font:600 11.5px Inter,system-ui,sans-serif;color:#fff;background:${BRANCH_META[h.c.b].color};padding:4px 9px;border:1.5px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)">${ovName(h.c.b)} &middot; ${escAttr(ovShort(h.e.loc))}</button>`;
-        L.marker([h.lat, h.lng], { icon: L.divIcon({ className: '', html, iconSize: [0, 0] }), zIndexOffset: 600 }).on('click', () => ovOpenBranch(h.c.b)).addTo(OV.labels);
+        const html = `<span style="display:inline-block;transform:translate(${left ? 'calc(-100% - 11px)' : '11px'},${dy}px);white-space:nowrap;font:600 11.5px Inter,system-ui,sans-serif;color:#fff;background:${BRANCH_META[h.c.b].color};padding:4px 9px;border:1.5px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)">${ovName(h.c.b)} &middot; ${escAttr(ovShort(h.e.loc))}</span>`;
+        L.marker([h.lat, h.lng], { icon: L.divIcon({ className: '', html, iconSize: [0, 0] }), zIndexOffset: 600 }).on('click', () => ovOpenBranch(h.c.b)).on('keypress', (e) => { const k = e.originalEvent && e.originalEvent.key; if (k === 'Enter' || k === ' ') ovOpenBranch(h.c.b); }).addTo(OV.labels);   // a11y B6: Enter opens the branch from the marker itself
       });
     }
 
@@ -4532,6 +4595,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     // ---- Written for this family. Another family's site gets its own summary and its own waves. ----
     // The years, places and reasons come from the branch stories on this page and from the Crossings page.
     const OV_SUMMARY = "Between 1844 and 1920 the family crossed the Atlantic fifteen times, from Germany, France, Luxembourg, Flanders and Cornwall, landing at Galveston, Indianola, New Orleans, New York, Philadelphia, Baltimore and Quebec. The German families went to Texas, the French to New Orleans, the Cornish to the Pennsylvania mines and the Flemish to Moline by way of Canada. From there they moved again: up the Mississippi to St. Louis, north to the Michigan copper country, and west to Oregon. One of them crossed home and back again. Every person, date and ship here is fictional.";
+    const OV_LINE = "15 crossings we know of, 1844 to 1920, from five countries to America.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
     const OV_WAVES = [
       {"y0": 1844, "y1": 1846, "b": "mustermann", "who": "Weber and Mustermann", "from": "Nassau and Hesse", "to": "Texas", "a": [50.6, 9.0], "z": [29.3, -94.8]},
       {"y0": 1849, "y1": 1852, "b": "lefaux", "who": "Rousseau, Lefaux and Schaeffer", "from": "Bordeaux, Normandy and Alsace", "to": "New Orleans", "a": [47.0, 1.0], "z": [29.95, -90.07]},
@@ -4587,9 +4651,9 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 12px Inter,system-ui,sans-serif;color:#545E58">Zoom to</span>${chip('midwest', 'Midwest')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
         <div class="bg-parchmentDark/70 border border-hairline rounded-xl p-4">
           <div style="font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#545E58">${OV.min}–${OV.max}</div>
-          <h2 style="margin:4px 0 8px;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#1E2421;display:flex;align-items:center;gap:8px">${all ? 'All four branches' : ovList().map(ovName).join(' + ')} <button type="button" id="ov-info" aria-label="How to read this map" aria-expanded="false" title="${escAttr(note)}" style="width:20px;height:20px;flex:none;border:1px solid #B9B2A3;border-radius:999px;background:transparent;color:#545E58;font:italic 600 12px Georgia,serif;line-height:1;cursor:pointer;padding:0">i</button></h2>
-          <p style="margin:0;font:400 14.5px/1.6 Inter,system-ui,sans-serif;color:#1E2421">${all ? OV_SUMMARY : 'The ocean crossings in these branches, oldest first. Switch all four branches on for the whole story.'}</p>
-          <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#545E58">${note}</p>
+          <h2 style="margin:4px 0 8px;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#1E2421;display:flex;align-items:center;gap:8px">${all ? 'All four branches' : ovList().map(ovName).join(' + ')} <button type="button" id="ov-info" aria-label="More about these journeys" aria-expanded="false" title="${escAttr(note)}" style="width:20px;height:20px;flex:none;border:1px solid #B9B2A3;border-radius:999px;background:transparent;color:#545E58;font:italic 600 12px Georgia,serif;line-height:1;cursor:pointer;padding:0">i</button></h2>
+          <p style="margin:0;font:400 14.5px/1.6 Inter,system-ui,sans-serif;color:#1E2421">${all ? OV_LINE : 'The ocean crossings in these branches, oldest first. Switch all four branches on for the whole story.'}</p>
+          <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#545E58">${all ? `<span style="display:block;margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#1E2421">${OV_SUMMARY}</span>` : ''}${note}</p>
           ${every ? `<div id="ov-count" style="margin-top:10px;font:600 12.5px Inter,system-ui,sans-serif;color:#1E2421"></div>` : ''}
         </div>
         ${rows ? `<div style="padding:4px 2px 0;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#545E58">${waves.length === 1 ? 'One wave' : waves.length + ' waves'}, oldest first &middot; tap one to see it</div>${rows}
@@ -4693,12 +4757,128 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       paintBranchTabs(); paintHeaderBadge();
     }
     // The All pill: everything on; pressed again when everything is on, back to the one branch.
-    function ovToggle() { if (state.overview && ovIsAll()) { ovTeardown(); buildBranchExperience(state.branch); ovLink(); } else ovShow(Object.keys(BRANCH_META)); }
+    function ovToggle() { if (state.overview && ovIsAll()) return; ovShow(Object.keys(BRANCH_META)); }   // N22: All when everything already shows changes nothing
 
     try {
       paintBranchTabs();   // the All pill is on the map view too
       if ((new URLSearchParams(location.search).get('branch') || '').toLowerCase() === 'all') setTimeout(() => { if (state.view === 'storymap') ovEnter(new URLSearchParams(location.search).get('show')); }, 900);
     } catch (e) {}
   </script>
+<script id="viewer-taps-js">
+/* A tap near the sides of a picture is Previous / Next, never zoom (tools/viewer_taps.py). */
+(function () {
+  document.addEventListener('click', function (e) {
+    var img = e.target && e.target.closest && e.target.closest('img.zoomable');
+    if (!img || img.classList.contains('is-zoomed')) return;
+    var box = img.closest('#photo-lightbox, #lightbox-modal'); if (!box) return;
+    var btns = Array.prototype.slice.call(box.querySelectorAll('button')).filter(function (b) {
+      var l = (b.getAttribute('aria-label') || b.getAttribute('title') || '').trim();
+      return (l === 'Previous' || l === 'Next') && b.offsetParent !== null && !b.classList.contains('hidden');
+    });
+    if (btns.length < 2) return;
+    var r = img.getBoundingClientRect(), zone = Math.max(72, r.width / 5);
+    var x = e.clientX, prev = null, next = null;
+    btns.forEach(function (b) { var l = (b.getAttribute('aria-label') || b.getAttribute('title')).trim(); if (l === 'Previous') prev = b; else next = b; });
+    var side = x < r.left + zone ? prev : (x > r.right - zone ? next : null);
+    if (!side) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    side.click();
+  }, true);
+})();
+</script>
+<script id="family-zoom-js">
+/* Phone: a wide record with a Highlight_Box opens zoomed so the family's lines fill the width (page QC, 3 Dec 2026).
+   "Fit to window" shows the whole page. tools/viewer_family_zoom.py */
+(function () {
+  function current(img) {
+    try { if (img.id === 'lb-img' && typeof state !== 'undefined' && state.lightboxImages) return state.lightboxImages[state.lightboxIndex]; } catch (e) {}
+    try { if (img.id === 'lightbox-img' && typeof docLightbox !== 'undefined') { const raw = docLightbox.list[docLightbox.pos]; return typeof raw === 'number' ? DOCS[raw] : raw; } } catch (e) {}
+    return null;
+  }
+  document.addEventListener('load', function (e) {
+    const img = e.target;
+    if (!img || (img.id !== 'lb-img' && img.id !== 'lightbox-img')) return;
+    if (window.innerWidth > 640) return;
+    const it = current(img); if (!it || !it.hb) return;
+    const key = it.f || it.url || it.u || '';
+    if (img.dataset.zfDone === key) return;            // once per picture (the full scan loading later doesn't re-zoom)
+    if (!img.naturalWidth || img.naturalWidth / img.naturalHeight <= 1.25) return;   // wide pages only
+    img.dataset.zfDone = key;
+    const [x, y, w, h] = it.hb;
+    img.style.setProperty('--zf', Math.max(140, Math.min(480, 95 / w)) + '%');
+    img.classList.add('zoom-family');
+    setDocZoom(img.id, true);
+    const box = img.closest('.zoom-box');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      box.scrollLeft = img.offsetWidth * (x + w / 2) - box.clientWidth / 2;
+      box.scrollTop = img.offsetHeight * (y + h / 2) - box.clientHeight / 2;
+    }));
+  }, true);
+  // Back to normal when the visitor fits the picture or moves to another one
+  const fit = new MutationObserver(function (ms) {
+    ms.forEach(function (m) { const img = m.target; if (img.classList.contains('zoom-family') && !img.classList.contains('is-zoomed')) img.classList.remove('zoom-family'); });
+  });
+  ['lb-img', 'lightbox-img'].forEach(function (id) { const im = document.getElementById(id); if (im) fit.observe(im, { attributes: true, attributeFilter: ['class'] }); });
+  document.addEventListener('click', function (e) {
+    const b = e.target.closest && e.target.closest('#lb-next, #lb-prev, #photo-lightbox [aria-label="Next"], #photo-lightbox [aria-label="Previous"], #lb-close, #lightbox-close-btn');
+    if (b) ['lb-img', 'lightbox-img'].forEach(function (id) { const im = document.getElementById(id); if (im) delete im.dataset.zfDone; });
+  }, true);
+})();
+</script>
+<style id="hl-css">
+  .hl-band { position: absolute; z-index: 2; pointer-events: none; background: rgba(255, 221, 0, .32); mix-blend-mode: multiply; outline: 2px solid rgba(214, 170, 0, .85); border-radius: 2px; }
+  .hl-btn[aria-pressed="true"] { background: #351f38 !important; border-color: #351f38 !important; color: #fff !important; }
+  .hl-btn.hl-none { visibility: hidden; }
+  .hl-btn { margin-left: auto; }   /* if the row wraps on a phone, Highlight stays at the right, under Zoom in */
+  .zoom-btn[data-zoom-for] + .hl-btn { margin-left: 0; }
+  @media (max-width: 640px) { .zoom-btn[data-zoom-for] + .hl-btn { margin-left: auto; } }
+</style>
+<script id="hl-js">
+/* Highlight button (rules §3). tools/viewer_highlight.py */
+(function () {
+  const KEY = 'ff-highlight';
+  let on = false; try { on = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  function item(img) {
+    try { if (img.id === 'lb-img' && typeof state !== 'undefined' && state.lightboxImages) return state.lightboxImages[state.lightboxIndex]; } catch (e) {}
+    try { if (img.id === 'lightbox-img' && typeof docLightbox !== 'undefined') { const raw = docLightbox.list[docLightbox.pos]; return typeof raw === 'number' ? DOCS[raw] : raw; } } catch (e) {}
+    return null;
+  }
+  function boxFor(img) { const it = item(img); return it && Array.isArray(it.hb) && it.hb.length === 4 ? it.hb : null; }
+  function place(img) {
+    const zb = img.closest('.zoom-box'); if (!zb) return;
+    let band = zb.querySelector('.hl-band');
+    const hb = boxFor(img), btn = document.querySelector('.hl-btn[data-hl-for="' + img.id + '"]');
+    if (btn) { btn.classList.toggle('hl-none', !hb); btn.setAttribute('aria-pressed', String(on && !!hb)); btn.tabIndex = hb ? 0 : -1; btn.setAttribute('aria-hidden', hb ? 'false' : 'true'); }
+    if (!hb || !on || !img.naturalWidth || !img.offsetWidth) { if (band) band.style.display = 'none'; return; }
+    if (!band) { band = document.createElement('div'); band.className = 'hl-band'; zb.appendChild(band); }
+    // where the picture is drawn inside its element (object-fit: contain, with padding)
+    const cs = getComputedStyle(img), ir = img.getBoundingClientRect(), zr = zb.getBoundingClientRect();
+    const sc = img.offsetWidth ? ir.width / img.offsetWidth : 1;   // the picture may be scaled by a transform when zoomed
+    const pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0, bl = parseFloat(cs.borderLeftWidth) || 0, bt = parseFloat(cs.borderTopWidth) || 0;
+    const cw = (img.clientWidth - pl - (parseFloat(cs.paddingRight) || 0)) * sc, ch = (img.clientHeight - pt - (parseFloat(cs.paddingBottom) || 0)) * sc;
+    const k = Math.min(cw / img.naturalWidth, ch / img.naturalHeight), w = img.naturalWidth * k, h = img.naturalHeight * k;
+    const left = ir.left - zr.left + zb.scrollLeft - zb.clientLeft + (bl + pl) * sc + (cw - w) / 2;
+    const top = ir.top - zr.top + zb.scrollTop - zb.clientTop + (bt + pt) * sc + (ch - h) / 2;
+    const [x, y, bw, bh] = hb;
+    Object.assign(band.style, { display: 'block', left: (left + x * w) + 'px', top: (top + y * h) + 'px', width: (bw * w) + 'px', height: (bh * h) + 'px' });
+  }
+  function setup(imgId) {
+    const img = document.getElementById(imgId), zoom = document.querySelector('.zoom-btn[data-zoom-for="' + imgId + '"]');
+    if (!img || !zoom || document.querySelector('.hl-btn[data-hl-for="' + imgId + '"]')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'zoom-btn hl-btn hl-none'; b.dataset.hlFor = imgId;
+    b.setAttribute('aria-pressed', 'false'); b.title = 'Highlight our family on this record';
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-5 5v4h4l5-5"/><path d="M14.5 5.5l4 4L11 17l-4-4z"/><path d="M15 21h6"/></svg>Highlight';
+    zoom.insertAdjacentElement('afterend', b);
+    b.addEventListener('click', (e) => { e.stopPropagation(); on = !on; try { sessionStorage.setItem(KEY, on ? '1' : '0'); } catch (er) {} place(img); });
+    img.addEventListener('load', () => requestAnimationFrame(() => place(img)));
+    new MutationObserver(() => requestAnimationFrame(() => place(img))).observe(img, { attributes: true, attributeFilter: ['src', 'class', 'style'] });
+    if (window.ResizeObserver) new ResizeObserver(() => place(img)).observe(img);
+    window.addEventListener('resize', () => place(img));
+    place(img);
+  }
+  function init() { ['lb-img', 'lightbox-img'].forEach(setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>

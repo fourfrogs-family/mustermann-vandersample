@@ -48,9 +48,13 @@
   #whats-new h2 { margin: 0; font: 700 28px/1.2 'Playfair Display', Georgia, serif; color: var(--ink); }
   .wn-upd { margin: 6px 0 20px; font: 500 13px/1.4 Inter, system-ui, sans-serif; color: var(--muted); }
   .wn-tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 26px; }
-  .wn-tally div { padding: 16px 14px; border: 1px solid var(--hair); border-radius: 14px; background: var(--paper); text-align: center; }
-  .wn-tally b { display: block; font: 700 30px/1 'Playfair Display', Georgia, serif; color: var(--ink); }
-  .wn-tally span { display: block; margin-top: 8px; font: 500 12.5px/1.3 Inter, system-ui, sans-serif; color: var(--muted); }
+  /* totals are doors (Halley, 3 Dec 2026): about half as tall as before, each one a link that looks tappable */
+  .wn-tally a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 7px 8px; border: 1px solid var(--hair); border-radius: 12px; background: var(--paper); text-align: center; text-decoration: none; color: var(--ink); }
+  .wn-tally a:hover { background: #F3EEE3; border-color: #B9B1A2; }
+  .wn-tally a:focus-visible { outline: 3px solid #351f38; outline-offset: 2px; }
+  .wn-tally b { font: 700 21px/1.05 'Playfair Display', Georgia, serif; color: var(--ink); }
+  .wn-tally span { font: 500 13px/1.25 Inter, system-ui, sans-serif; color: var(--ink); text-decoration: underline; text-decoration-color: #B9B1A2; text-underline-offset: 3px; }
+  .wn-tally span::after { content: "\00A0\203A"; }
   .wn-log h3 { margin: 22px 0 8px; font: 700 12px/1 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .wn-log ul { margin: 0; padding-left: 20px; }
   .wn-log li { margin: 0 0 8px; font: 400 15.5px/1.55 Inter, system-ui, sans-serif; color: var(--ink); }
@@ -185,13 +189,13 @@
 }
 @media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
 /* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
-@media (min-width: 1200px) { body > header.shrink-0 { min-height:58px; } }
-@media (max-width: 1199px) { body > header.shrink-0 { min-height:98px; } }
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
 /* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
    the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
-@media (min-width: 900px) and (max-width: 1199px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
 /* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
-@media (min-width: 900px) and (max-width: 1199px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
 </style>
 <style id="home-slim-css">
 /* Slimmer home page (owner's choice, 3 Dec 2026): one column width for every section, and small cards for Wheel, StoryMap and Timeline. */
@@ -226,6 +230,8 @@ header.top .lede { font-size: 1rem; }
   .card .go { font-size: 0; } .card .go::after { font-size: .9rem; content: "\2192"; }
 }
 </style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css" />
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
 <script src="brand.js" defer></script>
@@ -256,7 +262,60 @@ header.top .lede { font-size: 1rem; }
 </style>
 <style id="pills-1024-css">
   /* 900-1199 px: the pill row under the bar sits level with the other pages' (owner, 3 Dec 2026) */
-  @media (min-width:900px) and (max-width:1199px) { .fam.fam-phone { padding-top:3px !important; } }
+  @media (min-width:900px) and (max-width:1151px) { .fam.fam-phone { padding-top:3px !important; } }
+</style>
+<style id="home-tidy-4dec">
+  /* Calendar card as a slim strip (Halley, 4 Dec 2026) */
+  #otd { align-items: center; gap: 14px; padding: 8px 16px 8px 10px; }
+  #otd .leaf { width: 44px; align-self: center; }
+  #otd .leaf .mo { font-size: 9px; padding: 3px 0 3px; }
+  #otd .leaf .dd { height: 19px !important; padding: 4px 0 5px !important; font-size: 19px; }
+  #otd .ln { display: inline-block !important; margin: 2px 22px 2px 0 !important; }
+  #otd .ln + .ln { margin-top: 2px !important; }
+  #otd .ln .sub { display: inline !important; margin: 0 0 0 6px !important; }
+  #otd .ln .sub::before { content: "\00B7\00A0"; }
+  #otd .otd-all { flex: none; font: 600 14px/1.3 Inter, system-ui, sans-serif; color: var(--ink); text-decoration: underline; text-decoration-color: #B9B1A2; text-underline-offset: 3px; padding: 10px 0; }
+  @media (max-width: 640px) { #otd { flex-wrap: wrap; } #otd .lines { flex: 1 1 calc(100% - 60px); } #otd .otd-all { flex: 1 1 100%; padding: 4px 0 2px; } }
+  /* "Add to the archive" as a slim row inside What's new */
+  #add-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 22px 0 0; padding: 10px 14px; border: 1px solid var(--hair); border-radius: 12px; background: var(--paper); }
+  #add-row p { margin: 0; font: 500 15px/1.4 Inter, system-ui, sans-serif; color: var(--ink); }
+  #add-row p span { display: block; margin-top: 2px; font: 400 13px/1.35 Inter, system-ui, sans-serif; color: var(--muted); }
+  #add-row .add-btns { flex-wrap: nowrap; gap: 10px; }
+  #add-row .add-btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; }
+  #add-row .add-btn:focus-visible { outline: 3px solid #351f38; outline-offset: 2px; }
+  @media (max-width: 640px) { #add-row .add-btns { flex: 1 1 100%; } #add-row .add-btn { flex: 1 1 0; padding: 0 10px; } }
+</style>
+<style id="hdr-one-row">
+  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
+<style id="space-tidy-css">
+  /* Wasted-space cuts W2-W4 (owner's go, 4 Dec 2026). */
+  .cards .card .eyebrow, .cards .card p { display: none !important; }
+  .cards .card h2 { margin-bottom: 6px !important; }
+  .disc-links { flex-wrap: nowrap !important; gap: 8px !important; }
+  .disc-links a { flex: 1 1 auto !important; min-width: 0; justify-content: center; text-align: center; padding: 0 10px !important; line-height: 1.2; white-space: nowrap; gap: 6px !important; }
+  #disc p { margin-bottom: 12px !important; }
+  @media (max-width: 760px) {
+    .disc-links a { flex: 1 1 0 !important; flex-direction: column; gap: 4px !important; padding: 8px 4px !important; min-height: 44px; font-size: 13px !important; white-space: normal; }
+  }
+  .proof-foot .proof-note { padding: 8px 14px !important; margin-top: 8px !important; margin-bottom: 16px !important; font-size: 15px !important; }
+  .proof-foot .proof-note svg.seal { width: 26px !important; height: 28px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}</style>
 </head>
@@ -283,8 +342,9 @@ header.top .lede { font-size: 1rem; }
 
   <main>
     <section id="otd" aria-label="On this day in the family" hidden>
-      <a class="leaf" id="otd-leaf" href="calendar.html" aria-label="Open the calendar on this day"><span class="mo" id="otd-mo"></span><span class="dd" id="otd-dd"></span></a>
+      <a class="leaf" id="otd-leaf" href="calendar.html"><span class="ff-sr-only">Open the calendar on </span><span class="mo" id="otd-mo"></span><span class="dd" id="otd-dd"></span></a>
       <span class="lines"><span id="otd-list"></span></span>
+      <a class="otd-all" href="calendar.html">Open the Calendar ›</a>
     </section>
     <div class="cards">
       <a class="card" href="wheel.html">
@@ -339,17 +399,16 @@ header.top .lede { font-size: 1rem; }
         <span class="go">Open the timeline</span>
       </a>
     </div>
-    <p class="proof-note"><svg class="seal" viewBox="0 0 36 40" aria-hidden="true"><path d="M12 26 L8 39 L12.5 36.5 L15 40 L17 28Z" fill="#d9982b"/><path d="M24 26 L28 39 L23.5 36.5 L21 40 L19 28Z" fill="#c65c44"/><polygon points="18.00,1.00 20.43,3.21 23.47,1.96 25.00,4.88 28.28,4.74 28.72,8.00 31.86,9.00 31.16,12.21 33.76,14.22 32.00,17.00 33.76,19.78 31.16,21.79 31.86,25.00 28.72,26.00 28.28,29.26 25.00,29.12 23.47,32.04 20.43,30.79 18.00,33.00 15.57,30.79 12.53,32.04 11.00,29.12 7.72,29.26 7.28,26.00 4.14,25.00 4.84,21.79 2.24,19.78 4.00,17.00 2.24,14.22 4.84,12.21 4.14,9.00 7.28,8.00 7.72,4.74 11.00,4.88 12.53,1.96 15.57,3.21" fill="#351f38"/><circle cx="18" cy="17" r="11.5" fill="none" stroke="#cad942" stroke-width="1.2" stroke-dasharray="1.4 1.4"/><g transform="translate(9.36 8.78) scale(0.27)"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#cad942"/><circle cx="19" cy="22" r="9" fill="#cad942"/><circle cx="45" cy="22" r="9" fill="#cad942"/><circle cx="19" cy="21" r="4" fill="#f1e7cf"/><circle cx="45" cy="21" r="4" fill="#f1e7cf"/><circle cx="19" cy="21" r="2" fill="#2a1a2c"/><circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" stroke-width="3" stroke-linecap="round"/></g></svg><span>Every person here is made up. In a real archive, each link between generations is rated proven, probable or a working theory, and each person's page says why.</span></p>
 
     <section id="disc" aria-labelledby="disc-h">
       <div class="disc-fact" id="disc-fact" hidden>
         <span class="eyebrow">Fun fact of the day</span>
-        <div class="disc-row"><a class="disc-num" id="disc-num" href="discoveries.html" aria-label="More fun facts" title="More fun facts"><small id="disc-pre"></small><b id="disc-n"></b></a>
+        <div class="disc-row"><a class="disc-num" id="disc-num" href="discoveries.html" title="More fun facts"><small id="disc-pre"></small><b id="disc-n"></b><span class="ff-sr-only"> (more fun facts)</span></a>
         <span class="disc-say"><span class="disc-t" id="disc-t"></span><span id="disc-more"></span></span></div>
       </div>
       <div class="disc-body">
         <h2 id="disc-h">Discoveries</h2>
-        <p>Three playful ways into the family: every ocean crossing as a boat race, the family stories as books on a shelf, and charts you can play with.</p>
+        <p>Boat races, a shelf of stories and charts to play with.</p>
         <div class="disc-links">
           <a href="discoveries.html?view=crossings"><svg viewBox="0 0 48 34" width="34" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 4v21M25 2v23M36 5v20M2 20l12-13v13zM16 5h6l1 6h-8zM15 12.500h8l1 8h-10zM27 3h6l1 6h-8zM26 10.500h8l1 10h-10z"/><path d="M3 25h43l-4 7H8z" fill="currentColor"/></g></svg>Crossings</a>
           <a href="discoveries.html?view=stories"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M10 3v18M5 3h5M5 21h5M14.500 5.500l4.500-1.200 3.500 14-4.500 1.200z"/><path d="M2 21h20"/></svg>Bookshelf</a>
@@ -360,23 +419,15 @@ header.top .lede { font-size: 1rem; }
 
   </main>
 
-    <section id="add-to" aria-labelledby="add-h">
-      <h2 id="add-h">Add to the archive</h2>
-      <p>In a real archive, relatives send photos, papers and dates from here, and nothing appears until it has been looked over. In this sample the forms are switched off.</p>
-      <div class="add-btns">
-        <a class="add-btn" href="share.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4.500 14.500v3.500a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3.500"/></svg>Share a photo</a>
-        <a class="add-btn" href="add-date.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M12 12.500v5M9.500 15h5"/></svg>Add a date</a>
-      </div>
-    </section>
 
     <section id="whats-new" aria-labelledby="wn-h">
     <h2 id="wn-h">What's new</h2>
     <p class="wn-upd">Last updated 3 December 2026</p>
     <div class="wn-tally">
-      <div><b>180</b><span>ancestors on the Wheel</span></div>
-      <div><b>15</b><span>ocean crossings</span></div>
-      <div><b>21</b><span>family stories</span></div>
-      <div><b>549</b><span>dated events</span></div>
+      <a href="wheel.html"><b>180</b><span>ancestors on the Wheel</span></a>
+      <a href="discoveries.html?view=crossings"><b>15</b><span>ocean crossings</span></a>
+      <a href="discoveries.html?view=stories"><b>21</b><span>family stories</span></a>
+      <a href="storymap.html?view=timeline"><b>549</b><span>dated events</span></a>
     </div>
     <div class="wn-log">
       <h3>3 December 2026</h3>
@@ -386,7 +437,15 @@ header.top .lede { font-size: 1rem; }
         <li>15 ocean crossings through Bremen, Hamburg, Le Havre, Bordeaux, Rotterdam, Antwerp and Liverpool.</li>
       </ul>
     </div>
+    <div id="add-row" role="group" aria-label="Add to the archive">
+      <p>Have a photo, a paper or a date we are missing?<span>In a real archive nothing appears until it has been looked over. In this sample the forms are switched off.</span></p>
+      <div class="add-btns">
+        <a class="add-btn" href="share.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4.500 14.500v3.500a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3.500"/></svg>Share a photo</a>
+        <a class="add-btn" href="add-date.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M12 12.500v5M9.500 15h5"/></svg>Add a date</a>
+      </div>
+    </div>
   </section>
+  <div class="proof-foot" style="margin:28px 0 0"><p class="proof-note"><svg class="seal" viewBox="0 0 34 34" aria-hidden="true" style="height:38px"><path transform="rotate(0 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(30 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(60 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(90 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(120 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(150 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(180 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(210 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(240 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(270 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><path transform="rotate(300 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#cad942"/><path transform="rotate(330 17 17)" d="M17 17 q5.425 -7.75 0 -15.5 q-5.425 7.75 0 15.5z" fill="#688243"/><circle cx="17" cy="17" r="8.5" fill="#351f38"/><path d="M13.4 17.2l2.5 2.5 4.8-5" fill="none" stroke="#f1e7cf" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Every person here is made up. In a real archive, each link between generations is rated proven, probable or a working theory, and each person's page says why.</span></p></div>
 <footer>Every person, date, story and record in this archive is fictional. Real towns, ports and history are used only as settings.</footer>
 </div>
 <script src="discoveries-home.js"></script>
@@ -435,9 +494,26 @@ header.top .lede { font-size: 1rem; }
   } else {
     var key = function (e) { return ((e.m - m + 12) % 12) * 40 + (e.d - d) + (e.m === m && e.d < d ? 480 : 0); };
     var n = E.slice().sort(function (a, b) { return key(a) - key(b); })[0];
-    box.innerHTML = '<span class="ln" style="display:block;color:#57605B">Nothing recorded for today. Next: <a href="calendar.html?d=' + n.m + '-' + n.d + '">' + n.d + ' ' + MN[n.m - 1] + '</a></span>';
+    function relDay(m, d) { var t = new Date(); t.setHours(0, 0, 0, 0); var x = new Date(t.getFullYear(), m - 1, d); if (x < t) x.setFullYear(x.getFullYear() + 1); var n = Math.round((x - t) / 864e5); return n === 1 ? 'tomorrow, ' : (n > 1 && n < 7 ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()] + ', ' : ''); }
+    box.innerHTML = '<span class="ln" style="display:block;color:#57605B">Nothing recorded for today. Next: ' + relDay(n.m, n.d) + '<a href="calendar.html?d=' + n.m + '-' + n.d + '">' + n.d + ' ' + MN[n.m - 1] + '</a></span>';
   }
   document.getElementById('otd').hidden = false;
+})();
+</script>
+<style id="pills-in-bar-css">
+  /* the header's line goes under the branch pills, as on every other page (Halley, 4 Dec 2026) */
+  @media (max-width: 1279px) {
+    .sitebar:not(.sb-line) { border-bottom-color: transparent !important; }
+    .fam.fam-phone { padding-bottom: 10px !important; border-bottom: 1px solid rgb(229, 223, 211); }
+  }
+</style>
+<script id="pills-in-bar-js">
+(function () {
+  const bar = document.querySelector('.sitebar'), row = document.querySelector('.fam.fam-phone');
+  if (!bar || !row || !window.IntersectionObserver) return;
+  // the sticky bar draws its own line again once the pills row has scrolled up behind it
+  new IntersectionObserver((es) => { es.forEach((e) => bar.classList.toggle('sb-line', !e.isIntersecting)); },
+    { rootMargin: '-' + (bar.offsetHeight + 1) + 'px 0px 0px 0px' }).observe(row);
 })();
 </script>
 </body>
