@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Add a date: Mustermann &amp; Vandersample Family Archive</title>
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Add a date: Mustermann &amp; Vandersample Family Archive" />
+<meta property="og:description" content="A sample family archive with a fictional family: a family wheel, a migration StoryMap, a timeline, a calendar and Discoveries. All people, places and records are fictional." />
+<meta property="og:url" content="https://fourfrogs.family/mustermann-vandersample/add-date.html" />
+<meta property="og:image" content="https://fourfrogs.family/mustermann-vandersample/site-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta property="og:image:alt" content="The Mustermann & Vandersample family wheel, a sample archive where every person is made up" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="A sample family archive with a fictional family: a family wheel, a migration StoryMap, a timeline, a calendar and Discoveries. All people, places and records are fictional." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; --bad:#9B2C2C; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  a { color:inherit; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  .home { display:inline-flex; align-items:center; gap:4px; padding:6px 10px; border:1px solid var(--hair); border-radius:8px; background:#fff; font:600 12px Inter,sans-serif; text-decoration:none; }
+  .badge { font:600 10px/1 Inter,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#fff; background:var(--ink); padding:5px 8px; border-radius:4px; }
+  nav.site-nav { display:inline-flex; align-items:center; gap:4px; padding:4px; height:38px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  nav.site-nav .site-tab { width:86px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font:500 12px Inter,sans-serif; color:var(--muted); text-decoration:none; }
+  nav.site-nav .site-tab:hover { color:var(--ink); }
+  @media (max-width:520px){ header.top { padding:10px 14px; } nav.site-nav .site-tab { width:auto; padding:0 11px; } }
+
+  main { max-width:640px; margin:0 auto; padding:28px 20px 64px; }
+  .stripe { display:flex; gap:6px; margin-bottom:18px; }
+  .stripe span { width:44px; height:6px; border-radius:3px; }
+  h1 { margin:0 0 10px; font:700 clamp(30px,7vw,38px)/1.15 'Playfair Display',Georgia,serif; text-wrap:balance; }
+  .lede { margin:0 0 8px; font:400 18px/1.55 Inter,sans-serif; color:#3C4540; }
+  .promise { margin:16px 0 26px; padding:14px 16px; border:1px solid var(--hair); border-left:6px solid var(--vandersample); border-radius:14px; background:#fff; font:500 16px/1.5 Inter,sans-serif; }
+
+  .step { margin:0 0 22px; padding:0; border:0; min-width:0; }
+  .step > label:not(.tick), .step > legend { display:block; padding:0; margin:0 0 4px; font:600 18px/1.35 Inter,sans-serif; }
+  .hint { display:block; margin:0 0 8px; font:400 15px/1.45 Inter,sans-serif; color:var(--muted); }
+  .opt { font-weight:500; color:var(--muted); }
+  input[type=text], textarea { width:100%; padding:14px; border:1.5px solid #BDB5A6; border-radius:12px; background:#fff; color:var(--ink); font:400 18px/1.4 Inter,system-ui,sans-serif; }
+  textarea { min-height:96px; resize:vertical; }
+  input[type=text]:focus, textarea:focus, .big:focus-visible { outline:3px solid #9DB3D6; outline-offset:2px; border-color:var(--ink); }
+
+  .big { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:60px; padding:14px 18px; border-radius:14px; border:2px solid var(--ink); background:#fff; color:var(--ink); font:600 19px/1.2 Inter,sans-serif; cursor:pointer; text-align:center; }
+  .big.go { background:var(--ink); color:#fff; }
+  .big[disabled] { opacity:.55; cursor:default; }
+  #file { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  #picked { margin-top:12px; }
+  .pk { display:flex; align-items:center; gap:14px; margin-bottom:8px; padding:10px; border:1px solid var(--hair); border-radius:14px; background:#fff; }
+  .pk img, .pk .noimg { width:72px; height:72px; object-fit:cover; border-radius:10px; flex:none; background:var(--parch2); }
+  .pk .noimg { display:flex; align-items:center; justify-content:center; font:600 12px Inter,sans-serif; color:var(--muted); }
+  .pk .meta { flex:1; min-width:0; }
+  .pk .fn { font:600 16px/1.35 Inter,sans-serif; word-break:break-word; }
+  .pk .fs { font:400 14px Inter,sans-serif; color:var(--muted); }
+  .pk .rm { flex:none; min-height:44px; padding:8px 12px; border:1.5px solid #BDB5A6; border-radius:10px; background:#fff; color:var(--ink); font:600 14px Inter,sans-serif; cursor:pointer; }
+
+  .tick input { width:24px; height:24px; margin:0; accent-color:var(--ink); flex:none; }
+  .tick { display:flex; align-items:flex-start; gap:12px; padding:14px; border:1.5px solid #BDB5A6; border-radius:14px; background:#fff; font:500 18px/1.4 Inter,sans-serif; cursor:pointer; }
+  #sugg, .sgbox { margin-top:10px; }
+  #sugg .lab, .sgbox .lab, #tags .lab { display:block; margin:0 0 6px; font:600 15px Inter,sans-serif; color:var(--muted); }
+  .sg { display:flex; align-items:center; gap:12px; width:100%; min-height:56px; margin:0 0 8px; padding:10px 14px; border:1.5px solid #BDB5A6; border-radius:12px; background:#fff; color:var(--ink); text-align:left; font:600 17px/1.3 Inter,sans-serif; cursor:pointer; }
+  .sg:hover, .sg:focus-visible { border-color:var(--ink); outline:none; box-shadow:inset 0 0 0 1px var(--ink); }
+  .sg i, .tag i { width:12px; height:12px; border-radius:999px; background:var(--c, #9AA19C); flex:none; }
+  .sg small { display:block; font:400 14px Inter,sans-serif; color:var(--muted); }
+  #tags { margin-top:10px; }
+  .tag { display:inline-flex; align-items:center; gap:8px; margin:0 8px 8px 0; padding:6px 6px 6px 12px; border:1px solid var(--hair); border-radius:999px; background:#fff; font:600 15px Inter,sans-serif; }
+  .tag button { width:32px; height:32px; border:0; border-radius:999px; background:var(--parch2); color:var(--ink); font:600 18px/1 Inter,sans-serif; cursor:pointer; }
+  .help { margin:22px 0 0; padding:16px; border:1px solid var(--hair); border-radius:14px; background:#fff; text-align:center; font:400 16px/1.5 Inter,sans-serif; color:#3C4540; }
+  .help p { margin:0; }
+  .help .addr { margin:6px 0 12px; font:600 19px/1.3 Inter,sans-serif; color:var(--ink); word-break:break-word; -webkit-user-select:all; user-select:all; }
+  .help-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .mini { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 18px; border:1.5px solid var(--ink); border-radius:12px; background:#fff; color:var(--ink); font:600 16px Inter,sans-serif; text-decoration:none; cursor:pointer; }
+  .help .copied { margin-top:10px; font-weight:600; color:var(--vandersample); }
+  .choices { display:flex; flex-wrap:wrap; gap:10px; }
+  .choice { display:inline-flex; align-items:center; gap:10px; min-height:52px; padding:10px 18px; border:1.5px solid #BDB5A6; border-radius:999px; background:#fff; font:500 18px Inter,sans-serif; cursor:pointer; }
+  .choice input { width:22px; height:22px; margin:0; accent-color:var(--ink); flex:none; }
+  .choice:focus-within { outline:3px solid #9DB3D6; outline-offset:2px; }
+  .dmy { display:grid; grid-template-columns:1fr 1.6fr 1.2fr; gap:10px; }
+  .dmy label { display:block; margin:0 0 4px; font:600 15px Inter,sans-serif; color:var(--muted); }
+  .dmy input, .dmy select { width:100%; height:56px; padding:0 12px; border:1.5px solid #BDB5A6; border-radius:12px; background:#fff; color:var(--ink); font:400 18px Inter,system-ui,sans-serif; }
+  .trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+  .msg { margin:0 0 16px; padding:14px 16px; border-radius:14px; font:500 17px/1.5 Inter,sans-serif; }
+  .msg.bad { border:1.5px solid var(--bad); background:#FBEFEF; color:#6B1D1D; }
+  .msg.wait { border:1px solid var(--hair); background:#fff; }
+  .err { display:block; margin-top:6px; font:600 15px Inter,sans-serif; color:var(--bad); }
+  #done { text-align:center; padding:30px 20px; border:1px solid var(--hair); border-radius:18px; background:#fff; }
+  #done h2 { margin:10px 0 8px; font:700 30px 'Playfair Display',Georgia,serif; }
+  #done p { margin:0 0 22px; font:400 18px/1.55 Inter,sans-serif; color:#3C4540; }
+  [hidden] { display:none !important; }
+</style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #DDD6C8; background:#fff; color:#1E2421; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#1E2421; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } nav.site-nav { gap:2px; } }
+header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
+@media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+/* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
+@media (min-width: 1200px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1199px) { body > header.shrink-0 { min-height:98px; } }
+/* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
+   the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
+@media (min-width: 900px) and (max-width: 1199px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+/* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
+@media (min-width: 900px) and (max-width: 1199px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+</style>
+<link rel="stylesheet" href="brand.css" />
+<script src="pictures-web.js"></script><script src="pictures.js"></script>
+<script src="brand.js" defer></script>
+<style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
+</head>
+<body>
+<p class="demo-note" role="note">Demo archive: all people, places and records are fictional.</p>
+<header class="top">
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="badge">Add a date</span>
+  </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="wheel.html" class="site-tab">Wheel</a>
+    <a href="storymap.html" class="site-tab">StoryMap</a>
+    <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
+    <a href="calendar.html" class="site-tab">Calendar</a>
+    <a href="discoveries.html" class="site-tab">Discoveries</a>
+  </nav>
+  <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+</header>
+
+<main>
+  <div id="formwrap">
+    <div class="stripe" aria-hidden="true"><span style="background:var(--mustermann)"></span><span style="background:var(--lefaux)"></span><span style="background:var(--vandersample)"></span><span style="background:var(--tresample)"></span></div>
+    <h1>Add a date</h1>
+    <p class="lede">Know a birthday, a wedding day or the day someone died that the family calendar is missing? Tell us here. Part of a date is fine.</p>
+    <p class="promise">Nothing you send appears on the site by itself. It is looked at first, and only added if it belongs.</p>
+
+    <form id="f" novalidate>
+      <fieldset class="step">
+        <legend>1. What happened?</legend>
+        <div class="choices" id="events">
+          <label class="choice"><input type="radio" name="event" value="Born" />Born</label>
+          <label class="choice"><input type="radio" name="event" value="Baptized" />Baptized</label>
+          <label class="choice"><input type="radio" name="event" value="Married" />Married</label>
+          <label class="choice"><input type="radio" name="event" value="Died" />Died</label>
+          <label class="choice"><input type="radio" name="event" value="Buried" />Buried</label>
+          <label class="choice"><input type="radio" name="event" value="Something else" />Something else</label>
+        </div>
+        <div id="otherwrap" hidden style="margin-top:10px"><label for="other" class="hint" style="margin:0 0 4px">What was it?</label><input type="text" id="other" maxlength="120" /></div>
+        <span class="err" id="event-err" role="alert" hidden></span>
+      </fieldset>
+
+      <div class="step">
+        <label for="who">2. Who?</label>
+        <span class="hint">Their full name if you know it. For a wedding, both names with a comma between them.</span>
+        <textarea id="who" maxlength="450" autocomplete="off" style="min-height:72px" aria-describedby="who-err"></textarea>
+        <div id="sugg" aria-live="polite" hidden></div>
+        <div id="tags" hidden></div>
+        <span class="err" id="who-err" role="alert" hidden></span>
+      </div>
+
+      <fieldset class="step">
+        <legend>3. When?</legend>
+        <span class="hint">Fill in what you know. A year alone, or a day and month without the year, is fine.</span>
+        <div class="dmy">
+          <div><label for="day">Day</label><input type="text" inputmode="numeric" id="day" maxlength="2" autocomplete="off" /></div>
+          <div><label for="month">Month</label><select id="month"><option value=""></option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+          <div><label for="year">Year</label><input type="text" inputmode="numeric" id="year" maxlength="4" autocomplete="off" /></div>
+        </div>
+        <label class="tick" style="margin-top:10px"><input type="checkbox" id="guess" /><span>This is a guess, or close but not certain.</span></label>
+        <span class="err" id="when-err" role="alert" hidden></span>
+      </fieldset>
+
+      <div class="step">
+        <label for="where">4. Where? <span class="opt">(if you know)</span></label>
+        <input type="text" id="where" maxlength="250" autocomplete="off" />
+        <div id="psugg" class="sgbox" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="step">
+        <label for="how">5. How do you know? <span class="opt">(if you like)</span></label>
+        <span class="hint">A family Bible, a certificate, a gravestone, or &ldquo;I was there&rdquo;.</span>
+        <textarea id="how" maxlength="1000" style="min-height:72px"></textarea>
+      </div>
+
+      <div class="step">
+        <label for="name">6. Your name</label>
+        <input type="text" id="name" maxlength="120" autocomplete="name" aria-describedby="name-err" />
+        <span class="err" id="name-err" role="alert" hidden></span>
+      </div>
+
+      <div class="step">
+        <label for="contact">7. Your email or phone <span class="opt">(if you like)</span></label>
+        <span class="hint">Only used if there is a question about what you sent.</span>
+        <input type="text" id="contact" maxlength="200" autocomplete="email" />
+      </div>
+
+      <div class="step">
+        <label class="tick"><input type="checkbox" id="living" /><span>This person is still living.</span></label>
+        <span class="hint" style="margin-top:8px">We keep living people&rsquo;s dates private. They help with the family tree but are not shown on the site.</span>
+      </div>
+
+      <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <p class="msg bad" id="fail" role="alert" hidden></p>
+      <p class="msg wait" id="wait" role="status" hidden>Sending. Please keep this page open.</p>
+      <p style="margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#FFF6DC;color:#5A4410;font:500 15px/1.45 Inter,system-ui,sans-serif">This is a sample archive, so this form is switched off. In a real family archive, relatives send photos and dates from here.</p><button type="submit" class="big go" id="send" disabled>Send</button>
+      <div class="help">
+        <p>Having trouble sending? Email it instead:</p>
+        <p class="addr" id="addr">ribbit@fourfrogs.family</p>
+        <div class="help-btns">
+          <button type="button" class="mini" id="copy">Copy the address</button>
+          <a class="mini" href="mailto:ribbit@fourfrogs.family?subject=Family%20date">Open my email</a>
+        </div>
+        <p class="copied" id="copied" role="status" hidden>Copied. Paste it into the &ldquo;To&rdquo; line of a new email.</p>
+      </div>
+    </form>
+    <p class="help" style="border:0;background:none;padding:0">Have a photo or paper to go with it? <a href="share.html" style="font-weight:600">Share a photo</a></p>
+  </div>
+
+  <div id="done" role="status" tabindex="-1" hidden>
+    <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#C08A2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.500 12.500l3 3 6-6.500"/></svg>
+    <h2>Thank you. It arrived.</h2>
+    <p>It will be looked at before anything is added to the calendar.</p>
+    <button type="button" class="big" id="again">Add another date</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  // The address of the Google script that receives submissions (the same one share.html uses).
+  var ENDPOINT = '';
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('f'), sendBtn = $('send');
+  function show(id, text) { var e = $(id); if (text != null) e.textContent = text; e.hidden = false; }
+  function hide(id) { $(id).hidden = true; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function has(tokens, q) { return q.every(function (w) { return tokens.some(function (t) { return t.indexOf(w) === 0; }); }); }
+
+  // ---- Who: names from the Wheel (public people only; refreshed by tools/submissions/build_people.py)
+  var PEOPLE = /*PEOPLE-START*/[["P001","Sam & Theo Mustermann","","all","",1],["P300","Henry \"Hank\" Vandersample","1921 – 1998","vandersample","Hank",3],["P200","June Lefaux","1921 – 2016","lefaux","",3],["P400","Rose Tresample","1924 – 2011","tresample","",3],["P100","Walter \"Walt\" Mustermann","1919 – 2004","mustermann","Walt",3],["P402","Anna Gerlach","1893 – 1975","tresample","",4],["P102","Clara Brandt","1889 – 1972","mustermann","",4],["P301","Cyriel \"Charles\" Vandersample","1889 – 1961","vandersample","Charles (Americanized in Moline); Cyrille",4],["P302","Elodie Desmet","1896 – 1979","vandersample","Elodia (church Latin)",4],["P201","Marcel Lefaux","1890 – 1966","lefaux","",4],["P202","Margaret Thill","1895 – 1983","lefaux","Marguerite",4],["P101","Otto Mustermann","1885 – 1958","mustermann","",4],["P401","Thomas Tresample","1890 – 1952","tresample","",4],["P305","Achiel Desmet","1866 – 1940","vandersample","Achille",5],["P204","Amélie Rousseau","1862 – 1940","lefaux","",5],["P105","August Brandt","1858 – 1934","mustermann","",5],["P206","Catherine Weydert","1865 – 1967","lefaux","",5],["P104","Emma Weber","1854 – 1930","mustermann","",5],["P405","Franz Gerlach","1858 – 1931","tresample","",5],["P103","Heinrich Mustermann","1850 – 1921","mustermann","Henry",5],["P404","Jane Penrose","1864 – 1949","tresample","",5],["P106","Lina Schulte","1862 – 1940","mustermann","Carolina",5],["P203","Louis Lefaux","1858 – 1929","lefaux","",5],["P205","Nicolas Thill","1862 – 1937","lefaux","",5],["P303","Pieter Vandersample","1858 – 1913","vandersample","Petrus (church Latin); Peter",5],["P306","Romanie Callens","1870 – 1945","vandersample","",5],["P304","Sidonie Vandenberghe","1862 – 1931","vandersample","",5],["P406","Theresia Kemper","1861 – 1944","tresample","",5],["P403","William Tresample","1862 – 1924","tresample","",5],["P108","Anna Maria Ruppert","1819 – 1888","mustermann","",6],["P212","Anne Marie Kremer","1834 – 1910","lefaux","",6],["P413","Anton Kemper","1833 – 1899","tresample","",6],["P313","Bruno Desmet","1838 – 1907","vandersample","",6],["P408","Elizabeth Rowe","1838 – 1911","tresample","",6],["P109","Friedrich Weber","1817 – 1880","mustermann","",6],["P111","Gerhard Brandt","1829 – 1897","mustermann","",6],["P412","Gertrud Wiemers","1834 – 1906","tresample","",6],["P114","Gesine Meyer","1835 – 1902","mustermann","",6],["P113","Hermann Schulte","1830 – 1891","mustermann","",6],["P316","Hortense Deprez","1845 – 1928","vandersample","",6],["P409","James Penrose","1838 – 1896","tresample","",6],["P307","Jan Vandersample","1824 – 1889","vandersample","Joannes (church Latin)",6],["P211","Jean-Pierre Thill","1830 – 1899","lefaux","",6],["P107","Johann Mustermann","1815 – 1879","mustermann","John",6],["P411","Joseph Gerlach","1830 – 1893","tresample","",6],["P207","Joseph Lefaux","1826 – 1883","lefaux","",6],["P315","Jozef Callens","1841 – 1890","vandersample","",6],["P311","Karel Vandenberghe","1831 – 1898","vandersample","",6],["P110","Katharina Lang","1822 – 1899","mustermann","",6],["P314","Leonie Verhaeghe","1842 – 1919","vandersample","",6],["P112","Margarethe Kuhlmann","1833 – 1910","mustermann","",6],["P414","Maria Rensing","1837 – 1915","tresample","",6],["P210","Marie Dubos","1828 – 1901","lefaux","",6],["P410","Mary Hocking","1841 – 1919","tresample","",6],["P312","Melanie Coucke","1836 – 1911","vandersample","",6],["P213","Michel Weydert","1836 – 1904","lefaux","",6],["P208","Odile Schaeffer","1831 – 1895","lefaux","",6],["P209","Pierre Rousseau","1824 – 1870","lefaux","",6],["P407","Richard Tresample","1835 – 1890","tresample","",6],["P308","Rosalie Dewulf","1829 – 1866","vandersample","",6],["P214","Suzanne Feltes","1840 – 1918","lefaux","",6],["P416","Ann Nancarrow","1807 – 1860","tresample","",7],["P116","Anna Elisabeth Wagner","1782 – 1859","mustermann","",7],["P148","Anna Maria Lüers","1807 – 1870","mustermann","",7],["P330","Barbara Vanneste","1799 – 1850","vandersample","",7],["P329","Bruno Dewulf","1796 – 1886","vandersample","",7],["P236","Catherine Castaing","1802 – 1840","lefaux","",7],["P134","Christina Bender","1794 – 1842","mustermann","",7],["P146","Elisabeth Gerdes","1801 – 1841","mustermann","",7],["P440","Elizabeth Carbis","1808 – 1865","tresample","",7],["P434","Elizabeth Pascoe","1810 – 1869","tresample","",7],["P447","Friedrich Kemper","1804 – 1867","tresample","",7],["P115","Heinrich Mustermann","1777 – 1855","mustermann","",7],["P310","Isabella Maes","1795 – 1858","vandersample","",7],["P439","James Penrose","1802 – 1872","tresample","",7],["P235","Jean Rousseau","1786 – 1861","lefaux","",7],["P133","Johann Georg Ruppert","1793 – 1857","mustermann","",7],["P147","Johann Georg Schulte","1802 – 1870","mustermann","",7],["P441","Johann Gerlach","1803 – 1878","tresample","",7],["P145","Johannes Brandt","1791 – 1837","mustermann","",7],["P139","Johannes Weber","1783 – 1865","mustermann","",7],["P229","Joseph Schaeffer","1801 – 1868","lefaux","",7],["P140","Katharina Becker","1789 – 1852","mustermann","",7],["P448","Katharina Brockmann","1810 – 1883","tresample","",7],["P442","Margaretha Lohmann","1797 – 1861","tresample","",7],["P334","Maria Ghesquiere","1814 – 1887","vandersample","",7],["P238","Marie Gloden","1798 – 1878","lefaux","",7],["P216","Marie Lemaire","1803 – 1890","lefaux","",7],["P244","Marie Schmit","1814 – 1889","lefaux","",7],["P332","Melanie Goethals","1806 – 1868","vandersample","",7],["P237","Michel Thill","1799 – 1875","lefaux","",7],["P243","Nicolas Weydert","1810 – 1894","lefaux","",7],["P230","Odile Ehrhart","1804 – 1894","lefaux","",7],["P333","Petrus Desmet","1811 – 1900","vandersample","",7],["P331","Petrus Vandenberghe","1804 – 1852","vandersample","",7],["P309","Petrus Vandersample","1790 – 1847","vandersample","Pieter",7],["P215","Pierre Lefaux","1788 – 1867","lefaux","",7],["P415","Richard Tresample","1802 – 1889","tresample","",7],["P433","William Rowe","1810 – 1873","tresample","",7],["P436","Ann Uren","1777 – 1845","tresample","",8],["P118","Anna Elisabeth Rühl","1744 – 1796","mustermann","",8],["P446","Anna Elisabeth Thiele","1774 – 1850","tresample","",8],["P144","Anna Maria Löw","1768 – 1852","mustermann","",8],["P445","Anton Lohmann","1766 – 1830","tresample","",8],["P232","Barbe Ott","1774 – 1857","lefaux","",8],["P218","Catherine Fouquet","1755 – 1824","lefaux","",8],["P228","Catherine Leroux","1778 – 1812","lefaux","",8],["P242","Catherine Wagener","1767 – 1850","lefaux","",8],["P142","Elisabeth Kunz","1762 – 1843","mustermann","",8],["P418","Elizabeth Tregear","1776 – 1873","tresample","",8],["P136","Gertrud Diehl","1765 – 1847","mustermann","",8],["P143","Heinrich Becker","1761 – 1828","mustermann","",8],["P137","Hermann Bender","1758 – 1847","mustermann","",8],["P443","Hermann Gerlach","1774 – 1858","tresample","",8],["P328","Isabella Vandamme","1774 – 1861","vandersample","",8],["P217","Jacques Lefaux","1753 – 1820","lefaux","",8],["P435","James Rowe","1774 – 1847","tresample","",8],["P417","James Tresample","1764 – 1850","tresample","",8],["P227","Jean Lemaire","1771 – 1839","lefaux","",8],["P233","Jean-Georges Ehrhart","1770 – 1834","lefaux","",8],["P135","Johann Ruppert","1759 – 1840","mustermann","",8],["P231","Joseph Schaeffer","1770 – 1837","lefaux","",8],["P444","Katharina Hüser","1774 – 1863","tresample","",8],["P138","Katharina Krug","1769 – 1822","mustermann","",8],["P131","Konrad Wagner","1754 – 1831","mustermann","",8],["P318","Leonie Goethals","1764 – 1832","vandersample","",8],["P132","Margaretha Wagner","1761 – 1857","mustermann","",8],["P240","Marie Reuter","1771 – 1832","lefaux","",8],["P432","Mary Jory","1774 – 1825","tresample","",8],["P438","Mary Uren","1788 – 1846","tresample","",8],["P241","Nicolas Gloden","1765 – 1799","lefaux","",8],["P239","Nicolas Thill","1769 – 1847","lefaux","",8],["P327","Petrus Maes","1767 – 1821","vandersample","",8],["P317","Petrus Vandersample","1755 – 1828","vandersample","",8],["P437","Richard Pascoe","1775 – 1836","tresample","",8],["P431","Thomas Nancarrow","1781 – 1828","tresample","",8],["P234","Thérèse Wendling","1777 – 1830","lefaux","",8],["P117","Wilhelm Mustermann","1747 – 1822","mustermann","",8],["P141","Wilhelm Weber","1753 – 1846","mustermann","",8],["P120","Anna Maria Volk","1716 – 1768","mustermann","",9],["P326","Coleta Vermeersch","1733 – 1801","vandersample","",9],["P430","Elizabeth Jory","1751 – 1832","tresample","",9],["P129","Heinrich Rühl","1717 – 1776","mustermann","",9],["P225","Jean Fouquet","1719 – 1766","lefaux","",9],["P319","Joannes Vandersample","1722 – 1790","vandersample","",9],["P420","Johanna Jory","1733 – 1801","tresample","",9],["P419","John Tresample","1733 – 1815","tresample","",9],["P119","Konrad Mustermann","1709 – 1798","mustermann","",9],["P320","Leonie Debruyne","1734 – 1824","vandersample","",9],["P130","Maria Bender","1720 – 1807","mustermann","",9],["P220","Marie-Anne Hébert","1728 – 1801","lefaux","",9],["P226","Marie-Anne Lecoq","1732 – 1794","lefaux","",9],["P219","Nicolas Lefaux","1721 – 1816","lefaux","",9],["P325","Petrus Goethals","1731 – 1796","vandersample","",9],["P429","William Tregear","1741 – 1816","tresample","",9],["P428","Ann Uren","1706 – 1795","tresample","",10],["P121","Anton Mustermann","1675 – 1755","mustermann","",10],["P322","Isabella Lannoo","1699 – 1785","vandersample","",10],["P427","James Jory","1707 – 1797","tresample","",10],["P422","Jane Pascoe","1701 – 1747","tresample","",10],["P223","Jean Hébert","1691 – 1771","lefaux","",10],["P122","Katharina Scherer","1678 – 1720","mustermann","",10],["P127","Konrad Volk","1684 – 1766","mustermann","",10],["P324","Leonie Vanneste","1703 – 1792","vandersample","",10],["P221","Louis Lefaux","1693 – 1783","lefaux","",10],["P128","Margaretha Diehl","1690 – 1758","mustermann","",10],["P224","Marie Duval","1701 – 1741","lefaux","",10],["P222","Marie-Anne Delahaye","1690 – 1754","lefaux","",10],["P323","Petrus Debruyne","1700 – 1768","vandersample","",10],["P321","Petrus Vandersample","1687 – 1751","vandersample","",10],["P421","Richard Tresample","1696 – 1780","tresample","",10],["P424","Elizabeth Uren","1675 – 1750","tresample","",11],["P126","Gesine Krug","1654 – 1728","mustermann","",11],["P425","James Pascoe","1668 – 1730","tresample","",11],["P426","Jane Treloar","1677 – 1764","tresample","",11],["P125","Johann Scherer","1651 – 1716","mustermann","",11],["P124","Katharina Seipp","1650 – 1717","mustermann","",11],["P123","Konrad Mustermann","1644 – 1706","mustermann","",11],["P423","Thomas Tresample","1660 – 1724","tresample","",11]]/*PEOPLE-END*/;
+  var who = $('who'), sugg = $('sugg'), tagsBox = $('tags'), tagged = [];
+  var INDEX = PEOPLE.map(function (p) { return { p: p, n: norm(p[1]).split(' '), o: norm(p[4]).split(' ') }; });
+  function fragment() {
+    var upto = who.value.slice(0, who.selectionStart == null ? who.value.length : who.selectionStart);
+    var m = upto.match(/(?:^|[,;\n]|\band\b|&)([^,;\n&]*)$/i);
+    var raw = m ? m[1] : upto, lead = raw.match(/^\s*/)[0].length;
+    return { start: upto.length - raw.length + lead, end: upto.length, text: raw.trim() };
+  }
+  function suggest() {
+    var f = fragment(), q = norm(f.text).split(' ').filter(Boolean);
+    sugg.textContent = '';
+    if (norm(f.text).length < 3) { sugg.hidden = true; return; }
+    var hits = [];
+    INDEX.forEach(function (x) {
+      if (tagged.indexOf(x.p) >= 0 && norm(f.text) === norm(x.p[1])) return;
+      var byName = has(x.n, q);
+      if (byName || has(x.n.concat(x.o), q)) hits.push({ p: x.p, rank: (byName ? 0 : 100) + x.p[5] });
+    });
+    hits.sort(function (a, b) { return a.rank - b.rank; });
+    hits = hits.slice(0, 5);
+    if (!hits.length) { sugg.hidden = true; return; }
+    sugg.appendChild(el('span', 'lab', 'On the family wheel. Tap the right person, or just keep typing:'));
+    hits.forEach(function (h) {
+      var b = el('button', 'sg'); b.type = 'button';
+      var dot = el('i'); dot.style.setProperty('--c', 'var(--' + h.p[3] + ')'); b.appendChild(dot);
+      var txt = el('span', null, h.p[1]); if (h.p[2]) txt.appendChild(el('small', null, h.p[2]));
+      b.appendChild(txt);
+      b.addEventListener('click', function () { choose(h.p); });
+      sugg.appendChild(b);
+    });
+    sugg.hidden = false;
+  }
+  function choose(p) {
+    var f = fragment(), v = who.value;
+    who.value = v.slice(0, f.start) + p[1] + ', ' + v.slice(f.end).replace(/^\s*,?\s*/, '');
+    var at = f.start + p[1].length + 2;
+    if (tagged.indexOf(p) < 0) tagged.push(p);
+    drawTags(); sugg.hidden = true; sugg.textContent = '';
+    who.focus(); try { who.setSelectionRange(at, at); } catch (e) {}
+  }
+  function drawTags() {
+    tagsBox.textContent = '';
+    if (!tagged.length) { tagsBox.hidden = true; return; }
+    tagsBox.appendChild(el('span', 'lab', 'Matched to the family wheel:'));
+    tagged.forEach(function (p) {
+      var t = el('span', 'tag'); var dot = el('i'); dot.style.setProperty('--c', 'var(--' + p[3] + ')'); t.appendChild(dot);
+      t.appendChild(el('span', null, p[1] + (p[2] ? ' (' + p[2] + ')' : '')));
+      var x = el('button', null, '\u00d7'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + p[1]);
+      x.addEventListener('click', function () { tagged.splice(tagged.indexOf(p), 1); drawTags(); });
+      t.appendChild(x); tagsBox.appendChild(t);
+    });
+    tagsBox.hidden = false;
+  }
+  function whoWithMatches() {
+    var text = who.value.trim().replace(/,\s*$/, ''), n = norm(text);
+    var keep = tagged.filter(function (p) { return n.indexOf(norm(p[1])) >= 0; });
+    if (!keep.length) return text;
+    return text + '\n[On the Wheel: ' + keep.map(function (p) { return p[1] + (p[2] ? ' (' + p[2] + ')' : '') + ' ' + p[0]; }).join('; ') + ']';
+  }
+  who.addEventListener('input', suggest);
+  who.addEventListener('click', suggest);
+  try {
+    var from = (new URLSearchParams(location.search).get('person') || '').trim().slice(0, 120);
+    if (from) {
+      who.value = from + ', ';
+      var same = PEOPLE.filter(function (p) { return p[1] === from; });
+      if (same.length === 1) { tagged.push(same[0]); drawTags(); }
+    }
+  } catch (e) {}
+
+  // ---- Where: places already on the site
+  var PLACES = /*PLACES-START*/[["ANTWERP_PORT","Antwerp docks"],["BALTIMORE","Baltimore, Maryland"],["BOLBEC","Bolbec, Normandy"],["BORDEAUX","Bordeaux"],["BRAKEL","Brakel, Westphalia"],["BREMEN_PORT","Bremerhaven (port of Bremen)"],["CALUMET_MI","Calumet, Michigan"],["CAMBORNE","Camborne, Cornwall"],["CHATENOIS","Châtenois, Alsace"],["FREDERICKSBURG_TX","Fredericksburg, Texas"],["GALVESTON_TX","Galveston, Texas"],["HAMBURG_PORT","Hamburg harbor"],["HOSINGEN","Hosingen, Luxembourg"],["INDIANOLA_TX","Indianola (Carlshafen), Texas"],["LE_HAVRE","Le Havre"],["LICHTERVELDE","Lichtervelde, West Flanders"],["LIVERPOOL_PORT","Liverpool docks"],["MOLINE_IL","Moline, Illinois"],["NEW_BRAUNFELS_TX","New Braunfels, Texas"],["NEW_ORLEANS","New Orleans, Louisiana"],["NEW_YORK_PORT","New York harbor"],["PHILADELPHIA","Philadelphia, Pennsylvania"],["PORTLAND_OR","Portland, Oregon"],["POTTSVILLE_PA","Pottsville, Pennsylvania"],["REDRUTH","Redruth, Cornwall"],["ROESELARE","Roeselare, West Flanders"],["ROMROD","Romrod, Upper Hesse"],["ROTTERDAM_PORT","Rotterdam, Holland America quay"],["SALEM_OR","Salem, Oregon"],["SAN_ANTONIO_FL","San Antonio, Florida"],["ST_LOUIS_MO","St. Louis, Missouri"],["WEILBURG","Weilburg, Nassau"],["WILDESHAUSEN","Wildeshausen, Oldenburg"]]/*PLACES-END*/;
+  var whereIn = $('where'), psugg = $('psugg'), placePick = null;
+  var PINDEX = PLACES.map(function (p) { return { p: p, n: norm(p[1]).split(' ') }; });
+  function suggestPlace() {
+    var q = norm(whereIn.value).split(' ').filter(Boolean);
+    psugg.textContent = '';
+    if (placePick && whereIn.value !== placePick[1]) placePick = null;
+    if (norm(whereIn.value).length < 3 || placePick) { psugg.hidden = true; return; }
+    var hits = PINDEX.filter(function (x) { return has(x.n, q); }).slice(0, 5);
+    if (!hits.length) { psugg.hidden = true; return; }
+    psugg.appendChild(el('span', 'lab', 'Places already on the site. Tap one, or just keep typing:'));
+    hits.forEach(function (h) {
+      var b = el('button', 'sg', h.p[1]); b.type = 'button';
+      b.addEventListener('click', function () { placePick = h.p; whereIn.value = h.p[1]; psugg.hidden = true; psugg.textContent = ''; });
+      psugg.appendChild(b);
+    });
+    psugg.hidden = false;
+  }
+  function whereWithMatch() { var v = whereIn.value.trim(); return placePick && v === placePick[1] ? v + ' [Place: ' + placePick[0] + ']' : v; }
+  whereIn.addEventListener('input', suggestPlace);
+
+  // ---- What happened
+  function picked() { var e = form.querySelector('input[name=event]:checked'); return e ? e.value : ''; }
+  $('events').addEventListener('change', function () { $('otherwrap').hidden = picked() !== 'Something else'; hide('event-err'); });
+
+  // ---- Copy the email address
+  $('copy').addEventListener('click', function () {
+    var text = $('addr').textContent, done = function () { show('copied'); };
+    var old = function () {
+      var r = document.createRange(); r.selectNodeContents($('addr'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, old); else old();
+  });
+
+  // ---- Send
+  var DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var WHY = { busy: 'A lot has been sent today. Please try again tomorrow.', name: 'Please add your name, then press Send again.',
+    date: 'Something in the date could not be read. Please check it and press Send again.',
+    type: 'This page is not switched on yet. Please use the email address below for now.' };
+  var TRY_AGAIN = 'It did not go through. Everything you typed is still here. Please check your connection and press Send again, or use the email address below.';
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sendBtn.disabled) return;
+    ['fail', 'event-err', 'who-err', 'when-err', 'name-err'].forEach(hide);
+    var event = picked(), dayT = $('day').value.trim(), yearT = $('year').value.trim(), month = Number($('month').value) || '';
+    if (!event) { show('event-err', 'Please choose what happened.'); form.querySelector('input[name=event]').focus(); return; }
+    if (!who.value.trim()) { show('who-err', 'Please say who this is about.'); who.focus(); return; }
+    var day = dayT === '' ? '' : Number(dayT), year = yearT === '' ? '' : Number(yearT);
+    if (dayT !== '' && !(/^\d{1,2}$/.test(dayT) && day >= 1 && day <= (month ? DAYS[month - 1] : 31))) { show('when-err', 'That day does not look right. Use a number from 1 to 31, or leave it empty.'); $('day').focus(); return; }
+    if (yearT !== '' && !(/^\d{4}$/.test(yearT) && year >= 1000 && year <= new Date().getFullYear())) { show('when-err', 'Please give the year as four numbers, such as 1921, or leave it empty.'); $('year').focus(); return; }
+    if (year === '' && month === '') { show('when-err', 'Please give at least a year, or a month.'); $('year').focus(); return; }
+    if (day !== '' && month === '') { show('when-err', 'Please choose the month to go with that day.'); $('month').focus(); return; }
+    var name = $('name').value.trim();
+    if (!name) { show('name-err', 'Please add your name.'); $('name').focus(); return; }
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending\u2026'; show('wait');
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ kind: 'date', event: event, eventOther: $('other').value, who: whoWithMatches(), day: day, month: month, year: year,
+        guess: $('guess').checked, where: whereWithMatch(), how: $('how').value, living: $('living').checked,
+        name: name, contact: $('contact').value, website: $('website').value })
+    }).then(function (res) {
+      if (!res.ok) throw new Error('http');
+      return res.json();
+    }).then(function (out) {
+      if (!out || out.ok !== true) { var e = new Error('refused'); e.why = out && out.error; throw e; }
+      $('formwrap').hidden = true; show('done'); $('done').focus(); window.scrollTo(0, 0);
+    }).catch(function (err) {
+      show('fail', (err && WHY[err.why]) || TRY_AGAIN);
+    }).then(function () {
+      sendBtn.disabled = false; sendBtn.textContent = 'Send'; hide('wait');
+    });
+  });
+
+  $('again').addEventListener('click', function () {
+    // Keep the sender's name and contact so a second date is quicker.
+    ['who', 'day', 'year', 'where', 'how', 'other'].forEach(function (id) { $(id).value = ''; });
+    $('month').value = ''; $('guess').checked = false; $('living').checked = false;
+    var e = form.querySelector('input[name=event]:checked'); if (e) e.checked = false; $('otherwrap').hidden = true;
+    tagged = []; drawTags(); hide('sugg'); placePick = null; hide('psugg');
+    hide('done'); $('formwrap').hidden = false; window.scrollTo(0, 0);
+  });
+})();
+</script>
+<script>(function(){var a=document.querySelector('a.home');try{if(a&&document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){a.innerHTML='&larr; Back';a.title='Back to the page you came from';a.addEventListener('click',function(e){e.preventDefault();history.back();});}}catch(e){}})();</script>
+</body>
+</html>
