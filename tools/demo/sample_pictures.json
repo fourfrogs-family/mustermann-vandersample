@@ -1,0 +1,621 @@
+[
+ {
+  "f": "P100_Mustermann_army-medic_1944.jpg",
+  "ahn": [
+   4
+  ],
+  "title": "Walt Mustermann, Army medic",
+  "year": "1944",
+  "place": "England",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Walt as an Army medic in 1944, the year before he met June.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P200_Lefaux_army-nurse_1945.jpg",
+  "ahn": [
+   5
+  ],
+  "title": "June Lefaux, Army nurse",
+  "year": "1945",
+  "place": "St. Louis, Missouri",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "June in her Army Nurse Corps uniform, 1945.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P100-P200_Mustermann_wedding_1947.jpg",
+  "ahn": [
+   4,
+   5
+  ],
+  "title": "Walt and June's wedding",
+  "year": "1947",
+  "place": "St. Louis, Missouri",
+  "type": "Family Photo",
+  "kind": "Photo",
+  "caption": "Walt and June married in St. Louis on 21 June 1947; June would not hear of any other month.",
+  "hero": false,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P300_Vandersample_lathe_1940.jpg",
+  "ahn": [
+   6
+  ],
+  "title": "Hank Vandersample at his lathe",
+  "year": "1940",
+  "place": "Moline, Illinois",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Hank at his lathe at the plow works in Moline, about 1940.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P400_Tresample_switchboard_1943.jpg",
+  "ahn": [
+   7
+  ],
+  "title": "Rose Tresample at the switchboard",
+  "year": "1943",
+  "place": "Moline, Illinois",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Rose at the war-plant switchboard in Moline in 1943, where Hank kept calling for numbers he did not need.",
+  "hero": true,
+  "photo": true,
+  "story": "The switchboard and the machinist"
+ },
+ {
+  "f": "P300-P400_Vandersample_wedding_1946.jpg",
+  "ahn": [
+   6,
+   7
+  ],
+  "title": "Hank and Rose's wedding",
+  "year": "1946",
+  "place": "Moline, Illinois",
+  "type": "Family Photo",
+  "kind": "Photo",
+  "caption": "Hank and Rose married in Moline on 18 June 1946, after he came home for good.",
+  "hero": false,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P101-P102_Mustermann_wedding_1910.jpg",
+  "ahn": [
+   8,
+   9
+  ],
+  "title": "Otto Mustermann and Clara Brandt's wedding",
+  "year": "1910",
+  "place": "New Braunfels, Texas",
+  "type": "Family Photo",
+  "kind": "Photo",
+  "caption": "Otto and Clara on their wedding day, New Braunfels, 15 June 1910.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P101_Mustermann_orchard_1924.jpg",
+  "ahn": [
+   8
+  ],
+  "title": "Otto in the Salem orchard",
+  "year": "1924",
+  "place": "Salem, Oregon",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Otto in the apple orchard at Salem in the 1920s. The orchard fed three generations.",
+  "hero": false,
+  "photo": true,
+  "story": "Apples instead of cotton"
+ },
+ {
+  "f": "P102_Brandt_school-class_1908.jpg",
+  "ahn": [
+   9
+  ],
+  "title": "Clara Brandt with her school class",
+  "year": "1908",
+  "place": "New Braunfels, Texas",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Clara with her pupils in New Braunfels, about 1908, two years before she married.",
+  "hero": false,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P201_Lefaux_streetcar_1920.jpg",
+  "ahn": [
+   10
+  ],
+  "title": "Marcel Lefaux, streetcar conductor",
+  "year": "1920",
+  "place": "St. Louis, Missouri",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Marcel on his St. Louis streetcar, about 1920.",
+  "hero": false,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P202_Thill_sewing_1925.jpg",
+  "ahn": [
+   11
+  ],
+  "title": "Margaret Thill at her sewing machine",
+  "year": "1925",
+  "place": "St. Louis, Missouri",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Margaret, a seamstress, at her treadle machine in the 1920s.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P301-P302_Vandersample_wedding_1919.jpg",
+  "ahn": [
+   12,
+   13
+  ],
+  "title": "Charles Vandersample and Elodie Desmet's wedding",
+  "year": "1919",
+  "place": "Roeselare, West Flanders",
+  "type": "Family Photo",
+  "kind": "Photo",
+  "caption": "Charles and Elodie married in Roeselare on 25 June 1919, while Charles was stuck in Flanders after the war.",
+  "hero": true,
+  "photo": true,
+  "story": "The round trip that took seven years"
+ },
+ {
+  "f": "P302_Desmet_lace-pillow_1915.jpg",
+  "ahn": [
+   13
+  ],
+  "title": "Elodie Desmet at her lace pillow",
+  "year": "1915",
+  "place": "Roeselare, West Flanders",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Elodie making bobbin lace in Roeselare, about 1915.",
+  "hero": false,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P401_Tresample_miner_1915.jpg",
+  "ahn": [
+   14
+  ],
+  "title": "Thomas Tresample, copper miner",
+  "year": "1915",
+  "place": "Calumet, Michigan",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Thomas at the Calumet mine, about 1915. Nobody outside the family could tell him from his twin John.",
+  "hero": true,
+  "photo": true,
+  "story": "A pasty in every lunch pail"
+ },
+ {
+  "f": "P402_Gerlach_portrait_1912.jpg",
+  "ahn": [
+   15
+  ],
+  "title": "Anna Gerlach",
+  "year": "1912",
+  "place": "Calumet, Michigan",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Anna, about 1912, three years before she married Thomas.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P103-P104_Mustermann_ranch_1895.jpg",
+  "ahn": [
+   16,
+   17
+  ],
+  "title": "Heinrich and Emma Mustermann on the ranch",
+  "year": "1895",
+  "place": "Fredericksburg, Texas",
+  "type": "Family Photo",
+  "kind": "Photo",
+  "caption": "Heinrich and Emma at their ranch near Fredericksburg in the 1890s.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P105_Brandt_forge_1895.jpg",
+  "ahn": [
+   18
+  ],
+  "title": "August Brandt at his forge",
+  "year": "1895",
+  "place": "New Braunfels, Texas",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "August, the New Braunfels blacksmith, in the 1890s.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P203_Lefaux_cooper_1895.jpg",
+  "ahn": [
+   20
+  ],
+  "title": "Louis Lefaux, cooper",
+  "year": "1895",
+  "place": "St. Louis, Missouri",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Louis at his trade in St. Louis in the 1890s; he brought his cooper's tools up the river in a crate.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P403-P404_Tresample_family_1898.jpg",
+  "ahn": [
+   28,
+   29
+  ],
+  "title": "William and Jane Tresample with their children",
+  "year": "1898",
+  "place": "Calumet, Michigan",
+  "type": "Family Photo",
+  "kind": "Photo",
+  "caption": "William and Jane with their children in Calumet, about 1898. The twins Thomas and John are the two boys in matching collars.",
+  "hero": true,
+  "photo": true,
+  "story": "Twenty minutes apart"
+ },
+ {
+  "f": "P206_Weydert_101st-birthday_1966.jpg",
+  "ahn": [
+   23
+  ],
+  "title": "Catherine Weydert's 101st birthday",
+  "year": "1966",
+  "place": "St. Louis, Missouri",
+  "type": "Portrait",
+  "kind": "Photo",
+  "caption": "Catherine counting her candles on her 101st birthday in November 1966. This time she said it was about right.",
+  "hero": true,
+  "photo": true,
+  "story": ""
+ },
+ {
+  "f": "P107-P108_Mustermann_ship-list_1846.jpg",
+  "ahn": [
+   32,
+   33
+  ],
+  "title": "Passenger list, ship Hessenland, Bremen to Galveston",
+  "year": "1846",
+  "place": "Galveston, Texas",
+  "type": "Passenger List",
+  "kind": "Ship list",
+  "caption": "The Mustermanns on the passenger list of the barque Hessenland, Bremen to Galveston, early 1846.",
+  "hero": false,
+  "photo": false,
+  "story": "Four children and one oxcart"
+ },
+ {
+  "f": "P109-P110_Weber_landing-note_1844.jpg",
+  "ahn": [
+   34,
+   35
+  ],
+  "title": "Landing note for Friedrich and Katharina Weber",
+  "year": "1844",
+  "place": "Indianola (Carlshafen), Texas",
+  "type": "Immigration Record",
+  "kind": "Landing record",
+  "caption": "The slip the immigrant society gave the Webers when they landed on the open beach at Carlshafen in December 1844.",
+  "hero": false,
+  "photo": false,
+  "story": "The town the sea took"
+ },
+ {
+  "f": "P105-P106_Brandt_letter_1880.jpg",
+  "ahn": [
+   18,
+   19
+  ],
+  "title": "August Brandt's letter to Lina Schulte",
+  "year": "1880",
+  "place": "New Braunfels, Texas",
+  "type": "Letter",
+  "kind": "Letter",
+  "caption": "August's letter of 1880 to Lina: one letter, one steamship ticket and one question.",
+  "hero": false,
+  "photo": false,
+  "story": "A letter, a ticket and a proposal"
+ },
+ {
+  "f": "P101_Mustermann_baptism_1885.jpg",
+  "ahn": [
+   8
+  ],
+  "title": "Baptism of Otto Mustermann",
+  "year": "1885",
+  "place": "Fredericksburg, Texas",
+  "type": "Vital/Church Record",
+  "kind": "Record",
+  "caption": "Otto's baptism in the Fredericksburg church book, 1885.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P101-P102_Mustermann_marriage-licence_1910.jpg",
+  "ahn": [
+   8,
+   9
+  ],
+  "title": "Marriage licence of Otto Mustermann and Clara Brandt",
+  "year": "1910",
+  "place": "New Braunfels, Texas",
+  "type": "Marriage Record",
+  "kind": "Marriage",
+  "caption": "Otto and Clara's marriage licence, Comal County, June 1910.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P100_Mustermann_birth-certificate_1919.jpg",
+  "ahn": [
+   4
+  ],
+  "title": "Birth certificate of Walter Mustermann",
+  "year": "1919",
+  "place": "Salem, Oregon",
+  "type": "Vital/Church Record",
+  "kind": "Record",
+  "caption": "Walt's birth certificate: born on the Fourth of July, 1919, during the parade.",
+  "hero": false,
+  "photo": false,
+  "story": "Born on the Fourth of July"
+ },
+ {
+  "f": "P100_Mustermann_v-mail_1945.jpg",
+  "ahn": [
+   4,
+   5
+  ],
+  "title": "V-mail from Walt to June",
+  "year": "1945",
+  "place": "St. Louis, Missouri",
+  "type": "Letter",
+  "kind": "Letter",
+  "caption": "A V-mail Walt sent June in 1945, about the patient who brought them together.",
+  "hero": false,
+  "photo": false,
+  "story": "A medic and a nurse"
+ },
+ {
+  "f": "P207-P208_Lefaux_ship-list_1852.jpg",
+  "ahn": [
+   40,
+   41
+  ],
+  "title": "Passenger list, ship Belle Rive, Le Havre to New Orleans",
+  "year": "1852",
+  "place": "New Orleans, Louisiana",
+  "type": "Passenger List",
+  "kind": "Ship list",
+  "caption": "Joseph and Odile on the same passenger list in March 1852: strangers at Le Havre, engaged by New Orleans.",
+  "hero": false,
+  "photo": false,
+  "story": "Strangers at Le Havre, engaged in New Orleans"
+ },
+ {
+  "f": "P203-P204_Lefaux_steamboat-ticket_1885.jpg",
+  "ahn": [
+   20,
+   21
+  ],
+  "title": "Steamboat ticket, New Orleans to St. Louis",
+  "year": "1885",
+  "place": "St. Louis, Missouri",
+  "type": "Ephemera",
+  "kind": "Keepsake",
+  "caption": "The ticket for Louis and Amélie's eight days up the river in 1885, canary included.",
+  "hero": false,
+  "photo": false,
+  "story": "Eight days up the river"
+ },
+ {
+  "f": "P201_Lefaux_letter-from-france_1918.jpg",
+  "ahn": [
+   10
+  ],
+  "title": "Marcel Lefaux's postcard from France",
+  "year": "1918",
+  "place": "Normandy, France",
+  "type": "Letter",
+  "kind": "Letter",
+  "caption": "The postcard Marcel sent home from Normandy in 1918, to a grandfather who had left it seventy years before.",
+  "hero": false,
+  "photo": false,
+  "story": "Marcel in France"
+ },
+ {
+  "f": "P206_Weydert_newspaper_1966.jpg",
+  "ahn": [
+   23
+  ],
+  "title": "Newspaper: \"101 Candles, and Not One Too Many\"",
+  "year": "1966",
+  "place": "St. Louis, Missouri",
+  "type": "Newspaper",
+  "kind": "Newspaper",
+  "caption": "The local paper on Catherine's 101st birthday in 1966.",
+  "hero": false,
+  "photo": false,
+  "story": "A hundred and one candles"
+ },
+ {
+  "f": "P310_Maes_baptism_1795.jpg",
+  "ahn": [
+   97
+  ],
+  "title": "Baptism of Isabella Maes",
+  "year": "1795",
+  "place": "Lichtervelde, West Flanders",
+  "type": "Vital/Church Record",
+  "kind": "Record",
+  "caption": "Isabella's baptism on Christmas Day 1795, which she said meant two presents or none.",
+  "hero": false,
+  "photo": false,
+  "story": "Two presents or none"
+ },
+ {
+  "f": "P301_Vandersample_ship-list_1910.jpg",
+  "ahn": [
+   12
+  ],
+  "title": "Passenger list, Antwerp to New York",
+  "year": "1910",
+  "place": "New York",
+  "type": "Passenger List",
+  "kind": "Ship list",
+  "caption": "Charles on the passenger list of the Flandria Star, April 1910, with one suitcase and a promise to send money home.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P301-P302_Vandersample_marriage_1919.jpg",
+  "ahn": [
+   12,
+   13
+  ],
+  "title": "Marriage record of Cyriel Vandersample and Elodie Desmet",
+  "year": "1919",
+  "place": "Roeselare, West Flanders",
+  "type": "Marriage Record",
+  "kind": "Marriage",
+  "caption": "Charles and Elodie's civil marriage in Roeselare, June 1919.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P301-P302_Vandersample_census_1930.jpg",
+  "ahn": [
+   12,
+   13,
+   6
+  ],
+  "title": "1930 census, Moline, Illinois",
+  "year": "1930",
+  "place": "Moline, Illinois",
+  "type": "Census",
+  "kind": "Census",
+  "caption": "The Vandersamples at home in Moline in the 1930 census, with nine-year-old Henry, later Hank.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P403-P404_Tresample_marriage_1887.jpg",
+  "ahn": [
+   28,
+   29
+  ],
+  "title": "Marriage record of William Tresample and Jane Penrose",
+  "year": "1887",
+  "place": "Pottsville, Pennsylvania",
+  "type": "Marriage Record",
+  "kind": "Marriage",
+  "caption": "William and Jane married in Pottsville in June 1887, a month after she landed.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P405_Gerlach_freeze-clipping_1895.jpg",
+  "ahn": [
+   30,
+   31
+  ],
+  "title": "Newspaper: the Great Freeze",
+  "year": "1895",
+  "place": "San Antonio, Florida",
+  "type": "Newspaper",
+  "kind": "Newspaper",
+  "caption": "The paper on the night the oranges froze, February 1895. By summer the Gerlachs were on a train north.",
+  "hero": false,
+  "photo": false,
+  "story": "The night the oranges froze"
+ },
+ {
+  "f": "P401_Tresample_draft-card_1917.jpg",
+  "ahn": [
+   14
+  ],
+  "title": "Draft card of Thomas Tresample",
+  "year": "1917",
+  "place": "Calumet, Michigan",
+  "type": "Military",
+  "kind": "Draft card",
+  "caption": "Thomas registered for the draft in 1917, like every man his age.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P400_Tresample_employee-card_1943.jpg",
+  "ahn": [
+   7
+  ],
+  "title": "Rose Tresample's employee card",
+  "year": "1943",
+  "place": "Moline, Illinois",
+  "type": "Ephemera",
+  "kind": "Keepsake",
+  "caption": "Rose's identification card for the Moline war plant, 1943.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ },
+ {
+  "f": "P300-P400_Vandersample_census_1950.jpg",
+  "ahn": [
+   6,
+   7
+  ],
+  "title": "1950 census, Moline, Illinois",
+  "year": "1950",
+  "place": "Moline, Illinois",
+  "type": "Census",
+  "kind": "Census",
+  "caption": "Hank and Rose in Moline in the 1950 census.",
+  "hero": false,
+  "photo": false,
+  "story": ""
+ }
+]
