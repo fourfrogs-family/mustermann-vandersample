@@ -155,7 +155,7 @@
   #age-range { display:block; width:100%; height:28px; margin:2px 0 12px; accent-color:#1E2421; cursor:pointer; }
   #age-rows .row .nm b a { font-weight:700; }
   .agek { flex:none; font:600 11px/1 Inter,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-  .age-ext { margin-top:14px; }   /* one fact per line, read as sentences (Halley, 4 Dec 2026) */
+  .age-ext { margin-top:14px; }   /* one fact per line, read as sentences (owner, 4 Dec 2026) */
   .age-ext p { margin:0 0 6px; font:500 15px/1.45 Inter,sans-serif; color:var(--ink); }
   .age-ext a { font-weight:600; }
   .linkbtn { padding:0; border:0; background:none; font:inherit; font-weight:600; color:inherit; text-decoration:underline; cursor:pointer; }
@@ -794,7 +794,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
 <script src="brand.js" defer></script>
 <style id="hdr-one-row">
-  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
   @media (min-width: 1152px) and (max-width: 1279px) {
     :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
@@ -2055,7 +2055,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   }
   /* The eyebrow counts down how many facts are left. After the last one the number rolls to zero and says so;
      the next press starts again. The list is shuffled each time the page opens. */
-  /* A new order each time the page opens (Halley, 4 Dec 2026): the first fact is random and "Another fact" never repeats one. */
+  /* A new order each time the page opens (owner, 4 Dec 2026): the first fact is random and "Another fact" never repeats one. */
   function shuffled(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function showFact() {
     var box = document.getElementById('num-fact'); if (!box) return;

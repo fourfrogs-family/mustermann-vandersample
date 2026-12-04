@@ -316,7 +316,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   .zoomable.is-zoomed.zoom-family { width: var(--zf, 240%) !important; }
 </style>
 <style id="hdr-one-row">
-  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
   @media (min-width: 1152px) and (max-width: 1279px) {
     :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
@@ -785,7 +785,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     }
 
     // Soften branch color gracefully in outer rings (Gen 3 -> richest, Gen 7 -> soft archival wash)
-    // a11y B5 (Halley, 3 Dec 2026): a wedge colour that neither near-black nor white text reads on at 4.5:1 is
+    // a11y B5 (owner, 3 Dec 2026): a wedge colour that neither near-black nor white text reads on at 4.5:1 is
     // nudged lighter or darker, whichever is the smaller change. Colours that pass are left exactly as they are.
     function a11yReadableFill(c) {
       const rgb = (x) => { x = String(x || '').trim(); let m;
@@ -1127,7 +1127,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       }
     }
 
-    // a11y B2 (Halley, 3 Dec 2026): on a phone the names on the Wheel are at least 12 px on screen. They were about
+    // a11y B2 (owner, 3 Dec 2026): on a phone the names on the Wheel are at least 12 px on screen. They were about
     // 3.5 px, because the fan shrinks to fit the screen. a11yPx(n) turns screen pixels into the chart's own units at
     // the fitted size (the same sum as fitChartToViewport); a11yPhone() is true on a phone-width chart.
     function a11yPhone() { const c = document.getElementById('chart-container'); return ((c && c.clientWidth) || 800) < 640; }
@@ -2779,7 +2779,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       const rings = lit.map(lensRing).sort((x, y) => x - y);
       const need = l.litBands ? rings[Math.min(rings.length - 1, Math.floor(rings.length * 0.6))] : rings[rings.length - 1], g = document.getElementById('gen-select'); if (!g) return;
       const vals = [...g.options].map((o) => +o.value), pick = vals.find((v) => v >= need) || Math.max(...vals);
-      // a11y B2 (Halley, 3 Dec 2026): on a phone the wheel doesn't open itself past 4 generations, so names stay
+      // a11y B2 (owner, 3 Dec 2026): on a phone the wheel doesn't open itself past 4 generations, so names stay
       // 12 px. The key then says how many more are lit further back, with a button that opens the wheel out.
       const to = a11yPhone() ? Math.min(pick, 4) : pick;
       if (to > +g.value) { lensAuto = true; g.value = String(to); g.dispatchEvent(new Event('change', { bubbles: true })); lensAuto = false; }

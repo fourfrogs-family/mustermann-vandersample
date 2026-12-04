@@ -159,7 +159,7 @@
     .lore-icon { background: none; border: 0; }
     .lore-star { width: 19px; height: 19px; transform-origin: 50% 60%; transition: transform .3s ease, filter .3s ease; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); cursor: pointer; }
     .lore-star.is-lit { transform: scale(1.7); filter: drop-shadow(0 0 5px #F2C14E) drop-shadow(0 0 12px rgba(242,193,78,.9)); }
-    /* a stop pinned to a country, not a town (Halley, 3 Dec 2026): a wide hollow ring instead of a dot; the Map key says so */
+    /* a stop pinned to a country, not a town (owner, 3 Dec 2026): a wide hollow ring instead of a dot; the Map key says so */
     .era-pin-wrapper.era-pin-area .era-pin-dot { width: 30px; height: 30px; margin: -3px; background-color: transparent; border-width: 2.5px; box-shadow: 0 0 0 1px rgba(255,255,255,.9); }
     .era-pin-wrapper.era-pin-area.active .era-pin-dot { background-color: color-mix(in srgb, var(--pin, var(--branch-color)) 22%, transparent); transform: scale(1.3); }
     .era-pin-dot {
@@ -402,7 +402,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
   .zoomable.is-zoomed.zoom-family { width: var(--zf, 240%) !important; }
 </style>
 <style id="hdr-one-row">
-  /* one header row from 1152 px (Halley, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
   @media (min-width: 1152px) and (max-width: 1279px) {
     :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
@@ -3516,7 +3516,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       renderTimelinePills();
 
       const tag = (b, text) => (many ? `${short(b)} • ${text}` : text);
-      // T1 (Halley, 3 Dec 2026): the line under a headline says what kind of entry it is, then only years the badge doesn't show.
+      // T1 (owner, 3 Dec 2026): the line under a headline says what kind of entry it is, then only years the badge doesn't show.
       const tlRest = (era, y) => { era = String(era || '').trim(); if (!era || era === String(y)) return '';
         const m = era.match(/^(?:by |about |c\.\s*)?(\d{4})\s*[–-]\s*(.+)$/); return m && +m[1] === +y ? 'to ' + m[2] : era; };
       const items = [];

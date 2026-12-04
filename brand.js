@@ -122,7 +122,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
 })();
 
-/* N22-SHOWING (Halley's pick B, 4 Dec 2026; tools/pills_one_rule.py): a short line under the branch pills names
+/* N22-SHOWING (the owner's pick B, 4 Dec 2026; tools/pills_one_rule.py): a short line under the branch pills names
    what is on ("Showing: Mustermann and Lefaux"). Nothing when All is on. Reads each pill's aria-pressed. */
 (function () {
   var ROWS = ["#pills", "#branch-pills", "#all-branches-tab"];
