@@ -89,6 +89,7 @@
 
   .msg { margin:0 0 16px; padding:14px 16px; border-radius:14px; font:500 17px/1.5 Inter,sans-serif; }
   .msg.bad { border:1.5px solid var(--bad); background:#FBEFEF; color:#6B1D1D; }
+  .msg.demo-off { border:1px solid #E8D48A; background:#FFF6DC; color:#5A4410; }
   .msg.wait { border:1px solid var(--hair); background:#fff; }
   .err { display:block; margin-top:6px; font:600 15px Inter,sans-serif; color:var(--bad); }
   #done { text-align:center; padding:30px 20px; border:1px solid var(--hair); border-radius:18px; background:#fff; }
@@ -185,6 +186,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     <p class="lede">Know a birthday, a wedding day or the day someone died that the family calendar is missing? Tell us here. Part of a date is fine.</p>
     <p class="promise">Nothing you send appears on the site by itself. It is looked at first, and only added if it belongs.</p>
 
+    <p class="msg demo-off" id="closed" role="note">This is a sample archive, so this form is switched off. In a real family archive, relatives send photos and dates from here.</p>
+
     <form id="f" novalidate>
       <fieldset class="step">
         <legend>1. What happened?</legend>
@@ -254,7 +257,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <p class="msg bad" id="fail" role="alert" hidden></p>
       <p class="msg wait" id="wait" role="status" hidden>Sending. Please keep this page open.</p>
-      <p style="margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#FFF6DC;color:#5A4410;font:500 15px/1.45 Inter,system-ui,sans-serif">This is a sample archive, so this form is switched off. In a real family archive, relatives send photos and dates from here.</p><button type="submit" class="big go" id="send" disabled>Send</button>
+      <button type="submit" class="big go" id="send" disabled>Send</button>
       <div class="help">
         <p>Having trouble sending? Email it instead:</p>
         <p class="addr" id="addr">ribbit@fourfrogs.family</p>
