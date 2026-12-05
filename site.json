@@ -11,5 +11,7 @@
   "git_branches": [
     "main"
   ],
-  "note": "This site's own settings (the fictional demo family). tools/site_own.py checks every page against them. Never copy this file between sites."
+  "note": "This site's own settings (the fictional demo family). tools/site_own.py checks every page against them. Never copy this file between sites.",
+  "publish_gate": false,
+  "publish_gate_note": "Off until the founder decides about P001 on the Wheel (DEMO sheet says Not public), 5 Dec 2026."
 }
