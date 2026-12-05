@@ -335,6 +335,20 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav{top:40px !important}}</style>
+<style id="phone-stage-css">
+  /* Phone: the wheel gets the screen (rules §3, §4). tools/phone_wheel_stage.py */
+  #wh-toggle-row { display: none; }
+  @media (max-width: 640px) {
+    #wh-bar { display: none !important; }
+    #wh-bar.wh-open { display: block !important; }
+    #wh-toggle-row { display: flex; align-items: center; gap: 8px; padding: 6px 12px 0; background: #FAF8F4; }
+    #wh-toggle { font: 600 12px/1 Inter, system-ui, sans-serif; color: #1E2421; background: #fff;
+                 border: 1px solid #DDD6C8; border-radius: 999px; padding: 6px 12px; }
+    #wh-toggle[aria-expanded="true"] { background: #351F38; border-color: #351F38; color: #fff; }
+    /* the floating zoom controls sit at the bottom left of the stage: keep the fan above them */
+    #chart-container { padding-bottom: 112px; }
+  }
+</style>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
 <p class="demo-note" role="note">Demo archive: all people, places and records are fictional.</p>
@@ -3133,6 +3147,31 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   }
   function init() { ['lb-img', 'lightbox-img'].forEach(setup); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script id="phone-stage-js">
+/* Phone: the wheel gets the screen (rules §3, §4). tools/phone_wheel_stage.py */
+(function () {
+  const bar = document.getElementById('wh-bar');
+  const stage = document.getElementById('chart-container');
+  if (!bar || !stage) return;
+  const row = document.createElement('div'); row.id = 'wh-toggle-row';
+  const btn = document.createElement('button'); btn.id = 'wh-toggle'; btn.type = 'button';
+  btn.setAttribute('aria-expanded', bar.classList.contains('wh-open') ? 'true' : 'false');
+  btn.textContent = bar.classList.contains('wh-open') ? 'Hide search and filters' : 'Search and filters';
+  row.appendChild(btn);
+  stage.parentNode.insertBefore(row, stage);
+  function sync() {
+    const open = bar.classList.contains('wh-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Hide search and filters' : 'Search and filters';
+    try { sessionStorage.setItem('ff-wh-bar', open ? '1' : '0'); } catch (e) {}
+    // the stage changed height: let the page fit the fan again
+    window.dispatchEvent(new Event('resize'));
+  }
+  try { if (sessionStorage.getItem('ff-wh-bar') === '1') bar.classList.add('wh-open'); } catch (e) {}
+  btn.addEventListener('click', () => { bar.classList.toggle('wh-open'); sync(); });
+  sync();
 })();
 </script>
 </body>
