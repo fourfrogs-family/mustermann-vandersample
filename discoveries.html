@@ -2504,10 +2504,10 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
   /* ---- pills, views, history ---- */
   var VIEWS = { numbers: ['By the numbers', renderNumbers], stories: ['Bookshelf', renderStories], crossings: ['Crossings', renderCrossings], subway: ['Subway map', renderSubway] };
-  // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 Dec 2026).
+  // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 December 2026).
   // Remove a page's name from this list when it is ready to show there. Staging shows everything.
   (function () {
-    var NOT_LIVE_YET = ['numbers', 'subway'];   // Numbers and Subway map not finished (owner, 4 Dec 2026)
+    var NOT_LIVE_YET = ['numbers', 'subway'];   // Numbers and Subway map not finished (owner, 4 December 2026)
     if (!/(^|\.)fourfrogs\.family$/.test(location.hostname)) return;
     NOT_LIVE_YET.forEach(function (v) { delete VIEWS[v]; Array.prototype.forEach.call(document.querySelectorAll('[data-view="' + v + '"]'), function (el) { el.remove(); }); });
   })();
