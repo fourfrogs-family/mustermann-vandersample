@@ -12,8 +12,8 @@ Every picture, name, ship and record number is invented; each document carries a
 The citation says so, so no visitor mistakes one for a real record."""
 import json, re, sys, unicodedata
 ROWS = json.load(open('tools/demo/sample_pictures.json', encoding='utf-8'))
-CITE = 'Sample record made for this demo archive. The people, ship and record are fictional.'
-PHOTO = 'Sample photo made for this demo archive. The people in it are fictional.'
+CITE = 'Sample record made for this example family archive. The people, ship and record are fictional.'
+PHOTO = 'Sample photo made for this example family archive. The people in it are fictional.'
 
 def grab(s, name, opener):
     m = re.search(r'const ' + name + r' = ', s); assert m, name
