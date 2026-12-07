@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="description" content="An example family archive with a fictional family: a family wheel, a migration StoryMap, a timeline, a calendar and Discoveries. All people, places and records are fictional." />
 <style>
-  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; --bad:#9B2C2C; }
+  :root { --ink:#2a1a2c; --muted:#4a4250; --hair:#e4dccf; --parch:#f8f5ee; --parch2:#F2EEE6; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; --bad:#9B2C2C; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
   a { color:inherit; }
@@ -35,7 +35,7 @@
   .stripe { display:flex; gap:6px; margin-bottom:18px; }
   .stripe span { width:44px; height:6px; border-radius:3px; }
   h1 { margin:0 0 10px; font:700 clamp(30px,7vw,38px)/1.15 'Playfair Display',Georgia,serif; text-wrap:balance; }
-  .lede { margin:0 0 8px; font:400 18px/1.55 Inter,sans-serif; color:#3C4540; }
+  .lede { margin:0 0 8px; font:400 18px/1.55 Inter,sans-serif; color:#4a4250; }
   .promise { margin:16px 0 26px; padding:14px 16px; border:1px solid var(--hair); border-left:6px solid var(--vandersample); border-radius:14px; background:#fff; font:500 16px/1.5 Inter,sans-serif; }
 
   .step { margin:0 0 22px; padding:0; border:0; min-width:0; }
@@ -70,7 +70,7 @@
   #tags { margin-top:10px; }
   .tag { display:inline-flex; align-items:center; gap:8px; margin:0 8px 8px 0; padding:6px 6px 6px 12px; border:1px solid var(--hair); border-radius:999px; background:#fff; font:600 15px Inter,sans-serif; }
   .tag button { width:32px; height:32px; border:0; border-radius:999px; background:var(--parch2); color:var(--ink); font:600 18px/1 Inter,sans-serif; cursor:pointer; }
-  .help { margin:22px 0 0; padding:16px; border:1px solid var(--hair); border-radius:14px; background:#fff; text-align:center; font:400 16px/1.5 Inter,sans-serif; color:#3C4540; }
+  .help { margin:22px 0 0; padding:16px; border:1px solid var(--hair); border-radius:14px; background:#fff; text-align:center; font:400 16px/1.5 Inter,sans-serif; color:#4a4250; }
   .help p { margin:0; }
   .help .addr { margin:6px 0 12px; font:600 19px/1.3 Inter,sans-serif; color:var(--ink); word-break:break-word; -webkit-user-select:all; user-select:all; }
   .help-btns { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
@@ -85,15 +85,15 @@
   .err { display:block; margin-top:6px; font:600 15px Inter,sans-serif; color:var(--bad); }
   #done { text-align:center; padding:30px 20px; border:1px solid var(--hair); border-radius:18px; background:#fff; }
   #done h2 { margin:10px 0 8px; font:700 30px 'Playfair Display',Georgia,serif; }
-  #done p { margin:0 0 22px; font:400 18px/1.55 Inter,sans-serif; color:#3C4540; }
+  #done p { margin:0 0 22px; font:400 18px/1.55 Inter,sans-serif; color:#4a4250; }
   [hidden] { display:none !important; }
 </style>
 <style id="site-home-css">
 /* One round button at the far right of every header: Home on every page, Discoveries on the home page.
    Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
    On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
-.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #DDD6C8; background:#fff; color:#1E2421; text-decoration:none; }
-.site-home:hover, .site-home:focus-visible { border-color:#1E2421; outline:none; }
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #e4dccf; background:#fff; color:#2a1a2c; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#2a1a2c; outline:none; }
 .site-home svg { width:18px; height:18px; display:block; }
 @media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } nav.site-nav { gap:2px; } }
 header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
@@ -103,7 +103,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 /* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
 .site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
 .site-home::after { content:'Home'; }
-.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+.site-home.is-here { background:#2a1a2c; border-color:#2a1a2c; color:#fff; cursor:default; }
 @media (min-width: 900px) {
   nav.site-nav { right:24px !important; }
   .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
@@ -156,7 +156,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
 </head>
 <body>
-<p class="demo-note" role="note">Example family archive: all people, places and records are fictional.</p>
+<div class="demo-note ff-bar"><a class="ff-bar-mark" href="/"><svg class="ff-bar-frog" viewBox="0 0 64 62" width="24" height="23" aria-hidden="true" focusable="false"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#cad942"/><circle cx="19" cy="22" r="9" fill="#cad942"/><circle cx="45" cy="22" r="9" fill="#cad942"/><circle cx="19" cy="21" r="4" fill="#f1e7cf"/><circle cx="45" cy="21" r="4" fill="#f1e7cf"/><circle cx="19" cy="21" r="2" fill="#2a1a2c"/><circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" stroke-width="2" stroke-linecap="round"/><ellipse cx="17" cy="58" rx="8" ry="4" fill="#a9b636"/><ellipse cx="47" cy="58" rx="8" ry="4" fill="#a9b636"/></svg><span>Four Frogs Family</span></a><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
 <header class="top">
   <div style="display:flex;align-items:center;gap:12px">
     <span class="badge">Share with the family</span>
@@ -209,7 +209,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 .mh label.tick{display:flex;gap:12px;align-items:center;min-height:52px;font-size:17px}
 .mh label.tick input{width:26px;height:26px;accent-color:#351f38;flex:none}
 .mh textarea,.mh input[type=text]{width:100%;min-height:48px;border:1.5px solid #8a6a8d;border-radius:12px;padding:10px 12px;font:400 17px/1.4 Inter,sans-serif}
-.mh-bar{position:sticky;bottom:0;background:var(--parch,#faf8f4);border-top:1px solid var(--hair);padding:12px 0 calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.mh-bar{position:sticky;bottom:0;background:var(--parch,#f8f5ee);border-top:1px solid var(--hair);padding:12px 0 calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;margin-top:auto}
 .mh-bar .row{display:flex;gap:10px}
 .mh-bar .skip{flex:1;min-height:56px;border-radius:999px;border:2px solid #351f38;background:#fff;color:#351f38}
 .mh-bar .next{flex:2;min-height:56px;border-radius:999px;border:0;background:#351f38;color:#fff;font-size:18px!important}

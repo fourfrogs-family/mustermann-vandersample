@@ -16,10 +16,9 @@
 <meta property="og:image:height" content="627" />
 <meta property="og:image:alt" content="The Mustermann & Vandersample family wheel, an example family archive where every person is made up" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="fonts/fonts.css" />
 <style>
-  :root { --ink:#1E2421; --muted:#545E58; --hair:#E2DDD3; --parch:#FAF8F4; --parch2:#F2EEE6; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; }
+  :root { --ink:#2a1a2c; --muted:#4a4250; --hair:#e4dccf; --parch:#f8f5ee; --parch2:#F2EEE6; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
   a { color:inherit; }
@@ -31,7 +30,7 @@
   nav.site-nav .site-tab:hover { color:var(--ink); }
   nav.site-nav .site-tab.is-current { color:#fff; background:var(--ink); }
   .bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; padding:10px 24px 12px; border-bottom:1px solid var(--hair); background:var(--parch); }
-  .lab { font:600 10px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; margin-right:2px; }
+  .lab { font:600 10px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; margin-right:2px; }
   /* Same start as every other page: Home, the branch pills, the section switch in the top right corner. */
   header.top { padding-top:9px; padding-bottom:9px; }
   header.top .lead { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; min-width:0; }
@@ -49,12 +48,12 @@
   .navbtn { min-width:44px; height:44px; padding:0 14px; border:1px solid var(--hair); border-radius:10px; background:#fff; font:600 14px Inter,sans-serif; color:var(--ink); cursor:pointer; }
   .navbtn:hover { border-color:var(--ink); }
   .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
-  .dow { font:600 11px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; text-align:center; padding:4px 0; }
+  .dow { font:600 11px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; text-align:center; padding:4px 0; }
   .day { min-height:78px; padding:8px; border:1px solid var(--hair); border-radius:12px; background:#fff; text-align:left; cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; justify-content:space-between; }
   .day:hover { border-color:var(--ink); }
   .day .n { font:700 17px 'Playfair Display',Georgia,serif; }
   .day.empty { background:transparent; border-color:transparent; cursor:default; }
-  .day.none .n { color:#6B736E; font-weight:600; }  /* a11y A7.6: 4.9:1, was 2.6:1 */
+  .day.none .n { color:#6a5f6d; font-weight:600; }  /* a11y A7.6: 4.9:1, was 2.6:1 */
   .day.today { border-color:var(--ink); }
   .day.today .n::after { content:' today'; font:600 10px Inter,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
   .day.sel { border:2px solid var(--ink); box-shadow:0 0 0 5px #E9E5DC; padding:7px; }
@@ -62,14 +61,14 @@
   .dots i { width:9px; height:9px; border-radius:999px; background:var(--c); display:inline-block; }
   .dots b { font:600 11px Inter,sans-serif; color:var(--muted); margin-left:2px; }
   aside h2 { margin:0 0 14px; font:700 26px 'Playfair Display',Georgia,serif; }
-  @media (max-width:640px){ .day { min-height:46px; padding:4px 5px; border-radius:9px; } .day.sel { padding:3px 4px; box-shadow:0 0 0 3px #E9E5DC; } .day .n { font-size:14px; } .day.today .n::after { content:''; } .dots { gap:2px; } .dots i { width:6px; height:6px; } .dots b { font-size:9px; } .grid { gap:4px; } aside h2 { font:600 12px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6B736E; margin:6px 0 10px; } }
+  @media (max-width:640px){ .day { min-height:46px; padding:4px 5px; border-radius:9px; } .day.sel { padding:3px 4px; box-shadow:0 0 0 3px #E9E5DC; } .day .n { font-size:14px; } .day.today .n::after { content:''; } .dots { gap:2px; } .dots i { width:6px; height:6px; } .dots b { font-size:9px; } .grid { gap:4px; } aside h2 { font:600 12px/1 Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; margin:6px 0 10px; } }
   aside .sub { font:400 13px Inter,sans-serif; color:var(--muted); margin-bottom:14px; }
   .ev { border:1px solid var(--hair); border-left:6px solid var(--c); border-radius:14px; background:#fff; padding:14px 16px; margin-bottom:12px; }
   .ev .k { font:600 11px Inter,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--c); }
   .ev .who { margin:6px 0 0; font:700 19px/1.25 'Playfair Display',Georgia,serif; }
   .ev .who a { text-decoration:underline; text-decoration-color:#C9C1B2; text-underline-offset:3px; }
   .ev .who a:hover { text-decoration-color:var(--ink); }
-  .ev .where { display:flex; align-items:center; gap:6px; margin-top:8px; font:500 14px/1.3 Inter,sans-serif; color:#3C4540; }
+  .ev .where { display:flex; align-items:center; gap:6px; margin-top:8px; font:500 14px/1.3 Inter,sans-serif; color:#4a4250; }
   .ev .where svg { flex:none; color:var(--muted); }
   .ev p { margin:10px 0 0; font:400 14px/1.55 Inter,sans-serif; }
   .ev .bap { margin-top:8px; font:600 12px Inter,sans-serif; color:var(--muted); }
@@ -96,7 +95,7 @@
   .yr + .yr { border-top:1px solid #F0ECE3; }
   .yr > summary { list-style:none; display:grid; grid-template-columns:50px 104px minmax(0,1fr); align-items:baseline; gap:0 10px; padding:4px 14px 4px 10px; border-left:5px solid var(--c); cursor:pointer; }
   .yr > summary::-webkit-details-marker { display:none; }
-  .yr > summary:hover, .yr[open] > summary { background:#FAF8F4; }
+  .yr > summary:hover, .yr[open] > summary { background:#f8f5ee; }
   .yr .y { font:700 15px/1.3 'Playfair Display',Georgia,serif; font-variant-numeric:tabular-nums; }
   .yr .t { display:inline-flex; align-items:center; gap:6px; font:600 10.5px/1.3 Inter,sans-serif; letter-spacing:.07em; text-transform:uppercase; color:var(--c); }
   .yr .t svg { flex:none; width:14px; height:14px; }
@@ -153,8 +152,8 @@
 /* One round button at the far right of every header: Home on every page, Discoveries on the home page.
    Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
    On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
-.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #DDD6C8; background:#fff; color:#1E2421; text-decoration:none; }
-.site-home:hover, .site-home:focus-visible { border-color:#1E2421; outline:none; }
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #e4dccf; background:#fff; color:#2a1a2c; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#2a1a2c; outline:none; }
 .site-home svg { width:18px; height:18px; display:block; }
 @media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } nav.site-nav { gap:2px; } }
 header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
@@ -164,7 +163,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 /* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
 .site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
 .site-home::after { content:'Home'; }
-.site-home.is-here { background:#1E2421; border-color:#1E2421; color:#fff; cursor:default; }
+.site-home.is-here { background:#2a1a2c; border-color:#2a1a2c; color:#fff; cursor:default; }
 @media (min-width: 900px) {
   nav.site-nav { right:24px !important; }
   .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
@@ -217,7 +216,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
 </head>
 <body>
-<p class="demo-note" role="note">Example family archive: all people, places and records are fictional.</p>
+<div class="demo-note ff-bar"><a class="ff-bar-mark" href="/"><svg class="ff-bar-frog" viewBox="0 0 64 62" width="24" height="23" aria-hidden="true" focusable="false"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#cad942"/><circle cx="19" cy="22" r="9" fill="#cad942"/><circle cx="45" cy="22" r="9" fill="#cad942"/><circle cx="19" cy="21" r="4" fill="#f1e7cf"/><circle cx="45" cy="21" r="4" fill="#f1e7cf"/><circle cx="19" cy="21" r="2" fill="#2a1a2c"/><circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" stroke-width="2" stroke-linecap="round"/><ellipse cx="17" cy="58" rx="8" ry="4" fill="#a9b636"/><ellipse cx="47" cy="58" rx="8" ry="4" fill="#a9b636"/></svg><span>Four Frogs Family</span></a><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
 <header class="top">
   <div class="lead">
     <span id="pills" role="group" aria-label="Branches"></span>
@@ -304,7 +303,7 @@ function renderGrid() {
   for (let d = 1; d <= days; d++) {
     const ev = onDay(state.m, d);
     const isToday = state.m === now.getMonth() + 1 && d === now.getDate();
-    const dots = ev.slice(0, 5).map((e) => `<i style="--c:${(BR[e.b] || ['', '#545E58'])[1]}"></i>`).join('') + (ev.length > 5 ? `<b>+${ev.length - 5}</b>` : '');
+    const dots = ev.slice(0, 5).map((e) => `<i style="--c:${(BR[e.b] || ['', '#4a4250'])[1]}"></i>`).join('') + (ev.length > 5 ? `<b>+${ev.length - 5}</b>` : '');
     h += `<button class="day ${ev.length ? '' : 'none'} ${isToday ? 'today' : ''} ${d === state.d ? 'sel' : ''}" data-d="${d}" aria-label="${d} ${MN[state.m - 1]}, ${ev.length} ${ev.length === 1 ? 'event' : 'events'}"><span class="n">${d}</span><span class="dots">${dots}</span></button>`;
   }
   const g = document.getElementById('grid'); g.innerHTML = h;
@@ -329,7 +328,7 @@ function renderDay() {
   box.innerHTML = ev.map((e) => card(e, false)).join('');
 }
 function card(e, full) {
-    const c = (BR[e.b] || ['', '#545E58'])[1];
+    const c = (BR[e.b] || ['', '#4a4250'])[1];
     const ago = e.y && !full ? now.getFullYear() - e.y : null;
     const when = full ? [e.d ? e.d : '', e.m ? MN[e.m - 1] : '', e.y].filter(Boolean).join(' ') : e.y;
     const who = e.p.map((p) => p[1] ? `<a href="wheel.html?person=${esc(p[1])}" title="Open on the Wheel">${esc(p[0])}</a>` : esc(p[0])).join(' &amp; ');
@@ -357,7 +356,7 @@ function yearGroups(all) {
   return groups;
 }
 function yearRow(e, prev) {
-  const c = (BR[e.b] || ['', '#545E58'])[1];
+  const c = (BR[e.b] || ['', '#4a4250'])[1];
   const who = e.p.map((p) => p[1] ? `<a href="wheel.html?person=${esc(p[1])}" title="Open on the Wheel">${esc(p[0])}</a>` : esc(p[0])).join(' &amp; ');
   return `<details class="yr" style="--c:${c}"><summary><span class="y">${e.y !== prev ? e.y : ''}</span><span class="t">${iconFor(e.e)}<span>${esc(e.e)}</span></span><span class="w"><b>${who}</b>${e.pl ? `<i>${esc(e.pl)}</i>` : ''}</span></summary>${card(e, true)}</details>`;
 }
