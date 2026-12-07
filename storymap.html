@@ -4208,6 +4208,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     window.addEventListener('pagehide', saveSession);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveSession(); });
     if (urlParams.get('view') === 'timeline') switchView('timeline');
+    /* layout-param: ?layout=waterfall (tools/storymap/layout_param.py) */
+    if (urlParams.get('layout') === 'waterfall') { const wfb = document.querySelector('.tl-layout-btn[data-layout="waterfall"]'); if (wfb) wfb.click(); }
     buildBranchExperience(startBranch);
     const urlLine = urlParams.get('line') || ((!saved && urlBranches.length < 2 && !urlParams.get('stop')) ? 'all' : null);
     const urlStop = parseInt(urlParams.get('stop'), 10);
