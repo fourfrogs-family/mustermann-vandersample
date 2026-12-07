@@ -252,8 +252,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css" />
-<script src="brand.js" defer></script>
+<link rel="stylesheet" href="brand.css?v=20261207b" />
+<script src="brand.js?v=20261207b" defer></script>
 <script src="ff-footer.js?v=ca746727" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -327,7 +327,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
-<div class="demo-note ff-bar"><a class="ff-bar-mark" href="/"><svg class="ff-bar-frog" viewBox="0 0 64 62" width="24" height="23" aria-hidden="true" focusable="false"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#cad942"/><circle cx="19" cy="22" r="9" fill="#cad942"/><circle cx="45" cy="22" r="9" fill="#cad942"/><circle cx="19" cy="21" r="4" fill="#f1e7cf"/><circle cx="45" cy="21" r="4" fill="#f1e7cf"/><circle cx="19" cy="21" r="2" fill="#2a1a2c"/><circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" stroke-width="2" stroke-linecap="round"/><ellipse cx="17" cy="58" rx="8" ry="4" fill="#a9b636"/><ellipse cx="47" cy="58" rx="8" ry="4" fill="#a9b636"/></svg><span>Four Frogs Family</span></a><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
+<div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
 
   <!-- TOP EDITORIAL HEADER & CONTROLS -->
   <header class="shrink-0 border-b px-4 lg:px-6 py-2.5 z-40 relative" style="background:#f8f5ee;border-color:#e4dccf">
@@ -345,8 +345,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         <!-- Site sections: Wheel, StoryMap, Timeline -->
         <div class="site-nav-spacer" aria-hidden="true"></div>
         <nav class="site-nav" aria-label="Sections">
-          <span class="site-tab is-current" aria-current="page">Wheel</span>
-          <a href="storymap.html" class="site-tab">StoryMap</a>
+          <span class="site-tab is-current" aria-current="page"><span class="ff-lg">Family tree</span><span class="ff-sm">Tree</span></span>
+          <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
           <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
           <a href="calendar.html" class="site-tab">Calendar</a>
           <a href="discoveries.html" class="site-tab">Discoveries</a>
@@ -904,7 +904,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       const chipName = (n) => {
         const q = ANCESTORS[n];
         if (!q) return 'Unknown';
-        if (q.private) return q.rel || 'Private (living person)';
+        if (q.private) return q.rel || 'Private';
         return q.given ? q.given.split(' ')[0] + (q.surname ? ' ' + q.surname : '') : q.name;
       };
       const chips = chain.map(n => {
@@ -1582,8 +1582,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-parchment border border-hairline text-ink"><span class="w-1.5 h-1.5 rounded-full" style="background:${bColor}"></span>${d.branch}</span>`
           : '';
       } else if (d.person.private) {
-        ttName.textContent = 'Private (living person)';
-        ttDates.textContent = `Generation ${getGen(d.ahn)} • Details hidden for privacy`;
+        ttName.textContent = 'Private';
+        ttDates.textContent = `Generation ${getGen(d.ahn)} • Living / Masked`;
         ttMeta.innerHTML = '';
       } else {
         const p = d.person;
@@ -1862,7 +1862,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         const lab = `<span class="w-14 shrink-0 text-[10px] uppercase tracking-wider font-semibold text-muted" style="display:inline-block;width:3.5rem">${label}</span>`;
         if (!targetAhn) return '';
         if (!targetP) return `<div class="flex items-baseline gap-2 py-1">${lab}<span class="text-xs text-muted italic">unknown</span></div>`;
-        const displayName = targetP.private ? 'Private (living person)' : targetP.name;
+        const displayName = targetP.private ? 'Private' : targetP.name;
         const sub = targetP.private ? '' : (targetP.lifespan || '');
         return `<div class="flex items-baseline gap-2 py-1">${lab}<button onclick="selectAncestor(${targetAhn}, true)" class="min-w-0 text-left text-xs font-semibold text-ink underline decoration-hairline underline-offset-2 hover:decoration-ink truncate">${escapeHtml(displayName)}</button>${sub ? `<span class="shrink-0 text-[10px] text-muted">${escapeHtml(sub)}</span>` : ''}</div>`;
       }
@@ -1920,9 +1920,9 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span>Living person: details hidden</span>
+                <span>Living Individual Masked</span>
               </div>
-              <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">Private (living person)</h2>
+              <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">Private</h2>
               <p class="text-xs text-muted leading-relaxed mt-2">
                 Personal details, dates, and records for Generations 1–2 and living individuals are hidden by default for privacy.
               </p>

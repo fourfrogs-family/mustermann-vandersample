@@ -80,8 +80,7 @@
   .slot .strip i { display:block; height:1em; font-style:normal; text-align:center; }
   .slot .reel.lead i { color:rgba(255,255,255,.32); }
   .slot .sep { align-self:flex-end; margin:0 1px; }
-  .factcard .say { display:flex; flex-direction:column; }
-  .factcard .eyebrow { color:#B9C2BD; order:-1; }   /* shown above the sentence, read after it, so the number and its sentence read together (persona review, 7 Dec) */
+  .factcard .eyebrow { color:#B9C2BD; }
   .factcard p { margin:6px 0 0; font:400 19px/1.45 Inter,sans-serif; min-height:4.35em; }   /* room for three lines, so the card keeps one height */
   .factcard a { color:#fff; font-weight:600; }
   .factcard .btn { margin-top:0; background:transparent; border-color:#5B6661; color:#fff; }
@@ -395,7 +394,7 @@
   .pgturn.full { width:100%; left:0; }
   .pgturn.riff { transition:transform .55s cubic-bezier(.35,.1,.35,1), opacity .14s ease; box-shadow:-2px 0 6px rgba(60,40,20,.18); }
   .pgturn.riff:nth-of-type(even) { background:linear-gradient(90deg, #EFE6D2, #FBF6EA 55%, #EAE0CA); }
-  /* The story shows as soon as the cover swings; the riffling pages pass over it (persona review, 7 Dec: blank pages read as "nothing opened"). */
+  .openbook.riffling > .page, .openbook.riffling > .pic, .openbook.riffling > .bar2 { opacity:0; }
   .openbook > .page, .openbook > .pic, .openbook > .bar2 { transition:opacity .35s ease; }
   /* the page block: thin lines down the right and along the bottom, so the book has thickness */
   #bookstage .openbook { background-image:repeating-linear-gradient(90deg, transparent 0 1px, rgba(150,130,100,.28) 1px 2px), repeating-linear-gradient(0deg, transparent 0 1px, rgba(150,130,100,.28) 1px 2px);
@@ -814,9 +813,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css" />
+<link rel="stylesheet" href="brand.css?v=20261207b" />
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
-<script src="brand.js" defer></script>
+<script src="brand.js?v=20261207b" defer></script>
 <script src="ff-footer.js?v=ca746727" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
@@ -840,14 +839,14 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
 </head>
 <body>
-<div class="demo-note ff-bar"><a class="ff-bar-mark" href="/"><svg class="ff-bar-frog" viewBox="0 0 64 62" width="24" height="23" aria-hidden="true" focusable="false"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#cad942"/><circle cx="19" cy="22" r="9" fill="#cad942"/><circle cx="45" cy="22" r="9" fill="#cad942"/><circle cx="19" cy="21" r="4" fill="#f1e7cf"/><circle cx="45" cy="21" r="4" fill="#f1e7cf"/><circle cx="19" cy="21" r="2" fill="#2a1a2c"/><circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" stroke-width="2" stroke-linecap="round"/><ellipse cx="17" cy="58" rx="8" ry="4" fill="#a9b636"/><ellipse cx="47" cy="58" rx="8" ry="4" fill="#a9b636"/></svg><span>Four Frogs Family</span></a><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
+<div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
 <!-- The same header as every other page: branch pills, the five-tab section switch, Home at the top left.
      The three Discoveries pages sit in the row under it (owner's decision, 3 Dec 2026). -->
 <header class="top">
   <div class="lead"><span id="pills" role="group" aria-label="Branches"></span></div>
   <nav class="site-nav" aria-label="Sections">
-    <a href="wheel.html" class="site-tab">Wheel</a>
-    <a href="storymap.html" class="site-tab">StoryMap</a>
+    <a href="wheel.html" class="site-tab"><span class="ff-lg">Family tree</span><span class="ff-sm">Tree</span></a>
+    <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
     <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
     <a href="calendar.html" class="site-tab">Calendar</a>
     <a href="discoveries.html" class="site-tab is-current" aria-current="page">Discoveries</a>
@@ -2112,7 +2111,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (!factList.length) { box.hidden = true; return; }
     var n = factList.length, i = (state.fact || 0) % (n + 1), done = i === n, f = done ? { n: 0, t: 'fun facts left! Come back when there is more data.', pre: '' } : factList[i], left = n - i;
     box.hidden = false;
-    box.innerHTML = '<div class="num">' + '<small' + (f.pre ? '>' + f.pre : ' aria-hidden="true">&nbsp;') + '</small>' + reels(f.n, f.year) + '</div><div class="say"><p>' + f.t + '</p><span class="eyebrow">' + (done ? 'That is all of them' : left + ' fun ' + (left === 1 ? 'fact' : 'facts') + ' to go') + '</span></div><button type="button" class="btn" id="fact-next">' + (done ? 'Start again &rsaquo;' : 'Another fact &rsaquo;') + '</button>';
+    box.innerHTML = '<div class="num">' + '<small' + (f.pre ? '>' + f.pre : ' aria-hidden="true">&nbsp;') + '</small>' + reels(f.n, f.year) + '</div><div class="say"><span class="eyebrow">' + (done ? 'That is all of them' : left + ' fun ' + (left === 1 ? 'fact' : 'facts') + ' to go') + '</span><p>' + f.t + '</p></div><button type="button" class="btn" id="fact-next">' + (done ? 'Start again &rsaquo;' : 'Another fact &rsaquo;') + '</button>';
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.querySelectorAll('.strip').forEach(function (st) { st.style.transform = 'translateY(-' + st.getAttribute('data-to') + 'em)'; }); }); });
   }
   /* One chart at a time, chosen from a row of names, so the page does not have to be scrolled. */
