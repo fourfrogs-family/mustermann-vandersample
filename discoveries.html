@@ -624,6 +624,8 @@
 .clip .body { column-count: 2; column-gap: 18px; column-rule: 1px solid rgba(43,34,24,.4); text-align: left; hyphens: auto; font-size: 17px; line-height: 1.45; }
 .clip .body p { margin: 0 0 8px; break-inside: avoid-column; }
 .clip .body p:first-child::first-letter { font-family: 'Playfair Display', Georgia, serif; font-size: 46px; float: left; line-height: .85; padding: 4px 6px 0 0; }
+.pp-who { max-width: 620px; margin: 8px 0 0; font: 400 15px/1.6 Inter, system-ui, sans-serif; color: var(--muted); }
+.pp-who a { color: var(--ink, #2a1a2c); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .pp-tag { display: flex; align-items: baseline; gap: 8px; max-width: 620px; margin: 16px 0 0; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: var(--muted); }
 .pp-tag .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; transform: translateY(1px); }
 .pp-ctl { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px 0 0; }
@@ -2565,7 +2567,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     st.innerHTML = '<article class="clip" style="--c:' + col(x.b) + '" aria-label="' + esc(x.head + ', ' + x.y) + '"><p class="mast">The ' + esc(x.mast) + '</p>' +
       '<p class="meta"><span>Vol. ' + esc(x.vol) + '</span><span>' + esc(x.date) + '</span><span>Price ' + esc(x.price) + '</span></p>' +
       '<h2>' + esc(x.head) + '</h2><p class="deck2">' + esc(x.deck) + '</p><div class="body">' + x.body.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></article>' +
-      '<p class="pp-tag"><span class="dot" style="background:' + col(x.b) + '"></span>' + esc(BRNAME[x.b]) + ' branch, ' + x.y + (x.note ? '. ' + esc(x.note) : '') + '</p>';
+      '<p class="pp-tag"><span class="dot" style="background:' + col(x.b) + '"></span>' + esc(BRNAME[x.b]) + ' branch, ' + x.y + (x.note ? '. ' + esc(x.note) : '') + '</p>' +
+      ((x.who || []).length ? '<p class="pp-who">In this clipping: ' + x.who.map(function (id) { var q = PEOPLE.find(function (z) { return z.id === id; }); return q ? '<a href="wheel.html?person=' + encodeURIComponent(id) + '">' + esc(q.n) + '</a>' : ''; }).filter(Boolean).join(', ') + '</p>' : '');
     document.getElementById('pp-n').textContent = (papers.i + 1) + ' of ' + L.length;
   }
   function turnPaper(d) { papers.i += d; renderPapers(); }

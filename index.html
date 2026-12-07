@@ -202,6 +202,9 @@ header.top { padding: 30px 0 16px !important; }
 header.top .stripe { margin-bottom: 14px; }
 header.top h1 { font-size: clamp(1.8rem, 4.4vw, 2.5rem); margin-bottom: 8px; }
 header.top .lede { font-size: 1rem; }
+header.top .orient { margin: 8px auto 0; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: var(--muted); }
+header.top .orient a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.disc-links a small { display: block; font: 400 13px/1.3 Inter, system-ui, sans-serif; opacity: .8; }
 #otd, #add-to, #whats-new { max-width: none; }
 #otd { margin-bottom: 14px; }
 .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 0 14px; }
@@ -336,7 +339,8 @@ header.top .lede { font-size: 1rem; }
   <header class="top">
     <div class="stripe" aria-hidden="true"><span style="background:var(--mustermann)"></span><span style="background:var(--lefaux)"></span><span style="background:var(--vandersample)"></span><span style="background:var(--tresample)"></span></div>
     <h1>Mustermann &amp; Vandersample Family Archive</h1>
-    <p class="lede">An example family archive for a made-up family, built to show what a real family's archive looks like.</p>
+    <p class="lede">This is what a Four Frogs family archive looks like: one family's tree, stories, photos and records in one place. This family is made up.</p>
+    <p class="orient">Archives aren't open yet, and there's nothing to buy. <a href="https://fourfrogs.family/your-family/#waitlist">Join the waitlist</a> · <a href="https://fourfrogs.family/privacy/">Privacy notice</a></p>
   </header>
 
   <main>
@@ -409,9 +413,9 @@ header.top .lede { font-size: 1rem; }
         <h2 id="disc-h">Discoveries</h2>
         <p>Boat races, a shelf of stories and the family in the papers.</p>
         <div class="disc-links">
-          <a href="discoveries.html?view=crossings"><svg viewBox="0 0 48 34" width="34" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 4v21M25 2v23M36 5v20M2 20l12-13v13zM16 5h6l1 6h-8zM15 12.500h8l1 8h-10zM27 3h6l1 6h-8zM26 10.500h8l1 10h-10z"/><path d="M3 25h43l-4 7H8z" fill="currentColor"/></g></svg>Crossings</a>
-          <a href="discoveries.html?view=stories"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M10 3v18M5 3h5M5 21h5M14.500 5.500l4.500-1.200 3.500 14-4.500 1.200z"/><path d="M2 21h20"/></svg>Bookshelf</a>
-          <a href="discoveries.html?view=papers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v11a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/></svg>Newspapers</a>
+          <a href="discoveries.html?view=crossings"><svg viewBox="0 0 48 34" width="34" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 4v21M25 2v23M36 5v20M2 20l12-13v13zM16 5h6l1 6h-8zM15 12.500h8l1 8h-10zM27 3h6l1 6h-8zM26 10.500h8l1 10h-10z"/><path d="M3 25h43l-4 7H8z" fill="currentColor"/></g></svg><span>Crossings<small>Ocean voyages</small></span></a>
+          <a href="discoveries.html?view=stories"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M10 3v18M5 3h5M5 21h5M14.500 5.500l4.500-1.200 3.500 14-4.500 1.200z"/><path d="M2 21h20"/></svg><span>Bookshelf<small>Family stories</small></span></a>
+          <a href="discoveries.html?view=papers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v11a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/></svg><span>Newspapers<small>Old clippings</small></span></a>
         </div>
       </div>
     </section>
@@ -423,7 +427,7 @@ header.top .lede { font-size: 1rem; }
     <h2 id="wn-h">What's new</h2>
     <p class="wn-upd">Last updated 3 December 2026</p>
     <div class="wn-tally">
-      <a href="wheel.html"><b>180</b><span>ancestors on the Wheel</span></a>
+      <a href="wheel.html"><b>180</b><span>ancestors in the family tree</span></a>
       <a href="discoveries.html?view=crossings"><b>15</b><span>ocean crossings</span></a>
       <a href="discoveries.html?view=stories"><b>21</b><span>family stories</span></a>
       <a href="storymap.html?view=timeline"><b>549</b><span>dated events</span></a>
@@ -432,7 +436,7 @@ header.top .lede { font-size: 1rem; }
       <h3>3 December 2026</h3>
       <ul>
         <li>The example family is complete: four branches from Hesse, Normandy, Flanders and Cornwall, eleven generations back to 1644.</li>
-        <li>21 family stories on the StoryMap and the Bookshelf, including <a href="wheel.html?person=P301">Charles Vandersample</a>'s round trip that took seven years.</li>
+        <li>21 family stories on the Map of moves and the Bookshelf, including <a href="wheel.html?person=P301">Charles Vandersample</a>'s round trip that took seven years.</li>
         <li>15 ocean crossings through Bremen, Hamburg, Le Havre, Bordeaux, Rotterdam, Antwerp and Liverpool.</li>
       </ul>
     </div>
