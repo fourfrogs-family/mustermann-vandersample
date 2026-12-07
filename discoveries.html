@@ -80,7 +80,8 @@
   .slot .strip i { display:block; height:1em; font-style:normal; text-align:center; }
   .slot .reel.lead i { color:rgba(255,255,255,.32); }
   .slot .sep { align-self:flex-end; margin:0 1px; }
-  .factcard .eyebrow { color:#B9C2BD; }
+  .factcard .say { display:flex; flex-direction:column; }
+  .factcard .eyebrow { color:#B9C2BD; order:-1; }   /* shown above the sentence, read after it, so the number and its sentence read together (persona review, 7 Dec) */
   .factcard p { margin:6px 0 0; font:400 19px/1.45 Inter,sans-serif; min-height:4.35em; }   /* room for three lines, so the card keeps one height */
   .factcard a { color:#fff; font-weight:600; }
   .factcard .btn { margin-top:0; background:transparent; border-color:#5B6661; color:#fff; }
@@ -394,7 +395,7 @@
   .pgturn.full { width:100%; left:0; }
   .pgturn.riff { transition:transform .55s cubic-bezier(.35,.1,.35,1), opacity .14s ease; box-shadow:-2px 0 6px rgba(60,40,20,.18); }
   .pgturn.riff:nth-of-type(even) { background:linear-gradient(90deg, #EFE6D2, #FBF6EA 55%, #EAE0CA); }
-  .openbook.riffling > .page, .openbook.riffling > .pic, .openbook.riffling > .bar2 { opacity:0; }
+  /* The story shows as soon as the cover swings; the riffling pages pass over it (persona review, 7 Dec: blank pages read as "nothing opened"). */
   .openbook > .page, .openbook > .pic, .openbook > .bar2 { transition:opacity .35s ease; }
   /* the page block: thin lines down the right and along the bottom, so the book has thickness */
   #bookstage .openbook { background-image:repeating-linear-gradient(90deg, transparent 0 1px, rgba(150,130,100,.28) 1px 2px), repeating-linear-gradient(0deg, transparent 0 1px, rgba(150,130,100,.28) 1px 2px);
@@ -2111,7 +2112,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (!factList.length) { box.hidden = true; return; }
     var n = factList.length, i = (state.fact || 0) % (n + 1), done = i === n, f = done ? { n: 0, t: 'fun facts left! Come back when there is more data.', pre: '' } : factList[i], left = n - i;
     box.hidden = false;
-    box.innerHTML = '<div class="num">' + '<small' + (f.pre ? '>' + f.pre : ' aria-hidden="true">&nbsp;') + '</small>' + reels(f.n, f.year) + '</div><div class="say"><span class="eyebrow">' + (done ? 'That is all of them' : left + ' fun ' + (left === 1 ? 'fact' : 'facts') + ' to go') + '</span><p>' + f.t + '</p></div><button type="button" class="btn" id="fact-next">' + (done ? 'Start again &rsaquo;' : 'Another fact &rsaquo;') + '</button>';
+    box.innerHTML = '<div class="num">' + '<small' + (f.pre ? '>' + f.pre : ' aria-hidden="true">&nbsp;') + '</small>' + reels(f.n, f.year) + '</div><div class="say"><p>' + f.t + '</p><span class="eyebrow">' + (done ? 'That is all of them' : left + ' fun ' + (left === 1 ? 'fact' : 'facts') + ' to go') + '</span></div><button type="button" class="btn" id="fact-next">' + (done ? 'Start again &rsaquo;' : 'Another fact &rsaquo;') + '</button>';
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.querySelectorAll('.strip').forEach(function (st) { st.style.transform = 'translateY(-' + st.getAttribute('data-to') + 'em)'; }); }); });
   }
   /* One chart at a time, chosen from a row of names, so the page does not have to be scrolled. */
