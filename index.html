@@ -230,9 +230,9 @@ header.top .lede { font-size: 1rem; }
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css" />
+<link rel="stylesheet" href="brand.css?v=20261207b" />
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
-<script src="brand.js" defer></script>
+<script src="brand.js?v=20261207b" defer></script>
 <script src="ff-footer.js?v=26777257" data-variant="archive" defer></script>
 <style id="otd-tidy-css">
   #otd{align-items:center;gap:16px;padding:14px 18px 14px 14px}
@@ -319,12 +319,12 @@ header.top .lede { font-size: 1rem; }
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}</style>
 </head>
 <body>
-<div class="demo-note ff-bar"><a class="ff-bar-mark" href="/"><svg class="ff-bar-frog" viewBox="0 0 64 62" width="24" height="23" aria-hidden="true" focusable="false"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#cad942"/><circle cx="19" cy="22" r="9" fill="#cad942"/><circle cx="45" cy="22" r="9" fill="#cad942"/><circle cx="19" cy="21" r="4" fill="#f1e7cf"/><circle cx="45" cy="21" r="4" fill="#f1e7cf"/><circle cx="19" cy="21" r="2" fill="#2a1a2c"/><circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" stroke-width="2" stroke-linecap="round"/><ellipse cx="17" cy="58" rx="8" ry="4" fill="#a9b636"/><ellipse cx="47" cy="58" rx="8" ry="4" fill="#a9b636"/></svg><span>Four Frogs Family</span></a><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
+<div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
 <div class="sitebar">
   <div class="fam" aria-label="Go to one side of the family"><a class="all" href="storymap.html?branch=all" title="All four branches on one map"><span>All<span class="pl-long">&nbsp;branches</span></span></a><a style="--c:var(--mustermann)" href="wheel.html?branch=mustermann" title="Grandpa Walt: Mustermann, Weber, Brandt, Schulte (opens the Wheel)"><i></i>Mustermann</a><a style="--c:var(--lefaux)" href="wheel.html?branch=lefaux" title="Grandma June: Lefaux, Schaeffer, Rousseau, Thill (opens the Wheel)"><i></i>Lefaux</a><a style="--c:var(--vandersample)" href="wheel.html?branch=vandersample" title="Grandpa Hank: Vandersample, Desmet (opens the Wheel)"><i></i>Vandersample</a><a style="--c:var(--tresample)" href="wheel.html?branch=tresample" title="Grandma Rose: Tresample, Penrose, Gerlach (opens the Wheel)"><i></i>Tresample</a></div>
   <nav class="site-nav" aria-label="Sections">
-    <a href="wheel.html" class="site-tab">Wheel</a>
-    <a href="storymap.html" class="site-tab">StoryMap</a>
+    <a href="wheel.html" class="site-tab"><span class="ff-lg">Family tree</span><span class="ff-sm">Tree</span></a>
+    <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
     <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
     <a href="calendar.html" class="site-tab">Calendar</a>
     <a href="discoveries.html" class="site-tab">Discoveries</a>
@@ -361,9 +361,9 @@ header.top .lede { font-size: 1rem; }
           </g>
         </svg>
         <span class="eyebrow">Who they were</span>
-        <h2>Wheel</h2>
+        <h2>Family tree</h2>
         <p>Every known ancestor on one fan chart. Tap a name for their page.</p>
-        <span class="go">Open the wheel</span>
+        <span class="go">Open the family tree</span>
       </a>
 
       <a class="card" href="storymap.html">
@@ -378,9 +378,9 @@ header.top .lede { font-size: 1rem; }
           <g stroke="#fff" stroke-width="2"><circle cx="232" cy="62" r="6" fill="#C08A2E"/><circle cx="78" cy="74" r="6" fill="#C08A2E"/><circle cx="248" cy="86" r="6" fill="#3E7B5A"/><circle cx="92" cy="96" r="6" fill="#3E7B5A"/><circle cx="222" cy="84" r="6" fill="#9C4A6B"/><circle cx="60" cy="92" r="6" fill="#9C4A6B"/><circle cx="212" cy="56" r="6" fill="#4A6FA5"/><circle cx="52" cy="66" r="6" fill="#4A6FA5"/></g>
         </svg>
         <span class="eyebrow">How they got here</span>
-        <h2>StoryMap</h2>
+        <h2>Map of moves</h2>
         <p>The journeys, told place by place on a map.</p>
-        <span class="go">Open the StoryMap</span>
+        <span class="go">Open the map</span>
       </a>
       <a class="card" href="storymap.html?view=timeline">
         <svg viewBox="0 0 300 150" aria-hidden="true">

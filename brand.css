@@ -180,20 +180,40 @@ input[type="range"].time-slider::-moz-range-thumb { width: 30px !important; heig
 #wh-row2:not(:has(#wh-lens-row:not([style*="none"]))):not(:has(#wh-country-row.is-shown)) { display: none !important; }
 /* /N22-PILLS */
 
-/* Brand pass (Halley, 7 Dec 2026, 3:13 pm PT: bring the example archive into the Four Frogs Family brand; simplest
-   version, compact). tools/brand_pass_7dec.py swaps the neutrals to brand values and turns the yellow fictional-family
-   strip into this purple brand bar. The thin top line is folded into the bar. */
+/* Brand pass (Halley, 7 Dec 2026, 3:13 pm and 3:47 pm PT): brand colours and the sitemap's menu names, simplest version,
+   compact. tools/brand_pass_7dec.py swaps the neutrals to brand values; tools/brand_pass_7dec_b.py leaves only the
+   fictional-family note in the top strip (no brand name) and renames the menu. */
 body::before { display: none !important; }
-.demo-note.ff-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 18px;
-  margin: 0; padding: 4px 16px; min-height: 36px; box-sizing: border-box; background: var(--ff-purple); border: 0; color: var(--ff-cream);
-  font: 500 15px/1.35 Inter, system-ui, sans-serif; text-align: center; position: relative; z-index: 46; }
-.ff-bar-mark { display: inline-flex; align-items: center; gap: 8px; min-height: 28px; color: var(--ff-cream); text-decoration: none;
-  font: 700 16px/1 "Grandstander", Georgia, serif; letter-spacing: .02em; word-spacing: .2em; white-space: nowrap; }
-.ff-bar-mark:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.ff-bar-frog { flex: none; }
+.demo-note.ff-bar { margin: 0; padding: 3px 16px; background: var(--ff-purple); border: 0; color: var(--ff-cream);
+  font: 500 14px/1.35 Inter, system-ui, sans-serif; text-align: center; position: relative; z-index: 46; }
 .ff-bar-note { margin: 0; color: var(--ff-cream); font: inherit; }
-.demo-note.ff-bar :focus-visible { outline-color: var(--ff-lime) !important; }
-@media print { .demo-note.ff-bar { background: none; color: #000; } .ff-bar-mark, .ff-bar-note { color: #000; } }
-@media (max-width: 599px) { /* compact on a phone: the mark and the note side by side, the note in two short lines */
-  .demo-note.ff-bar { flex-wrap: nowrap; justify-content: flex-start; gap: 12px; padding: 4px 12px; text-align: left; font-size: 13px; line-height: 1.3; }
-  .ff-bar-mark { font-size: 15px; gap: 6px; word-spacing: .1em; } .ff-bar-frog { width: 20px; height: 19px; } }
+@media (max-width: 599px) { .demo-note.ff-bar { font-size: 13px; padding: 3px 12px; } }
+@media print { .demo-note.ff-bar, .ff-bar-note { background: none; color: #000; } }
+
+/* The menu in the brand's colours (as on the brand pages' top bar): purple, cream names, lime for the page you're on. */
+html nav.site-nav, html .dseg { background: var(--ff-purple) !important; border-color: var(--ff-purple) !important; }
+html nav.site-nav .site-tab, html .dseg .site-tab { color: var(--ff-cream) !important; }
+html nav.site-nav .site-tab:hover, html .dseg .site-tab:hover { color: #fff !important; text-decoration: underline; text-decoration-color: var(--ff-lime); text-underline-offset: 4px; }
+html nav.site-nav .site-tab.is-current, html .dseg .site-tab.is-current, html nav.site-nav .site-tab[aria-current="page"] {
+  background: var(--ff-lime) !important; border-color: var(--ff-lime) !important; color: var(--ff-purple) !important; text-decoration: none; }
+html nav.site-nav :focus-visible, html .dseg :focus-visible { outline-color: var(--ff-lime) !important; }
+
+/* "Site info" sheet on the full-screen pages, slim (Halley, 3:47 pm: "MUCH slimmer"). ff-footer.js stays byte-identical
+   across sites; these rules change only how the sheet looks on this archive. One short band: the links in a row, the
+   column headings kept for screen readers only, Close at the end of the row. */
+.ffcf-sheet { max-height: 60vh !important; border-radius: 14px 14px 0 0 !important; }
+.ffcf-sheet .ffcf-top { position: absolute; top: 6px; right: 8px; padding: 0 !important; z-index: 2; }
+.ffcf-sheet .ffcf-close { margin: 0 !important; min-height: 44px; }
+.ffcf-sheet .ffcf-in { display: flex !important; flex-wrap: wrap; align-items: center; gap: 0 22px !important; padding: 6px 150px 8px 20px !important; max-width: none !important; }
+.ffcf-sheet .ffcf-brand a { min-height: 44px; font-size: 16px !important; gap: 8px !important; }
+.ffcf-sheet .ffcf-frog { width: 26px !important; height: 26px !important; }
+.ffcf-sheet .ffcf-brand p { display: none; }
+.ffcf-sheet .ffcf nav { display: contents; margin: 0 !important; }
+.ffcf-sheet .ffcf h2 { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ffcf-sheet .ffcf ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.ffcf-sheet .ffcf li a { min-height: 44px !important; font-size: 15px !important; border: 0 !important; }
+.ffcf-sheet .ffcf li a::after { content: none !important; }
+@media (max-width: 659px) { .ffcf-sheet .ffcf-in { padding: 54px 16px 10px !important; gap: 0 16px !important; } .ffcf-sheet .ffcf-top { top: 6px; } }
+/* Long menu names on a computer, short ones on a phone (the sitemap's names: Family tree, Map of moves). */
+.ff-sm { display: none; }
+@media (max-width: 599px) { .ff-lg { display: none; } .ff-sm { display: inline; } }
