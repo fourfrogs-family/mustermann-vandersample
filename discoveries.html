@@ -2561,7 +2561,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (state.paper !== null && state.paper !== undefined) { var w = L.indexOf((window.DISCOVERY_PAPERS || [])[state.paper]); if (w >= 0) papers.i = w; state.paper = null; }
     papers.i = (papers.i + L.length) % L.length;
     var x = L[papers.i];
-    document.getElementById('pp-say').innerHTML = L.length + ' clipping' + (L.length === 1 ? '' : 's') + ' from ' + L[0].y + ' to ' + L[L.length - 1].y + '. Use the arrows to turn the page.';
+    document.getElementById('pp-say').innerHTML = L.length + ' clipping' + (L.length === 1 ? '' : 's') + ' from ' + L[0].y + ' to ' + L[L.length - 1].y + '.';
     st.innerHTML = '<article class="clip" style="--c:' + col(x.b) + '" aria-label="' + esc(x.head + ', ' + x.y) + '"><p class="mast">The ' + esc(x.mast) + '</p>' +
       '<p class="meta"><span>Vol. ' + esc(x.vol) + '</span><span>' + esc(x.date) + '</span><span>Price ' + esc(x.price) + '</span></p>' +
       '<h2>' + esc(x.head) + '</h2><p class="deck2">' + esc(x.deck) + '</p><div class="body">' + x.body.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></article>' +
