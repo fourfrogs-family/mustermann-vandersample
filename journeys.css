@@ -95,6 +95,17 @@
 @media (max-width:420px){
 .jmap #jlist{grid-template-columns:1fr}
 }
+.jmap .j-under{display:flex;align-items:center;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--cream);padding:2px 8px}
+.jmap .j-under .j-key{border-top:0;background:none;padding:4px 0}
+.jmap .j-speed{display:flex;align-items:center;gap:4px;font:600 13px Inter,system-ui,sans-serif;color:var(--deep)}
+.jmap .j-speed[hidden]{display:none}
+.jmap .j-speed span{margin-right:2px}
+.jmap .j-speed button{min-height:44px;min-width:44px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--purple);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.jmap .j-speed button[aria-pressed="true"]{background:var(--purple);border-color:var(--purple);color:#fff}
+@media (max-width:860px){
+.jmap .j-under{padding:2px 6px}
+.jmap .j-speed button{padding:0 8px}
+}
 .jmap{font:400 16px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
 .jmap .jhead{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0}
 .jmap .jhead h1{margin:0;font:700 26px/1.15 "Playfair Display",Georgia,serif;color:var(--purple)}

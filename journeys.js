@@ -130,6 +130,10 @@
 
   // ---------- journeys ----------
   var sel = null, trip = null, tour = null, shown = {};
+  // Slow, Normal, Fast (the old Crossings page had them; "Slow is for reading", founder, 3 Dec 2026). Slow doubles every
+  // journey and the reading pause after it; Fast halves them. Remembered on this device only.
+  var SPEED = { slow: [2, 1.6], normal: [1, 1], fast: [0.5, 0.5] }, speed = 'normal';
+  try { var sv = localStorage.getItem('ff-journey-speed'); if (SPEED[sv]) speed = sv; } catch (e) {}
   function byId(id) { for (var i = 0; i < J.length; i++) if (J[i].id === id) return J[i]; }
   function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
   function along(j, d) {
@@ -147,11 +151,20 @@
       var j = byId(id);
       return { j: j, len: R[id].len, cas: el('path', { class: 'j-trail-case' }, trailsG), trail: el('path', { class: 'j-trail' }, trailsG), car: el('g', { class: 'j-car' }, carsG), mode: null, n: n };
     });
-    lines.forEach(function (L) { L.use = el('use', { x: -12, y: -10 }, L.car); R[L.j.id].g.classList.add('ghost'); });
+    lines.forEach(function (L) {
+      L.use = el('use', { x: -12, y: -10 }, L.car); R[L.j.id].g.classList.add('ghost');
+      // which way it faces to begin with: the way its first real stretch goes, else start to finish
+      var p0 = L.j.pts[0], pz = L.j.pts[L.j.pts.length - 1], k0 = 1;
+      while (k0 < L.j.pts.length - 1 && Math.abs(L.j.pts[k0][0] - p0[0]) < (R[L.j.id].len * 0.05)) k0++;
+      var dx0 = L.j.pts[k0][0] - p0[0]; if (!dx0) dx0 = pz[0] - p0[0]; L.face = dx0 < 0 ? -1 : 1;
+      L.tilt = 0; L.pend = null; L.t = 0;
+    });
     var longest = Math.max.apply(null, lines.map(function (L) { return L.len; }));
     var px = longest * (ZOOM ? fitBox(unionBox(ids), 40).s : view.s);   // how far it travels on screen
     var y = byId(ids[0]);
-    trip = { lines: lines, longest: longest, elapsed: 0, dur: Math.max(3600, Math.min(11000, 1600 + px * 9)), paused: false, done: false, yrs: y.y1 > y.y0 ? [y.y0, y.y1] : null };
+    var base = Math.max(3600, Math.min(11000, 1600 + px * 9));
+    trip = { lines: lines, longest: longest, elapsed: 0, base: base, dur: base * SPEED[speed][0], paused: false, done: false, yrs: y.y1 > y.y0 ? [y.y0, y.y1] : null,
+             words: ids.reduce(function (n, id) { return n + (byId(id).text || '').split(/\s+/).length; }, 0) };
     if (yearEl) { yearEl.hidden = false; yearEl.textContent = y.y0 || y.when; }
     syncPause(); kick();
     return true;
@@ -162,7 +175,8 @@
     trip.lines.forEach(function (L) { R[L.j.id].g.classList.remove('ghost'); L.trail.remove(); L.cas.remove(); L.trail = null; });
     if (yearEl && trip.yrs) yearEl.textContent = trip.yrs[1];
     card.style.setProperty('--p', 1);
-    if (tour) { tour.wait = still.matches ? 0 : 3800; kick(); }
+    // time to read the card before the next journey: about a word every 0.11 s, 4 to 12 s, then the speed
+    if (tour) { tour.wait = still.matches ? 0 : Math.max(4000, Math.min(12000, trip.words * 110)) * SPEED[speed][1]; kick(); }
     syncPause();
   }
   function clearTrip() {
@@ -176,13 +190,21 @@
     card.style.setProperty('--p', f.toFixed(3));
     if (yearEl && trip.yrs && !trip.done) yearEl.textContent = Math.round(trip.yrs[0] + (trip.yrs[1] - trip.yrs[0]) * f);
     trip.lines.forEach(function (L) {
-      var j = L.j, here = along(j, d * L.len / trip.longest), a = along(j, Math.max(0, d * L.len / trip.longest - 0.6 / view.s)), b = along(j, Math.min(L.len, d * L.len / trip.longest + 0.6 / view.s));
+      var j = L.j, dl = d * L.len / trip.longest, win = 18 / view.s, here = along(j, dl), a = along(j, Math.max(0, dl - win)), b = along(j, Math.min(L.len, dl + win));
       if (L.trail) { var pp = 'M' + j.pts.slice(0, here.i + 1).concat([here.pt]).map(function (p) { var q = S(p); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L'); L.trail.setAttribute('d', pp); L.cas.setAttribute('d', pp); }
       var mode = j.modes[here.i] || 'foot';
       if (mode !== L.mode) { L.use.setAttribute('href', '#v-' + mode); L.mode = mode; }
-      var A = S(a.pt), Bp = S(b.pt), xy = S(here.pt), dx = Bp[0] - A[0], dy = Bp[1] - A[1], left = dx < 0;
-      var tilt = mode === 'foot' ? 0 : Math.max(-24, Math.min(24, Math.atan2(dy, Math.abs(dx) || 1e-6) * 180 / Math.PI)) * (left ? -1 : 1);
-      var sea = mode === 'sail' || mode === 'steam', k = 1.15;
+      var A = S(a.pt), Bp = S(b.pt), xy = S(here.pt), dx = Bp[0] - A[0], dy = Bp[1] - A[1], hyp = Math.hypot(dx, dy) || 1e-6;
+      var step = Math.max(0, t - L.t); L.t = t;
+      // Heading: it turns round only when the way ahead clearly runs the other way, and keeps doing so for a moment
+      // (a third of a second), so bends, switchbacks and straight-north roads no longer make it flip back and forth.
+      var across = Math.abs(dx) > hyp * 0.45, want = across ? (dx < 0 ? -1 : 1) : L.face;
+      if (want !== L.face) { if (L.pend === null) L.pend = t; else if (t - L.pend > 320) { L.face = want; L.pend = null; } } else L.pend = null;
+      // Tilt: a gentle lean with the slope, eased so it never snaps; less when the way is mostly up or down the page
+      var sea = mode === 'sail' || mode === 'steam', lim = mode === 'foot' ? 0 : (across ? (sea ? 14 : 18) : 8);
+      var aim = Math.max(-lim, Math.min(lim, Math.atan2(dy, Math.abs(dx) || 1e-6) * 180 / Math.PI));
+      L.tilt += (aim - L.tilt) * Math.min(1, step / 160 || 1);
+      var left = L.face < 0, tilt = L.tilt * (left ? -1 : 1), k = 1.15;
       var bob = trip.done ? -12 : (sea ? Math.sin(t / 260 + L.n) * 1.1 : -Math.abs(Math.sin(t / 110 + L.n)) * 0.9);
       L.car.setAttribute('transform', 'translate(' + xy[0].toFixed(1) + ' ' + (xy[1] + bob - 4).toFixed(1) + ') rotate(' + tilt.toFixed(1) + ') scale(' + (left ? -k : k) + ' ' + k + ')');
     });
@@ -328,6 +350,17 @@
     zout.addEventListener('click', function () { if (zout.getAttribute('aria-disabled') !== 'true') setGoal({ cx: view.cx, cy: view.cy, s: view.s / 1.6 }); });
   }
 
+  // ---------- speed ----------
+  var spBox = $('speed');
+  function syncSpeed() { if (!spBox) return; spBox.hidden = still.matches; Array.prototype.forEach.call(spBox.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.speed === speed ? 'true' : 'false'); }); }
+  if (spBox) spBox.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-speed]'); if (!b || !SPEED[b.dataset.speed]) return;
+    speed = b.dataset.speed; try { localStorage.setItem('ff-journey-speed', speed); } catch (er) {}
+    if (trip && !trip.done) { var f = trip.elapsed / trip.dur; trip.dur = trip.base * SPEED[speed][0]; trip.elapsed = f * trip.dur; }
+    syncSpeed();
+  });
+  syncSpeed();
+
   // ---------- pointer and keys on the map ----------
   var pts = new Map(), drag = null, pinch = null;
   function toWorld(cx, cy) { var r = svg.getBoundingClientRect(); return [(cx - r.left - W / 2) / view.s + view.cx, (cy - r.top - H / 2) / view.s + view.cy]; }
@@ -368,7 +401,7 @@
   });
   // moving content stops when someone reaches for the page (WCAG 2.2.2): any focus outside the rail pauses a tour
   document.addEventListener('focusin', function (e) { if (tour && !tour.paused && !e.target.closest('.j-ctl')) { tour.paused = true; if (trip) trip.paused = true; syncPause(); } });
-  still.addEventListener && still.addEventListener('change', function () { if (still.matches && trip) finishTrip(); syncPause(); draw(); });
+  still.addEventListener && still.addEventListener('change', function () { if (still.matches && trip) finishTrip(); syncPause(); syncSpeed(); draw(); });
 
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); view = clampView(view); draw(); }, 100); });
   measure(); applyFilter('all'); syncPause(); draw();
