@@ -349,7 +349,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=20261207c" />
+<link rel="stylesheet" href="brand.css?v=20261208r4" />
 <script src="brand.js?v=20261207b" defer></script>
 <script src="ff-footer.js?v=dc7d5ffc" data-variant="archive" defer></script>
 <style id="pills-1024-css">
@@ -405,6 +405,70 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
+<style id="views-repass-8dec">
+/* StoryMap and Timeline re-pass (8 Dec 2026), measured against the Design Bible: ch 02 (selected = solid purple,
+   branch colours mark lines and edges but never carry text that fails 4.5:1), ch 03 (15 px floor, body 17 px),
+   ch 04 §2 (44 px controls), ch 09 S3. Visual and wording only: no new behaviour (founder hold, 7 Dec). */
+/* selected controls: purple, the same on every branch (was the branch colour: white on mustard was 3.0:1) */
+html body:not(#ff-r4):not(.ff-r4) .basemap-btn.bg-branch, html body:not(#ff-r4):not(.ff-r4) .map-layout-btn.bg-branch, html body:not(#ff-r4):not(.ff-r4) .line-pill.bg-branch, html body:not(#ff-r4):not(.ff-r4) #play-pause-btn.bg-branch { background: var(--ff-purple) !important; color: #fff !important; }
+html body:not(#ff-r4):not(.ff-r4) .text-branch { color: var(--ff-purple) !important; }
+html body:not(#ff-r4):not(.ff-r4) .basemap-btn, html body:not(#ff-r4):not(.ff-r4) .map-layout-btn { font: 600 15px Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .speed-btn { font: 600 15px Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) .line-pill { font-size: 15px !important; min-height: 44px; }
+html body:not(#ff-r4):not(.ff-r4) #ov-info { font-size: 17px !important; }
+/* Timeline control rows */
+html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-label { font: 600 15px/1 Inter, system-ui, sans-serif !important; letter-spacing: .04em !important; color: var(--muted, #4a4250) !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar .tl-line-pill { min-height: 44px !important; font-size: 15px !important; padding: 0 12px !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-row + .tlb-row { margin-top: 8px !important; padding-top: 8px !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-count-badge, html body:not(#ff-r4):not(.ff-r4) #tl-docs-badge { font: 500 15px/1.2 Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-docs-badge { min-height: 44px; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-switch { min-height: 44px; font-size: 15px !important; box-sizing: border-box; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-switch span { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-switch input:checked + div { background: var(--ff-purple) !important; }
+html body:not(#ff-r4):not(.ff-r4) .tl-layout-btn { min-height: 40px; font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-opts-btn { min-height: 44px; font-size: 15px !important; }
+/* Timeline entries: the words at reading size; a long run reads as a ledger (one slim block each) */
+html body:not(#ff-r4):not(.ff-r4) #timeline-content .text-xs, html body:not(#ff-r4):not(.ff-r4) #timeline-content .text-sm, html body:not(#ff-r4):not(.ff-r4) #timeline-content [class*="text-[11px]"], html body:not(#ff-r4):not(.ff-r4) #timeline-content [class*="text-[10px]"] { font-size: 15px !important; line-height: 1.45 !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content p.text-xs { font-size: 17px !important; line-height: 1.55 !important; max-width: 46em; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content .space-y-2\.5 > div > div > div > .text-sm.font-serif { font: 600 17px/1.3 Inter, system-ui, sans-serif !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content article h3 { font-size: 24px !important; line-height: 1.2 !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content span.font-serif.font-bold { font-size: 17px !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content a.text-branch, html body:not(#ff-r4):not(.ff-r4) #timeline-content button.text-branch { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content [class*="text-[10px]"].uppercase { letter-spacing: .04em !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-scroll { padding-top: 16px !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content > p.text-sm { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) #ov-play { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) #share-tl-btn { min-height: 44px; font-size: 15px !important; padding: 0 18px !important; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content .text-xs.mb-3, html body:not(#ff-r4):not(.ff-r4) #timeline-scroll p.text-xs { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) .tl-layout-btn { min-height: 44px !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-search-input { font-size: 15px !important; height: 42px !important; align-self: stretch; }
+html body:not(#ff-r4):not(.ff-r4) :has(> #tl-search-input) { height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; display: flex !important; align-items: center; box-sizing: border-box; }
+html body:not(#ff-r4):not(.ff-r4) #timeline-content button.text-ink, html body:not(#ff-r4):not(.ff-r4) #timeline-content button[onclick^="openDocs"] { min-height: 44px; font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) input[type="range"].time-slider::-webkit-slider-thumb { background: var(--ff-purple) !important; }
+html body:not(#ff-r4):not(.ff-r4) input[type="range"].time-slider::-moz-range-thumb { background: var(--ff-purple) !important; }
+/* phone: the all-branches play bar is two slim rows (Play, speed and year; then the slider), so more of the map shows */
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) #ov-controls { padding: 6px 10px !important; row-gap: 2px !important; column-gap: 8px !important; left: 8px !important; right: 8px !important; bottom: 8px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #ov-controls > div:last-child { display: contents !important; }
+  html body:not(#ff-r4):not(.ff-r4) #ov-controls #ov-year { flex: 1 1 auto !important; height: auto !important; text-align: right; font-size: 17px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #ov-controls #ov-slider { flex: 0 0 100% !important; }
+  html body:not(#ff-r4):not(.ff-r4) #ov-speed .speed-btn { padding: 0 11px !important; }
+}
+/* one branch on the map: its panel at reading size, its switches in purple, its buttons 44 px */
+html body:not(#ff-r4):not(.ff-r4) #sidecar-panel > div:first-child [class*="text-[11px]"], html body:not(#ff-r4):not(.ff-r4) #sidecar-panel > div:first-child .text-xs, html body:not(#ff-r4):not(.ff-r4) #sidecar-panel > div:first-child [class*="text-[10px]"] { font-size: 15px !important; }
+html body:not(#ff-r4):not(.ff-r4) #sidecar-panel > div:first-child .uppercase { letter-spacing: .04em !important; }
+html body:not(#ff-r4):not(.ff-r4) #sidecar-toggle-btn, html body:not(#ff-r4):not(.ff-r4) #line-people-btn, html body:not(#ff-r4):not(.ff-r4) #line-docs-btn, html body:not(#ff-r4):not(.ff-r4) #sidecar-panel .share-open-btn, html body:not(#ff-r4):not(.ff-r4) #legend-toggle-btn, html body:not(#ff-r4):not(.ff-r4) #reset-overview-btn { min-height: 44px !important; font-size: 15px !important; box-sizing: border-box; }
+html body:not(#ff-r4):not(.ff-r4) #line-people-btn, html body:not(#ff-r4):not(.ff-r4) #line-docs-btn, html body:not(#ff-r4):not(.ff-r4) #sidecar-panel .share-open-btn { padding: 0 14px !important; }
+html body:not(#ff-r4):not(.ff-r4) #legend-toggle-btn, html body:not(#ff-r4):not(.ff-r4) #reset-overview-btn { padding: 0 4px !important; }
+html body:not(#ff-r4):not(.ff-r4) #sidecar-panel .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 8px !important; }
+html body:not(#ff-r4):not(.ff-r4) #sidecar-panel label:has(> input.peer) { min-height: 44px; }
+html body:not(#ff-r4):not(.ff-r4) #sidecar-panel input.peer:checked + div { background: var(--ff-purple) !important; }
+/* the story column: body text at 17 px (was 14 px) */
+html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container p, html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container .text-sm { font-size: 17px !important; line-height: 1.55 !important; }
+html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container .text-xs, html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container [class*="text-[11px]"], html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container [class*="text-[10px]"] { font-size: 15px !important; }
+/* the header line naming the branch on show repeats the pill that is already filled: screen readers keep it */
+html body:not(#ff-r4):not(.ff-r4) header .ff-showing { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
@@ -474,7 +538,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       <div class="p-4 border-b border-hairline bg-parchment/95 backdrop-blur-sm space-y-3 shrink-0">
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted">Filter by Family Line</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted">Family lines</span>
             <span id="visible-count-badge" class="hidden text-[11px] font-medium text-branch bg-branch-soft px-2 py-0.5 rounded-full">10 Eras • 22 Moves</span>
             <button type="button" id="sidecar-toggle-btn" title="Hide the story column so the map has the full width" class="px-2.5 py-1 rounded text-[11px] font-semibold text-ink border border-hairline bg-white hover:border-ink transition">&lsaquo; Hide story</button>
           </div>
@@ -493,7 +557,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           <label class="inline-flex items-center gap-2 cursor-pointer select-none">
             <input type="checkbox" id="scroll-sync-toggle" checked class="sr-only peer" />
             <div class="w-9 h-5 bg-[#D5CFC3] rounded-full peer peer-checked:bg-branch relative transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow-sm after:transition-all peer-checked:after:translate-x-4"></div>
-            <span class="text-xs font-medium text-inkMuted">Sync Map to Scroll<strong id="scroll-sync-state" class="sr-only">On</strong></span>
+            <span class="text-xs font-medium text-inkMuted">Map follows the story<strong id="scroll-sync-state" class="sr-only">On</strong></span>
           </label>
           </div>
 
@@ -502,7 +566,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 
             <button type="button" id="reset-overview-btn" class="text-xs font-medium text-branch hover:underline flex items-center gap-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-            Reset Framing
+            Reset the map
           </button>
           </div>
         </div>
@@ -600,7 +664,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 
         <div id="play-speed" class="shrink-0 inline-flex items-center rounded-full border border-hairline bg-parchmentDark p-0.5" title="How fast Play runs">
           <button type="button" data-speed="0.6" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">Slow</button>
-          <button type="button" data-speed="1" class="speed-btn px-2 py-1 rounded-full text-[10px] font-semibold bg-ink text-white">Medium</button>
+          <button type="button" data-speed="1" class="speed-btn px-2 py-1 rounded-full text-[10px] font-semibold bg-ink text-white">Normal</button>
           <button type="button" data-speed="1.9" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">Fast</button>
         </div>
 
@@ -703,9 +767,9 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           <div id="tl-eyebrow" class="text-[11px] font-bold uppercase tracking-[0.16em] text-branch mb-1">Chronological Archive</div>
           <h2 id="tl-heading" class="font-serif text-2xl sm:text-3xl font-bold text-ink mb-2">Branch Timeline</h2>
           <p id="tl-intro" class="text-xs sm:text-sm text-inkMuted leading-relaxed">
-            Every dated era and migration for this grandparent branch, interleaved with regional history. Click <a id="tl-open-map" href="storymap.html" class="font-semibold underline decoration-dotted hover:text-ink">Locate on Map &rarr;</a> on any entry to open that place on its line's StoryMap.
+            Every dated era and migration for this grandparent branch, interleaved with regional history. Click <a id="tl-open-map" href="storymap.html" class="font-semibold underline decoration-dotted hover:text-ink">Show on the map &rarr;</a> on any entry to open that place on its line's StoryMap.
           </p>
-          <button type="button" id="share-tl-btn-top" class="share-open-btn" style="margin-top:14px;border:1px dashed #B9B1A2;background:#fff;border-radius:999px;padding:8px 16px;font:600 12px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for these families">+ Share a photo or record</button>
+          <button type="button" id="share-tl-btn-top" class="share-open-btn" style="margin-top:14px;border:1px dashed #B9B1A2;background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for these families">+ Share a photo or record</button>
         </div>
         <div id="timeline-content" class="relative pb-8"></div>
         <div class="text-center pb-16">
@@ -2711,8 +2775,10 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
     function readableOn(hex) {
       const h = String(hex || '').replace('#', '');
       if (h.length !== 6) return '#FFFFFF';
-      const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-      return (0.299 * r + 0.587 * g + 0.114 * b) > 165 ? '#2a1a2c' : '#FFFFFF';
+      // WCAG 2.2 contrast, not a brightness guess: white only where it reaches 4.5:1 (re-pass 8 Dec; mustard was 3.0:1)
+      const lin = (i) => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
+      return 1.05 / (L + 0.05) >= 4.5 ? '#FFFFFF' : '#2a1a2c';
     }
     function paintLinePills() {
       const tints = lineTintsFor(state.branch);
@@ -3457,6 +3523,14 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         em.style.backgroundColor = m1.color; bd.style.backgroundColor = m1.color;
       }
     }
+    // Text on a branch or history colour: white only where it passes 4.5:1, otherwise frog-ink (Design Bible ch 02).
+    function inkOn(hex) {
+      const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return '#fff';
+      const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const n = parseInt(m[1], 16), L = 0.2126 * lin(n >> 16 & 255) + 0.7152 * lin(n >> 8 & 255) + 0.0722 * lin(n & 255);
+      return 1.05 / (L + 0.05) >= 4.5 ? '#fff' : '#2a1a2c';
+    }
+    window.inkOn = inkOn;
     function renderTimeline() {
       paintHeaderBadge();
       // Changing lines or branches keeps you at the same point in time, not the same pixel.
@@ -3611,7 +3685,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         container.innerHTML = `${filtered.some((i) => i.dashed) ? `<p class="text-sm text-inkMuted mb-3"><span style="display:inline-block;width:22px;height:12px;border:2px dashed #4a4250;border-radius:4px;vertical-align:-1px;margin-right:6px"></span>A dashed edge: the move rests on a family tree or a best guess, not on a record.</p>` : ''}<div class="space-y-2.5">${filtered.map((it) => `
           <div data-year="${it.year}" class="rounded-xl border p-3.5 flex flex-wrap sm:flex-nowrap items-start justify-between gap-3 ${it.isHist ? 'bg-[#FDF6E9] border-[#B47B2B]/40' : it.isDoc ? 'bg-white border-ink/50 border-l-4' : 'bg-white border-hairline'}" style="${it.dashed ? `border:2px dashed ${it.col}` : ''}">
             <div class="flex items-start gap-3">
-              <span class="font-serif text-base font-bold px-2.5 py-0.5 rounded-lg shrink-0 ${it.isHist ? 'bg-[#B47B2B] text-white' : it.isDoc ? 'bg-ink text-white' : 'text-white'}" style="${it.isHist || it.isDoc ? '' : `background:${it.col}`}">${it.year}</span>
+              <span class="font-serif text-base font-bold px-2.5 py-0.5 rounded-lg shrink-0 ${it.isHist ? 'bg-[#B47B2B]' : it.isDoc ? 'bg-ink text-white' : ''}" style="${it.isDoc ? '' : `color:${inkOn(it.isHist ? '#B47B2B' : it.col)};`}${it.isHist || it.isDoc ? '' : `background:${it.col}`}">${it.year}</span>
               <div>
                 <div class="text-sm font-serif font-bold text-ink">${it.title}</div>
                 ${(it.kl || it.rest) ? `<div class="text-[11px] text-inkMuted mb-1">${[it.kl, it.rest].filter(Boolean).join(' &bull; ')}</div>` : ''}
@@ -3619,7 +3693,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
                 ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-ink hover:underline"><img src="${escAttr(it.doc.u)}" alt="" loading="lazy" class="w-10 h-10 rounded object-cover border border-hairline" />View document &rarr;</button>` : docStripHtml(it.docs)}
               </div>
             </div>
-            ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-[11px] font-semibold text-branch hover:underline shrink-0">Locate on Map &rarr;</a>` : ''}
+            ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-[11px] font-semibold text-branch hover:underline shrink-0">Show on the map &rarr;</a>` : ''}
           </div>
         `).join('')}</div>`;
         return;
@@ -3634,7 +3708,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
               <div class="${idx % 2 === 0 ? 'md:col-start-1 md:pr-4' : 'md:col-start-2 md:pl-4'}">
                 <article class="rounded-xl border p-4 shadow-sm ${it.isHist ? 'bg-[#FDF6E9] border-[#B47B2B]/40' : it.isDoc ? 'bg-white border-ink/50 border-l-4' : 'bg-white border-hairline'}" style="${it.isLore ? 'background:#EEF5F3;border-color:#9CC1BA' : ''}${it.dashed ? `border:2px dashed ${it.col}` : ''}">
                   <div class="flex items-center justify-between gap-2 mb-1">
-                    <span class="font-serif text-sm font-bold px-2.5 py-0.5 rounded-full ${it.isHist ? 'bg-[#B47B2B] text-white' : it.isDoc ? 'bg-ink text-white' : 'text-white'}" style="${it.isHist || it.isDoc ? '' : `background:${it.col}`}">${it.year}</span>
+                    <span class="font-serif text-sm font-bold px-2.5 py-0.5 rounded-full ${it.isHist ? 'bg-[#B47B2B]' : it.isDoc ? 'bg-ink text-white' : ''}" style="${it.isDoc ? '' : `color:${inkOn(it.isHist ? '#B47B2B' : it.col)};`}${it.isHist || it.isDoc ? '' : `background:${it.col}`}">${it.year}</span>
                     <span class="text-[10px] font-bold uppercase tracking-wider ${it.isHist ? 'text-[#7A5117]' : 'text-inkMuted'}">${it.kl || it.category}</span>
                   </div>
                   ${docHeroHtml(it)}
@@ -3642,7 +3716,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
                   ${it.rest ? `<div class="text-[11px] font-medium text-inkMuted mb-2">${it.rest}</div>` : ''}
                   <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
                   <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
-                    ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-xs font-semibold text-branch hover:underline">Locate on Map &rarr;</a>` : ''}
+                    ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-xs font-semibold text-branch hover:underline">Show on the map &rarr;</a>` : ''}
                     ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="text-xs font-semibold text-branch hover:underline">View full size &rarr;</button>` : ''}
                   </div>
                   ${it.isDoc ? '' : docStripHtml(it.docs)}
@@ -4457,7 +4531,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
           box.innerHTML = `<div style="font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:${col}">${ovName(e.branch)} &middot; ${escAttr(e.era)}</div>
             <div style="margin-top:3px;font:700 15px/1.3 'Playfair Display',Georgia,serif">${escAttr(e.loc)}</div>
             <div style="margin-top:4px;color:#4a4250">${escAttr(String(e.lines || '').split(';').map((x) => x.trim()).filter(Boolean).join(', '))}</div>
-            <button type="button" style="margin-top:9px;padding:6px 11px;border:0;border-radius:999px;background:${col};color:#fff;font:600 12px Inter,system-ui,sans-serif;cursor:pointer">Open the ${ovName(e.branch)} branch &rarr;</button>`;
+            <button type="button" style="margin-top:9px;padding:6px 11px;border:0;border-radius:999px;background:${col};color:${inkOn(col)};font:600 15px Inter,system-ui,sans-serif;min-height:44px;cursor:pointer">Open the ${ovName(e.branch)} branch &rarr;</button>`;
           box.querySelector('button').addEventListener('click', () => { map.closePopup(); ovOpenBranch(e.branch); });
           m.closeTooltip();
           L.popup({ offset: [0, -4], autoPanPaddingTopLeft: [58, 12], autoPanPaddingBottomRight: [12, 92] }).setLatLng([e.lat, e.lng]).setContent(box).openOn(map);
@@ -4516,7 +4590,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
         for (let guard = 0; guard < 12 && placed.some((q) => Math.abs(q.x - p.x) < 190 && Math.abs(q.y - (p.y + dy)) < 22); guard++) dy += 23;
         placed.push({ x: p.x, y: p.y + dy });
         const left = p.x > map.getSize().x - 170;
-        const html = `<span style="display:inline-block;transform:translate(${left ? 'calc(-100% - 11px)' : '11px'},${dy}px);white-space:nowrap;font:600 11.5px Inter,system-ui,sans-serif;color:#fff;background:${BRANCH_META[h.c.b].color};padding:4px 9px;border:1.5px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)">${ovName(h.c.b)} &middot; ${escAttr(ovShort(h.e.loc))}</span>`;
+        const html = `<span style="display:inline-block;transform:translate(${left ? 'calc(-100% - 11px)' : '11px'},${dy}px);white-space:nowrap;font:600 15px Inter,system-ui,sans-serif;color:${inkOn(BRANCH_META[h.c.b].color)};background:${BRANCH_META[h.c.b].color};padding:4px 9px;border:1.5px solid #fff;border-radius:999px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25)">${ovName(h.c.b)} &middot; ${escAttr(ovShort(h.e.loc))}</span>`;
         L.marker([h.lat, h.lng], { icon: L.divIcon({ className: '', html, iconSize: [0, 0] }), zIndexOffset: 600 }).on('click', () => ovOpenBranch(h.c.b)).on('keypress', (e) => { const k = e.originalEvent && e.originalEvent.key; if (k === 'Enter' || k === ' ') ovOpenBranch(h.c.b); }).addTo(OV.labels);   // a11y B6: Enter opens the branch from the marker itself
       });
     }
@@ -4625,26 +4699,26 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 
     function ovPanelHtml() {
       const every = OV.mode === 'everyone', all = ovIsAll();
-      const seg = (m, label) => `<button type="button" data-ov-mode="${m}" aria-pressed="${OV.mode === m}" style="flex:1;height:30px;border:0;border-radius:999px;cursor:pointer;font:600 12.5px Inter,system-ui,sans-serif;${OV.mode === m ? 'background:#2a1a2c;color:#fff' : 'background:transparent;color:#4a4250'}">${label}</button>`;
-      const chip = (z, label) => `<button type="button" data-ov-zoom="${z}" style="padding:5px 11px;border:1px solid #e4dccf;border-radius:999px;background:#fff;color:#2a1a2c;font:500 12px Inter,system-ui,sans-serif;cursor:pointer">${label}</button>`;
+      const seg = (m, label) => `<button type="button" data-ov-mode="${m}" aria-pressed="${OV.mode === m}" style="flex:1;height:44px;border:0;border-radius:999px;cursor:pointer;font:600 15px Inter,system-ui,sans-serif;${OV.mode === m ? 'background:#2a1a2c;color:#fff' : 'background:transparent;color:#4a4250'}">${label}</button>`;
+      const chip = (z, label) => `<button type="button" data-ov-zoom="${z}" style="min-height:44px;padding:0 14px;border:1px solid #e4dccf;border-radius:999px;background:#fff;color:#2a1a2c;font:500 15px Inter,system-ui,sans-serif;cursor:pointer">${label}</button>`;
       const note = every ? 'A filled dot is a place the family was living in that year. A ring is a place they had already left. Tap a dot to see who lived there.'
         : 'Each coloured path follows the family the branch is named for. Short moves between neighbouring places are shown as one stop; each branch\'s own map shows every move. Tap a path to open that branch.';
       const waves = ovWaves();
-      const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:9px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
-            <span style="display:block;font:600 13.5px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c"><span style="display:inline-block;min-width:98px;margin-right:10px;font-variant-numeric:tabular-nums">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
-            <span style="display:block;margin-top:2px;font:400 12.5px/1.4 Inter,system-ui,sans-serif;color:#4a4250">${escAttr(w.who)}</span>
+      const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
+            <span style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c"><span style="display:inline-block;min-width:104px;margin-right:10px;font-variant-numeric:tabular-nums">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
+            <span style="display:block;margin-top:2px;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250">${escAttr(w.who)}</span>
           </button>`).join('');
       return `<div role="group" aria-label="What the map shows" style="display:flex;gap:4px;padding:4px;border:1px solid #e4dccf;border-radius:999px;background:#F3EFE6">${seg('journeys', 'Journeys')}${seg('everyone', 'Everyone')}</div>
-        ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 12px Inter,system-ui,sans-serif;color:#4a4250">Zoom to</span>${chip('midwest', 'Midwest')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
+        ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 15px Inter,system-ui,sans-serif;color:#4a4250">Zoom to</span>${chip('midwest', 'Midwest')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
         <div class="bg-parchmentDark/70 border border-hairline rounded-xl p-4">
-          <div style="font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a4250">${OV.min}–${OV.max}</div>
+          <div style="font:600 15px Inter,system-ui,sans-serif;letter-spacing:.04em;color:#4a4250">${OV.min}–${OV.max}</div>
           <h2 style="margin:4px 0 8px;font:700 24px/1.2 'Playfair Display',Georgia,serif;color:#2a1a2c;display:flex;align-items:center;gap:8px">${all ? 'All four branches' : ovList().map(ovName).join(' + ')} <button type="button" id="ov-info" aria-label="More about these journeys" aria-expanded="false" title="${escAttr(note)}" style="width:20px;height:20px;flex:none;border:1px solid #B9B2A3;border-radius:999px;background:transparent;color:#4a4250;font:italic 600 12px Georgia,serif;line-height:1;cursor:pointer;padding:0">i</button></h2>
-          <p style="margin:0;font:400 14.5px/1.6 Inter,system-ui,sans-serif;color:#2a1a2c">${all ? OV_LINE : 'The ocean crossings in these branches, oldest first. Switch all four branches on for the whole story.'}</p>
-          <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 12.5px/1.5 Inter,system-ui,sans-serif;color:#4a4250">${all ? `<span style="display:block;margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#2a1a2c">${OV_SUMMARY}</span>` : ''}${note}</p>
-          ${every ? `<div id="ov-count" style="margin-top:10px;font:600 12.5px Inter,system-ui,sans-serif;color:#2a1a2c"></div>` : ''}
+          <p style="margin:0;font:400 17px/1.55 Inter,system-ui,sans-serif;color:#2a1a2c">${all ? OV_LINE : 'The ocean crossings in these branches, oldest first.'}</p>
+          <p id="ov-info-text" hidden style="margin:8px 0 0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:#4a4250">${all ? `<span style="display:block;margin:0 0 8px;font-size:17px;line-height:1.55;color:#2a1a2c">${OV_SUMMARY}</span>` : ''}${note}</p>
+          ${every ? `<div id="ov-count" style="margin-top:10px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c"></div>` : ''}
         </div>
-        ${rows ? `<div style="padding:4px 2px 0;font:600 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a4250">${waves.length === 1 ? 'One wave' : waves.length + ' waves'}, oldest first &middot; tap one to see it</div>${rows}
-        <a href="across.html" style="display:block;padding:6px 2px 10px;font:600 13px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:3px">See every crossing, with ships and ports &rarr;</a>` : ''}`;
+        ${rows ? `<h3 class="ff-sr-only">${waves.length === 1 ? 'One wave' : waves.length + ' waves'}, oldest first</h3>${rows}
+        <a href="across.html" style="display:flex;align-items:center;min-height:44px;padding:0 2px 6px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:3px">See every crossing, with ships and ports &rarr;</a>` : ''}`;
     }
 
     function ovPanelRender() {
@@ -4710,7 +4784,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
       ctl.style.zIndex = '470';   // stays above the map while a dot's card is open
       ctl.className = 'absolute bottom-3 left-3 right-3 bg-parchment/95 backdrop-blur-md border border-hairline rounded-xl shadow-lg px-3.5 py-2.5 flex items-center gap-3';
       ctl.innerHTML = `<button type="button" id="ov-play" aria-label="Play" style="width:40px;height:40px;flex:none;border:0;border-radius:999px;background:#2a1a2c;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">▶</button>
-        <div id="ov-speed" class="shrink-0 inline-flex items-center rounded-full border border-hairline bg-parchmentDark p-0.5" role="group" aria-label="Play speed" title="How fast Play runs">${[['0.6', 'Slow'], ['1', 'Medium'], ['1.9', 'Fast']].map(([v, n]) => `<button type="button" data-speed="${v}" aria-pressed="false" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">${n}</button>`).join('')}</div>
+        <div id="ov-speed" class="shrink-0 inline-flex items-center rounded-full border border-hairline bg-parchmentDark p-0.5" role="group" aria-label="Play speed" title="How fast Play runs">${[['0.6', 'Slow'], ['1', 'Normal'], ['1.9', 'Fast']].map(([v, n]) => `<button type="button" data-speed="${v}" aria-pressed="false" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">${n}</button>`).join('')}</div>
         <div style="flex:1;min-width:0"><div id="ov-year" style="font:700 15px 'Playfair Display',Georgia,serif;color:#2a1a2c;height:20px"></div>
         <input id="ov-slider" type="range" min="${OV.min}" max="${OV.max}" step="1" value="${OV.open}" class="time-slider w-full cursor-pointer" aria-label="Year" /></div>`;
       stage.appendChild(ctl);
