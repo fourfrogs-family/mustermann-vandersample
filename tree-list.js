@@ -20,7 +20,7 @@
     '#tree-list .tl-p{display:block;width:100%;text-align:left;padding:7px 8px;margin:2px 0;border:0;border-radius:8px;background:transparent;color:#2a1a2c;font:400 15px/1.4 Inter,system-ui,sans-serif;cursor:pointer}' +
     '#tree-list button.tl-p:hover,#tree-list button.tl-p:focus-visible{background:#fff;outline:2px solid #351f38;outline-offset:0}' +
     '#tree-list .tl-n{font-weight:600}' +
-    '#tree-list .tl-m{display:block;font-size:13px;color:#4a4250}' +
+    '#tree-list .tl-m{display:block;font-size:15px;color:#4a4250}' +
     '#tree-list .tl-d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}' +
     '#tree-list .tl-r{font-weight:600}' +
     '@media (max-width:600px){#tree-list ul ul{margin-left:3px;padding-left:8px}#tree-list{padding:60px 12px 28px}}#tree-list .tl-r.probable{color:#8A5A00}#tree-list .tl-r.theory{color:#5B21B6}';
@@ -48,8 +48,7 @@
       inner = '<span class="tl-p"><span class="tl-n">Private (living person)</span><span class="tl-m">' + esc(rel(p)) + '</span></span>';
     } else {
       var meta = [rel(p), p.lifespan, p.branch && p.branch !== 'All' ? p.branch + ' branch' : '', p.birthPlace ? 'born ' + p.birthPlace : ''].filter(Boolean);
-      var label = [p.name, p.lifespan, rel(p), p.branch && p.branch !== 'All' ? p.branch + ' branch' : '', p.uncertainty ? (p.uncertainty === 'Working Theory' ? 'working theory' : p.uncertainty.toLowerCase()) : ''].filter(Boolean).join(', ');
-      inner = '<button type="button" class="tl-p" data-ahn="' + ahn + '" aria-label="' + esc(label) + '">' +
+      inner = '<button type="button" class="tl-p" data-ahn="' + ahn + '">' +
         (COL[p.branch] ? '<span class="tl-d" style="background:' + COL[p.branch] + '" aria-hidden="true"></span>' : '') +
         '<span class="tl-n">' + esc(p.name) + '</span>' +
         '<span class="tl-m">' + esc(meta.join(' · ')) + (p.uncertainty ? ' · ' + rating(p.uncertainty) : '') + '</span></button>';
