@@ -494,7 +494,7 @@ function renderYears() {
   const openNow = dl.open;
   dl.innerHTML = `<summary>Jump to a decade</summary><div class="ydrows">${groups.filter((g) => g.list.length).map((g) => `<button type="button" data-g="${g.id}"><b>${g.label}</b><span>${g.list.length} ${g.list.length === 1 ? 'event' : 'events'}</span></button>`).join('')}</div>`;
   dl.open = openNow;
-  dl.querySelectorAll('button[data-g]').forEach((b) => b.addEventListener('click', () => { dl.open = false; document.getElementById(b.dataset.g).scrollIntoView({ block: 'start' }); }));
+  dl.querySelectorAll('button[data-g]').forEach((b) => b.addEventListener('click', () => { const h = document.getElementById(b.dataset.g); dl.open = false; h.scrollIntoView({ block: 'start' }); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }));   // focus follows the jump (06, WCAG 2.4.3)
   const phoneStrip = () => { const ph = window.matchMedia('(max-width:640px)').matches; j.setAttribute('aria-hidden', ph ? 'true' : 'false'); j.querySelectorAll('.yb').forEach((x) => { if (ph) x.setAttribute('tabindex', '-1'); else x.removeAttribute('tabindex'); }); };
   phoneStrip(); if (!window.__yrsPh) { window.__yrsPh = true; window.matchMedia('(max-width:640px)').addEventListener('change', () => window.__yrsPhFn && window.__yrsPhFn()); } window.__yrsPhFn = phoneStrip;
   // the bar for the group being read is marked as the page scrolls
