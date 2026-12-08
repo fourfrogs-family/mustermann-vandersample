@@ -643,6 +643,9 @@
 .clip .body p:first-child { text-indent: 0; }
 .clip mark { background: rgba(240,226,60,.75); color: inherit; padding: 0 1px; }
 .pp-tag { display: flex; align-items: baseline; gap: 8px; max-width: 420px; margin: 12px 0 0; font: 400 15px/1.45 Inter, system-ui, sans-serif; color: #f1e7cf; }
+.pp-who { max-width: 420px; margin: 6px 0 0; font: 400 15px/1.55 Inter, system-ui, sans-serif; color: #f1e7cf; }
+.pp-who a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pp-who a:focus-visible { outline: 3px solid #cad942; outline-offset: 2px; }
 .pp-tag .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; transform: translateY(1px); box-shadow: 0 0 0 1.5px #f1e7cf; }
 .pp-tx { flex: 0 1 340px; min-width: 0; background: #fff; border-radius: 8px; padding: 12px 14px; font: 400 16px/1.55 Inter, system-ui, sans-serif; color: #2a1a2c; }
 .pp-tx h2 { margin: 0 0 6px; font: 700 13px/1.3 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #4a4250; }
@@ -843,7 +846,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <link rel="stylesheet" href="brand.css?v=20261207c" />
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
 <script src="brand.js?v=20261207b" defer></script>
-<script src="ff-footer.js?v=ca746727" data-variant="archive" defer></script>
+<script src="ff-footer.js?v=32013722" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
   @media (min-width: 1152px) and (max-width: 1279px) {
@@ -2605,7 +2608,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     document.getElementById('pp-say').textContent = L.length + ' clipping' + (L.length === 1 ? '' : 's') + ', ' + L[0].y + ' to ' + L[L.length - 1].y;
     st.innerHTML = '<article class="clip" style="--z:' + papers.z + '" aria-label="' + esc('Newspaper clipping: ' + x.head + '. ' + head) + '"><p class="mast">' + esc(head) + '</p>' +
       '<h2>' + ppText(x.head) + '</h2><span class="rule" aria-hidden="true"></span><p class="deck2">' + ppText(x.deck) + '</p><span class="rule" aria-hidden="true"></span><div class="body">' + x.body.map(function (t) { return '<p>' + ppText(t) + '</p>'; }).join('') + '</div></article>' +
-      '<p class="pp-tag"><span class="dot" style="background:' + col(x.b) + '"></span>' + esc(BRNAME[x.b]) + ' branch, ' + x.y + (x.note ? '. ' + esc(x.note) : '') + '</p>';
+      '<p class="pp-tag"><span class="dot" style="background:' + col(x.b) + '"></span>' + esc(BRNAME[x.b]) + ' branch, ' + x.y + (x.note ? '. ' + esc(x.note) : '') + '</p>' +
+      ((x.who || []).length ? '<p class="pp-who">In this clipping: ' + x.who.map(function (id) { var q = PEOPLE.find(function (z) { return z.id === id; }); return q ? '<a href="wheel.html?person=' + encodeURIComponent(id) + '">' + esc(q.n) + '</a>' : ''; }).filter(Boolean).join(', ') + '</p>' : '');
     tx.innerHTML = '<h2>Transcript</h2><p><b>' + ppText(x.head) + '</b>. ' + ppText(x.deck) + '.</p>' + x.body.map(function (t) { return '<p>' + ppText(t) + '</p>'; }).join('') + '<p class="src">' + esc(head) + '.</p>';
     tx.hidden = !papers.tx;
     document.getElementById('pp-n').textContent = (papers.i + 1) + ' of ' + L.length;
