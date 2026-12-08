@@ -2,3 +2,6 @@
 # Kept in the repository: source and history intact, still visible on GitHub. Not access control.
 exclude:
   - memory-hopper-trial.html
+  # Build tools and their notes are not served (founder, 7 Dec 2026 ~4:45 pm PT, pending Counsel's IP review).
+  # Still in the public repository. Not access control.
+  - tools
