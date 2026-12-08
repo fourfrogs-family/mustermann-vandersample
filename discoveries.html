@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* Crossings is now its own page, Across the ocean (8 Dec 2026). Old links still land there. */
+(function () { var q = new URLSearchParams(location.search); if (q.get('view') !== 'crossings') return; var p = [];
+  if (q.get('branch')) p.push('branch=' + encodeURIComponent(q.get('branch'))); if (q.get('boat')) p.push('j=' + encodeURIComponent(q.get('boat')));
+  location.replace('across.html' + (p.length ? '?' + p.join('&') : '')); })();</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Discoveries: Mustermann &amp; Vandersample Family Archive</title>
@@ -884,7 +889,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
 <div class="bar" id="disc-sub"><span class="dseg" id="switch" role="group" aria-label="Discoveries pages">
-  <a href="discoveries.html?view=crossings" data-view="crossings" class="site-tab">Crossings</a>
+  <a href="across.html" class="site-tab">Across the ocean</a>
   <a href="discoveries.html?view=stories" data-view="stories" class="site-tab">Bookshelf</a>
   <a href="discoveries.html?view=papers" data-view="papers" class="site-tab">Newspapers</a>
   <a href="discoveries.html?view=numbers" data-view="numbers" class="site-tab">Numbers</a>
@@ -949,7 +954,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       <p>The family in the papers: a sneak thief in rubber boots, a groom who led the first waltz at 73, and an age that grew by eight years on the wire.</p>
       <span class="go">Open the Newspapers &rarr;</span>
     </a>
-    <a class="card" href="discoveries.html?view=crossings" data-view="crossings">
+    <a class="card" href="across.html">
       <svg viewBox="0 0 300 110" aria-hidden="true">
         <rect x="14" y="10" width="272" height="92" rx="10" fill="#EEF2F1"/>
         <path d="M14 30 Q50 22 70 40 Q84 60 66 80 Q50 96 14 98 Z" fill="#E6DFD0"/>
@@ -960,9 +965,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <circle cx="244" cy="62" r="5" fill="#9C4A6B"/><circle cx="60" cy="72" r="5" fill="#9C4A6B"/>
       </svg>
       <span class="eyebrow">Leaving home</span>
-      <h2>Crossings</h2>
+      <h2>Across the ocean</h2>
       <p>Every ocean crossing we know of, from 1844 to 1920: who went, how old they were, and the ship and ports where a record or a strong theory gives them. Each family has its own boat.</p>
-      <span class="go">Open Crossings &rarr;</span>
+      <span class="go">Open the map &rarr;</span>
     </a>
     <a class="card" href="discoveries.html?view=subway" data-view="subway">
       <svg viewBox="0 0 300 110" aria-hidden="true">
@@ -1189,7 +1194,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var card = function (x, k) {
       return '<div class="ev" style="--c:' + col(x.p.br) + '"><div class="k">' + k + '</div><p class="fig">Age ' + esc(x.a.text) + '</p><p class="who">' + link(x.p) + '</p><div class="dates">Born ' + esc(dateText(x.p.b)) + '; emigrated ' + x.p.em + '</div>' + tags(x.p, x.p.b.q === 'c' ? ['Birth year is an estimate'] : []) + '</div>';
     };
-    h += '<div class="two">' + card(A[0], 'Youngest emigrant') + (A.length > 1 ? card(A[A.length - 1], 'Oldest emigrant') : '') + '</div><a class="more" href="discoveries.html?view=crossings" data-view="crossings">See every crossing &rarr;</a>';
+    h += '<div class="two">' + card(A[0], 'Youngest emigrant') + (A.length > 1 ? card(A[A.length - 1], 'Oldest emigrant') : '') + '</div><a class="more" href="across.html">See every crossing &rarr;</a>';
     return h + '</section>';
   }
 
@@ -2027,7 +2032,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       add(peak, 'ancestors were alive at the same time in ' + at + ', the fullest year.');
     }
     var E = P.filter(function (p) { return p.em; }), EA = E.map(function (p) { return { p: p, a: ageBetween(p.b, { y: p.em, q: '' }) }; }).filter(function (x) { return x.a; }).sort(function (a, b) { return a.a.n - b.a.n; });
-    if (E.length > 1) { var ys = E.map(function (p) { return p.em; }); add(E.length, 'ancestors crossed an ocean, the first in ' + Math.min.apply(null, ys) + ' and the last in ' + Math.max.apply(null, ys) + '. <a href="discoveries.html?view=crossings" data-view="crossings">See the crossings</a>.'); }
+    if (E.length > 1) { var ys = E.map(function (p) { return p.em; }); add(E.length, 'ancestors crossed an ocean, the first in ' + Math.min.apply(null, ys) + ' and the last in ' + Math.max.apply(null, ys) + '. <a href="across.html">See the crossings</a>.'); }
     if (EA.length > 1) add(EA[EA.length - 1].a.n - EA[0].a.n, 'years in age between the youngest to cross, ' + link(EA[0].p) + ', and the oldest, ' + link(EA[EA.length - 1].p) + '.');
     var W = (window.FAMILY_EVENTS || []).filter(function (e) { return e.m && e.e === 'Marriage' && has(e.b); }), wc = [0,0,0,0,0,0,0,0,0,0,0,0]; W.forEach(function (e) { wc[e.m - 1]++; });
     var wm = Math.max.apply(null, wc); if (W.length >= 12 && wc.filter(function (v) { return v === wm; }).length === 1) add(wm, 'of the ' + W.length + ' weddings we can date were in ' + MN[wc.indexOf(wm)] + ', the favourite month.');
@@ -2073,7 +2078,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var teens = EA.filter(function (x) { return x.a.n >= 13 && x.a.n <= 19; }); if (teens.length) f(teens.length, (teens.length === 1 ? 'ancestor crossed the ocean as a teenager: ' : 'ancestors crossed the ocean as teenagers, among them ') + link(teens[0].p) + '.');
     var X = (window.DISCOVERY_CROSSINGS || []).filter(function (c) { return has(c.b); });
     if (X.length > 2) {
-      f(X.length, 'boats on the <a href="discoveries.html?view=crossings" data-view="crossings">Crossings</a> page, one for every family that sailed.');
+      f(X.length, 'boats on the <a href="across.html">Across the ocean</a> map, one for every family that sailed.');
       var gap = 0, ga = 0, gb = 0; for (var q = 1; q < X.length; q++) if (X[q].yL - X[q - 1].yL > gap) { gap = X[q].yL - X[q - 1].yL; ga = X[q - 1].yL; gb = X[q].yL; }
       if (gap > 20) f(gap, 'years with nobody at sea, between the crossings of ' + ga + ' and ' + gb + '.');
       var named = X.filter(function (c) { return c.ship.n; }).length; if (named) f(named, (named === 1 ? 'ship' : 'ships') + ' we know by name. Every other boat on the Crossings page is an educated guess.');
