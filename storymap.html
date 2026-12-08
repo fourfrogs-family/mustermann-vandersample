@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    /* Light route (Halley, 7 Dec 2026, 3:53 pm PT): on Save-Data or a 2G-class connection, open the plain list
+       of moves before the map's ~1 MB loads. ?map=1 always shows the map; the list links back here with it. */
+    (function () { try {
+      var q = new URLSearchParams(location.search), c = navigator.connection;
+      if (q.get('map') === '1' || q.get('view') === 'timeline' || !c) return;
+      if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) location.replace('moves.html');
+    } catch (e) {} })();
+  </script>
   <title>Mustermann &amp; Vandersample Family Archive: StoryMap and Timeline</title>
   <link rel="icon" href="favicon.ico" sizes="48x48" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
