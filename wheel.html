@@ -254,7 +254,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=20261207b" />
 <script src="brand.js?v=20261207b" defer></script>
-<script src="ff-footer.js?v=26777257" data-variant="archive" defer></script>
+<script src="ff-footer.js?v=ca746727" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
   @media (min-width:900px) and (max-width:1151px) {
@@ -904,7 +904,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       const chipName = (n) => {
         const q = ANCESTORS[n];
         if (!q) return 'Unknown';
-        if (q.private) return q.rel || 'Private (living person)';
+        if (q.private) return q.rel || 'Private';
         return q.given ? q.given.split(' ')[0] + (q.surname ? ' ' + q.surname : '') : q.name;
       };
       const chips = chain.map(n => {
@@ -1582,8 +1582,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-parchment border border-hairline text-ink"><span class="w-1.5 h-1.5 rounded-full" style="background:${bColor}"></span>${d.branch}</span>`
           : '';
       } else if (d.person.private) {
-        ttName.textContent = 'Private (living person)';
-        ttDates.textContent = `Generation ${getGen(d.ahn)} • Details hidden for privacy`;
+        ttName.textContent = 'Private';
+        ttDates.textContent = `Generation ${getGen(d.ahn)} • Living / Masked`;
         ttMeta.innerHTML = '';
       } else {
         const p = d.person;
@@ -1862,7 +1862,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         const lab = `<span class="w-14 shrink-0 text-[10px] uppercase tracking-wider font-semibold text-muted" style="display:inline-block;width:3.5rem">${label}</span>`;
         if (!targetAhn) return '';
         if (!targetP) return `<div class="flex items-baseline gap-2 py-1">${lab}<span class="text-xs text-muted italic">unknown</span></div>`;
-        const displayName = targetP.private ? 'Private (living person)' : targetP.name;
+        const displayName = targetP.private ? 'Private' : targetP.name;
         const sub = targetP.private ? '' : (targetP.lifespan || '');
         return `<div class="flex items-baseline gap-2 py-1">${lab}<button onclick="selectAncestor(${targetAhn}, true)" class="min-w-0 text-left text-xs font-semibold text-ink underline decoration-hairline underline-offset-2 hover:decoration-ink truncate">${escapeHtml(displayName)}</button>${sub ? `<span class="shrink-0 text-[10px] text-muted">${escapeHtml(sub)}</span>` : ''}</div>`;
       }
@@ -1920,9 +1920,9 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                   <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
-                <span>Living person: details hidden</span>
+                <span>Living Individual Masked</span>
               </div>
-              <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">Private (living person)</h2>
+              <h2 class="font-serif text-2xl font-semibold text-ink mt-1.5">Private</h2>
               <p class="text-xs text-muted leading-relaxed mt-2">
                 Personal details, dates, and records for Generations 1–2 and living individuals are hidden by default for privacy.
               </p>

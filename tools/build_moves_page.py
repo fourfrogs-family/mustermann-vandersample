@@ -25,6 +25,7 @@ cross = grab("DISCOVERY_CROSSINGS")  # dicts with who/from/to/yL/note
 BR = {"mustermann": ("Mustermann", "#4A6FA5"), "lefaux": ("Lefaux", "#9C4A6B"),
       "vandersample": ("Vandersample", "#C08A2E"), "tresample": ("Tresample", "#3E7B5A")}
 e = html.escape
+FOOTER_V = re.search(r"ff-footer\.js\?v=([0-9a-z]+)", (ROOT / "index.html").read_text(encoding="utf-8")).group(1)  # same tag as every other page
 
 
 def note_for(m):
@@ -95,7 +96,7 @@ p{{margin:0}}
 <p class="end">Every person and record here is made up. Real towns and ports are used only as settings.</p>
 </main>
 </div>
-<script src="ff-footer.js?v=26777257" data-variant="archive" defer></script>
+<script src="ff-footer.js?v={FOOTER_V}" data-variant="archive" defer></script>
 </body>
 </html>
 """
