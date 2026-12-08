@@ -203,7 +203,7 @@ SHIPS = {
     'M13': ('sail', False, 'Probably a cotton ship under sail, going back to New Orleans for the next load.'),
     'M14': ('sail', False, 'Probably a wine ship under sail, from Bordeaux to New Orleans.'),
     'M15': ('steam2', False, "Probably one of the Holland America Line's steamers out of Rotterdam."),
-    'M16': ('liner', False, 'Probably a Canadian Pacific liner, Antwerp to Quebec.'),
+    'M16': ('liner', False, 'The Flandria Star, Antwerp to New York (passenger list).'),
     'M19': ('liner1', False, 'Probably a Red Star Line liner, Antwerp to New York.'),
     'M20': ('liner1', False, 'Probably a Red Star Line liner, Antwerp to New York.'),
     'M21': ('steam', False, 'Probably an American Line steamer, Liverpool to Philadelphia.'),
