@@ -468,6 +468,24 @@ html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container p, html body:not(#ff
 html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container .text-xs, html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container [class*="text-[11px]"], html body:not(#ff-r4):not(.ff-r4) #sidecar-scroll-container [class*="text-[10px]"] { font-size: 15px !important; }
 /* the header line naming the branch on show repeats the pill that is already filled: screen readers keep it */
 html body:not(#ff-r4):not(.ff-r4) header .ff-showing { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Phone (Halley's call, 8 Dec 2026, 9:04 pm PT): the map's story controls fold behind "View options", the same
+   button and breakpoint as the Timeline, and the story panel is shorter, so the map shows when the page opens. */
+html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
+@media (max-width: 700px) {
+  html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #e4dccf; border-radius: 999px; background: #fff; font: 600 15px Inter, system-ui, sans-serif; color: #2a1a2c; cursor: pointer; }
+  html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn[aria-expanded="true"] { background: var(--ff-purple); border-color: var(--ff-purple); color: #fff; }
+  html body:not(#ff-r4):not(.ff-r4) #sm-controls { padding: 8px 16px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #sm-controls:not(.opts-open) > :not(#sm-opts-btn) { display: none !important; }
+  html body:not(#ff-r4):not(.ff-r4) #sidecar-panel { height: 30vh !important; height: 30dvh !important; }
+  html body:not(#ff-r4):not(.ff-r4) #sidecar-panel.opts-open { height: 62vh !important; height: 62dvh !important; }
+}
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) :has(> #play-pause-btn) { padding: 6px 10px !important; row-gap: 2px !important; column-gap: 8px !important; left: 8px !important; right: 8px !important; bottom: 8px !important; }
+  html body:not(#ff-r4):not(.ff-r4) :has(> #play-pause-btn) > div.flex-1, html body:not(#ff-r4):not(.ff-r4) :has(> #play-pause-btn) > div.flex-1 > div:first-child { display: contents !important; }
+  html body:not(#ff-r4):not(.ff-r4) #time-display-year { flex: 1 1 auto !important; text-align: right; font-size: 17px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #time-slider { flex: 0 0 100% !important; }
+  html body:not(#ff-r4):not(.ff-r4) #play-speed .speed-btn { padding: 0 11px !important; }
+}
 </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -535,7 +553,8 @@ html body:not(#ff-r4):not(.ff-r4) header .ff-showing { position: absolute !impor
     <aside id="sidecar-panel" class="w-full lg:w-[38%] h-[46vh] lg:h-full bg-parchment border-b lg:border-b-0 lg:border-r border-hairline flex flex-col z-20 shrink-0">
 
       <!-- Sticky Sidecar Controls -->
-      <div class="p-4 border-b border-hairline bg-parchment/95 backdrop-blur-sm space-y-3 shrink-0">
+      <div id="sm-controls" class="p-4 border-b border-hairline bg-parchment/95 backdrop-blur-sm space-y-3 shrink-0">
+        <button type="button" id="sm-opts-btn" aria-expanded="false" aria-controls="sm-controls" onclick="var b=document.getElementById('sm-controls');var o=b.classList.toggle('opts-open');this.setAttribute('aria-expanded',o);document.getElementById('sidecar-panel').classList.toggle('opts-open',o);">View options</button>
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted">Family lines</span>

@@ -282,6 +282,18 @@ html body:not(#ff-r4):not(.ff-r4) .lanes .yr > .ev .who { font-size: 20px !impor
   html body:not(#ff-r4):not(.ff-r4) .ystarts > span { flex: 0 0 100%; }
   html body:not(#ff-r4):not(.ff-r4) .ystrip { height: 84px !important; }
 }
+html body:not(#ff-r4):not(.ff-r4) .ydlist { display: none; }
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) .ystrip .yb { pointer-events: none; }
+  html body:not(#ff-r4):not(.ff-r4) .ydlist { display: block; margin: 0 0 6px; border: 1px solid var(--hair); border-radius: 12px; background: #fff; }
+  html body:not(#ff-r4):not(.ff-r4) .ydlist > summary { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font: 600 15px Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+  html body:not(#ff-r4):not(.ff-r4) .ydlist[open] > summary { border-bottom: 1px solid var(--hair); }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-top: 1px solid #F0ECE3; background: #fff; font: 400 15px Inter, system-ui, sans-serif; color: var(--muted); text-align: left; cursor: pointer; align-items: center; }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button:nth-child(-n+2) { border-top: 0; }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button:nth-child(odd) { border-right: 1px solid #F0ECE3; }
+  html body:not(#ff-r4):not(.ff-r4) .ydrows button b { font: 600 17px Inter, system-ui, sans-serif; color: var(--ink); }
+}
 </style>
 </head>
 <body>
@@ -474,6 +486,17 @@ function renderYears() {
     return `<button type="button" class="yb${g.merged ? ' merged' : ''}${n && groups[n - 1].merged ? ' am' : ''}" data-g="${g.id}" ${list.length ? '' : 'disabled'} title="${g.label}: ${list.length} ${list.length === 1 ? 'event' : 'events'}"><span class="ff-sr-only">${g.label}, ${list.length} ${list.length === 1 ? 'event' : 'events'}</span><span class="col" style="height:${list.length ? Math.max(6, Math.min(100, Math.round(list.length / max * 100))) : 0}%">${segs}</span>${g.short ? `<em aria-hidden="true"${lastOne && g.merged ? ' style="left:auto;right:0"' : ''}>${g.short}</em>` : ''}</button>`;
   }).join('');
   j.querySelectorAll('.yb:not([disabled])').forEach((b) => b.addEventListener('click', () => document.getElementById(b.dataset.g).scrollIntoView({ block: 'start' })));
+  // Phones (Design, 8 Dec 2026): the bars are too narrow to tap, so they stay as a picture and a decade list does the
+  // jumping: one 44 px row per decade, folded under "Jump to a decade" so the events still start near the top.
+  let dl = document.getElementById('yrs-dlist');
+  if (!dl) { dl = document.createElement('details'); dl.id = 'yrs-dlist'; dl.className = 'ydlist'; }
+  if (dl.previousElementSibling !== j) j.insertAdjacentElement('afterend', dl);
+  const openNow = dl.open;
+  dl.innerHTML = `<summary>Jump to a decade</summary><div class="ydrows">${groups.filter((g) => g.list.length).map((g) => `<button type="button" data-g="${g.id}"><b>${g.label}</b><span>${g.list.length} ${g.list.length === 1 ? 'event' : 'events'}</span></button>`).join('')}</div>`;
+  dl.open = openNow;
+  dl.querySelectorAll('button[data-g]').forEach((b) => b.addEventListener('click', () => { dl.open = false; document.getElementById(b.dataset.g).scrollIntoView({ block: 'start' }); }));
+  const phoneStrip = () => { const ph = window.matchMedia('(max-width:640px)').matches; j.setAttribute('aria-hidden', ph ? 'true' : 'false'); j.querySelectorAll('.yb').forEach((x) => { if (ph) x.setAttribute('tabindex', '-1'); else x.removeAttribute('tabindex'); }); };
+  phoneStrip(); if (!window.__yrsPh) { window.__yrsPh = true; window.matchMedia('(max-width:640px)').addEventListener('change', () => window.__yrsPhFn && window.__yrsPhFn()); } window.__yrsPhFn = phoneStrip;
   // the bar for the group being read is marked as the page scrolls
   const heads = [...document.querySelectorAll('#yrs-list h2.decade')];
   const spy = () => {
