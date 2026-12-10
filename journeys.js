@@ -254,9 +254,10 @@
       L.car.setAttribute('transform', 'translate(' + xy[0].toFixed(1) + ' ' + (xy[1] + bob - 4).toFixed(1) + ') rotate(' + tilt.toFixed(1) + ') scale(' + (left ? -k : k) + ' ' + k + ')');
     });
   }
-  // where a vehicle is at a point in the trip: each leg gets its share of the time by length, but never less than
-  // about 2.4 seconds (1.8 s at Fast, 4.8 s at Slow), so the wagon from Sand Lick to Berea can be watched at every speed
-  // (founder, 9 Dec 2026). The long legs give up the time.
+  // where a vehicle is at a point in the trip: each leg gets its share of the time by length, with short legs raised
+  // towards about 2.4 s at Medium (4.8 s Slow, 1.8 s Fast) and the long legs giving up the time, so the wagon from Sand
+  // Lick to Berea can be watched at every speed (founder, 9 Dec 2026). The raise is a soft floor: shares are evened out
+  // afterwards, so a leg lands somewhat under it (measured on the 1908 wagon: 4.8 s, 2.4 s, 1.2 s).
   function legDist(L, f) {
     var lg = L.legs; if (!lg || lg.length < 2) return f * L.len;
     var minT = Math.max(1800, 2400 * SPEED[speed][0]), minS = Math.min(0.8 / lg.length, minT / trip.dur);
