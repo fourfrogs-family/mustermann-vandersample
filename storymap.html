@@ -685,7 +685,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 
         <div id="play-speed" class="shrink-0 inline-flex items-center rounded-full border border-hairline bg-parchmentDark p-0.5" title="How fast Play runs">
           <button type="button" data-speed="0.6" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">Slow</button>
-          <button type="button" data-speed="1" class="speed-btn px-2 py-1 rounded-full text-[10px] font-semibold bg-ink text-white">Normal</button>
+          <button type="button" data-speed="1" class="speed-btn px-2 py-1 rounded-full text-[10px] font-semibold bg-ink text-white">Medium</button>
           <button type="button" data-speed="1.9" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">Fast</button>
         </div>
 
@@ -3861,8 +3861,10 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 
     // Play speed: pauses and line-drawing stretch or shrink; camera flights keep their own pace
     const paced = (ms) => Math.round(ms / (state.playSpeed || 1));
+    // one speed choice for every journey map (globe, close-ups, archive maps): localStorage ff-journey-speed (founder, 9 Dec 2026)
+    try { const pref = { slow: 0.6, normal: 1, fast: 1.9 }[localStorage.getItem('ff-journey-speed')]; if (pref) { state.playSpeed = pref; document.querySelectorAll('#play-speed .speed-btn').forEach((b) => { const on = Math.abs(parseFloat(b.dataset.speed) - pref) < 0.01; b.className = 'speed-btn px-2 py-1 rounded-full text-[10px] ' + (on ? 'font-semibold bg-ink text-white' : 'font-medium text-inkMuted'); }); } } catch (e) {}
     document.querySelectorAll('#play-speed .speed-btn').forEach((btn) => btn.addEventListener('click', () => {
-      state.playSpeed = parseFloat(btn.dataset.speed) || 1;
+      state.playSpeed = parseFloat(btn.dataset.speed) || 1; try { localStorage.setItem('ff-journey-speed', state.playSpeed < 0.8 ? 'slow' : state.playSpeed > 1.4 ? 'fast' : 'normal'); } catch (e) {}
       document.querySelectorAll('#play-speed .speed-btn').forEach((b) => {
         const on = b === btn;
         b.className = 'speed-btn px-2 py-1 rounded-full text-[10px] ' + (on ? 'font-semibold bg-ink text-white' : 'font-medium text-inkMuted');
@@ -4805,12 +4807,12 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       ctl.style.zIndex = '470';   // stays above the map while a dot's card is open
       ctl.className = 'absolute bottom-3 left-3 right-3 bg-parchment/95 backdrop-blur-md border border-hairline rounded-xl shadow-lg px-3.5 py-2.5 flex items-center gap-3';
       ctl.innerHTML = `<button type="button" id="ov-play" aria-label="Play" style="width:40px;height:40px;flex:none;border:0;border-radius:999px;background:#2a1a2c;color:#fff;font:600 14px Inter,system-ui,sans-serif;cursor:pointer">▶</button>
-        <div id="ov-speed" class="shrink-0 inline-flex items-center rounded-full border border-hairline bg-parchmentDark p-0.5" role="group" aria-label="Play speed" title="How fast Play runs">${[['0.6', 'Slow'], ['1', 'Normal'], ['1.9', 'Fast']].map(([v, n]) => `<button type="button" data-speed="${v}" aria-pressed="false" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">${n}</button>`).join('')}</div>
+        <div id="ov-speed" class="shrink-0 inline-flex items-center rounded-full border border-hairline bg-parchmentDark p-0.5" role="group" aria-label="Play speed" title="How fast Play runs">${[['0.6', 'Slow'], ['1', 'Medium'], ['1.9', 'Fast']].map(([v, n]) => `<button type="button" data-speed="${v}" aria-pressed="false" class="speed-btn px-2 py-1 rounded-full text-[10px] font-medium text-inkMuted">${n}</button>`).join('')}</div>
         <div style="flex:1;min-width:0"><div id="ov-year" style="font:700 15px 'Playfair Display',Georgia,serif;color:#2a1a2c;height:20px"></div>
         <input id="ov-slider" type="range" min="${OV.min}" max="${OV.max}" step="1" value="${OV.open}" class="time-slider w-full cursor-pointer" aria-label="Year" /></div>`;
       stage.appendChild(ctl);
       document.getElementById('ov-play').addEventListener('click', ovPlay);
-      document.querySelectorAll('#ov-speed .speed-btn').forEach((btn) => btn.addEventListener('click', () => { state.playSpeed = parseFloat(btn.dataset.speed) || 1; ovSpeedPaint(); }));
+      document.querySelectorAll('#ov-speed .speed-btn').forEach((btn) => btn.addEventListener('click', () => { state.playSpeed = parseFloat(btn.dataset.speed) || 1; try { localStorage.setItem('ff-journey-speed', state.playSpeed < 0.8 ? 'slow' : state.playSpeed > 1.4 ? 'fast' : 'normal'); } catch (e) {} ovSpeedPaint(); }));
       ovSpeedPaint();
       document.getElementById('ov-slider').addEventListener('input', (ev) => { ovStop(); OV.fresh = false; ovWaveClear(); ovDraw(Number(ev.target.value)); });
 

@@ -82,7 +82,7 @@
 
   // labels sit in pixels so they stay readable at every zoom; town names show once there is room
   function drawLabels() {
-    labelsG.textContent = '';
+    labelsG.textContent = ''; var towns = [];
     var z = view.s / minS;
     (B.labels || []).forEach(function (l) {
       if (W < 500 && / sm/.test(' ' + l.cls)) return;
@@ -91,6 +91,47 @@
       if (l.cls === 'town') el('circle', { class: 'j-town', cx: p[0], cy: p[1], r: 3 }, labelsG);
       var t = el('text', { class: 'j-lab ' + l.cls, x: p[0] + dx, y: p[1] + dy, 'text-anchor': l.cls === 'town' ? (side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle') : 'middle' }, labelsG);
       t.textContent = l.t;
+      if (l.cls === 'town') towns.push({ t: t, p: p, l: l });
+      // a name that would run off the map turns to the other side of its dot; if neither side has room it sits
+      // under the dot, centred and kept inside, on two lines if it must (phones)
+      var w = t.getComputedTextLength(), an = t.getAttribute('text-anchor'), fitR = p[0] + 9 + w <= W - 4, fitL = p[0] - 9 - w >= 4;
+      if (l.cls === 'town' && an !== 'middle' && !(an === 'start' ? fitR : fitL)) {
+        if (an === 'start' ? fitL : fitR) { t.setAttribute('text-anchor', an === 'start' ? 'end' : 'start'); t.setAttribute('x', p[0] + (an === 'start' ? -9 : 9)); }
+        else { t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', p[1] + 17); an = 'middle'; }
+      }
+      if (t.getAttribute('text-anchor') === 'middle') {
+        if (w > W - 8) {
+          var words = l.t.split(' '), best = 1, bd = 1e9;
+          for (var k = 1; k < words.length; k++) { var d = Math.abs(words.slice(0, k).join(' ').length - words.slice(k).join(' ').length); if (d < bd) { bd = d; best = k; } }
+          var y0 = +t.getAttribute('y'); t.textContent = '';
+          [words.slice(0, best).join(' '), words.slice(best).join(' ')].forEach(function (ln, n) { var ts = el('tspan', { x: 0, dy: n ? 15 : 0 }, t); ts.textContent = ln; });
+          w = 0; Array.prototype.forEach.call(t.childNodes, function (ts) { w = Math.max(w, ts.getComputedTextLength()); });
+          var cx = Math.max(4 + w / 2, Math.min(W - 4 - w / 2, p[0])); Array.prototype.forEach.call(t.childNodes, function (ts) { ts.setAttribute('x', cx); });
+          t.setAttribute('y', y0);
+        } else t.setAttribute('x', Math.max(4 + w / 2, Math.min(W - 4 - w / 2, +t.getAttribute('x'))));
+      }
+    });
+    // names must not sit on each other: names on the picked route go first; a name that finds no free spot on
+    // either side or underneath waits until there is room (zoom in, or pick its route)
+    var keep = [], rel = function (o) { return sel && sel.some(function (id) { var j = byId(id); return j.from === o.l.t || j.to === o.l.t; }); };
+    towns.sort(function (a, b) { return (rel(b) ? 1 : 0) - (rel(a) ? 1 : 0); });
+    function box(t) { var r = t.getBBox(); return [r.x - 1, r.y, r.x + r.width + 1, r.y + r.height]; }
+    function free(b) { return b[0] >= 2 && b[2] <= W - 2 && b[1] >= 0 && b[3] <= H && !keep.some(function (o) { return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; }); }
+    function put(t, p, how) {
+      var w = 0; t.textContent = t.dataset.full; t.setAttribute('y', p[1] + 4);
+      if (how === 'b') { t.setAttribute('text-anchor', 'middle'); t.setAttribute('y', p[1] + 17); w = t.getComputedTextLength(); t.setAttribute('x', Math.max(4 + w / 2, Math.min(W - 4 - w / 2, p[0]))); }
+      else { t.setAttribute('text-anchor', how === 'l' ? 'end' : 'start'); t.setAttribute('x', p[0] + (how === 'l' ? -9 : 9)); }
+    }
+    towns.forEach(function (o) { keep.push([o.p[0] - 3, o.p[1] - 3, o.p[0] + 3, o.p[1] + 3]); });
+    pins.forEach(function (pn) { if (!pn.ids.some(function (id) { return shown[id]; })) return; var q = S(pn.at); keep.push([q[0] - 6, q[1] - 6, q[0] + 6, q[1] + 6]); });
+    towns.forEach(function (o) {
+      var t = o.t, wrapped = t.childNodes.length > 1;
+      if (wrapped) { var wb = box(t); if (free(wb) || rel(o)) keep.push(wb); else t.remove(); return; }
+      t.dataset.full = t.textContent;
+      var first = t.getAttribute('text-anchor') === 'end' ? 'l' : t.getAttribute('text-anchor') === 'middle' ? 'b' : 'r';
+      var tries = [first].concat(['r', 'l', 'b'].filter(function (x) { return x !== first; }));
+      for (var i = 0; i < tries.length; i++) { put(t, o.p, tries[i]); var b = box(t); if (free(b)) { keep.push(b); return; } }
+      if (rel(o)) { put(t, o.p, first); keep.push(box(t)); } else t.remove();
     });
   }
   function draw() {
@@ -130,7 +171,7 @@
 
   // ---------- journeys ----------
   var sel = null, trip = null, tour = null, shown = {};
-  // Slow, Normal, Fast (the old Crossings page had them; "Slow is for reading", founder, 3 Dec 2026). Slow doubles every
+  // Slow, Medium (stored as "normal"), Fast (the old Crossings page had them; "Slow is for reading", founder, 3 Dec 2026). Slow doubles every
   // journey and the reading pause after it; Fast halves them. Remembered on this device only.
   var SPEED = { slow: [2, 1.6], normal: [1, 1], fast: [0.5, 0.5] }, speed = 'normal';
   try { var sv = localStorage.getItem('ff-journey-speed'); if (SPEED[sv]) speed = sv; } catch (e) {}
@@ -158,6 +199,9 @@
       while (k0 < L.j.pts.length - 1 && Math.abs(L.j.pts[k0][0] - p0[0]) < (R[L.j.id].len * 0.05)) k0++;
       var dx0 = L.j.pts[k0][0] - p0[0]; if (!dx0) dx0 = pz[0] - p0[0]; L.face = dx0 < 0 ? -1 : 1;
       L.tilt = 0; L.pend = null; L.t = 0;
+      // legs: runs of one way of travel (wagon, then train...), so a short leg is not over in a blink
+      var cum = R[L.j.id].cum; L.legs = [];
+      for (var i = 0; i < L.j.modes.length; i++) { var lg = L.legs[L.legs.length - 1]; if (lg && lg.m === L.j.modes[i]) lg.d1 = cum[i + 1]; else L.legs.push({ m: L.j.modes[i], d0: cum[i], d1: cum[i + 1] }); }
     });
     var longest = Math.max.apply(null, lines.map(function (L) { return L.len; }));
     var px = longest * (ZOOM ? fitBox(unionBox(ids), 40).s : view.s);   // how far it travels on screen
@@ -165,7 +209,7 @@
     var base = Math.max(3600, Math.min(11000, 1600 + px * 9));
     trip = { lines: lines, longest: longest, elapsed: 0, base: base, dur: base * SPEED[speed][0], paused: false, done: false, yrs: y.y1 > y.y0 ? [y.y0, y.y1] : null,
              words: ids.reduce(function (n, id) { return n + (byId(id).text || '').split(/\s+/).length; }, 0) };
-    if (yearEl) { yearEl.hidden = false; yearEl.textContent = y.y0 || y.when; }
+    if (yearEl) { yearEl.hidden = !y.y0; yearEl.textContent = y.y0 || ''; }   // no badge when the date is not a plain year
     syncPause(); kick();
     return true;
   }
@@ -190,7 +234,7 @@
     card.style.setProperty('--p', f.toFixed(3));
     if (yearEl && trip.yrs && !trip.done) yearEl.textContent = Math.round(trip.yrs[0] + (trip.yrs[1] - trip.yrs[0]) * f);
     trip.lines.forEach(function (L) {
-      var j = L.j, dl = d * L.len / trip.longest, win = 18 / view.s, here = along(j, dl), a = along(j, Math.max(0, dl - win)), b = along(j, Math.min(L.len, dl + win));
+      var j = L.j, dl = legDist(L, f), win = 18 / view.s, here = along(j, dl), a = along(j, Math.max(0, dl - win)), b = along(j, Math.min(L.len, dl + win));
       if (L.trail) { var pp = 'M' + j.pts.slice(0, here.i + 1).concat([here.pt]).map(function (p) { var q = S(p); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L'); L.trail.setAttribute('d', pp); L.cas.setAttribute('d', pp); }
       var mode = j.modes[here.i] || 'foot';
       if (mode !== L.mode) { L.use.setAttribute('href', '#v-' + mode); L.mode = mode; }
@@ -205,9 +249,20 @@
       var aim = Math.max(-lim, Math.min(lim, Math.atan2(dy, Math.abs(dx) || 1e-6) * 180 / Math.PI));
       L.tilt += (aim - L.tilt) * Math.min(1, step / 160 || 1);
       var left = L.face < 0, tilt = L.tilt * (left ? -1 : 1), k = 1.15;
-      var bob = trip.done ? -12 : (sea ? Math.sin(t / 260 + L.n) * 1.1 : -Math.abs(Math.sin(t / 110 + L.n)) * 0.9);
+      // a forced or indentured journey moves without the playful bob, as on the globe
+      var bob = trip.done ? -12 : j.sober ? 0 : (sea ? Math.sin(t / 260 + L.n) * 1.1 : -Math.abs(Math.sin(t / 110 + L.n)) * 0.9);
       L.car.setAttribute('transform', 'translate(' + xy[0].toFixed(1) + ' ' + (xy[1] + bob - 4).toFixed(1) + ') rotate(' + tilt.toFixed(1) + ') scale(' + (left ? -k : k) + ' ' + k + ')');
     });
+  }
+  // where a vehicle is at a point in the trip: each leg gets its share of the time by length, with short legs raised
+  // towards about 2.4 s at Medium (4.8 s Slow, 1.8 s Fast) and the long legs giving up the time, so the wagon from Sand
+  // Lick to Berea can be watched at every speed (founder, 9 Dec 2026). The raise is a soft floor: shares are evened out
+  // afterwards, so a leg lands somewhat under it (measured on the 1908 wagon: 4.8 s, 2.4 s, 1.2 s).
+  function legDist(L, f) {
+    var lg = L.legs; if (!lg || lg.length < 2) return f * L.len;
+    var minT = Math.max(1800, 2400 * SPEED[speed][0]), minS = Math.min(0.8 / lg.length, minT / trip.dur);
+    var sh = lg.map(function (g) { return Math.max((g.d1 - g.d0) / L.len, minS); }), tot = sh.reduce(function (a, b) { return a + b; }, 0), c = 0;
+    for (var i = 0; i < lg.length; i++) { var w = sh[i] / tot; if (f <= c + w || i === lg.length - 1) return lg[i].d0 + Math.min(1, (f - c) / w) * (lg[i].d1 - lg[i].d0); c += w; }
   }
   function unionBox(ids) {
     var b = [1e9, 1e9, -1e9, -1e9];
@@ -232,7 +287,7 @@
     var sp = a.querySelectorAll('.j-ft > span'); sp[0].textContent = j.when; sp[1].textContent = j.from; sp[4].textContent = j.to;
     a.querySelector('.j-tx').textContent = j.text; if (!j.text) a.querySelector('.j-tx').remove();
     var dl = a.querySelector('dl');
-    (j.facts || []).forEach(function (f) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = f[0]; dd.textContent = f[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    (j.facts || []).forEach(function (f) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = f[0]; if (f[2]) { var l = document.createElement('a'); l.href = f[2]; l.textContent = f[1]; dd.appendChild(l); } else dd.textContent = f[1]; dl.appendChild(dt); dl.appendChild(dd); });
     if (j.theory) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = 'The way'; dd.textContent = 'Our best guess, drawn dotted.'; dl.appendChild(dt); dl.appendChild(dd); }
     var who = a.querySelector('.j-who');
     j.people.forEach(function (p) { var l = document.createElement('a'); l.href = p.href; l.textContent = p.n; who.appendChild(l); });
