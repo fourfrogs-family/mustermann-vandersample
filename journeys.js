@@ -209,18 +209,21 @@
     var base = Math.max(3600, Math.min(11000, 1600 + px * 9));
     trip = { lines: lines, longest: longest, elapsed: 0, base: base, dur: base * SPEED[speed][0], paused: false, done: false, yrs: y.y1 > y.y0 ? [y.y0, y.y1] : null,
              words: ids.reduce(function (n, id) { return n + (byId(id).text || '').split(/\s+/).length; }, 0) };
+    // each leg's share of the trip is set once, here; a later change of speed only changes the pace from where it is (Council, 10 Dec 2026)
+    lines.forEach(function (L) { L.sh = legShares(L, trip.dur); });
     if (yearEl) { yearEl.hidden = !y.y0; yearEl.textContent = y.y0 || ''; }   // no badge when the date is not a plain year
     syncPause(); kick();
     return true;
   }
   function finishTrip() {
-    if (!trip) return;
+    if (!trip || trip.done) return;   // safe to call again on a finished trip
     trip.elapsed = trip.dur; trip.done = true;
     trip.lines.forEach(function (L) { R[L.j.id].g.classList.remove('ghost'); L.trail.remove(); L.cas.remove(); L.trail = null; });
     if (yearEl && trip.yrs) yearEl.textContent = trip.yrs[1];
     card.style.setProperty('--p', 1);
     // time to read the card before the next journey: about a word every 0.11 s, 4 to 12 s, then the speed
-    if (tour) { tour.wait = still.matches ? 0 : Math.max(4000, Math.min(12000, trip.words * 110)) * SPEED[speed][1]; kick(); }
+    // with reduced motion a tour never moves on by itself: it waits for Next
+    if (tour) { tour.wait = still.matches ? 0 : Math.max(4000, Math.min(12000, trip.words * 110)) * SPEED[speed][1]; if (still.matches) tour.paused = true; kick(); }
     syncPause();
   }
   function clearTrip() {
@@ -245,7 +248,7 @@
       var across = Math.abs(dx) > hyp * 0.45, want = across ? (dx < 0 ? -1 : 1) : L.face;
       if (want !== L.face) { if (L.pend === null) L.pend = t; else if (t - L.pend > 320) { L.face = want; L.pend = null; } } else L.pend = null;
       // Tilt: a gentle lean with the slope, eased so it never snaps; less when the way is mostly up or down the page
-      var sea = mode === 'sail' || mode === 'steam', lim = mode === 'foot' ? 0 : (across ? (sea ? 14 : 18) : 8);
+      var sea = mode === 'sail' || mode === 'steam' || mode === 'ship', lim = mode === 'foot' ? 0 : (across ? (sea ? 14 : 18) : 8);
       var aim = Math.max(-lim, Math.min(lim, Math.atan2(dy, Math.abs(dx) || 1e-6) * 180 / Math.PI));
       L.tilt += (aim - L.tilt) * Math.min(1, step / 160 || 1);
       var left = L.face < 0, tilt = L.tilt * (left ? -1 : 1), k = 1.15;
@@ -258,11 +261,17 @@
   // towards about 2.4 s at Medium (4.8 s Slow, 1.8 s Fast) and the long legs giving up the time, so the wagon from Sand
   // Lick to Berea can be watched at every speed (founder, 9 Dec 2026). The raise is a soft floor: shares are evened out
   // afterwards, so a leg lands somewhat under it (measured on the 1908 wagon: 4.8 s, 2.4 s, 1.2 s).
+  // The shares are worked out when the trip starts (legShares) and kept, so changing speed mid-trip, or while paused,
+  // leaves the vehicle where it is on the route.
+  function legShares(L, dur) {
+    var lg = L.legs; if (!lg || lg.length < 2) return null;
+    var minT = Math.max(1800, 2400 * SPEED[speed][0]), minS = Math.min(0.8 / lg.length, minT / dur);
+    var sh = lg.map(function (g) { return Math.max((g.d1 - g.d0) / L.len, minS); }), tot = sh.reduce(function (a, b) { return a + b; }, 0);
+    return sh.map(function (x) { return x / tot; });
+  }
   function legDist(L, f) {
-    var lg = L.legs; if (!lg || lg.length < 2) return f * L.len;
-    var minT = Math.max(1800, 2400 * SPEED[speed][0]), minS = Math.min(0.8 / lg.length, minT / trip.dur);
-    var sh = lg.map(function (g) { return Math.max((g.d1 - g.d0) / L.len, minS); }), tot = sh.reduce(function (a, b) { return a + b; }, 0), c = 0;
-    for (var i = 0; i < lg.length; i++) { var w = sh[i] / tot; if (f <= c + w || i === lg.length - 1) return lg[i].d0 + Math.min(1, (f - c) / w) * (lg[i].d1 - lg[i].d0); c += w; }
+    var lg = L.legs, sh = L.sh; if (!sh) return f * L.len;
+    for (var i = 0, c = 0; i < lg.length; i++) { var w = sh[i]; if (f <= c + w || i === lg.length - 1) return lg[i].d0 + Math.min(1, (f - c) / w) * (lg[i].d1 - lg[i].d0); c += w; }
   }
   function unionBox(ids) {
     var b = [1e9, 1e9, -1e9, -1e9];
@@ -311,7 +320,8 @@
     Array.prototype.forEach.call(list.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', ids.length === 1 && ids[0] === b.dataset.id ? 'true' : 'false'); });
     syncPause();
   }
-  function choose(id) { stopTour(); var j = byId(id); highlight([id]); show([j]); startTrip([id]); draw(); }
+  // play false: show the journey and its card without moving (a link straight to a journey is not a choice to watch it)
+  function choose(id, play) { stopTour(); var j = byId(id); highlight([id]); show([j]); if (play === false) { clearTrip(); card.style.setProperty('--p', 1); if (ZOOM) fitTo([id]); syncPause(); } else startTrip([id]); draw(); }
   function choosePin(p) {
     stopTour(); var ids = p.ids.filter(function (id) { return shown[id]; });
     highlight(ids); show(ids.map(byId), ids.length > 1 ? p.name : ''); startTrip(ids); draw();
@@ -347,6 +357,12 @@
     Array.prototype.forEach.call(list.querySelectorAll('li'), function (li) { li.hidden = !shown[li.firstChild.dataset.id]; });
     var n = Object.keys(shown).length, st = $('fstatus'); if (st) st.textContent = 'Showing ' + n + ' ' + D.unit + (n === 1 ? '' : 's');
     if (sel && sel.some(function (id) { return !shown[id]; })) reset(true);
+    // a tour keeps going only through the journeys still shown, in the same order; it never picks up new ones
+    else if (tour) {
+      var cur = tour.ids[tour.i]; tour.ids = tour.ids.filter(function (id) { return shown[id]; }); tour.i = tour.ids.indexOf(cur);
+      var top = card.querySelector('.j-top'); if (top && tour.i >= 0) top.textContent = (tour.i + 1) + ' of ' + tour.ids.length;
+      syncPause();
+    }
     draw();
   }
 
@@ -356,13 +372,19 @@
     var running = trip && !trip.done, touring = tour && !tour.paused;
     var moving = running ? !trip.paused : touring;
     pauseBtn.dataset.paused = moving ? 'no' : 'yes';
-    pauseBtn.setAttribute('aria-label', moving ? 'Pause' : (running || tour ? 'Play' : 'Play every ' + D.unit + ', oldest first'));
+    var label = moving ? 'Pause' : running ? 'Play' : tour ? (still.matches ? (tour.i + 1 < tour.ids.length ? 'Next ' + D.unit + ', ' + (tour.i + 2) + ' of ' + tour.ids.length : 'Finish') : 'Play') : sel && sel.length === 1 && !trip && !still.matches ? 'Play this ' + D.unit : 'Play every ' + D.unit + ', oldest first';
+    pauseBtn.setAttribute('aria-label', label);
     pauseBtn.title = pauseBtn.getAttribute('aria-label');
     replayBtn.hidden = still.matches || !sel || !sel.length;
   }
   pauseBtn.addEventListener('click', function () {
     if (trip && !trip.done) { trip.paused = !trip.paused; if (tour) tour.paused = trip.paused; syncPause(); kick(); return; }
-    if (tour) { tour.paused = !tour.paused; syncPause(); kick(); return; }
+    if (tour) {
+      if (still.matches) { nextInTour(); return; }   // reduced motion: one journey at a time, on request
+      tour.paused = !tour.paused; if (!tour.paused && tour.wait <= 0 && (!trip || trip.done)) { nextInTour(); return; }
+      syncPause(); kick(); return;
+    }
+    if (sel && sel.length === 1 && !trip && !still.matches) { startTrip(sel); return; }   // a journey opened from a link plays when asked
     startTour();
   });
   replayBtn.addEventListener('click', function () { if (sel && sel.length) { stopTour(); startTrip(sel); } });
@@ -376,7 +398,7 @@
     if (!tour) return;
     tour.i++; if (tour.i >= tour.ids.length) { tour = null; syncPause(); return; }
     var id = tour.ids[tour.i], j = byId(id); highlight([id]); show([j], (tour.i + 1) + ' of ' + tour.ids.length); startTrip([id]);
-    if (still.matches) tour.wait = 6000;
+    if (still.matches) { tour.wait = 0; tour.paused = true; }   // no timed change of card while someone reads
     syncPause(); kick();
   }
   function stopTour() { tour = null; }
@@ -456,7 +478,12 @@
   });
   // moving content stops when someone reaches for the page (WCAG 2.2.2): any focus outside the rail pauses a tour
   document.addEventListener('focusin', function (e) { if (tour && !tour.paused && !e.target.closest('.j-ctl')) { tour.paused = true; if (trip) trip.paused = true; syncPause(); } });
-  still.addEventListener && still.addEventListener('change', function () { if (still.matches && trip) finishTrip(); syncPause(); syncSpeed(); draw(); });
+  // reduced motion switched on: the moving journey jumps to its end and any tour waits for Next; switched off: nothing restarts until Play
+  still.addEventListener && still.addEventListener('change', function () {
+    if (still.matches) { goal = null; if (trip && !trip.done) finishTrip(); if (tour) { tour.paused = true; tour.wait = 0; } }
+    else if (tour) tour.paused = true;
+    syncPause(); syncSpeed(); draw();
+  });
 
   var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { measure(); view = clampView(view); draw(); }, 100); });
   measure(); applyFilter('all'); syncPause(); draw();
@@ -464,5 +491,5 @@
   var q = new URLSearchParams(location.search), want = q.get('j') || q.get('trip') || q.get('boat');
   window.JM = { filter: applyFilter };
   if (window.JM_READY) window.JM_READY(window.JM);
-  if (want && byId(want) && shown[want]) choose(want);
+  if (want && byId(want) && shown[want]) choose(want, false);
 })();
