@@ -38,6 +38,7 @@
   var R = {};
   J.forEach(function (j) {
     var g = el('g', { class: 'j-route' }, routesG), segs = [];
+    if (G[j.group]) g.style.setProperty('--g', G[j.group][1]);   // the branch colour, for pages that draw lines in it (line diagram)
     for (var i = 0; i < j.pts.length - 1; i++) segs.push(el('path', { class: j.guess[i] ? 'guess' : '', d: line([j.pts[i], j.pts[i + 1]]) }, g));
     var cum = [0]; for (i = 1; i < j.pts.length; i++) cum.push(cum[i - 1] + Math.hypot(j.pts[i][0] - j.pts[i - 1][0], j.pts[i][1] - j.pts[i - 1][1]));
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; j.pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
@@ -86,7 +87,15 @@
     var z = view.s / minS;
     (B.labels || []).forEach(function (l) {
       if (W < 500 && / sm/.test(' ' + l.cls)) return;
-      if (l.cls === 'town' && !l.always && z < 1.25 && !(sel && sel.some(function (id) { var j = byId(id); return j.from === l.t || j.to === l.t; }))) return;
+      // line-diagram marks: a transfer (double ring, where a documented change of vehicle happened) and a plain tick
+      // (a possible stop, unnamed). Both are drawn, never named here; the card and key say what they mean.
+      if (l.cls === 'transfer' || l.cls === 'tick') {
+        var m = S(l.at);
+        if (l.cls === 'tick') el('path', { class: 'j-tick', d: 'M' + (m[0] - 6) + ' ' + m[1] + 'h12' }, labelsG);
+        else { el('circle', { class: 'j-xfer', cx: m[0], cy: m[1], r: 9 }, labelsG); el('circle', { class: 'j-xfer in', cx: m[0], cy: m[1], r: 4.5 }, labelsG); }
+        return;
+      }
+      if (l.cls === 'town' && !l.always && z < 1.25 && !(sel && sel.some(function (id) { var j = byId(id); return j.from === (l.name || l.t) || j.to === (l.name || l.t); }))) return;
       var p = S(l.at), side = l.side || 'r', dx = l.cls === 'town' ? (side === 'l' ? -9 : side === 'r' ? 9 : 0) : 0, dy = side === 'b' ? 16 : 4;
       if (l.cls === 'town') el('circle', { class: 'j-town', cx: p[0], cy: p[1], r: 3 }, labelsG);
       var t = el('text', { class: 'j-lab ' + l.cls, x: p[0] + dx, y: p[1] + dy, 'text-anchor': l.cls === 'town' ? (side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle') : 'middle' }, labelsG);
@@ -113,7 +122,8 @@
     });
     // names must not sit on each other: names on the picked route go first; a name that finds no free spot on
     // either side or underneath waits until there is room (zoom in, or pick its route)
-    var keep = [], rel = function (o) { return sel && sel.some(function (id) { var j = byId(id); return j.from === o.l.t || j.to === o.l.t; }); };
+    // a label may show a shorter name (name: the place as the cards give it)
+    var keep = [], rel = function (o) { var n = o.l.name || o.l.t; return sel && sel.some(function (id) { var j = byId(id); return j.from === n || j.to === n; }); };
     towns.sort(function (a, b) { return (rel(b) ? 1 : 0) - (rel(a) ? 1 : 0); });
     function box(t) { var r = t.getBBox(); return [r.x - 1, r.y, r.x + r.width + 1, r.y + r.height]; }
     function free(b) { return b[0] >= 2 && b[2] <= W - 2 && b[1] >= 0 && b[3] <= H && !keep.some(function (o) { return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; }); }
