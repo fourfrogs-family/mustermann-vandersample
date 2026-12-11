@@ -1,0 +1,367 @@
+[
+ {
+  "f": "P100_Mustermann_shop-teacher_1955.jpg",
+  "ahn": [
+   4
+  ],
+  "title": "Walt Mustermann, shop teacher",
+  "year": "about 1955",
+  "place": "Portland, Oregon",
+  "caption": "Walt in his school workshop in Portland in the 1950s, with a birdhouse plan on the board.",
+  "hero": true
+ },
+ {
+  "f": "P100_Mustermann_orchard_1936.jpg",
+  "ahn": [
+   4
+  ],
+  "title": "Walt in the family orchard",
+  "year": "about 1936",
+  "place": "Salem, Oregon",
+  "caption": "Walt as a teenager in the family's apple orchard at Salem.",
+  "hero": false
+ },
+ {
+  "f": "P200_Lefaux_garden-chair_1965.jpg",
+  "ahn": [
+   5
+  ],
+  "title": "June in the back garden",
+  "year": "about 1965",
+  "place": "Portland, Oregon",
+  "caption": "June taking a rest in a lawn chair in the 1960s.",
+  "hero": true
+ },
+ {
+  "f": "P200_Lefaux_portrait_1946.jpg",
+  "ahn": [
+   5
+  ],
+  "title": "June Lefaux at home",
+  "year": "about 1946",
+  "place": "St. Louis, Missouri",
+  "caption": "June at home in St. Louis after the war, the year before she married Walt.",
+  "hero": false
+ },
+ {
+  "f": "P300_Vandersample_plow-works_1950.jpg",
+  "ahn": [
+   6
+  ],
+  "title": "Hank Vandersample at the plow works",
+  "year": "about 1950",
+  "place": "Moline, Illinois",
+  "caption": "Hank on a break outside the plow works in Moline.",
+  "hero": true
+ },
+ {
+  "f": "P400_Tresample_switchboard-frog_1943.jpg",
+  "ahn": [
+   7
+  ],
+  "title": "Rose Tresample at the switchboard",
+  "year": "1943",
+  "place": "Moline, Illinois",
+  "caption": "Rose at the war-plant switchboard in Moline in 1943, where Hank kept calling for numbers he did not need.",
+  "hero": true
+ },
+ {
+  "f": "P400_Tresample_washing-line_1955.jpg",
+  "ahn": [
+   7
+  ],
+  "title": "Rose hanging out the washing",
+  "year": "about 1955",
+  "place": "Moline, Illinois",
+  "caption": "Rose at the washing line behind the house in Moline in the 1950s.",
+  "hero": false
+ },
+ {
+  "f": "P101-P102_Mustermann_wedding-frog_1910.jpg",
+  "ahn": [
+   8,
+   9
+  ],
+  "title": "Otto Mustermann and Clara Brandt's wedding",
+  "year": "1910",
+  "place": "New Braunfels, Texas",
+  "caption": "Otto and Clara on their wedding day, New Braunfels, 15 June 1910.",
+  "hero": true
+ },
+ {
+  "f": "P101_Mustermann_young-carpenter_1905.jpg",
+  "ahn": [
+   8
+  ],
+  "title": "Otto Mustermann as a young man",
+  "year": "about 1905",
+  "place": "Fredericksburg, Texas",
+  "caption": "Otto at about twenty, when he was working as a carpenter.",
+  "hero": false
+ },
+ {
+  "f": "P101-P102_Mustermann_orchard-family_1925.jpg",
+  "ahn": [
+   8,
+   9
+  ],
+  "title": "Otto and Clara with their children in the orchard",
+  "year": "about 1925",
+  "place": "Salem, Oregon",
+  "caption": "Otto and Clara with their children at apple-picking time in the Salem orchard.",
+  "hero": false
+ },
+ {
+  "f": "P101_Mustermann_farmhouse_1955.jpg",
+  "ahn": [
+   8
+  ],
+  "title": "Otto at the farmhouse",
+  "year": "about 1955",
+  "place": "Salem, Oregon",
+  "caption": "Otto by the farmhouse at Salem in the 1950s, with the orchard behind him.",
+  "hero": false
+ },
+ {
+  "f": "P102_Brandt_schoolteacher_1908.jpg",
+  "ahn": [
+   9
+  ],
+  "title": "Clara Brandt, schoolteacher",
+  "year": "about 1908",
+  "place": "New Braunfels, Texas",
+  "caption": "Clara with her school books, about 1908, two years before she married.",
+  "hero": true
+ },
+ {
+  "f": "P102_Brandt_kitchen_1955.jpg",
+  "ahn": [
+   9
+  ],
+  "title": "Clara in her kitchen",
+  "year": "about 1955",
+  "place": "Salem, Oregon",
+  "caption": "Clara at her kitchen table in Salem in the 1950s.",
+  "hero": false
+ },
+ {
+  "f": "P201_Lefaux_portrait_1912.jpg",
+  "ahn": [
+   10
+  ],
+  "title": "Marcel Lefaux",
+  "year": "about 1912",
+  "place": "St. Louis, Missouri",
+  "caption": "Marcel in his straw boater, about 1912.",
+  "hero": true
+ },
+ {
+  "f": "P202_Thill_portrait_1925.jpg",
+  "ahn": [
+   11
+  ],
+  "title": "Margaret Thill",
+  "year": "about 1925",
+  "place": "St. Louis, Missouri",
+  "caption": "Margaret in her best hat and pearls in the 1920s.",
+  "hero": true
+ },
+ {
+  "f": "P301_Vandersample_portrait_1919.jpg",
+  "ahn": [
+   12
+  ],
+  "title": "Cyriel \"Charles\" Vandersample",
+  "year": "about 1919",
+  "place": "Roeselare, West Flanders",
+  "caption": "Charles in a studio portrait in Flanders, around the time he married Elodie.",
+  "hero": true
+ },
+ {
+  "f": "P302_Desmet_garden_1955.jpg",
+  "ahn": [
+   13
+  ],
+  "title": "Elodie in her garden",
+  "year": "about 1955",
+  "place": "Moline, Illinois",
+  "caption": "Elodie with a bunch of radishes from her Moline garden in the 1950s.",
+  "hero": true
+ },
+ {
+  "f": "P401_Tresample_fishing_1945.jpg",
+  "ahn": [
+   14
+  ],
+  "title": "Thomas Tresample fishing",
+  "year": "about 1945",
+  "place": "Calumet, Michigan",
+  "caption": "Thomas out fishing with the dog in the 1940s.",
+  "hero": true
+ },
+ {
+  "f": "P402_Gerlach_peaches_1950.jpg",
+  "ahn": [
+   15
+  ],
+  "title": "Anna Gerlach with the peaches",
+  "year": "about 1950",
+  "place": "",
+  "caption": "Anna with a crate of peaches in the 1950s.",
+  "hero": true
+ },
+ {
+  "f": "P103_Mustermann_ranch-frog_1895.jpg",
+  "ahn": [
+   16
+  ],
+  "title": "Heinrich Mustermann at the ranch",
+  "year": "about 1895",
+  "place": "Fredericksburg, Texas",
+  "caption": "Heinrich at the ranch fence, with the windmill behind him.",
+  "hero": true
+ },
+ {
+  "f": "P104_Weber_hay-cart_1895.jpg",
+  "ahn": [
+   17
+  ],
+  "title": "Emma Weber with the hay cart",
+  "year": "about 1895",
+  "place": "Fredericksburg, Texas",
+  "caption": "Emma pulling the hay cart across the ranch.",
+  "hero": true
+ },
+ {
+  "f": "P105_Brandt_forge-frog_1895.jpg",
+  "ahn": [
+   18
+  ],
+  "title": "August Brandt at his forge",
+  "year": "about 1895",
+  "place": "New Braunfels, Texas",
+  "caption": "August at the anvil in his forge.",
+  "hero": true
+ },
+ {
+  "f": "P106_Schulte_portrait_1900.jpg",
+  "ahn": [
+   19
+  ],
+  "title": "Lina Schulte",
+  "year": "about 1900",
+  "place": "New Braunfels, Texas",
+  "caption": "Lina in her shawl, about 1900.",
+  "hero": true
+ },
+ {
+  "f": "P203_Lefaux_workshop_1900.jpg",
+  "ahn": [
+   20
+  ],
+  "title": "Louis Lefaux in the cooperage",
+  "year": "about 1900",
+  "place": "St. Louis, Missouri",
+  "caption": "Louis at his workbench in the cooperage.",
+  "hero": true
+ },
+ {
+  "f": "P204_Rousseau_portrait_1895.jpg",
+  "ahn": [
+   21
+  ],
+  "title": "Amélie Rousseau",
+  "year": "about 1895",
+  "place": "St. Louis, Missouri",
+  "caption": "Amélie in her lace collar, about 1895.",
+  "hero": true
+ },
+ {
+  "f": "P205_Thill_portrait_1900.jpg",
+  "ahn": [
+   22
+  ],
+  "title": "Nicolas Thill",
+  "year": "about 1900",
+  "place": "St. Louis, Missouri",
+  "caption": "Nicolas in his Sunday hat, about 1900.",
+  "hero": true
+ },
+ {
+  "f": "P206_Weydert_portrait_1915.jpg",
+  "ahn": [
+   23
+  ],
+  "title": "Catherine Weydert",
+  "year": "about 1915",
+  "place": "St. Louis, Missouri",
+  "caption": "Catherine in her feathered hat and pince-nez, about 1915.",
+  "hero": true
+ },
+ {
+  "f": "P303_Vandersample_portrait_1905.jpg",
+  "ahn": [
+   24
+  ],
+  "title": "Pieter Vandersample",
+  "year": "about 1905",
+  "place": "Lichtervelde, West Flanders",
+  "caption": "Pieter in a studio portrait, about 1905.",
+  "hero": true
+ },
+ {
+  "f": "P304_Vandenberghe_kitchen_1915.jpg",
+  "ahn": [
+   25
+  ],
+  "title": "Sidonie Vandenberghe in her kitchen",
+  "year": "about 1915",
+  "place": "Lichtervelde, West Flanders",
+  "caption": "Sidonie peeling apples at the kitchen table.",
+  "hero": true
+ },
+ {
+  "f": "P305_Desmet_portrait_1905.jpg",
+  "ahn": [
+   26
+  ],
+  "title": "Achiel Desmet",
+  "year": "about 1905",
+  "place": "Roeselare, West Flanders",
+  "caption": "Achiel in his cap and Sunday suit, about 1905.",
+  "hero": true
+ },
+ {
+  "f": "P306_Callens_portrait_1900.jpg",
+  "ahn": [
+   27
+  ],
+  "title": "Romanie Callens",
+  "year": "about 1900",
+  "place": "Roeselare, West Flanders",
+  "caption": "Romanie in a studio portrait, about 1900.",
+  "hero": true
+ },
+ {
+  "f": "P403_Tresample_portrait_1900.jpg",
+  "ahn": [
+   28
+  ],
+  "title": "William Tresample",
+  "year": "about 1900",
+  "place": "Calumet, Michigan",
+  "caption": "William in his best suit, about 1900.",
+  "hero": true
+ },
+ {
+  "f": "P404_Penrose_portrait_1900.jpg",
+  "ahn": [
+   29
+  ],
+  "title": "Jane Penrose",
+  "year": "about 1900",
+  "place": "Calumet, Michigan",
+  "caption": "Jane in her lace blouse and cameo, about 1900.",
+  "hero": true
+ }
+]
