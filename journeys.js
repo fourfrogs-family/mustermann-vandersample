@@ -95,7 +95,7 @@
         else { el('circle', { class: 'j-xfer', cx: m[0], cy: m[1], r: 9 }, labelsG); el('circle', { class: 'j-xfer in', cx: m[0], cy: m[1], r: 4.5 }, labelsG); }
         return;
       }
-      if (l.cls === 'town' && !l.always && z < 1.25 && !(sel && sel.some(function (id) { var j = byId(id); return j.from === l.t || j.to === l.t; }))) return;
+      if (l.cls === 'town' && !l.always && z < 1.25 && !(sel && sel.some(function (id) { var j = byId(id); return j.from === (l.name || l.t) || j.to === (l.name || l.t); }))) return;
       var p = S(l.at), side = l.side || 'r', dx = l.cls === 'town' ? (side === 'l' ? -9 : side === 'r' ? 9 : 0) : 0, dy = side === 'b' ? 16 : 4;
       if (l.cls === 'town') el('circle', { class: 'j-town', cx: p[0], cy: p[1], r: 3 }, labelsG);
       var t = el('text', { class: 'j-lab ' + l.cls, x: p[0] + dx, y: p[1] + dy, 'text-anchor': l.cls === 'town' ? (side === 'l' ? 'end' : side === 'r' ? 'start' : 'middle') : 'middle' }, labelsG);
@@ -122,7 +122,8 @@
     });
     // names must not sit on each other: names on the picked route go first; a name that finds no free spot on
     // either side or underneath waits until there is room (zoom in, or pick its route)
-    var keep = [], rel = function (o) { return sel && sel.some(function (id) { var j = byId(id); return j.from === o.l.t || j.to === o.l.t; }); };
+    // a label may show a shorter name (name: the place as the cards give it)
+    var keep = [], rel = function (o) { var n = o.l.name || o.l.t; return sel && sel.some(function (id) { var j = byId(id); return j.from === n || j.to === n; }); };
     towns.sort(function (a, b) { return (rel(b) ? 1 : 0) - (rel(a) ? 1 : 0); });
     function box(t) { var r = t.getBBox(); return [r.x - 1, r.y, r.x + r.width + 1, r.y + r.height]; }
     function free(b) { return b[0] >= 2 && b[2] <= W - 2 && b[1] >= 0 && b[3] <= H && !keep.some(function (o) { return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; }); }
