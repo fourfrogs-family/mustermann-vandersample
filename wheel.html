@@ -252,7 +252,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=20261212d" />
+<link rel="stylesheet" href="brand.css?v=20261212e" />
 <script src="brand.js?v=20261207b" defer></script>
 <script src="ff-footer.js?v=92eeebab" data-variant="archive" defer></script>
 <style id="pills-1024-css">
@@ -735,6 +735,25 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       // a re-centred fan stops one ring past the last recorded generation (never fewer than three rings)
       if (state.rootAhn > 1) return Math.min(state.maxGen, Math.max(3, knownDepthAbove(state.rootAhn) + 2));
       return state.maxGen;
+    }
+    // N20: cousins who married put one ancestor on the wheel twice.
+    function ffTwinsOf(ahn) {
+      const p = ANCESTORS[ahn]; if (!p || !p.pid) return [ahn];
+      return Object.keys(ANCESTORS).map(Number).filter((k) => ANCESTORS[k].pid === p.pid).sort((a, b) => a - b);
+    }
+    function ffCousinLine(ahn) {
+      const tw = ffTwinsOf(ahn); if (tw.length < 2) return '';
+      let a = tw[0], b = tw[1], pa = a, pb = b;
+      while (a !== b) { if (a > b) { pa = a; a = Math.floor(a / 2); } else { pb = b; b = Math.floor(b / 2); } }
+      const nm = (k) => { const q = ANCESTORS[k]; return q ? ((q.given && q.surname) ? `${q.given} ${q.surname}` : q.name) : ''; };
+      const x = Math.min(pa, pb), y = Math.max(pa, pb);
+      return (ANCESTORS[x] && ANCESTORS[y] && !ANCESTORS[x].private && !ANCESTORS[y].private) ? `${nm(x)} and ${nm(y)} were distant cousins.` : '';
+    }
+    let ffLit = null;
+    function ffLightTwins(ahn) {
+      const tw = ffTwinsOf(ahn), key = tw.join(',');
+      ffLit = ffLit === key ? null : key;
+      d3.selectAll('path.wedge-path').classed('ff-twin-lit', (w) => !!ffLit && tw.includes(w.ahn));
     }
     function isOnWheel(ahn) {
       const r = relOf(ahn);
@@ -1442,6 +1461,21 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
               .attr('r', d.gen >= 7 ? 1.8 : 2.2)
               .attr('fill', '#2a1a2c')
               .attr('opacity', 0.45);
+          }
+
+          // N20: an ancestor who fills two wedges (cousins married) gets a matching mark on both
+          const ffTw = ffTwinsOf(d.ahn);
+          if (ffTw.length > 1 && !p.private) {
+            const tr = d.innerR + 7, tx = tr * Math.sin(d.midAngle), ty = -tr * Math.cos(d.midAngle);
+            const ffSay = `${p.name} is on the wheel twice. ${ffCousinLine(d.ahn)} Tap to light up both.`;
+            const tg = labelG.append('g').attr('class', 'wedge-label ff-twin-mark').attr('data-ahn', d.ahn)
+              .attr('role', 'button').attr('tabindex', 0).attr('aria-label', ffSay).style('cursor', 'pointer')
+              .on('click', (event) => { event.stopPropagation(); ffLightTwins(d.ahn); })
+              .on('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); ffLightTwins(d.ahn); } });
+            tg.append('title').text(ffSay);
+            tg.append('circle').attr('cx', tx).attr('cy', ty).attr('r', 11).attr('fill', 'transparent');
+            tg.append('path').attr('d', `M ${tx} ${ty - 5} L ${tx + 5} ${ty} L ${tx} ${ty + 5} L ${tx - 5} ${ty} Z`)
+              .attr('fill', '#351f38').attr('stroke', '#fff').attr('stroke-width', 1.5);
           }
 
           // Subtle '+' indicator on Gen 7 outer rim if deeper documented lineage (Gen 8+) exists
@@ -3168,6 +3202,35 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 })();
 </script>
 <script src="tree-list.js?v=20261212b"></script>
+<script id="ff-key-arrows">
+/* Wheel colour key on a phone: one row with arrows at both ends that fade at the end (Halley's pick A, 4 Dec 2026;
+   tools/wheel_key_arrows.py). From 641 px up the row wraps and the arrows are hidden by brand.css. */
+(function () {
+  function mk(cls, label, ch) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ff-key-arr ' + cls;
+    b.setAttribute('aria-label', label); b.title = label; b.innerHTML = ch; return b;
+  }
+  function attach() {
+    var row = document.getElementById('wh-lens-row');
+    if (!row || row.parentElement.classList.contains('ff-keyrow')) return;
+    var wrap = document.createElement('div'); wrap.className = 'ff-keyrow';
+    row.parentElement.insertBefore(wrap, row);
+    var prev = mk('ff-key-prev', 'Earlier colours in the key', '&lsaquo;'), next = mk('ff-key-next', 'More colours in the key', '&rsaquo;');
+    wrap.append(prev, row, next);
+    function paint() {
+      var atStart = row.scrollLeft < 4, atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      [[prev, atStart], [next, atEnd]].forEach(function (p) { p[0].setAttribute('aria-disabled', String(p[1])); });
+    }
+    function go(d) { return function () { if (this.getAttribute('aria-disabled') === 'true') return; row.scrollBy({ left: d * row.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }; }
+    prev.addEventListener('click', go(-1)); next.addEventListener('click', go(1));
+    row.addEventListener('scroll', paint, { passive: true }); window.addEventListener('resize', paint);
+    new MutationObserver(function () { setTimeout(paint, 0); }).observe(row, { childList: true });
+    paint();
+  }
+  new MutationObserver(attach).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState !== 'loading') attach(); else document.addEventListener('DOMContentLoaded', attach);
+})();
+</script>
 <script id="fl-wheel">
 // Family lines (12 Dec 2026): the same row as the StoryMap, after Colour by / Depth; people off the picked lines are dimmed
 (function () {
