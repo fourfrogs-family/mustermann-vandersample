@@ -146,6 +146,8 @@
   .none-msg { border:1px dashed #C9C1B2; border-radius:14px; padding:16px; font:400 14px/1.5 Inter,sans-serif; color:var(--muted); }
   .adddate { max-width:1320px; margin:0 auto; padding:0 24px 44px; font:400 15px/1.5 Inter,sans-serif; color:var(--muted); text-align:center; }
   .adddate a { color:var(--ink); font-weight:600; text-underline-offset: .3em; }
+  .day-add { margin:10px 0 0; font:600 15px/1.4 Inter,sans-serif; }
+  .day-add a { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-underline-offset:.3em; }
   .linkbtn { border:0; background:none; padding:0; font:600 14px Inter,sans-serif; color:var(--ink); text-decoration:underline; cursor:pointer; }
 </style>
 <style id="site-home-css">
@@ -311,6 +313,20 @@ html body:not(#ff-r4):not(.ff-r4) #yrs-list h2.decade { scroll-margin-top: calc(
   html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { padding-right: 28px !important; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
 }
 </style>
+<style id="monthhead-wrap-css">
+/* 06 L-26a (12 Dec 2026): at 320 px with Bigger text the month header pushed the page 65 px sideways. The one-column
+   grid may shrink below its content, and the month buttons wrap onto a second line instead. */
+@media (max-width: 900px) { html body:not(#ff-r4):not(.ff-r4) main#calmain { grid-template-columns: minmax(0, 1fr) !important; } }
+html body:not(#ff-r4):not(.ff-r4) .monthhead > div { flex-wrap: wrap; row-gap: 6px; }
+/* Bigger text on the narrowest phones: the month buttons keep only their arrows on screen (the month names stay for
+   screen readers) and the weekday heads show one letter, so the week still fits in seven columns. */
+@media (max-width: 400px) {
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .monthhead .nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .monthhead .navbtn { min-width: 44px !important; justify-content: center; }
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .dow { font-size: 0 !important; letter-spacing: 0 !important; }
+  html.ff-big body:not(#ff-r4):not(.ff-r4) .dow::first-letter { font-size: 15px; }
+}
+</style>
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
@@ -422,9 +438,9 @@ function renderDay() {
     const n = nearest(state.m, state.d);
     box.innerHTML = `<div class="none-msg">Nothing is recorded for this day yet.${n ? ` The next date with something on it is ${relDay(n.m, n.d)}<button class="linkbtn" id="jump">${n.d} ${MN[n.m - 1]}</button>.` : ''}</div>`;
     const j = document.getElementById('jump'); if (j) j.addEventListener('click', () => { state.m = n.m; state.d = n.d; render(); });
-    return;
-  }
-  box.innerHTML = ev.map((e) => card(e, false)).join('');
+  } else box.innerHTML = ev.map((e) => card(e, false)).join('');
+  // Every day offers to add a date for it (the form fills in the day and month).
+  box.insertAdjacentHTML('beforeend', `<p class="day-add"><a href="add-date.html?month=${state.m}&amp;day=${state.d}">+ Add a date for ${state.d} ${MN[state.m - 1]}</a></p>`);
 }
 function card(e, full) {
     const c = (BR[e.b] || ['', '#4a4250'])[1];
