@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mustermann &amp; Vandersample Family Archive: Family Mysteries</title>
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mustermann &amp; Vandersample Family Archive: Family Mysteries" />
+<meta name="description" content="Family Mysteries: open questions an example family is still working on, with what the records say kept apart from what they suggest. All people and records are fictional." />
+<meta property="og:description" content="Family Mysteries: open questions an example family is still working on. All people, places and records are fictional." />
+<meta property="og:url" content="https://fourfrogs.family/mustermann-vandersample/mysteries.html" />
+<meta property="og:image" content="https://fourfrogs.family/mustermann-vandersample/site-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta property="og:image:alt" content="The Mustermann & Vandersample family wheel, an example family archive where every person is made up" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="fonts/fonts.css" />
+<style>
+  :root { --ink:#2a1a2c; --muted:#4a4250; --hair:#e4dccf; --parch:#f8f5ee; --parch2:#F2EEE6; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--parch); color:var(--ink); font-family:Inter,system-ui,sans-serif; }
+  a { color:inherit; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:10px 24px; border-bottom:1px solid var(--hair); background:var(--parch); }
+  nav.site-nav { display:inline-flex; align-items:center; gap:4px; padding:4px; height:38px; border:1px solid var(--hair); border-radius:999px; background:var(--parch2); }
+  nav.site-nav .site-tab { width:86px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font:500 12px Inter,sans-serif; color:var(--muted); text-decoration:none; }
+  nav.site-nav .site-tab:hover { color:var(--ink); }
+  nav.site-nav .site-tab.is-current { color:#fff; background:var(--ink); }
+  /* Same start as every other page: Home, the branch pills, the section switch in the top right corner. */
+  header.top { padding-top:9px; padding-bottom:9px; }
+  header.top .lead { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; min-width:0; }
+  #pills { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--hair); background:#fff; font:600 12px/16px Inter,sans-serif; color:var(--ink); cursor:pointer; }
+  .pill .dot { width:8px; height:8px; border-radius:999px; background:var(--c); }
+  .pill.on { background:color-mix(in srgb, var(--c) 12%, white); border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c); }
+  .pill.all.on { background:var(--ink); border-color:var(--ink); color:#fff; box-shadow:none; }
+  @media (max-width:640px){ .pl-long { display:none; } .pill { padding:5px 8px; font-size:11px; gap:4px; flex:1 0 auto; justify-content:center; white-space:nowrap; } .bar { gap:8px; } #pills { display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; scrollbar-width:none; max-width:100%; margin-left:0 !important; } #pills::-webkit-scrollbar { display:none; } nav.site-nav { max-width:100%; } nav.site-nav a { padding-left:12px !important; padding-right:12px !important; width:auto !important; flex:1; } }
+</style>
+<style id="site-home-css">
+/* One round button at the far right of every header: Home on every page, Discoveries on the home page.
+   Same size and same spot everywhere, so the section switch never moves from page to page. Branch pills start at the left edge.
+   On a phone: the switch and this button are the first row, the pills the second. (Owner's decision, 2 Dec 2026.) */
+.site-home { box-sizing:border-box; flex:none; width:38px; height:38px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; border:1px solid #e4dccf; background:#fff; color:#2a1a2c; text-decoration:none; }
+.site-home:hover, .site-home:focus-visible { border-color:#2a1a2c; outline:none; }
+.site-home svg { width:18px; height:18px; display:block; }
+@media (max-width: 899px) { nav.site-nav { flex:1 1 auto; min-width:0; max-width:none !important; } nav.site-nav > .site-tab { flex:1 1 auto; width:auto !important; min-width:0; padding:0 !important; font-size:12.5px; } nav.site-nav { gap:2px; } }
+header.top { padding-top:9px !important; padding-bottom:9px !important; min-height:57px; } header.top nav.site-nav { margin-left:auto; } header.top .site-home { margin-left:-4px; }
+@media (max-width: 899px) { header.top { padding-left:16px !important; padding-right:16px !important; } header.top nav.site-nav { order:-2; margin-left:0; } header.top .site-home { order:-1; } header.top > div:first-child { flex:0 0 100%; } header.top .lead > #pills { flex:1 1 auto; } }
+</style>
+<style id="site-home-left-css">
+/* Home sits at the top left, as a word, on every page; Discoveries is a tab in the switch. (Owner's decision, 2 Dec 2026, late.) */
+.site-home { width:auto !important; padding:0 14px 0 11px; gap:7px; font:600 13px/1 Inter,system-ui,sans-serif; }
+.site-home::after { content:'Home'; }
+.site-home.is-here { background:#2a1a2c; border-color:#2a1a2c; color:#fff; cursor:default; }
+@media (min-width: 900px) {
+  nav.site-nav { right:24px !important; }
+  .site-home { position:absolute !important; top:9px; left:24px; right:auto !important; margin-left:0 !important; z-index:45; }
+  body > header, .sitebar { padding-left:128px !important; }
+  body > header:has(> .site-nav-spacer) { padding-right:494px !important; }
+  header > div:has(> #branch-pills) { padding-right:470px !important; }
+}
+@media (max-width: 899px) {
+  /* On a phone Home comes first on every page, with the switch after it, so neither moves from page to page. */
+  .site-home { order:-3 !important; margin-left:0 !important; }
+  nav.site-nav { order:-2 !important; margin-left:0 !important; }
+  :is(header, header div, .sitebar):has(> .site-home) { column-gap:8px !important; }
+  nav.site-nav > .site-tab { font-size:11.5px !important; letter-spacing:-.01em; }
+}
+@media (max-width: 520px) { .site-home { padding:0 !important; width:38px !important; } .site-home::after { content:none; } }
+/* The Wheel's and the StoryMap's headers are the same height, so everything under them (the search box) starts at the same spot. */
+@media (min-width: 1152px) { body > header.shrink-0 { min-height:58px; } }
+@media (max-width: 1151px) { body > header.shrink-0 { min-height:98px; } }
+/* Narrow computer windows (900 to 1199 px): on the Calendar and Discoveries the switch keeps the top row, at the same spot as on
+   the Wheel and StoryMap, and the branch pills take the row under it, instead of the switch dropping to a second row. */
+@media (min-width: 900px) and (max-width: 1151px) { header.top > .lead { order:3; flex:0 0 100%; } header.top > nav.site-nav { order:2; margin-left:auto; } }
+/* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
+@media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
+</style>
+<script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
+<style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
+<link rel="stylesheet" href="brand.css?v=20261212b" />
+<script src="pictures-web.js"></script><script src="pictures.js"></script>
+<script src="brand.js?v=20261207b" defer></script>
+<script src="ff-footer.js?v=c0bc2661" data-variant="archive" defer></script>
+<style id="hdr-one-row">
+  /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
+  @media (min-width: 1152px) and (max-width: 1279px) {
+    :is(.sitebar > .fam, #pills, #branch-pills, [aria-label="Grandparent Branches"]) .pl-long { display: none !important; }
+    html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+</style>
+<style id="focus-room-css">
+  /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
+  /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
+  @media (max-width: 899px) {
+    html body :is(.sitebar > .fam, .fam.fam-phone, #pills, #branch-pills, [aria-label="Grandparent Branches"]) { overflow: visible !important; }
+  }
+  /* Wheel Colour by key: still scrolls on a phone, so it gets room top and bottom (and at the ends on a computer). */
+  html body #wh-lens-row { padding: 6px !important; margin: -6px !important; scroll-padding-inline: 8px; }
+  #ov-panel { scroll-padding-block: 10px; }
+  /* Controls that fill a clipped frame: the ring sits just inside the edge. */
+  html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
+</style>
+<style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
+<style id="mysteries-css">
+/* Family Mysteries (12 Dec 2026): open questions, with what the records say kept apart from what they only suggest.
+   Compact, 17 px body, 15 px floor, 44 px controls, branch colours only as marks. */
+.my-wrap { max-width: 60rem; margin: 0 auto; padding: 16px 24px 40px; font: 400 17px/1.5 Inter, system-ui, sans-serif; color: var(--ink); }
+@media (max-width: 640px) { .my-wrap { padding: 12px 16px 32px; } }
+.my-wrap a { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; text-decoration-skip-ink: auto; }
+.my-wrap a:hover { text-decoration-thickness: 2px; }
+.my-head h1 { margin: 0; font: 700 30px/1.15 'Playfair Display', Georgia, serif; }
+.my-head h1 .dl { display: block; margin-top: 2px; font: 600 15px/1.3 Inter, system-ui, sans-serif; color: var(--muted); }
+.my-head p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 46rem; }
+.my-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.my-none { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--hair); border-radius: 12px; color: var(--muted); font-size: 15px; }
+details.my { border: 1px solid var(--hair); border-left: 5px solid var(--c); border-radius: 12px; background: #fff; }
+details.my > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; }
+details.my > summary::-webkit-details-marker { display: none; }
+details.my > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.my .q { margin: 0; font: 700 19px/1.3 'Playfair Display', Georgia, serif; }
+.my .meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 15px; color: var(--muted); }
+.my .meta b { font-weight: 600; color: var(--ink); }
+.my .tog { grid-column: 2; grid-row: 1 / span 2; font: 600 15px Inter, system-ui, sans-serif; white-space: nowrap; }
+.my .tog::after { content: ' ▾'; }
+details.my[open] .tog::after { content: ' ▴'; }
+details.my[open] .tog .o { display: none; } details.my:not([open]) .tog .c { display: none; }
+.my-body { padding: 4px 14px 14px; border-top: 1px solid var(--hair); }
+.my-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 24px; }
+@media (max-width: 760px) { .my-cols { grid-template-columns: minmax(0, 1fr); } }
+.my h3 { margin: 12px 0 4px; font: 700 15px/1.3 Inter, system-ui, sans-serif; letter-spacing: .02em; }
+.my h3 .tag { font-weight: 500; color: var(--muted); }
+.my ul.src { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.my ul.src li { padding: 6px 10px; border: 1px solid var(--hair); border-radius: 8px; background: #FBF9F4; font-size: 15px; line-height: 1.5; }
+.my ul.src li b { display: block; font-weight: 600; }
+.my p.inf { margin: 0; padding: 6px 10px; border-left: 3px dashed var(--muted); font-size: 15px; line-height: 1.55; font-style: italic; }
+.my p.gap, .my ul.next { margin: 0; font-size: 15px; line-height: 1.55; }
+.my ul.next { padding-left: 1.2em; }
+.my .clue { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #F2EEE6; }
+.my .clue h3 { margin-top: 0; }
+.my .clue fieldset { margin: 0; padding: 0; border: 0; }
+.my .clue legend { padding: 0; margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.my .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.my .opts button { min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 600 15px Inter, system-ui, sans-serif; cursor: pointer; }
+.my .opts button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.my .opts button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.my .said { margin: 8px 0 0; font-size: 15px; line-height: 1.55; }
+.my .said:empty { display: none; }
+.my .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 15px; font-weight: 600; }
+.my .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.my-foot { margin: 16px 0 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
+@media (prefers-reduced-motion: no-preference) { details.my[open] .my-body { animation: myIn .15s ease-out; } @keyframes myIn { from { opacity: 0; } to { opacity: 1; } } }
+@media (forced-colors: active) { details.my { border-left-width: 5px; } .my .opts button[aria-pressed="true"] { outline: 2px solid CanvasText; } }
+</style>
+</head>
+<body>
+<div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
+<header class="top">
+  <div class="lead">
+    <span id="pills" role="group" aria-label="Branches"></span>
+  </div>
+  <nav class="site-nav" aria-label="Sections">
+    <a href="wheel.html" class="site-tab"><span class="ff-lg">Family tree</span><span class="ff-sm">Tree</span></a>
+    <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
+    <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
+    <a href="calendar.html" class="site-tab">Calendar</a>
+    <a href="discoveries.html" class="site-tab">Discoveries</a>
+  </nav>
+  <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
+</header>
+<main class="my-wrap" id="main">
+  <div class="my-head">
+    <h1>Family Mysteries <span class="dl">Open questions the family is still working on</span></h1>
+    <p>Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Things already found are in <a href="discoveries.html">Discoveries</a>.</p>
+  </div>
+
+  <ul class="my-list" id="my-list">
+
+    <li data-b="mustermann"><details class="my" id="johann-parents" style="--c:#4A6FA5">
+      <summary>
+        <h2 class="q">Who were Johann Mustermann's parents?</h2>
+        <span class="meta"><span><b>Open question</b></span><span>Mustermann branch</span><span>On the tree as: Probable</span></span>
+        <span class="tog"><span class="o">Open</span><span class="c">Close</span></span>
+      </summary>
+      <div class="my-body">
+        <div class="my-cols">
+          <div>
+            <h3>What the records say</h3>
+            <ul class="src">
+              <li><b>Passenger list, ship Hessenland, Bremen to Galveston, 1846</b>Gives Johann's age and his home village, Romrod. It doesn't name his parents.</li>
+              <li><b>Romrod church book</b>Heinrich Mustermann and Anna Elisabeth Wagner are the only Mustermann couple in the village with a son of Johann's age.</li>
+              <li><b>Baptism</b>None found for Johann.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What that suggests <span class="tag">(not proof)</span></h3>
+            <p class="inf">Heinrich and Anna Elisabeth are probably his parents. It fits well, but no record names them as his parents.</p>
+            <h3>Still missing</h3>
+            <p class="gap">A record that names Johann's parents.</p>
+            <h3>Where could this be answered?</h3>
+            <ul class="next">
+              <li>Johann's marriage to Anna Maria Ruppert, Romrod, 1838. Church marriage entries often name the groom's father.</li>
+              <li>His death record, Fredericksburg, Texas, 1879.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clue">
+          <h3>Solve a clue</h3>
+          <fieldset>
+            <legend>Does the 1846 passenger list name Johann's parents?</legend>
+            <div class="opts"><button type="button" aria-pressed="false" data-k="n">Yes</button><button type="button" aria-pressed="false" data-k="y">No</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div>
+          </fieldset>
+          <p class="said" aria-live="polite" data-say-y="Right. It gives his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them." data-say-n="Look again: the list gives only his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them." data-say-u="Open Johann on the family tree to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof."></p>
+        </div>
+        <p class="links"><a href="wheel.html?person=P107">Johann on the family tree, with the passenger list</a><a href="wheel.html?person=P115">Heinrich Mustermann</a><a href="wheel.html?person=P116">Anna Elisabeth Wagner</a></p>
+      </div>
+    </details></li>
+
+    <li data-b="vandersample"><details class="my" id="jan-parents" style="--c:#C08A2E">
+      <summary>
+        <h2 class="q">Who were Jan Vandersample's parents?</h2>
+        <span class="meta"><span><b>Open question</b></span><span>Vandersample branch</span><span>On the tree as: Probable</span></span>
+        <span class="tog"><span class="o">Open</span><span class="c">Close</span></span>
+      </summary>
+      <div class="my-body">
+        <div class="my-cols">
+          <div>
+            <h3>What the records say</h3>
+            <ul class="src">
+              <li><b>Death record, Lichtervelde, 1889</b>Names Jan's parents as Petrus Vandersample and Isabella Maes. The details were given by a grandson, more than sixty years after Jan was born.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What that suggests <span class="tag">(not proof)</span></h3>
+            <p class="inf">Petrus and Isabella are probably his parents. A grandson could only repeat what the family told him, so this is good evidence but not proof.</p>
+            <h3>Still missing</h3>
+            <p class="gap">A record made at the time by someone who knew.</p>
+            <h3>Where could this be answered?</h3>
+            <ul class="next">
+              <li>Jan's baptism, Lichtervelde, 1824. Baptisms name both parents.</li>
+              <li>His marriage to Rosalie Dewulf, Lichtervelde, 1852. Civil marriage records name the parents of both.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clue">
+          <h3>Solve a clue</h3>
+          <fieldset>
+            <legend>Who gave the details on Jan's death record?</legend>
+            <div class="opts"><button type="button" aria-pressed="false" data-k="n">His parents</button><button type="button" aria-pressed="false" data-k="y">A grandson</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div>
+          </fieldset>
+          <p class="said" aria-live="polite" data-say-y="Right. He was born decades after Jan, so he was passing on what he had been told. That is why the tree says Probable, not Proven." data-say-n="Look again: his parents had died long before 1889. A grandson gave the details, decades after Jan was born, which is why the tree says Probable, not Proven." data-say-u="The record says a grandson gave the details, decades after Jan was born. That is why the tree says Probable, not Proven."></p>
+        </div>
+        <p class="links"><a href="wheel.html?person=P307">Jan on the family tree</a><a href="wheel.html?person=P309">Petrus Vandersample</a><a href="wheel.html?person=P310">Isabella Maes</a></p>
+      </div>
+    </details></li>
+
+    <li data-b="tresample"><details class="my" id="which-richard" style="--c:#3E7B5A">
+      <summary>
+        <h2 class="q">Which Richard Tresample is ours?</h2>
+        <span class="meta"><span><b>Open question</b></span><span>Tresample branch</span><span>On the tree as: Working theory</span></span>
+        <span class="tog"><span class="o">Open</span><span class="c">Close</span></span>
+      </summary>
+      <div class="my-body">
+        <div class="my-cols">
+          <div>
+            <h3>What the records say</h3>
+            <ul class="src">
+              <li><b>Camborne parish baptisms</b>Two boys named Richard Tresample were baptised within three years of each other. One was the son of Thomas Tresample and Elizabeth Uren. The other Richard's family is still being traced.</li>
+              <li><b>Burial, Camborne, 1780</b>Richard Tresample, with an age at death. Ages at burial were often a guess.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What that suggests <span class="tag">(not proof)</span></h3>
+            <p class="inf">The age at burial points to about 1696, so the tree matches our Richard to Thomas and Elizabeth's son. With two Richards born so close together, the age alone can't tell them apart.</p>
+            <h3>Still missing</h3>
+            <p class="gap">Anything that ties our Richard to one father.</p>
+            <h3>Where could this be answered?</h3>
+            <ul class="next">
+              <li>Thomas Tresample's will or burial, Camborne, 1724. A will may name his son.</li>
+              <li>Richard's marriage to Jane Pascoe, Camborne, 1730.</li>
+              <li>The other Richard's later life: if he died young or moved away, ours is easier to tell apart.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clue">
+          <h3>Solve a clue</h3>
+          <fieldset>
+            <legend>Is the Richard buried in 1780 the same boy as Thomas and Elizabeth's son?</legend>
+            <div class="opts"><button type="button" aria-pressed="false" data-k="n">Same person</button><button type="button" aria-pressed="false" data-k="n2">Different people</button><button type="button" aria-pressed="false" data-k="y">Not sure yet</button></div>
+          </fieldset>
+          <p class="said" aria-live="polite" data-say-y="That is where the records leave it. The age at burial fits both boys, so the question stays open and both baptisms stay linked to it." data-say-n="It may be, but the records can't show it yet: the age at burial fits both boys. The tree keeps it as a working theory until a will or another record decides." data-say-n2="It may be, but the records can't show it yet: the age at burial fits both boys. The tree keeps it as a working theory until a will or another record decides."></p>
+        </div>
+        <p class="links"><a href="wheel.html?person=P421">Richard on the family tree</a><a href="wheel.html?person=P423">Thomas Tresample</a><a href="wheel.html?person=P424">Elizabeth Uren</a></p>
+      </div>
+    </details></li>
+
+    <li data-b="mustermann"><details class="my" id="anton-parents" style="--c:#4A6FA5">
+      <summary>
+        <h2 class="q">Who were Anton Mustermann's parents?</h2>
+        <span class="meta"><span><b>Open question</b></span><span>Mustermann branch</span><span>On the tree as: Working theory</span></span>
+        <span class="tog"><span class="o">Open</span><span class="c">Close</span></span>
+      </summary>
+      <div class="my-body">
+        <div class="my-cols">
+          <div>
+            <h3>What the records say</h3>
+            <ul class="src">
+              <li><b>Baptism</b>None found for Anton, born about 1675.</li>
+              <li><b>Romrod church book</b>Konrad Mustermann and Katharina Seipp are the only Mustermann couple in Romrod in those years with a son of the right age.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What that suggests <span class="tag">(not proof)</span></h3>
+            <p class="inf">Konrad and Katharina may be his parents. It fits, but it is a working theory, and every generation behind it on the tree is only as sure as this link.</p>
+            <h3>Still missing</h3>
+            <p class="gap">Any record that names Anton's parents.</p>
+            <h3>Where could this be answered?</h3>
+            <ul class="next">
+              <li>Anton's marriage to Katharina Scherer, Romrod, 1708.</li>
+              <li>Konrad Mustermann's burial or estate papers, Romrod, 1706.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="clue">
+          <h3>Solve a clue</h3>
+          <fieldset>
+            <legend>If this link turned out wrong, what would happen to Konrad and Katharina's ancestors on this line?</legend>
+            <div class="opts"><button type="button" aria-pressed="false" data-k="n">They stay</button><button type="button" aria-pressed="false" data-k="y">They come off this line</button><button type="button" aria-pressed="false" data-k="u">Not sure yet</button></div>
+          </fieldset>
+          <p class="said" aria-live="polite" data-say-y="Right. Everything behind a working theory rests on it. That is why the tree marks this link, so nobody builds on it as if it were proven." data-say-n="Look again: if Anton isn't their son, they aren't his ancestors, and everyone behind them would come off this line. That is why the tree marks this link as a working theory." data-say-u="Everything behind a working theory rests on it: if Anton isn't their son, Konrad, Katharina and their ancestors would come off this line."></p>
+        </div>
+        <p class="links"><a href="wheel.html?person=P121">Anton on the family tree</a><a href="wheel.html?person=P123">Konrad Mustermann</a><a href="wheel.html?person=P124">Katharina Seipp</a></p>
+      </div>
+    </details></li>
+
+  </ul>
+  <p class="my-none" id="my-none" hidden>No open questions in this branch.</p>
+  <p class="my-foot">Your answers stay on this page. They aren't saved and change nothing on the family tree. In a real archive, a family member could suggest a new question, and it would be looked over before anyone else saw it. Every person and record here is made up.</p>
+</main>
+<script>
+(function () {
+  var BR = { mustermann:['Mustermann','#4A6FA5'], lefaux:['Lefaux','#9C4A6B'], vandersample:['Vandersample','#C08A2E'], tresample:['Tresample','#3E7B5A'] };
+  var sel = new Set();
+  function filter() {
+    var shown = 0;
+    document.querySelectorAll('#my-list > li').forEach(function (li) { var on = !sel.size || sel.has(li.dataset.b); li.hidden = !on; if (on) shown++; });
+    document.getElementById('my-none').hidden = shown > 0;
+  }
+  function pills() {
+    var all = !sel.size;
+    var h = '<button class="pill all ' + (all ? 'on' : '') + '" aria-pressed="' + all + '" data-b=""><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
+    Object.keys(BR).forEach(function (k) { var on = sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" aria-pressed="' + on + '" style="--c:' + BR[k][1] + '" data-b="' + k + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
+    var box = document.getElementById('pills'); box.innerHTML = h;
+    box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
+      var k = b.dataset.b;
+      if (!k) sel = new Set();
+      else if (!sel.size) sel = new Set([k]);
+      else { if (sel.has(k)) sel.delete(k); else sel.add(k); if (sel.size === Object.keys(BR).length) sel = new Set(); }
+      pills(); filter();
+      var again = box.querySelector('[data-b="' + k + '"]'); if (again) again.focus();
+    }); });
+  }
+  var q = new URLSearchParams(location.search).get('branch');
+  if (q && BR[q.toLowerCase()]) sel.add(q.toLowerCase());
+  pills(); filter();
+  /* Solve a clue: the choice shows what the records say. Nothing is saved or scored. */
+  document.querySelectorAll('.my .clue').forEach(function (c) {
+    var say = c.querySelector('.said');
+    c.querySelectorAll('.opts button').forEach(function (b) { b.addEventListener('click', function () {
+      c.querySelectorAll('.opts button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      say.textContent = say.getAttribute('data-say-' + b.dataset.k) || '';
+    }); });
+  });
+  /* A link to mysteries.html#which-richard opens that question; the Wheel's "Back" goes to the person it came from. */
+  function openHash() {
+    var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+    var d = document.getElementById(id); if (!d || d.tagName !== 'DETAILS') return;
+    var li = d.parentElement; if (li.hidden) { sel = new Set(); pills(); filter(); }
+    d.open = true; d.querySelector('summary').focus(); d.scrollIntoView({ block: 'start' });
+  }
+  var from = new URLSearchParams(location.search).get('from');
+  if (from && /^P\d{3}$/i.test(from)) {
+    var d = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var links = d && d.querySelector('.links');
+    if (links) { var a = document.createElement('a'); a.href = 'wheel.html?person=' + from.toUpperCase(); a.textContent = 'Back to the family tree'; links.insertBefore(a, links.firstChild); }
+  }
+  openHash(); window.addEventListener('hashchange', openHash);
+})();
+</script>
+</body>
+</html>
