@@ -26,7 +26,9 @@
     '@media (max-width:600px){#tree-list ul ul{margin-left:3px;padding-left:8px}#tree-list{padding:60px 12px 28px}}#tree-list .tl-r.probable{color:#8A5A00}#tree-list .tl-r.theory{color:#5B21B6}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-  var COL = { Mustermann: '#4A6FA5', Lefaux: '#9C4A6B', Vandersample: '#C08A2E', Tresample: '#3E7B5A' };
+  // Branch dots use each archive's own wheel colours (BRANCHES in wheel.html), so the same file serves every archive.
+  var COL = {};
+  try { Object.keys(BRANCHES).forEach(function (k) { COL[k] = BRANCHES[k].color; }); } catch (e) {}
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function rel(p) {
     var g = (typeof getGenerationLabel === 'function') ? getGenerationLabel(p.gen, p.sex) : '';
