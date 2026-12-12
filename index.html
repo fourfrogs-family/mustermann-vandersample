@@ -320,6 +320,16 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
   .proof-foot .proof-note svg.seal { width: 26px !important; height: 28px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}</style>
+<style id="myst-home-css">
+/* Family Mysteries entry (12 Dec 2026): one compact row under Discoveries. */
+#myst { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 0 0 28px; padding: 16px 20px; border: 1px solid var(--hair); border-radius: 16px; background: var(--paper, #fff); text-align: left; }
+#myst h2 { margin: 0; font: 700 1.35rem/1.2 "Playfair Display", Georgia, serif; }
+#myst h2 span { font: 600 15px Inter, system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+#myst p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+#myst .myst-go { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; }
+#myst .myst-go:hover, #myst .myst-go:focus-visible { background: var(--ink); color: #fff; outline: none; }
+@media (max-width: 760px) { #myst { padding: 16px; } #myst .myst-go { flex: 1 1 100%; justify-content: center; } }
+</style>
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
@@ -418,6 +428,12 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
           <a href="discoveries.html?view=papers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v11a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/></svg><span>Newspapers<small>Old clippings</small></span></a>
         </div>
       </div>
+    </section>
+
+    <section id="myst" aria-labelledby="myst-h">
+      <div><h2 id="myst-h">Family Mysteries <span>Open questions</span></h2>
+      <p>Four questions the records haven't settled yet, with each clue laid out. Try solving one.</p></div>
+      <a class="myst-go" href="mysteries.html">See the open questions</a>
     </section>
 
   </main>
