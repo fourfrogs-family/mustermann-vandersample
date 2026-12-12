@@ -294,6 +294,22 @@ html body:not(#ff-r4):not(.ff-r4) .ydlist { display: none; }
   html body:not(#ff-r4):not(.ff-r4) .ydrows button:nth-child(odd) { border-right: 1px solid #F0ECE3; }
   html body:not(#ff-r4):not(.ff-r4) .ydrows button b { font: 600 17px Inter, system-ui, sans-serif; color: var(--ink); }
 }
+/* Year by year: the "Go to the first" branch row follows you down the page, just under the decade bars, as one slim row (Halley, 11 Dec 2026) */
+html body:not(#ff-r4):not(.ff-r4) { --ysh: 96px; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { position: sticky; top: var(--ysh); z-index: 5; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; gap: 6px !important; margin: 0 -8px; padding: 6px 8px !important; background: var(--parch); border-bottom: 1px solid var(--hair); }
+html.ffsh-on body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { top: calc(var(--ffh, 0px) + var(--ysh)); }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts::-webkit-scrollbar { display: none; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts > span { flex: none !important; white-space: nowrap; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts button { position: relative; flex: none !important; min-height: 36px; white-space: nowrap; }
+html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts button::after { content: ''; position: absolute; inset: -4px 0; }   /* 44 px tap height in a slim row */
+html body:not(#ff-r4):not(.ff-r4) #yrs-list h2.decade { scroll-margin-top: calc(var(--ysh) + 58px); }
+@media (max-width: 640px) {
+  html body:not(#ff-r4):not(.ff-r4) { --ysh: 64px; }
+  html body:not(#ff-r4):not(.ff-r4) .ystrip { height: 64px !important; padding-top: 6px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts > span { display: none; }
+  html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts button { padding: 0 10px !important; }
+  html body:not(#ff-r4):not(.ff-r4) #yrs-list .ystarts { padding-right: 28px !important; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}
 </style>
 </head>
 <body>
