@@ -278,5 +278,15 @@ html body nav.site-nav > .site-tab :is(.ff-lg, .ff-sm) { font-size: inherit !imp
   html body :is(#pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { flex: 1 1 auto !important; justify-content: center; padding: 0 10px !important; max-width: none !important; }
 }
 @media (max-width: 380px) { html body nav.site-nav > .site-tab { font-size: 14.5px !important; padding: 0 2px !important; border-width: 4px !important; } }
+/* 06 G1 (11 Dec 2026): at 320 px the five names had no room between them and the lime "you are here" touched its
+   neighbours. The 4 px transparent borders go (40 px back), the header's side padding narrows, and the names get a small gap. */
+@media (max-width: 380px) {
+  html body header:has(nav.site-nav), html body > header.top { padding-left: 8px !important; padding-right: 8px !important; }
+  html body nav.site-nav { gap: 2px !important; padding-left: 4px !important; padding-right: 4px !important; }
+  html body nav.site-nav > .site-tab { border-width: 0 !important; padding: 0 5px !important; position: relative; isolation: isolate; }
+  /* the lime mark is a slim pill drawn inside the 44 px tap area, so a short name like "Tree" doesn't become a lime circle */
+  html body nav.site-nav > .site-tab:is(.is-current, [aria-current="page"]) { background: transparent !important; }
+  html body nav.site-nav > .site-tab:is(.is-current, [aria-current="page"])::before { content: ""; position: absolute; inset: 8px 0; border-radius: 999px; background: var(--ff-lime); z-index: -1; }
+}
 /* the fictional-family note in the top strip: 15 px like every other label (was 13–14 px) */
 html body .demo-note.ff-bar { font-size: 15px !important; padding: 3px 12px !important; }

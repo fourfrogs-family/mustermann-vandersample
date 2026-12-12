@@ -80,8 +80,8 @@
   .disc-links { display: flex; flex-wrap: wrap; gap: 10px; }
   .disc-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px Inter, system-ui, sans-serif; text-decoration: none; }
   .disc-links a:hover, .disc-links a:focus-visible { background: var(--ink); color: #fff; outline: none; }
-  #disc.nofact { grid-template-columns: 1fr; }
-  @media (max-width: 760px) { #disc { grid-template-columns: 1fr; } .disc-fact { padding: 22px 20px; } .disc-num { min-width: 84px; } .disc-num b { font-size: 52px; } .disc-body { padding: 22px 20px; } .disc-links a { flex: 1 1 100%; } }
+  #disc.nofact { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 760px) { #disc { grid-template-columns: minmax(0, 1fr); } .disc-fact { padding: 22px 20px; } .disc-num { min-width: 84px; } .disc-num b { font-size: 52px; } .disc-body { padding: 22px 20px; } .disc-links a { flex: 1 1 100%; } }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; padding: 12px 0 28px; }
   .card { background: var(--paper); border: 1px solid var(--hair); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; text-decoration: none;
           transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
