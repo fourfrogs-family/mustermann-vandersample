@@ -653,7 +653,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           <button data-basemap="terrain" class="basemap-btn px-2.5 py-1 rounded text-[11px] font-semibold bg-branch text-white transition">Terrain</button>
           <button data-basemap="satellite" class="basemap-btn px-2.5 py-1 rounded text-[11px] font-medium text-inkMuted hover:text-ink transition">Satellite</button>
         </div>
-        <a href="moves.html" class="moves-list-link" style="margin-left:auto;display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:0 6px">Moves as a list</a>
+        <a href="moves.html" class="moves-list-link" style="margin-left:auto;display:inline-flex;align-items:center;min-height:44px;font:600 15px/1 Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset: .3em;white-space:nowrap;padding:0 6px">Moves as a list</a>
         <button type="button" id="split-toggle-btn" hidden style="display:none" aria-pressed="false" title="Show the Americas and the old country as two maps side by side, each close up" class="px-2.5 py-1 rounded text-[11px] font-medium text-inkMuted border border-hairline bg-white hover:border-ink transition">Split view: Off</button>
       </div>
 
@@ -755,7 +755,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       #tl-bar .tlb-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
       #tl-bar .tlb-switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; background: #fff; border: 1px solid #e4dccf; border-radius: 8px; padding: 5px 10px; font: 600 12px/1 Inter, system-ui, sans-serif; color: #2a1a2c; }
       #tl-count-badge { font: 500 12px/1 Inter, system-ui, sans-serif; color: #4a4250; white-space: nowrap; }
-      #tl-docs-badge { font: 600 12px/1 Inter, system-ui, sans-serif; color: #2a1a2c; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+      #tl-docs-badge { font: 600 12px/1 Inter, system-ui, sans-serif; color: #2a1a2c; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: underline; text-underline-offset: .3em; }
       #tl-docs-badge:hover { color: #000; }
       /* Search: the same box, in the same place, as on the Wheel */
       #tl-bar .tlb-row.tlb-lines { min-height: 34px; align-content: center; }
@@ -1361,7 +1361,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       const src = d.sx !== undefined ? d.sx : (d.s || d.citation ? 'Source: ' + (d.s || d.citation) : '');
       const ppl = d.pp || [];
       const parts = {
-        ppl: ppl.length ? '<h4>People in this record</h4><p style="font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 6px">' + ppl.map((p) => p[1] ? '<a href="wheel.html?person=' + esc(p[1]) + '" style="font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap">' + esc(p[0]) + '</a>' : '<span style="white-space:nowrap">' + esc(p[0]) + '</span>').join('') + '</p>' + (ppl.some((p) => p[1]) ? '<div class="tx-note" style="color:#4a4250">An underlined name opens that person on the Wheel.</div>' : '') : '',
+        ppl: ppl.length ? '<h4>People in this record</h4><p style="font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 6px">' + ppl.map((p) => p[1] ? '<a href="wheel.html?person=' + esc(p[1]) + '" style="font-weight:600;text-decoration:underline;text-underline-offset: .3em;white-space:nowrap">' + esc(p[0]) + '</a>' : '<span style="white-space:nowrap">' + esc(p[0]) + '</span>').join('') + '</p>' + (ppl.some((p) => p[1]) ? '<div class="tx-note" style="color:#4a4250">An underlined name opens that person on the Wheel.</div>' : '') : '',
         src: src ? '<h4>Where this comes from</h4><p style="font-family:Inter,system-ui,sans-serif;font-size:14px">' + esc(src.replace(/^Source: /, '')) + '</p>' : '',
         read: d.tx ? txHtml(d.tx) : ''
       };
@@ -4779,7 +4779,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           ${every ? `<div id="ov-count" style="margin-top:10px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c"></div>` : ''}
         </div>
         ${rows ? `<h3 class="ff-sr-only">${waves.length === 1 ? 'One wave' : waves.length + ' waves'}, oldest first</h3>${rows}
-        <a href="across.html" style="display:flex;align-items:center;min-height:44px;padding:0 2px 6px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:3px">See every crossing, with ships and ports &rarr;</a>` : ''}`;
+        <a href="across.html" style="display:flex;align-items:center;min-height:44px;padding:0 2px 6px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset: .3em">See every crossing, with ships and ports &rarr;</a>` : ''}`;
     }
 
     function ovPanelRender() {
