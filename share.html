@@ -635,6 +635,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     $('done').hidden = true; $('formwrap').hidden = false; window.scrollTo(0, 0); $('who').focus({ preventScroll: true });
   });
 
+  // share.html?kind=memory or ?kind=fix starts on that choice (links from Family Mysteries).
+  try { var k0 = new URLSearchParams(location.search).get('kind'); var r0 = DET[k0] && document.querySelector('input[name=kind][value=' + k0 + ']'); if (r0) r0.checked = true; } catch (e) {}
   syncKind(); syncPrivacy();
 })();
 </script>

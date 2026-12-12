@@ -603,7 +603,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           </div>
           <div id="line-filters" class="flex flex-wrap gap-1.5"></div>
           <div id="line-key" class="hidden mt-2 flex items-center gap-2 text-[10px] text-inkMuted"></div>
-          <div class="mt-2"><button type="button" id="line-people-btn" title="See these people on the family wheel" style="border:1px solid #2a1a2c;background:#fff;border-radius:999px;padding:5px 12px;font:600 11px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap;margin-right:6px"></button><button type="button" id="line-docs-btn" style="border:1px solid #2a1a2c;background:#2a1a2c;border-radius:999px;padding:5px 12px;font:600 11px Inter,system-ui,sans-serif;color:#fff;cursor:pointer;white-space:nowrap;margin-right:6px" title="See every document and photo for this family line">Documents &amp; photos</button><button type="button" id="share-line-btn" class="share-open-btn" style="border:1px dashed #B9B1A2;background:transparent;border-radius:999px;padding:5px 12px;font:600 11px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for this family line">+ Share a photo or record</button></div>
+          <div class="mt-2"><button type="button" id="line-people-btn" title="See these people on the family wheel" style="border:1px solid #2a1a2c;background:#fff;border-radius:999px;padding:5px 12px;font:600 11px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap;margin-right:6px"></button><button type="button" id="line-docs-btn" style="border:1px solid #2a1a2c;background:#2a1a2c;border-radius:999px;padding:5px 12px;font:600 11px Inter,system-ui,sans-serif;color:#fff;cursor:pointer;white-space:nowrap;margin-right:6px" title="See every document and photo for this family line">Documents &amp; photos</button><button type="button" id="share-line-btn" class="share-open-btn" style="border:1px dashed #B9B1A2;background:transparent;border-radius:999px;padding:5px 12px;font:600 11px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for this family line">+ Share a photo or memory</button></div>
         </div>
 
         <div class="flex items-center justify-between gap-3 pt-1">
@@ -828,12 +828,12 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           <p id="tl-intro" class="text-xs sm:text-sm text-inkMuted leading-relaxed">
             Every dated era and migration for this grandparent branch, interleaved with regional history. Click <a id="tl-open-map" href="storymap.html" class="font-semibold underline decoration-dotted hover:text-ink">Show on the map &rarr;</a> on any entry to open that place on its line's StoryMap.
           </p>
-          <button type="button" id="share-tl-btn-top" class="share-open-btn" style="margin-top:14px;border:1px dashed #B9B1A2;background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for these families">+ Share a photo or record</button>
+          <button type="button" id="share-tl-btn-top" class="share-open-btn" style="margin-top:14px;border:1px dashed #B9B1A2;background:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for these families">+ Share a photo or memory</button>
         </div>
         <div id="timeline-content" class="relative pb-8"></div>
         <div class="text-center pb-16">
           <p class="text-xs sm:text-sm text-inkMuted mb-3">Have a photo or record that belongs on this timeline?</p>
-          <button type="button" id="share-tl-btn" class="share-open-btn" style="border:1px dashed #B9B1A2;background:#fff;border-radius:999px;padding:9px 18px;font:600 13px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for these families">+ Share a photo or record</button>
+          <button type="button" id="share-tl-btn" class="share-open-btn" style="border:1px dashed #B9B1A2;background:#fff;border-radius:999px;padding:9px 18px;font:600 13px Inter,system-ui,sans-serif;color:#2a1a2c;cursor:pointer;white-space:nowrap" title="Send a photo or record for these families">+ Share a photo or memory</button>
         </div>
       </div>
     </div>
@@ -4528,6 +4528,8 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       const tpl = (window.SHARE_FORM && window.SHARE_FORM.url) || '';
       if (tpl) {
         go.href = tpl.replace(/\{branch\}/g, encodeURIComponent(ctx.branch || '')).replace(/\{line\}/g, encodeURIComponent(ctx.line || '')).replace(/\{person\}/g, encodeURIComponent(ctx.person || ''));
+        // Straight to the form in this tab (the form has its own Back link); the dialog stays only for when no form is set.
+        location.href = go.href; return;
         go.style.display = 'inline-block'; soon.style.display = 'none';
       } else { go.style.display = 'none'; soon.style.display = 'inline'; }
       document.getElementById('share-modal').style.display = 'flex';
