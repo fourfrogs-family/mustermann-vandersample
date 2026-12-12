@@ -296,3 +296,5 @@ html body .demo-note.ff-bar { font-size: 15px !important; padding: 3px 12px !imp
 html body :is(a, button, [role="link"]) { text-decoration-skip-ink: auto; }
 /* Tailwind's underline classes too: the line sits below descenders (06 L-37b) */
 html body :is(.underline, .hover\:underline:hover, .group:hover .group-hover\:underline) { text-underline-offset: .3em; }
+/* "Showing: …" under the header pills stays for screen readers but takes no room: it pushed the menu onto its own row and the Wheel toolbar off the page (Halley, 11 Dec). The pressed pills already show the choice. StoryMap did this first. */
+html body header .ff-showing { position: absolute !important; width: 1px; height: 1px; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
