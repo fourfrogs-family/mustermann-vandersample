@@ -17,7 +17,7 @@ import json, re, unicodedata
 ROWS = json.load(open('tools/demo/frog_wheel_photos.json', encoding='utf-8'))
 PHOTO = 'Sample photo made for this example family archive. The people in it are fictional.'
 # Sample records whose picture shows a human face: kept off the Wheel until a frog version exists (06 QA F-31a, 12 Dec 2026).
-HUMAN_FACE_RECORDS = {'P400_Tresample_employee-card_1943.jpg'}
+HUMAN_FACE_RECORDS = {'img-f3edp27cgx.jpg'}
 
 
 def grab(s, name):
@@ -43,11 +43,11 @@ open('wheel.html', 'w', encoding='utf-8').write(w)
 
 # ---- StoryMap / Timeline (DOCS) and story pictures (FAMILY_LORE) ----
 STORY_PICTURES = {  # story title -> frog photo that replaces its human sample photo
-    'Apples instead of cotton': 'P101-P102_Mustermann_orchard-family_1925.jpg',
-    'The round trip that took seven years': 'P301_Vandersample_portrait_1919.jpg',
-    'Twenty minutes apart': 'P401_Tresample_fishing_1945.jpg',
-    'A pasty in every lunch pail': 'P403_Tresample_smithy_1895.jpg',
-    'The switchboard and the machinist': 'P400_Tresample_switchboard-frog_1943.jpg',
+    'Apples instead of cotton': 'img-p6p5yr9q7v.jpg',
+    'The round trip that took seven years': 'img-ch7ej5zfnu.jpg',
+    'Twenty minutes apart': 'img-jz7kvmein4.jpg',
+    'A pasty in every lunch pail': 'img-ryn3h7w85q.jpg',
+    'The switchboard and the machinist': 'img-f2qrhvvimu.jpg',
 }
 FROG = {r['f'] for r in ROWS}
 
