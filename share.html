@@ -235,7 +235,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <ul class="chips" id="chips" aria-label="People it's about"></ul>
         <p class="note" id="pnote" role="status" hidden></p>
         <label class="ff-sr-only" for="who">Add a person</label>
-        <input type="search" id="who" maxlength="120" autocomplete="off" placeholder="Start typing a name" aria-describedby="who-hint" aria-controls="sugg" aria-autocomplete="list" enterkeyhint="done" />
+        <input type="search" id="who" maxlength="120" autocomplete="off" placeholder="Start typing a name" role="combobox" aria-expanded="false" aria-describedby="who-hint" aria-controls="sugg" aria-autocomplete="list" enterkeyhint="done" />
+        <span class="ff-sr-only" id="who-live" role="status" aria-live="polite"></span>
         <ul class="sugg" id="sugg" aria-label="Matching people" hidden></ul>
         <p class="note priv" id="living-note" hidden>Someone you picked is <b>living</b>. Anything about living people is seen only by family members who are signed in, and the person can ask for it to be hidden at any time.</p>
       </fieldset>
@@ -295,7 +296,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
         <div id="d-when" class="row2 f">
           <div><label for="when">Roughly when? <span class="opt">(if you know)</span></label><input type="text" id="when" maxlength="200" placeholder="About 1955" /></div>
-          <div><label for="where">Where? <span class="opt">(if you know)</span></label><input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" aria-controls="psugg" />
+          <div><label for="where">Where? <span class="opt">(if you know)</span></label><input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="psugg" />
+            <span class="ff-sr-only" id="where-live" role="status" aria-live="polite"></span>
             <ul class="sugg" id="psugg" aria-label="Places already on the site" hidden></ul></div>
         </div>
 
@@ -405,7 +407,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   function suggest() {
     var raw = who.value.trim(), q = norm(raw).split(' ').filter(Boolean);
     sugg.textContent = '';
-    if (norm(raw).length < 2) { sugg.hidden = true; return; }
+    if (norm(raw).length < 2) { sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); return; }
     var hits = [];
     INDEX.forEach(function (x) {
       if (picked.some(function (it) { return it.p === x.p; })) return;
@@ -420,21 +422,23 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       var sub = [h.p[2] || 'Living', BRANCH[h.p[3]] || ''].filter(Boolean).join(' · ');
       t.appendChild(document.createTextNode(' ')); t.appendChild(el('small', null, sub));
       b.appendChild(t);
-      b.addEventListener('click', function () { add(h.p); who.value = ''; sugg.hidden = true; who.focus(); });
+      b.addEventListener('click', function () { add(h.p); who.value = ''; sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); who.focus(); });
       li.appendChild(b); sugg.appendChild(li);
     });
     // Always offer to keep the name as typed, for someone who isn't on the wheel.
     var li = el('li'), b = el('button'); b.type = 'button';
     b.appendChild(el('span', null, 'Add “' + raw + '” as typed'));
-    b.addEventListener('click', function () { add(null, raw.slice(0, 120)); who.value = ''; sugg.hidden = true; who.focus(); });
+    b.addEventListener('click', function () { add(null, raw.slice(0, 120)); who.value = ''; sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); who.focus(); });
     li.appendChild(b); sugg.appendChild(li);
-    sugg.hidden = false;
+    sugg.hidden = false; who.setAttribute('aria-expanded', 'true');
+    var nh = Math.min(hits.length, 5);
+    $('who-live').textContent = (nh ? nh + (nh === 1 ? ' person matches' : ' people match') : 'No one on the tree matches') + '. Press the down arrow to choose.';
   }
   who.addEventListener('input', suggest);
   who.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); var first = sugg.querySelector('button'); if (!sugg.hidden && first) first.click(); }
     else if (e.key === 'ArrowDown' && !sugg.hidden) { e.preventDefault(); var f = sugg.querySelector('button'); if (f) f.focus(); }
-    else if (e.key === 'Escape') { sugg.hidden = true; }
+    else if (e.key === 'Escape') { sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); }
   });
   function listKeys(list, input) {
     list.addEventListener('keydown', function (e) {
@@ -459,11 +463,30 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var hit = PEOPLE.filter(function (p) { return p[0] === id; });
     if (!hit.length) hit = PEOPLE.filter(function (p) { return norm(p[1]) === n; });
     if (hit.length === 1) { add(hit[0]); backHref = 'wheel.html?person=' + encodeURIComponent(hit[0][0]); backName = hit[0][1]; }
+    else if (hit.length > 1) {
+      // Two people with the same name (older links send the name, not the id): let the visitor pick.
+      var pn2 = $('pnote');
+      pn2.textContent = hit.length + ' people in this family are called ' + hit[0][1] + '. Pick the right one below.';
+      pn2.hidden = false;
+      who.value = hit[0][1]; setTimeout(suggest, 0);
+    }
     else {
       var pn = $('pnote');
       pn.textContent = 'We couldn’t find that person in this family. You can type a name below, or leave it empty.';
       pn.hidden = false;
     }
+  })();
+  // Came from another page of this archive (StoryMap, Mysteries...)? Back goes there instead.
+  (function () {
+    var PAGES = { 'storymap.html': 'the Map of moves', 'mysteries.html': 'Family Mysteries', 'discoveries.html': 'Discoveries', 'index.html': 'Home', 'calendar.html': 'the Calendar', 'across.html': 'Across the ocean', 'moves.html': 'the Map of moves' };
+    try {
+      var r = new URL(document.referrer), here = new URL(location.href);
+      if (r.origin !== here.origin || r.pathname.replace(/[^/]*$/, '') !== here.pathname.replace(/[^/]*$/, '')) return;
+      var page = r.pathname.split('/').pop() || 'index.html';
+      if (page === 'wheel.html' || !PAGES[page]) return;
+      if (page === 'storymap.html' && /view=timeline/.test(r.search)) PAGES[page] = 'the Timeline';
+      backHref = page + r.search + r.hash; backName = PAGES[page];
+    } catch (e) {}
   })();
   function syncBack() {
     var t = backName ? 'Back to ' + backName : 'Back to the family tree';
@@ -480,18 +503,19 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     var q = norm(whereIn.value).split(' ').filter(Boolean);
     psugg.textContent = '';
     if (placePick && whereIn.value !== placePick[1]) placePick = null;
-    if (norm(whereIn.value).length < 3 || placePick) { psugg.hidden = true; return; }
+    if (norm(whereIn.value).length < 3 || placePick) { psugg.hidden = true; whereIn.setAttribute('aria-expanded', 'false'); return; }
     var hits = PINDEX.filter(function (x) { return has(x.n, q); }).slice(0, 5);
     hits.forEach(function (h) {
       var li = el('li'), b = el('button', null, h.p[1]); b.type = 'button';
-      b.addEventListener('click', function () { placePick = h.p; whereIn.value = h.p[1]; psugg.hidden = true; whereIn.focus(); });
+      b.addEventListener('click', function () { placePick = h.p; whereIn.value = h.p[1]; psugg.hidden = true; whereIn.setAttribute('aria-expanded', 'false'); whereIn.focus(); });
       li.appendChild(b); psugg.appendChild(li);
     });
-    psugg.hidden = !hits.length;
+    psugg.hidden = !hits.length; whereIn.setAttribute('aria-expanded', String(!!hits.length));
+    $('where-live').textContent = hits.length ? hits.length + (hits.length === 1 ? ' place matches' : ' places match') + '. Press the down arrow to choose.' : '';
   });
   whereIn.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown' && !psugg.hidden) { e.preventDefault(); psugg.querySelector('button').focus(); }
-    else if (e.key === 'Escape') psugg.hidden = true;
+    else if (e.key === 'Escape') psugg.hidden = true; whereIn.setAttribute('aria-expanded', 'false');
   });
   listKeys(psugg, whereIn);
 
