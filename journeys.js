@@ -252,7 +252,9 @@
       var j = L.j, dl = legDist(L, f), win = 18 / view.s, here = along(j, dl), a = along(j, Math.max(0, dl - win)), b = along(j, Math.min(L.len, dl + win));
       if (L.trail) { var pp = 'M' + j.pts.slice(0, here.i + 1).concat([here.pt]).map(function (p) { var q = S(p); return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('L'); L.trail.setAttribute('d', pp); L.cas.setAttribute('d', pp); }
       var mode = j.modes[here.i] || 'foot';
-      if (mode !== L.mode) { L.use.setAttribute('href', '#v-' + mode); L.mode = mode; }
+      // j.art names a more exact drawing for a mode (an 1840s bark for 'sail', a liner for 'steam'); the mode still decides how it moves
+      var sym = (j.art && j.art[mode]) || mode;
+      if (sym !== L.mode) { L.use.setAttribute('href', '#v-' + sym); L.mode = sym; }
       var A = S(a.pt), Bp = S(b.pt), xy = S(here.pt), dx = Bp[0] - A[0], dy = Bp[1] - A[1], hyp = Math.hypot(dx, dy) || 1e-6;
       var step = Math.max(0, t - L.t); L.t = t;
       // Heading: it turns round only when the way ahead clearly runs the other way, and keeps doing so for a moment
@@ -316,9 +318,32 @@
     if (!j.people.length) who.remove();
     return a;
   }
+  // Previous / Next in an open story (founder, 12 Dec 2026): steps through the list as shown (or through the tour), keyboard reachable
+  function pnOrder() { return tour ? tour.ids.slice() : Array.prototype.filter.call(list.querySelectorAll('li'), function (li) { return !li.hidden; }).map(function (li) { return li.firstChild.dataset.id; }); }
+  function pnNav(id, title) {
+    var order = pnOrder(), i = order.indexOf(id); if (order.length < 2 || i < 0) return null;
+    var nav = document.createElement('nav'); nav.className = 'j-pn'; nav.setAttribute('aria-label', 'Other ' + D.unit + 's');
+    [['prev', -1, '\u2039 Previous', 'Previous'], ['', 0], ['next', 1, 'Next \u203A', 'Next']].forEach(function (o) {
+      if (!o[0]) { var c = document.createElement('span'); c.className = 'j-place j-top'; c.textContent = title || (i + 1) + ' of ' + order.length; nav.appendChild(c); return; }
+      var b = document.createElement('button'), to = order[i + o[1]]; b.type = 'button'; b.dataset.k = o[0]; b.textContent = o[2];
+      if (!to) { b.disabled = true; b.setAttribute('aria-label', 'No ' + o[3].toLowerCase() + ' ' + D.unit); }
+      else {
+        b.setAttribute('aria-label', o[3] + ' ' + D.unit + ': ' + byId(to).title);
+        b.addEventListener('click', function () {
+          if (tour) { tour.i = i + o[1] - 1; tour.paused = false; clearTrip(); nextInTour(); } else choose(to);
+          var again = card.querySelector('.j-pn [data-k="' + o[0] + '"]:not([disabled])') || card.querySelector('.j-pn button:not([disabled])');
+          if (again) again.focus({ preventScroll: true });
+        });
+      }
+      nav.appendChild(b);
+    });
+    return nav;
+  }
   function show(js, title) {
     card.innerHTML = '';
-    if (title) { var p = document.createElement('p'); p.className = 'j-place j-top'; p.textContent = title; card.appendChild(p); }
+    var nav = js.length === 1 ? pnNav(js[0].id, title) : null;
+    if (nav) card.appendChild(nav);
+    else if (title) { var p = document.createElement('p'); p.className = 'j-place j-top'; p.textContent = title; card.appendChild(p); }
     js.forEach(function (j) { card.appendChild(block(j)); });
     card.hidden = false; card.style.setProperty('--p', still.matches ? 1 : 0);
     // a map that scrolls with the page comes back into view so the journey can be watched; a sticky one stays put

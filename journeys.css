@@ -117,3 +117,13 @@
 /* the archive's menu row stays on screen (ff-footer.js stickyMenu): the map sits under it; on a phone the map scrolls with the page */
 html.ffsh-on .jmap .j-stage{top:calc(var(--ffh,0px) + 8px)}
 @media (max-width:860px){.jmap .j-stage,html.ffsh-on .jmap .j-stage{position:static}}
+/* Even, compact list and Previous / Next in an open story (founder feedback, 12 Dec 2026) */
+.jmap #jlist li{display:flex}
+.jmap #jlist button{height:100%;justify-content:flex-start;padding-top:6px;padding-bottom:6px}
+.jmap #jlist button .j-y{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jmap #card{gap:8px;padding-top:10px}
+.jmap .j-pn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jmap .j-pn button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--purple);font:600 14.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.jmap .j-pn button:hover:not([disabled]){border-color:var(--lav)}
+.jmap .j-pn button[disabled]{opacity:.45;cursor:default}
+.jmap .j-pn .j-top{flex:1 1 auto;justify-content:center;text-align:center;min-width:0}
