@@ -294,3 +294,5 @@ html body nav.site-nav > .site-tab :is(.ff-lg, .ff-sm) { font-size: inherit !imp
 html body .demo-note.ff-bar { font-size: 15px !important; padding: 3px 12px !important; }
 /* Underlines break around descenders (g, p, y) instead of cutting through them (Halley, 11 Dec) */
 html body :is(a, button, [role="link"]) { text-decoration-skip-ink: auto; }
+/* Tailwind's underline classes too: the line sits below descenders (06 L-37b) */
+html body :is(.underline, .hover\:underline:hover, .group:hover .group-hover\:underline) { text-underline-offset: .3em; }
