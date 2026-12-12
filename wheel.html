@@ -2144,6 +2144,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           ${p.uncertainty && p.proofNote ? `
             <div class="p-3 rounded-md bg-parchment border border-hairline text-xs text-muted leading-relaxed">
               <span class="font-semibold text-ink">Research Note (${escapeHtml(p.uncertainty)}):</span> ${escapeHtml(p.proofNote)}
+              ${({P107:'johann-parents',P307:'jan-parents',P421:'which-richard',P121:'anton-parents'})[p.pid] ? `<a class="ff-myst-link" href="mysteries.html?from=${p.pid}#${({P107:'johann-parents',P307:'jan-parents',P421:'which-richard',P121:'anton-parents'})[p.pid]}" style="display:inline-flex;align-items:center;min-height:44px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:.3em">Investigate in Family Mysteries</a>` : ''}
             </div>
           ` : ''}
 
