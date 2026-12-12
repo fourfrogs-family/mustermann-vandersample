@@ -15,7 +15,7 @@ Every frog photo is synthetic fiction; the JPEG's ImageDescription says so too."
 import json, re, unicodedata
 
 ROWS = json.load(open('tools/demo/frog_wheel_photos.json', encoding='utf-8'))
-PHOTO = 'Sample photo made for this example family archive. The people in it are fictional.'
+PHOTO = 'Sample photo made for this example family archive.'
 # Sample records whose picture shows a human face: kept off the Wheel until a frog version exists (06 QA F-31a, 12 Dec 2026).
 HUMAN_FACE_RECORDS = {'img-f3edp27cgx.jpg'}
 

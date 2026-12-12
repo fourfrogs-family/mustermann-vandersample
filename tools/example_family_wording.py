@@ -6,7 +6,7 @@ import glob, os
 MAP = [
     ('Demo archive: all people, places and records are fictional.', 'Example family archive: all people, places and records are fictional.'),
     ('made for this demo archive', 'made for this example family archive'),
-    ('Fictional demo record:', 'Fictional example record:'),
+    ('Fictional demo record:', 'Sample record made for this example family archive.'),  # 12 Dec 2026: fewer 'fictional' lines (founder)
     ('Fictional (demo)', 'Fictional (example)'),
     ('the oldest person in the demo family.', 'the oldest person in the example family.'),
     ('a sample archive where every person is made up', 'an example family archive where every person is made up'),
