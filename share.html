@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="description" content="A practice form in an example family archive: try sharing a photo, a memory or a correction. All people, places and records are fictional, and nothing you enter is sent." />
 <link rel="stylesheet" href="fonts/fonts.css" />
-<link rel="stylesheet" href="forms.css?v=20261212a" />
+<link rel="stylesheet" href="forms.css?v=20261212b" />
 <style>
   :root { --ink:#2a1a2c; --muted:#4a4250; --hair:#e4dccf; --line:#a59c8c; --parch:#f8f5ee; --parch2:#F2EEE6; --purple:#351f38; --lav:#8a6a8d; --mustermann:#4A6FA5; --lefaux:#9C4A6B; --vandersample:#C08A2E; --tresample:#3E7B5A; --all:#6b5a6e; --bad:#9B2C2C; }
   * { box-sizing: border-box; }
@@ -119,7 +119,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   <div id="formwrap">
     <h1>Share with the family</h1>
     <p class="sh-lede">Add a photo or document, a memory, or a correction about someone in this family.</p>
-    <div class="sh-practice" role="note">
+    <div class="sh-practice practice-only" id="practice" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
       <p><b>This is a practice form.</b> The family here is made up, so nothing you type or choose leaves this page, and nothing is saved. Try it to see how sharing works.</p>
     </div>
@@ -129,7 +129,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     <form id="f" novalidate>
       <!-- 1. Who -->
       <fieldset class="q" id="q-who">
-        <legend><span class="num" aria-hidden="true">1</span>Who is it about?</legend>
+        <legend><span class="num" aria-hidden="true"></span>Who is it about?</legend>
         <span class="hint" id="who-hint">Type a name and pick the person from the list. Add everyone it's about. Leave it empty if you're not sure.</span>
         <ul class="chips" id="chips" aria-label="People it's about"></ul>
         <p class="note" id="pnote" role="status" hidden></p>
@@ -142,7 +142,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 2. What -->
       <fieldset class="q" id="q-kind">
-        <legend><span class="num" aria-hidden="true">2</span>What would you like to share?</legend>
+        <legend><span class="num" aria-hidden="true"></span>What would you like to share?</legend>
         <div class="kinds">
           <label class="kind"><input type="radio" name="kind" value="photo" checked /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span><b>A photo or document</b><small>A picture, letter, certificate or clipping</small></span></label>
           <label class="kind"><input type="radio" name="kind" value="memory" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>A memory</b><small>A story you remember or were told</small></span></label>
@@ -152,7 +152,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 3. Details (changes with the choice above) -->
       <fieldset class="q" id="q-det">
-        <legend><span class="num" aria-hidden="true">3</span><span id="det-h">Your photo or document</span></legend>
+        <legend><span class="num" aria-hidden="true"></span><span id="det-h">Your photo or document</span></legend>
 
         <div id="d-file">
           <span class="hint" id="file-hint">Photos from your phone, scans or PDFs. Add the front and back of one photo together.</span>
@@ -209,7 +209,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 4. Privacy -->
       <fieldset class="q" id="q-see">
-        <legend><span class="num" aria-hidden="true">4</span>Who can see it?</legend>
+        <legend><span class="num" aria-hidden="true"></span>Who can see it?</legend>
         <span class="hint">Nothing is shown until the archive's caretakers have looked at it.</span>
         <div class="choices" role="radiogroup" aria-label="Who can see it">
           <label class="choice"><input type="radio" name="see" value="family" checked /><span>Family members with access to this archive</span></label>
@@ -229,28 +229,38 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
             <small id="mine-hint">Please share your own photos and papers, not screenshots from Ancestry or other paid sites.</small></span></label>
           <span class="err" id="mine-err" hidden style="margin:0 10px 6px"></span>
           <label class="choice"><input type="checkbox" id="credit" checked /><span>Show my name with it, as the person who shared it</span></label>
-          <p class="hint" style="margin:6px 10px 0">In a real archive you'd be signed in, so your name comes from your account. This practice page never asks for your name, email or phone.</p>
+          <p class="hint practice-only" style="margin:6px 10px 0">In a real archive you'd be signed in, so your name comes from your account. This practice page never asks for your name, email or phone.</p>
         </div>
       </fieldset>
 
+      <fieldset class="q live-only" id="q-me" hidden>
+        <legend><span class="num" aria-hidden="true"></span>About you</legend>
+        <span class="hint">So the family knows who sent it. Your email or phone is never shown.</span>
+        <div class="f"><label for="name">Your name</label><input type="text" id="name" maxlength="120" autocomplete="name" aria-describedby="name-err" /><span class="err" id="name-err" hidden></span></div>
+        <div class="f"><label for="contact">Your email or phone <span class="opt">(if you like)</span></label><span class="hint" id="contact-hint">Only used if there's a question about what you sent.</span><input type="text" id="contact" maxlength="200" autocomplete="email" aria-describedby="contact-hint" /></div>
+        <div class="trap" aria-hidden="true"><label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off" /></label></div>
+      </fieldset>
+      <p class="sumerr" id="fail" role="alert" hidden></p>
+      <p class="note" id="wait" role="status" hidden></p>
       <div class="actions">
         <button type="submit" class="btn go" id="send">Send (practice)</button>
-        <span class="small">Nothing is sent from this page.</span>
+        <span class="small practice-only">Nothing is sent from this page.</span>
       </div>
     </form>
+    <p class="alt live-only" hidden>Having trouble sending? Email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20photo%20or%20document">ribbit@fourfrogs.family</a> and say who it is about.</p>
     <p class="alt">Only have a date? <a href="add-date.html">Add a date</a></p>
   </div>
 
   <section id="done" tabindex="-1" aria-labelledby="done-t" hidden>
     <div class="done-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><h1 id="done-t">Practice finished</h1></div>
-    <p class="sh-lede"><b>Nothing was sent or saved.</b> Here is what you would have shared.</p>
+    <p class="sh-lede" id="done-lede"><b>Nothing was sent or saved.</b> Here is what you would have shared.</p>
     <div class="q"><dl class="recap" id="recap"></dl></div>
     <div class="q">
-      <h2 class="qh">What happens in a real family archive</h2>
+      <h2 class="qh" id="done-sh">What happens in a real family archive</h2>
       <ol class="steps" style="clear:both">
-        <li>The archive's caretakers look at it first. Nothing appears until they add it.</li>
+        <li id="done-1">The archive's caretakers look at it first. Nothing appears until they add it.</li>
         <li id="done-who">It shows with the person it's about, with your name as the one who shared it.</li>
-        <li>You can find it later in what you've shared, and take it back at any time.</li>
+        <li id="done-3">You can find it later in what you've shared, and take it back at any time.</li>
       </ol>
     </div>
     <div class="actions">
@@ -261,7 +271,10 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 </main>
 <script>
 (function () {
-  // Practice form. There is no address to send to, and the page's Content-Security-Policy blocks sending anyway.
+  // The address of the Google script that receives what is sent (ends in /exec). Empty = practice form:
+  // nothing is sent, the page says so, and its Content-Security-Policy blocks sending anyway.
+  var ENDPOINT = '';
+  var LIVE = !!ENDPOINT;
   var MAX = 25 * 1024 * 1024, MAX_FILES = 10;
   var OK_EXT = /\.(jpe?g|png|gif|webp|heic|heif|tiff?|bmp|pdf)$/i;
   var MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp', 'image/heic': 'heic', 'image/heif': 'heif', 'image/tiff': 'tif', 'image/bmp': 'bmp', 'application/pdf': 'pdf' };
@@ -494,15 +507,15 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   $('living').addEventListener('change', syncPrivacy);
 
   // ---- Checking and the practice "send"
-  var ERR_Q = { file: 'q-det', story: 'q-det', wrong: 'q-det', mine: 'q-ok' };
+  var ERR_Q = { file: 'q-det', story: 'q-det', wrong: 'q-det', mine: 'q-ok', name: 'q-me' };
   function showErr(k, msg) { var e = $(k + '-err'); e.textContent = msg; e.hidden = false; $(ERR_Q[k] === 'q-ok' ? 'q-see' : ERR_Q[k]).classList.add('has-err'); }
   function hideErr(k) { $(k + '-err').hidden = true; }
   function clearErrs() {
-    ['file', 'story', 'wrong', 'mine'].forEach(hideErr);
+    ['file', 'story', 'wrong', 'mine', 'name'].forEach(hideErr); $('fail').hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll('.has-err'), function (q) { q.classList.remove('has-err'); });
     $('sumerr').hidden = true;
   }
-  var FOCUS = { file: 'pick', story: 'story', wrong: 'wrong', mine: 'mine' };
+  var FOCUS = { file: 'pick', story: 'story', wrong: 'wrong', mine: 'mine', name: 'name' };
   $('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
     clearErrs();
@@ -511,6 +524,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (k === 'memory' && !$('story').value.trim()) errs.push(['story', 'Write your memory in the box.']);
     if (k === 'fix' && !$('wrong').value.trim()) errs.push(['wrong', 'Say what looks wrong.']);
     if (!$('mine').checked) errs.push(['mine', 'Tick the box to say it’s yours to share, or that the owner said yes.']);
+    if (LIVE && !txt('name')) errs.push(['name', 'Add your name.']);
     if (errs.length) {
       var list = $('sumerr-list'); list.textContent = '';
       errs.forEach(function (e) {
@@ -523,10 +537,10 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       $('sumerr').hidden = false; $('sumerr').focus();
       return;
     }
-    showRecap(k);
+    if (LIVE) sendAll(k); else showRecap(k);
   });
   function txt(id) { return $(id).value.trim(); }
-  function showRecap(k) {
+  function showRecap(k, n) {
     var rows = [];
     rows.push(['About', picked.length ? picked.map(function (it) { return it.name; }).join(', ') : 'Not sure yet']);
     rows.push(['What', { photo: 'A photo or document', memory: 'A memory', fix: 'A correction' }[k]]);
@@ -548,13 +562,117 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     rows.push(['Your name', $('credit').checked ? 'Shown with it' : 'Not shown']);
     var dl = $('recap'); dl.textContent = '';
     rows.forEach(function (r) { dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1])); });
-    $('done-who').textContent = (see === 'keepers' ? 'Only the caretakers see it until you or they change that.' : 'Once added, it shows with ' + (picked.length === 1 ? picked[0].name : 'the people it’s about') + ' for family members who are signed in.') + ($('credit').checked ? ' Your name shows as the person who shared it.' : '');
+    if (LIVE) $('done-who').textContent = see === 'keepers' || $('minor').checked ? 'It stays private for now, and is only looked at.' : 'Once added, it shows with ' + (picked.length === 1 ? picked[0].name : 'the people it\u2019s about') + ' on the family site.' + ($('credit').checked ? ' Your name shows as the person who shared it.' : '');
+    else $('done-who').textContent = (see === 'keepers' ? 'Only the caretakers see it until you or they change that.' : 'Once added, it shows with ' + (picked.length === 1 ? picked[0].name : 'the people it’s about') + ' for family members who are signed in.') + ($('credit').checked ? ' Your name shows as the person who shared it.' : '');
+    if (LIVE) {
+      $('done-t').textContent = n === 2 ? 'Thank you. Both arrived.' : n > 1 ? 'Thank you. All ' + n + ' arrived.' : 'Thank you. It arrived.';
+      $('done-lede').textContent = 'Here is what you sent.';
+      $('done-sh').textContent = 'What happens next';
+      $('done-1').textContent = 'It is looked at first. Nothing appears on the site until it has been added.';
+      $('done-3').textContent = 'If there is a question, the email or phone you gave is the only way you will be contacted.';
+    }
     $('formwrap').hidden = true; $('done').hidden = false; window.scrollTo(0, 0); $('done').focus({ preventScroll: true });
+  }
+
+  // ---- Sending (only when ENDPOINT is set): one photo at a time, as the family's Google script expects
+  function toBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { var s = String(r.result); resolve(s.slice(s.indexOf(',') + 1)); };
+      r.onerror = function () { reject(new Error('read')); };
+      r.readAsDataURL(file);
+    });
+  }
+  function sendName(f) { return OK_EXT.test(f.name) ? f.name : (f.name || 'photo') + '.' + MIME_EXT[f.type]; }
+  // Names as typed, then the wheel ids, so the reviewer can match people without guessing.
+  function whoText() {
+    var t = picked.map(function (it) { return it.name; }).join(', ');
+    var ids = picked.filter(function (it) { return it.p; });
+    return ids.length ? t + '\n[On the Wheel: ' + ids.map(function (it) { return it.p[1] + (it.p[2] ? ' (' + it.p[2] + ')' : '') + ' ' + it.p[0]; }).join('; ') + ']' : t;
+  }
+  var WHY = {
+    size: 'That file is too large to send here. Try a smaller copy.',
+    type: 'That kind of file can\u2019t be sent here. Please choose a photo, a scan or a PDF.',
+    busy: 'A lot has been sent today. Please try again tomorrow.',
+    sender: 'You have sent a lot today. Please try again tomorrow.',
+    name: 'Please add your name, then press Send again.'
+  };
+  var batch = { total: 0, sent: 0 };
+  function sendAll(k) {
+    var see = document.querySelector('input[name=see]:checked').value;
+    var flags = [];
+    if ($('minor').checked) flags.push('[Child under 18 in it: yes]');
+    if (see === 'keepers') flags.push('[Caretakers only for now]');
+    flags.push('[Theirs to share: yes]');
+    if ($('credit').checked) flags.push('[Credit me by name: yes]');
+    var common = {
+      who: whoText(), when: txt('when'), where: placePick && txt('where') === placePick[1] ? txt('where') + ' [Place: ' + placePick[0] + ']' : txt('where'),
+      note: (txt('note') + '\n' + flags.join('\n')).trim(),
+      living: $('living').checked ? 'Yes' : '', name: txt('name'), contact: txt('contact'),
+      okToShow: see === 'family' && !$('minor').checked, website: $('website').value
+    };
+    // After a partial send, the rest keep their place in the same set ("3 of 5"), so the rows can be matched up.
+    if (!(batch.total && files.length === batch.total - batch.sent)) batch = { total: files.length, sent: 0 };
+    var queue = files.slice(), total = batch.total, sent = batch.sent, names = files.map(function (it) { return it.file.name; });
+    var btn = $('send'); btn.disabled = true; $('pick').disabled = true; btn.textContent = 'Sending\u2026';
+    function next() {
+      if (!queue.length) return Promise.resolve();
+      var it = queue[0];
+      $('wait').textContent = total > 1 ? 'Sending ' + (sent + 1) + ' of ' + total + '. Please keep this page open.' : 'Sending. A large photo can take a minute. Please keep this page open.';
+      $('wait').hidden = false;
+      return toBase64(it.file).then(function (data) {
+        var body = { fileName: sendName(it.file), data: data };
+        Object.keys(common).forEach(function (x) { body[x] = common[x]; });
+        if (total > 1) body.note = (body.note ? body.note + '\n' : '') + '[Sent together: ' + (sent + 1) + ' of ' + total + ']';
+        // Plain text, so the browser needs no pre-check that Google's script can't answer.
+        return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+      }, function () { var e = new Error('read'); e.read = true; throw e; }).then(function (res) {
+        if (!res.ok) throw new Error('http');
+        return res.json();
+      }).then(function (out) {
+        if (!out || out.ok !== true) { var e = new Error('refused'); e.why = out && out.error; throw e; }
+        sent++; batch.sent = sent; queue.shift();
+        if (it.url) URL.revokeObjectURL(it.url);
+        files.splice(files.indexOf(it), 1); drawFiles();
+        return next();
+      }).catch(function (err) { err.item = it; throw err; });
+    }
+    next().then(function () {
+      batch = { total: 0, sent: 0 };
+      files = names.map(function (nm) { return { file: { name: nm } }; });   // for the recap only
+      showRecap(k, total); files = [];
+    }).catch(function (err) {
+      var label = '\u201c' + ((err.item && err.item.file.name) || 'It') + '\u201d ';
+      var msg = err.read ? label + 'couldn\u2019t be read from this device. If it\u2019s kept in iCloud or another online album, open it in your Photos app first, then remove it here and choose it again.'
+        : (err.why && WHY[err.why]) ? WHY[err.why] : label + 'didn\u2019t go through. Everything you typed is still here. Check your connection and press Send again, or use the email address below.';
+      if (sent) msg = sent + ' of ' + total + ' arrived safely. ' + msg;
+      $('fail').textContent = msg; $('fail').hidden = false; $('fail').focus && $('fail').setAttribute('tabindex', '-1'); $('fail').focus();
+    }).then(function () { btn.disabled = false; $('pick').disabled = false; btn.textContent = 'Send'; $('wait').hidden = true; });
+  }
+
+  // Live site: a real form. Show "About you" and the email fallback, hide the practice wording, and offer only
+  // what the family's Google script accepts (photos and documents).
+  if (LIVE) {
+    Array.prototype.forEach.call(document.querySelectorAll('.practice-only'), function (x) { x.hidden = true; });
+    Array.prototype.forEach.call(document.querySelectorAll('.live-only'), function (x) { x.hidden = false; });
+    $('send').textContent = 'Send';
+    ['memory', 'fix'].forEach(function (v) { var r = document.querySelector('input[name=kind][value=' + v + ']'); r.closest('label').remove(); });
+    document.querySelector('input[name=kind][value=photo]').checked = true;
+    $('q-kind').hidden = true;
+    document.querySelector('h1').textContent = 'Share a photo or document';
+    document.querySelector('.sh-lede').textContent = 'An old family photo, a letter, a certificate or a clipping. Tell us what you know; a guess is welcome.';
+    var lock = document.querySelector('.local'); if (lock) lock.hidden = true;
+    // a family site is not behind a sign-in yet, so the privacy words say what really happens there
+    document.querySelector('input[name=see][value=family]').nextElementSibling.textContent = 'It\u2019s fine to show it on the family site';
+    document.querySelector('input[name=see][value=keepers]').nextElementSibling.firstChild.textContent = 'Keep it private for now';
+    $('living-note').innerHTML = 'Someone you picked is <b>living</b>. Anything about living people is kept private unless they agree, and they can ask for it to be taken down at any time.';
+    $('liv-note2').textContent = 'It is kept private unless they agree, and they can ask for it to be taken down at any time.';
+    $('minor-note').textContent = 'Because a child is in it, it stays private until a parent or guardian says yes.';
   }
   $('again').addEventListener('click', function () {
     ['story', 'wrong', 'right', 'when', 'where', 'note'].forEach(function (id) { $(id).value = ''; });
     files.forEach(function (it) { if (it.url) URL.revokeObjectURL(it.url); }); files = []; drawFiles(); placePick = null;
-    $('mine').checked = false;
+    $('mine').checked = false;   // name and contact stay, so a second photo is quicker
     $('done').hidden = true; $('formwrap').hidden = false; window.scrollTo(0, 0); $('who').focus({ preventScroll: true });
   });
 

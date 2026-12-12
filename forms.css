@@ -1,4 +1,7 @@
 /* Share and Add a date forms (12 Dec 2026). One look for both, and for every archive. Bump ?v= on both pages when this changes. */
+/* step numbers count only the cards that show, so a site can leave a card out */
+#f { counter-reset: q; } #f > .q:not([hidden]) { counter-increment: q; } #f .num::before { content: counter(q); }
+.trap { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 :root { --line:#a59c8c; --purple:#351f38; --lav:#8a6a8d; --bad:#9B2C2C; --all:#6b5a6e; }
 .dmy { display:grid; grid-template-columns:5.5em minmax(0,1fr) 6.5em; gap:10px; max-width:520px; }
 .dmy > * { min-width:0; }
