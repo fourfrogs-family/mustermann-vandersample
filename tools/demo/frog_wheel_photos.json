@@ -308,5 +308,60 @@
   "place": "New Braunfels, Texas",
   "caption": "Lina in her lace blouse and cameo, about 1900.",
   "hero": true
+ },
+ {
+  "f": "P102_Brandt_porch_1955.jpg",
+  "ahn": [
+   9
+  ],
+  "title": "Clara Brandt on the porch",
+  "year": "about 1955",
+  "place": "Salem, Oregon",
+  "caption": "Clara on the porch in Salem among her potted flowers, about 1955.",
+  "hero": false
+ },
+ {
+  "f": "P200_Lefaux_school-nurse_1965.jpg",
+  "ahn": [
+   5
+  ],
+  "title": "June Lefaux, school nurse",
+  "year": "about 1965",
+  "place": "Portland, Oregon",
+  "caption": "June dressed for work as a school nurse in Portland, about 1965.",
+  "hero": false
+ },
+ {
+  "f": "P400_Tresample_office_1965.jpg",
+  "ahn": [
+   7
+  ],
+  "title": "Rose Tresample at her desk",
+  "year": "about 1965",
+  "place": "Moline, Illinois",
+  "caption": "Rose at her desk in Moline, about 1965.",
+  "hero": false
+ },
+ {
+  "f": "P402_Gerlach_mining-town_1915.jpg",
+  "ahn": [
+   15
+  ],
+  "title": "Anna Gerlach in Calumet",
+  "year": "about 1915",
+  "place": "Calumet, Michigan",
+  "caption": "Anna in her summer hat on a street in Calumet, about 1915.",
+  "hero": true
+ },
+ {
+  "f": "P402_Gerlach_porch_1935.jpg",
+  "ahn": [
+   15
+  ],
+  "title": "Anna Gerlach on the porch",
+  "year": "about 1935",
+  "place": "Calumet, Michigan",
+  "caption": "Anna in her cardigan on the porch in Calumet, about 1935.",
+  "hero": false
  }
 ]
