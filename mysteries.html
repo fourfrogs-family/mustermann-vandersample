@@ -378,7 +378,9 @@ details.my[open] .tog .o { display: none; } details.my:not([open]) .tog .c { dis
     var id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
     var d = document.getElementById(id); if (!d || d.tagName !== 'DETAILS') return;
     var li = d.parentElement; if (li.hidden) { sel = new Set(); pills(); filter(); }
-    d.open = true; d.querySelector('summary').focus(); d.scrollIntoView({ block: 'start' });
+    d.open = true; d.scrollIntoView({ block: 'start' });
+    var sm = d.querySelector('summary'); var f = function () { sm.focus({ preventScroll: true }); };
+    requestAnimationFrame(f); if (document.readyState !== 'complete') window.addEventListener('load', function () { requestAnimationFrame(f); }, { once: true });
   }
   var from = new URLSearchParams(location.search).get('from');
   if (from && /^P\d{3}$/i.test(from)) {
