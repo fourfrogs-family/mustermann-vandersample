@@ -927,6 +927,37 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     html :is(.sitebar > .fam a, #pills .pill, #branch-pills > button, .branch-tab, #all-branches-tab) { padding-left: 10px !important; padding-right: 10px !important; }
   }
 </style>
+<style id="bookshelf-openbook-css">
+/* Open book, redesign (12 Dec 2026, Halley: "another sheet outside of the cover on the left", "the broken transition to the marble page",
+   "the empty pages that are skimmed should look like blurred-out book pages").
+   - The left half of the spread opens exactly behind the swinging cover (the script follows the cover's edge), so no page shows beside it.
+   - The cover's inside and the free endpaper make a marbled spread; the endpaper then turns over like a page, and the pages riffle on top of it.
+   - Every page that flicks past, and the page underneath while they do, carries soft blurred lines of text, never a bare sheet. */
+.openbook { --marble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 700' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='3' seed='11' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='140' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpattern id='s' width='400' height='54' patternUnits='userSpaceOnUse'%3E%3Crect width='400' height='54' fill='%23f1e7cf'/%3E%3Crect y='2' width='400' height='11' fill='%23351f38' fill-opacity='.5'/%3E%3Crect y='17' width='400' height='9' fill='%238a6a8d' fill-opacity='.45'/%3E%3Crect y='30' width='400' height='7' fill='%23688243' fill-opacity='.42'/%3E%3Crect y='41' width='400' height='4' fill='%23d9982b' fill-opacity='.6'/%3E%3Crect y='48' width='400' height='2' fill='%234a2f4e' fill-opacity='.35'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='-80' y='-80' width='560' height='860' fill='url(%23s)' filter='url(%23m)'/%3E%3C/svg%3E"); --blurtext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 564' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%' y='-5%' width='110%' height='110%'%3E%3CfeGaussianBlur stdDeviation='3.2 2.1'/%3E%3C/filter%3E%3Cg fill='%233a2e22' fill-opacity='.27' filter='url(%23b)'%3E%3Crect x='0' y='8' width='250' height='13' rx='4'/%3E%3Crect x='0' y='30' width='170' height='13' rx='4'/%3E%3Crect x='22' y='66' width='34' height='7' rx='3'/%3E%3Crect x='62' y='66' width='23' height='7' rx='3'/%3E%3Crect x='91' y='66' width='39' height='7' rx='3'/%3E%3Crect x='136' y='66' width='55' height='7' rx='3'/%3E%3Crect x='197' y='66' width='17' height='7' rx='3'/%3E%3Crect x='220' y='66' width='18' height='7' rx='3'/%3E%3Crect x='244' y='66' width='48' height='7' rx='3'/%3E%3Crect x='298' y='66' width='20' height='7' rx='3'/%3E%3Crect x='324' y='66' width='37' height='7' rx='3'/%3E%3Crect x='367' y='66' width='33' height='7' rx='3'/%3E%3Crect x='0' y='92' width='17' height='7' rx='3'/%3E%3Crect x='23' y='92' width='46' height='7' rx='3'/%3E%3Crect x='75' y='92' width='27' height='7' rx='3'/%3E%3Crect x='108' y='92' width='16' height='7' rx='3'/%3E%3Crect x='130' y='92' width='19' height='7' rx='3'/%3E%3Crect x='155' y='92' width='41' height='7' rx='3'/%3E%3Crect x='202' y='92' width='40' height='7' rx='3'/%3E%3Crect x='248' y='92' width='18' height='7' rx='3'/%3E%3Crect x='272' y='92' width='29' height='7' rx='3'/%3E%3Crect x='307' y='92' width='19' height='7' rx='3'/%3E%3Crect x='332' y='92' width='49' height='7' rx='3'/%3E%3Crect x='387' y='92' width='13' height='7' rx='3'/%3E%3Crect x='0' y='118' width='17' height='7' rx='3'/%3E%3Crect x='23' y='118' width='50' height='7' rx='3'/%3E%3Crect x='79' y='118' width='21' height='7' rx='3'/%3E%3Crect x='106' y='118' width='28' height='7' rx='3'/%3E%3Crect x='140' y='118' width='54' height='7' rx='3'/%3E%3Crect x='200' y='118' width='54' height='7' rx='3'/%3E%3Crect x='260' y='118' width='51' height='7' rx='3'/%3E%3Crect x='317' y='118' width='17' height='7' rx='3'/%3E%3Crect x='340' y='118' width='50' height='7' rx='3'/%3E%3Crect x='0' y='144' width='51' height='7' rx='3'/%3E%3Crect x='57' y='144' width='39' height='7' rx='3'/%3E%3Crect x='102' y='144' width='17' height='7' rx='3'/%3E%3Crect x='125' y='144' width='28' height='7' rx='3'/%3E%3Crect x='159' y='144' width='16' height='7' rx='3'/%3E%3Crect x='181' y='144' width='49' height='7' rx='3'/%3E%3Crect x='236' y='144' width='22' height='7' rx='3'/%3E%3Crect x='264' y='144' width='32' height='7' rx='3'/%3E%3Crect x='302' y='144' width='40' height='7' rx='3'/%3E%3Crect x='348' y='144' width='23' height='7' rx='3'/%3E%3Crect x='377' y='144' width='23' height='7' rx='3'/%3E%3Crect x='0' y='170' width='21' height='7' rx='3'/%3E%3Crect x='27' y='170' width='50' height='7' rx='3'/%3E%3Crect x='83' y='170' width='33' height='7' rx='3'/%3E%3Crect x='122' y='170' width='49' height='7' rx='3'/%3E%3Crect x='177' y='170' width='57' height='7' rx='3'/%3E%3Crect x='240' y='170' width='25' height='7' rx='3'/%3E%3Crect x='271' y='170' width='20' height='7' rx='3'/%3E%3Crect x='297' y='170' width='51' height='7' rx='3'/%3E%3Crect x='354' y='170' width='46' height='7' rx='3'/%3E%3Crect x='0' y='196' width='26' height='7' rx='3'/%3E%3Crect x='32' y='196' width='37' height='7' rx='3'/%3E%3Crect x='75' y='196' width='20' height='7' rx='3'/%3E%3Crect x='101' y='196' width='49' height='7' rx='3'/%3E%3Crect x='156' y='196' width='18' height='7' rx='3'/%3E%3Crect x='180' y='196' width='50' height='7' rx='3'/%3E%3Crect x='236' y='196' width='17' height='7' rx='3'/%3E%3Crect x='259' y='196' width='24' height='7' rx='3'/%3E%3Crect x='22' y='232' width='27' height='7' rx='3'/%3E%3Crect x='55' y='232' width='45' height='7' rx='3'/%3E%3Crect x='106' y='232' width='57' height='7' rx='3'/%3E%3Crect x='169' y='232' width='48' height='7' rx='3'/%3E%3Crect x='223' y='232' width='41' height='7' rx='3'/%3E%3Crect x='270' y='232' width='34' height='7' rx='3'/%3E%3Crect x='310' y='232' width='43' height='7' rx='3'/%3E%3Crect x='359' y='232' width='41' height='7' rx='3'/%3E%3Crect x='0' y='258' width='43' height='7' rx='3'/%3E%3Crect x='49' y='258' width='37' height='7' rx='3'/%3E%3Crect x='92' y='258' width='33' height='7' rx='3'/%3E%3Crect x='131' y='258' width='29' height='7' rx='3'/%3E%3Crect x='166' y='258' width='25' height='7' rx='3'/%3E%3Crect x='197' y='258' width='58' height='7' rx='3'/%3E%3Crect x='261' y='258' width='29' height='7' rx='3'/%3E%3Crect x='296' y='258' width='19' height='7' rx='3'/%3E%3Crect x='321' y='258' width='50' height='7' rx='3'/%3E%3Crect x='377' y='258' width='23' height='7' rx='3'/%3E%3Crect x='0' y='284' width='47' height='7' rx='3'/%3E%3Crect x='53' y='284' width='45' height='7' rx='3'/%3E%3Crect x='104' y='284' width='35' height='7' rx='3'/%3E%3Crect x='145' y='284' width='42' height='7' rx='3'/%3E%3Crect x='193' y='284' width='32' height='7' rx='3'/%3E%3Crect x='231' y='284' width='52' height='7' rx='3'/%3E%3Crect x='289' y='284' width='18' height='7' rx='3'/%3E%3Crect x='313' y='284' width='21' height='7' rx='3'/%3E%3Crect x='340' y='284' width='46' height='7' rx='3'/%3E%3Crect x='0' y='310' width='40' height='7' rx='3'/%3E%3Crect x='46' y='310' width='24' height='7' rx='3'/%3E%3Crect x='76' y='310' width='35' height='7' rx='3'/%3E%3Crect x='117' y='310' width='23' height='7' rx='3'/%3E%3Crect x='146' y='310' width='45' height='7' rx='3'/%3E%3Crect x='197' y='310' width='40' height='7' rx='3'/%3E%3Crect x='243' y='310' width='16' height='7' rx='3'/%3E%3Crect x='265' y='310' width='56' height='7' rx='3'/%3E%3Crect x='327' y='310' width='18' height='7' rx='3'/%3E%3Crect x='351' y='310' width='49' height='7' rx='3'/%3E%3Crect x='0' y='336' width='34' height='7' rx='3'/%3E%3Crect x='40' y='336' width='35' height='7' rx='3'/%3E%3Crect x='81' y='336' width='58' height='7' rx='3'/%3E%3Crect x='145' y='336' width='36' height='7' rx='3'/%3E%3Crect x='187' y='336' width='52' height='7' rx='3'/%3E%3Crect x='245' y='336' width='21' height='7' rx='3'/%3E%3Crect x='22' y='372' width='51' height='7' rx='3'/%3E%3Crect x='79' y='372' width='43' height='7' rx='3'/%3E%3Crect x='128' y='372' width='18' height='7' rx='3'/%3E%3Crect x='152' y='372' width='19' height='7' rx='3'/%3E%3Crect x='177' y='372' width='31' height='7' rx='3'/%3E%3Crect x='214' y='372' width='44' height='7' rx='3'/%3E%3Crect x='264' y='372' width='58' height='7' rx='3'/%3E%3Crect x='328' y='372' width='56' height='7' rx='3'/%3E%3Crect x='0' y='398' width='18' height='7' rx='3'/%3E%3Crect x='24' y='398' width='17' height='7' rx='3'/%3E%3Crect x='47' y='398' width='58' height='7' rx='3'/%3E%3Crect x='111' y='398' width='33' height='7' rx='3'/%3E%3Crect x='150' y='398' width='55' height='7' rx='3'/%3E%3Crect x='211' y='398' width='50' height='7' rx='3'/%3E%3Crect x='267' y='398' width='57' height='7' rx='3'/%3E%3Crect x='330' y='398' width='42' height='7' rx='3'/%3E%3Crect x='378' y='398' width='22' height='7' rx='3'/%3E%3Crect x='0' y='424' width='38' height='7' rx='3'/%3E%3Crect x='44' y='424' width='56' height='7' rx='3'/%3E%3Crect x='106' y='424' width='36' height='7' rx='3'/%3E%3Crect x='148' y='424' width='15' height='7' rx='3'/%3E%3Crect x='169' y='424' width='43' height='7' rx='3'/%3E%3Crect x='218' y='424' width='36' height='7' rx='3'/%3E%3Crect x='260' y='424' width='24' height='7' rx='3'/%3E%3Crect x='290' y='424' width='53' height='7' rx='3'/%3E%3Crect x='349' y='424' width='21' height='7' rx='3'/%3E%3Crect x='376' y='424' width='24' height='7' rx='3'/%3E%3Crect x='0' y='450' width='17' height='7' rx='3'/%3E%3Crect x='23' y='450' width='27' height='7' rx='3'/%3E%3Crect x='56' y='450' width='32' height='7' rx='3'/%3E%3Crect x='94' y='450' width='22' height='7' rx='3'/%3E%3Crect x='122' y='450' width='29' height='7' rx='3'/%3E%3Crect x='157' y='450' width='39' height='7' rx='3'/%3E%3Crect x='202' y='450' width='39' height='7' rx='3'/%3E%3Crect x='247' y='450' width='45' height='7' rx='3'/%3E%3Crect x='298' y='450' width='19' height='7' rx='3'/%3E%3Crect x='323' y='450' width='24' height='7' rx='3'/%3E%3Crect x='353' y='450' width='42' height='7' rx='3'/%3E%3Crect x='0' y='476' width='39' height='7' rx='3'/%3E%3Crect x='45' y='476' width='49' height='7' rx='3'/%3E%3Crect x='100' y='476' width='31' height='7' rx='3'/%3E%3Crect x='137' y='476' width='22' height='7' rx='3'/%3E%3Crect x='165' y='476' width='41' height='7' rx='3'/%3E%3Crect x='212' y='476' width='49' height='7' rx='3'/%3E%3Crect x='267' y='476' width='31' height='7' rx='3'/%3E%3Crect x='304' y='476' width='40' height='7' rx='3'/%3E%3Crect x='350' y='476' width='36' height='7' rx='3'/%3E%3Crect x='0' y='502' width='57' height='7' rx='3'/%3E%3Crect x='63' y='502' width='38' height='7' rx='3'/%3E%3Crect x='107' y='502' width='28' height='7' rx='3'/%3E%3Crect x='141' y='502' width='23' height='7' rx='3'/%3E%3Crect x='170' y='502' width='19' height='7' rx='3'/%3E%3Crect x='195' y='502' width='25' height='7' rx='3'/%3E%3Crect x='226' y='502' width='23' height='7' rx='3'/%3E%3Crect x='255' y='502' width='28' height='7' rx='3'/%3E%3Crect x='289' y='502' width='56' height='7' rx='3'/%3E%3Crect x='351' y='502' width='28' height='7' rx='3'/%3E%3Crect x='385' y='502' width='14' height='7' rx='3'/%3E%3Crect x='0' y='528' width='51' height='7' rx='3'/%3E%3Crect x='57' y='528' width='25' height='7' rx='3'/%3E%3Crect x='88' y='528' width='30' height='7' rx='3'/%3E%3Crect x='124' y='528' width='32' height='7' rx='3'/%3E%3Crect x='162' y='528' width='14' height='7' rx='3'/%3E%3Crect x='182' y='528' width='23' height='7' rx='3'/%3E%3Crect x='211' y='528' width='33' height='7' rx='3'/%3E%3C/g%3E%3C/svg%3E"); }
+.openbook .blurpg, .pgturn.riff { background-color:#FFFCF4; background-repeat:repeat-y, no-repeat; background-origin:content-box, border-box; background-clip:content-box, border-box; }
+.openbook .blurpg { position:absolute; z-index:-1; top:0; bottom:0; box-sizing:border-box; padding:30px 22px 70px 14px; pointer-events:none; transition:opacity .35s ease;
+  background-image:var(--blurtext), linear-gradient(90deg, #F1E8D4 0, #FFFCF4 9%, #FFFCF4 92%, #F3EBD9 100%); background-size:100% 564px, 100% 100%; }
+.openbook .blurpg.r { left:50%; right:0; }
+.openbook .blurpg.l { left:0; right:50%; padding:30px 14px 70px 22px; background-image:var(--blurtext), linear-gradient(90deg, #F3EBD9 0, #FFFCF4 8%, #FFFCF4 91%, #F1E8D4 100%); }
+.pgturn.riff { box-sizing:border-box; padding:30px 22px 70px 14px; background-image:var(--blurtext), linear-gradient(90deg, #EFE6D2 0, #FBF6EA 14%, #FFFCF4 60%, #F3EBD9 100%); background-size:100% 564px, 100% 100%; }
+.pgturn.riff:nth-of-type(even) { background-color:#FBF6EA; background-image:var(--blurtext), linear-gradient(90deg, #EAE0CA 0, #F8F2E4 14%, #FCF8EE 60%, #EFE5CF 100%); background-size:100% 564px, 100% 100%; background-position:0 -26px, 0 0; background-repeat:repeat-y, no-repeat; background-origin:content-box, border-box; background-clip:content-box, border-box; }
+.pgturn.riff.keep { opacity:1 !important; transition:transform .55s cubic-bezier(.35,.1,.35,1), opacity .35s ease; }   /* on a computer a turned page lies on the left until the story shows */
+.openbook.settle .pgturn, .openbook.settle .blurpg { opacity:0 !important; transition:opacity .35s ease !important; transition-delay:0s !important; }
+.openbook.turning .blurpg { animation:blurout .7s ease both; }
+@keyframes blurout { 0%, 35% { opacity:1; } 100% { opacity:0; } }
+@media (min-width:641px) {
+  /* the free endpaper: marbled, the right-hand page's size; it lies under the cover until the cover has swung over, then turns */
+  #bookstage .openbook .flyleaf { display:block; position:absolute; top:0; bottom:0; left:50%; right:0; z-index:2; transform-origin:left center; border-radius:2px 8px 8px 2px; pointer-events:none;
+    background-color:#EBE1CB; background-size:100% 100%; background-repeat:no-repeat; background-image:var(--marble);
+    box-shadow:inset 8px 0 14px -6px rgba(60,40,20,.35); transition:transform .55s cubic-bezier(.35,.1,.35,1); }
+  #bookstage .openbook .flyleaf.go { z-index:4; transform:rotateY(-180deg); }
+}
+@media (max-width:640px) {
+  .openbook .blurpg.r, .openbook .blurpg.l { left:0; right:0; padding:26px 18px 70px; }
+  .openbook .blurpg.l { display:none; }
+  .pgturn.riff.full { padding:26px 18px 70px; }
+}
+</style>
 <style id="focus-room-css">
   /* Focus rings never cut off (owner's pick A, 4 Dec 2026). Nothing on screen moves. */
   /* Header pill rows: on a phone and tablet they always fit (the pills share the width), so they need no clipping. */
@@ -1447,6 +1478,21 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (b) { b.classList.remove('out'); b.setAttribute('aria-expanded', 'false'); if (refocus) b.focus(); }
     shelf.open = -1;
   }
+  // Soft blurred pages of text under the turning sheets (owner, 12 Dec: skimmed pages "should look like blurred out book pages").
+  function blurPages(el, both) {
+    (both ? ['l', 'r'] : ['r']).forEach(function (k) { var d = document.createElement('div'); d.className = 'blurpg ' + k; d.setAttribute('aria-hidden', 'true'); el.appendChild(d); });
+  }
+  // On a computer the left half of the spread opens only behind the cover's edge as it swings over, so no page shows beside it (owner, 12 Dec).
+  function followCover(el) {
+    var cv = el.querySelector('.cover'), t0 = performance.now();
+    (function tick(now) {
+      if (!el.isConnected) return;
+      var er = el.getBoundingClientRect(), half = er.width / 2, x = half;
+      if (cv && cv.isConnected) { var cl = cv.getBoundingClientRect().left - er.left; if (cl < half) x = cl - 16 * (1 - cl / half); }
+      if (now - t0 < 1000 && x > -15) { el.style.clipPath = 'inset(-40px -40px -80px ' + x.toFixed(1) + 'px round 8px)'; requestAnimationFrame(tick); }
+      else { el.classList.remove('closedbk'); el.style.clipPath = ''; }
+    })(t0);
+  }
   function openBook(i, quiet) {
     var same = shelf.open === i;
     closeBook(false);
@@ -1491,23 +1537,24 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       el.style.transform = 'translate(' + tx + 'px,' + (r.top + r.height / 2 - e.top - e.height / 2) + 'px) scale(' + s + ',' + sy + ')';
       el.getBoundingClientRect();   // start from the spine
       el.classList.add('fly'); el.style.transform = '';
-      setTimeout(function () { if (el.isConnected) { el.classList.add('opened'); el.classList.remove('closedbk'); } }, 450);
-      var R0 = 1250, GAPR = 85, NRIFF = 10;   // ten pages riffle over (owner, 3 Dec: "a little bit more")
-      if (phone) {   // F31: on a phone the cover swings fully open, the marbled endpaper shows, turns, then the pages riffle
-        R0 = 1900;
-        setTimeout(function () { var fl = el.querySelector('.flyleaf'); if (fl && el.isConnected) { var c = el.querySelector('.cover'); if (c) c.classList.add('gone'); fl.classList.add('go'); } }, 1650);
-      }
+      blurPages(el, false);   // the next page down is a page of (blurred) text, never a bare sheet
+      setTimeout(function () { if (el.isConnected) { el.classList.add('opened'); if (phone) el.classList.remove('closedbk'); else followCover(el); } }, 450);
+      // Then the marbled endpaper turns over like a page, and ten pages riffle after it (owner, 3 Dec: "a little bit more").
+      var FL = phone ? 1450 : 1350, NRIFF = 10, GAPR = 70, R0 = FL + 300;
+      setTimeout(function () { var fl = el.querySelector('.flyleaf'); if (fl && el.isConnected) { if (phone) { var c = el.querySelector('.cover'); if (c) c.classList.add('gone'); } fl.classList.add('go'); } }, FL);
       setTimeout(function () {
         if (!el.isConnected) return;
         for (var q = 0; q < NRIFF; q++) (function (q) {
-          var sh = document.createElement('div'); sh.className = 'pgturn fwd riff' + (phone ? ' full' : ''); sh.setAttribute('aria-hidden', 'true');
+          // each page starts flat, exactly over the blurred page beneath, so nothing pops in; on a computer it stays on the left once turned
+          var sh = document.createElement('div'); sh.className = 'pgturn fwd riff' + (phone ? ' full' : ' keep'); sh.setAttribute('aria-hidden', 'true');
           sh.style.transitionDelay = (q * GAPR / 1000) + 's, ' + (q * GAPR / 1000 + 0.42) + 's'; el.appendChild(sh);
           sh.getBoundingClientRect(); sh.classList.add('go');
-          setTimeout(function () { sh.remove(); }, q * GAPR + 700);
         })(q);
       }, R0);
-      setTimeout(function () { el.classList.remove('riffling'); var c = el.querySelector('.cover'); if (c) c.classList.add('gone'); }, R0 + (NRIFF - 1) * GAPR + 380);
-      setTimeout(function () { var c = el.querySelector('.cover'); if (c) c.remove(); var fl = el.querySelector('.flyleaf'); if (fl) fl.remove(); }, R0 + (NRIFF - 1) * GAPR + 900);
+      var DONE = R0 + (NRIFF - 1) * GAPR + 560;
+      // Every page has landed: the cover and endpaper underneath go, and the story fades in as the blurred pages fade out.
+      setTimeout(function () { if (!el.isConnected) return; ['.cover', '.flyleaf'].forEach(function (k) { var n = el.querySelector(k); if (n) n.remove(); }); el.classList.remove('riffling'); el.classList.add('settle'); }, DONE);
+      setTimeout(function () { el.classList.remove('settle'); el.querySelectorAll('.pgturn, .blurpg').forEach(function (n) { n.remove(); }); }, DONE + 420);
     }
     if (!quiet) el.querySelector('h3').focus({ preventScroll: true });
   }
@@ -1587,7 +1634,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var el = document.querySelector('#bookstage .openbook'); if (!el) return;
     var phone = window.innerWidth <= 640, NT = 4, GT = 70;   // F1: a few pages turn, not one sheet (owner, 3 Dec)
-    el.classList.add('turning');
+    el.classList.add('turning'); blurPages(el, !phone);   // the spread shows blurred pages, not empty ones, until the next story fades in
     for (var q = 0; q < NT; q++) (function (q) {
       var sheet = document.createElement('div');
       sheet.className = 'pgturn riff ' + (d > 0 ? 'fwd' : 'back') + (phone ? ' full' : ''); sheet.setAttribute('aria-hidden', 'true');
@@ -1595,7 +1642,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       el.appendChild(sheet); sheet.getBoundingClientRect(); sheet.classList.add('go');
       setTimeout(function () { sheet.remove(); }, q * GT + 720);
     })(q);
-    setTimeout(function () { el.classList.remove('turning'); }, (NT - 1) * GT + 720);
+    setTimeout(function () { el.classList.remove('turning'); el.querySelectorAll('.blurpg').forEach(function (n) { n.remove(); }); }, (NT - 1) * GT + 720);
   }
   document.addEventListener('keydown', function (e) {
     var vOpen = !document.getElementById('viewer').hidden;
