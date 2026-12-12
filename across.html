@@ -1008,7 +1008,8 @@ window.ACROSS_CFG = { box: [-100, 16, 21, 62],
     }); });
   }
   function lines() { (window.JM_DATA.journeys || []).forEach(function (j) { j.groups = !window.FFLines || FFLines.keep(j.pids, j.group) ? [j.group] : []; }); }
-  function apply(jm) { lines(); jm.filter(sel.length ? sel.slice() : Object.keys(G)); }
+  function apply(jm) { lines(); jm.filter(sel.length ? sel.slice() : Object.keys(G));
+    var st = document.getElementById('fstatus'); if (st && window.FFLines && FFLines.active().length && /^Showing 0 /.test(st.textContent)) st.textContent = 'No crossings on the lines picked'; }   // 06 I-59a
   window.JM_READY = function (jm) { apply(jm); };
   render();
   // Family lines (12 Dec 2026): the same row as every other page, after the page switch
