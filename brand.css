@@ -292,3 +292,5 @@ html body nav.site-nav > .site-tab :is(.ff-lg, .ff-sm) { font-size: inherit !imp
 }
 /* the fictional-family note in the top strip: 15 px like every other label (was 13–14 px) */
 html body .demo-note.ff-bar { font-size: 15px !important; padding: 3px 12px !important; }
+/* Underlines break around descenders (g, p, y) instead of cutting through them (Halley, 11 Dec) */
+html body :is(a, button, [role="link"]) { text-decoration-skip-ink: auto; }
