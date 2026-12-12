@@ -258,6 +258,8 @@ html body nav.site-nav > .site-tab :is(.ff-lg, .ff-sm) { font-size: inherit !imp
   html body header .site-nav-spacer { display: none !important; }
   html body header:has(nav.site-nav) :is(#pills, #branch-pills, [aria-label="Grandparent Branches"]) { margin: 0 !important; gap: 6px !important; flex-wrap: wrap !important; }
   html body > header.top > .lead { margin: 0 !important; }
+  /* the site menu row stays on screen while you scroll, on desktop too (founder 7 Dec; Halley 11 Dec: the menu follows, not the newspaper bar) */
+  html body header.ffsh:has(nav.site-nav), html body > header.top.ffsh { position: sticky !important; }
   html body header:has(nav.site-nav) > div:has(nav.site-nav), html body header > div > div:has(> nav.site-nav) { display: contents !important; }
 }
 /* below 1360 px the pills and the menu don't fit beside Home: the pills take a second row, under Home, left-aligned */
@@ -290,3 +292,5 @@ html body nav.site-nav > .site-tab :is(.ff-lg, .ff-sm) { font-size: inherit !imp
 }
 /* the fictional-family note in the top strip: 15 px like every other label (was 13–14 px) */
 html body .demo-note.ff-bar { font-size: 15px !important; padding: 3px 12px !important; }
+/* Underlines break around descenders (g, p, y) instead of cutting through them (Halley, 11 Dec) */
+html body :is(a, button, [role="link"]) { text-decoration-skip-ink: auto; }
