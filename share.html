@@ -331,7 +331,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       var li = el('li'), b = el('button'); b.type = 'button';
       var d = el('i', 'dot'); d.style.setProperty('--c', colour(h.p)); b.appendChild(d);
       var t = el('span', null, h.p[1]);
-      var sub = [h.p[2] || 'Living', BRANCH[h.p[3]] || ''].filter(Boolean).join(' · ');
+      var sub = [h.p[2], BRANCH[h.p[3]] || ''].filter(Boolean).join(' · ');
       t.appendChild(document.createTextNode(' ')); t.appendChild(el('small', null, sub));
       b.appendChild(t);
       b.addEventListener('click', function () { add(h.p); who.value = ''; sugg.hidden = true; who.setAttribute('aria-expanded', 'false'); who.focus(); });
