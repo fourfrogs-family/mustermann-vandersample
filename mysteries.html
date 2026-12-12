@@ -153,7 +153,9 @@ details.my[open] .tog .o { display: none; } details.my:not([open]) .tog .c { dis
 .my-foot { margin: 16px 0 0; font-size: 15px; color: var(--muted); line-height: 1.55; }
 @media (prefers-reduced-motion: no-preference) { details.my[open] .my-body { animation: myIn .15s ease-out; } @keyframes myIn { from { opacity: 0; } to { opacity: 1; } } }
 @media (forced-colors: active) { details.my { border-left-width: 5px; } .my .opts button[aria-pressed="true"] { outline: 2px solid CanvasText; } }
+.fl-bar{max-width:60rem;margin:0 auto;padding:8px 24px 0;display:flex;box-sizing:border-box}@media (max-width:640px){.fl-bar{padding:8px 16px 0}}
 </style>
+<script src="family-lines-data.js?v=2a357812"></script><script src="family-lines.js?v=2a357812"></script>
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
@@ -170,6 +172,7 @@ details.my[open] .tog .o { display: none; } details.my:not([open]) .tog .c { dis
   </nav>
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
+<div class="bar fl-bar" id="my-bar"></div>
 <main class="my-wrap" id="main">
   <div class="my-head">
     <h1>Family Mysteries <span class="dl">Open questions the family is still working on</span></h1>
@@ -343,16 +346,23 @@ details.my[open] .tog .o { display: none; } details.my:not([open]) .tog .c { dis
 (function () {
   var BR = { mustermann:['Mustermann','#4A6FA5'], lefaux:['Lefaux','#9C4A6B'], vandersample:['Vandersample','#C08A2E'], tresample:['Tresample','#3E7B5A'] };
   var sel = new Set();
+  // Family lines row (12 Dec 2026): a question shows when someone it names is on the picked lines; an opened question always shows
+  function onLines(li) { if (!window.FFLines) return true; var d = li.querySelector('details'); if (d && location.hash && d.id === decodeURIComponent(location.hash.slice(1))) return true;
+    var ids = Array.prototype.map.call(li.querySelectorAll('a[href*="person="]'), function (a) { return (/person=(P\d+)/i.exec(a.getAttribute('href')) || [])[1]; }).filter(Boolean);
+    return FFLines.keep(ids, li.dataset.b); }
+  if (window.FFLines) FFLines.branches().forEach(function (k) { if (BR[k]) sel.add(k); });   // the branches last picked on any page
   function filter() {
     var shown = 0;
-    document.querySelectorAll('#my-list > li').forEach(function (li) { var on = !sel.size || sel.has(li.dataset.b); li.hidden = !on; if (on) shown++; });
-    document.getElementById('my-none').hidden = shown > 0;
+    document.querySelectorAll('#my-list > li').forEach(function (li) { var on = (!sel.size || sel.has(li.dataset.b)) && onLines(li); li.hidden = !on; if (on) shown++; });
+    var none = document.getElementById('my-none'); none.hidden = shown > 0;
+    if (!none.dataset.t) none.dataset.t = none.textContent; none.textContent = window.FFLines && FFLines.active().length ? 'No open questions about the family lines picked.' : none.dataset.t;
   }
   function pills() {
     var all = !sel.size;
     var h = '<button class="pill all ' + (all ? 'on' : '') + '" aria-pressed="' + all + '" data-b=""><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
     Object.keys(BR).forEach(function (k) { var on = sel.has(k); h += '<button class="pill ' + (on ? 'on' : '') + '" aria-pressed="' + on + '" style="--c:' + BR[k][1] + '" data-b="' + k + '"><span class="dot"></span>' + BR[k][0] + '</button> '; });
     var box = document.getElementById('pills'); box.innerHTML = h;
+    if (window.FFLines) FFLines.sync(Array.from(sel));   // remember the branches for the other pages
     box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
       var k = b.dataset.b;
       if (!k) sel = new Set();
@@ -363,7 +373,8 @@ details.my[open] .tog .o { display: none; } details.my:not([open]) .tog .c { dis
     }); });
   }
   var q = new URLSearchParams(location.search).get('branch');
-  if (q && BR[q.toLowerCase()]) sel.add(q.toLowerCase());
+  if (q && BR[q.toLowerCase()]) sel = new Set([q.toLowerCase()]);
+  if (window.FFLines) { FFLines.mount({ into: document.getElementById('my-bar'), branches: function () { return sel.size ? Array.from(sel) : Object.keys(BR); }, onChange: filter }); filter(); }
   pills(); filter();
   /* Solve a clue: the choice shows what the records say. Nothing is saved or scored. */
   document.querySelectorAll('.my .clue').forEach(function (c) {

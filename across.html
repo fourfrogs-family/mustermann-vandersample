@@ -870,6 +870,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
+<script src="family-lines-data.js?v=2a357812"></script><script src="family-lines.js?v=2a357812"></script>
+<style id="fl-host-css">#fl-host{display:flex;padding:8px 16px;border-bottom:1px solid var(--hair,#e4dccf)}#fl-host>#ff-lines{flex:1 1 0;min-width:0}</style>
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>
@@ -979,7 +981,7 @@ window.ACROSS_CFG = { box: [-100, 16, 21, 62],
     return { id: c.id, group: c.b, title: c.who, when: c.yL === c.yA ? String(c.yL) : c.yL + ' to ' + c.yA, y0: c.yL, y1: c.yA,
       eyebrow: c.from.split(', ').pop() + ' to ' + c.to.split(', ').pop(), from: c.from, to: c.to, text: c.note || '', facts: facts,
       people: (c.ppl || []).filter(function (id) { return by[id]; }).map(function (id) { return { n: by[id].n.replace(/"[^"]*" /, ''), href: 'wheel.html?person=' + id }; }),
-      theory: theory, pts: c.path, modes: modes, art: shipArt(c, sea), guess: modes.map(function () { return theory; }) };
+      pids: (c.ppl || []).slice(), theory: theory, pts: c.path, modes: modes, art: shipArt(c, sea), guess: modes.map(function () { return theory; }) };
   });
   var b = CFG.box, a = ll(b[3], b[0]), z = ll(b[2], b[1]);
   window.JM_DATA = { groups: CFG.groups, unit: 'crossing', journeys: J,
@@ -989,22 +991,32 @@ window.ACROSS_CFG = { box: [-100, 16, 21, 62],
 (function () {
   var G = window.JM_DATA.groups, sel = [];
   var q = new URLSearchParams(location.search); (q.get('branch') || '').split(',').forEach(function (k) { if (G[k]) sel.push(k); });
+  if (!q.get('branch') && window.FFLines) FFLines.branches().forEach(function (k) { if (G[k] && sel.indexOf(k) < 0) sel.push(k); });   // the branches last picked on any page
   if (sel.length === Object.keys(G).length) sel = [];
   function render() {
     var all = !sel.length, box = document.getElementById('pills'); if (!box) return;
     var h = '<button type="button" class="pill all' + (all ? ' on' : '') + '" data-b="" aria-pressed="' + all + '"><span>All<span class="pl-long">&nbsp;branches</span></span></button> ';
     Object.keys(G).forEach(function (k) { var on = !all && sel.indexOf(k) >= 0; h += '<button type="button" class="pill' + (on ? ' on' : '') + '" style="--c:' + G[k][1] + '" data-b="' + k + '" aria-pressed="' + on + '"><span class="dot"></span>' + G[k][0] + '</button> '; });
     box.innerHTML = h;
+    if (window.FFLines) FFLines.sync(sel.slice());   // remember the branches for the other pages
     box.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () {
       var k = b.dataset.b;
       if (!k) sel = []; else if (sel.indexOf(k) >= 0) sel.splice(sel.indexOf(k), 1); else sel.push(k);
       if (sel.length === Object.keys(G).length) sel = [];
-      render(); if (window.JM) window.JM.filter(sel.slice());
+      render(); if (window.JM) apply(window.JM);
       var u = new URL(location.href); if (sel.length) u.searchParams.set('branch', sel.join(',')); else u.searchParams.delete('branch'); history.replaceState(null, '', u);
     }); });
   }
-  window.JM_READY = function (jm) { if (sel.length) jm.filter(sel.slice()); };
+  function lines() { (window.JM_DATA.journeys || []).forEach(function (j) { j.groups = !window.FFLines || FFLines.keep(j.pids, j.group) ? [j.group] : []; }); }
+  function apply(jm) { lines(); jm.filter(sel.length ? sel.slice() : Object.keys(G)); }
+  window.JM_READY = function (jm) { apply(jm); };
   render();
+  // Family lines (12 Dec 2026): the same row as every other page, after the page switch
+  if (window.FFLines) FFLines.mount({ after: document.getElementById('switch'), branches: function () { return sel.length ? sel.slice() : Object.keys(G); }, onChange: function () { if (window.JM) apply(window.JM); } });
+  (function () { var host = null; function place() { var box = document.getElementById('ff-lines'), sw = document.getElementById('switch'), head = document.querySelector('header.top'); if (!box || !sw || !head) return;
+    if (window.innerWidth < 900) { if (!host) { host = document.createElement('div'); host.id = 'fl-host'; } if (host.previousElementSibling !== head) head.after(host); if (box.parentNode !== host) host.appendChild(box); }
+    else { if (host && host.parentNode) host.remove(); if (box.previousElementSibling !== sw) sw.after(box); } }
+    if (window.FFLines) { place(); window.addEventListener('resize', place); } })();   // phone: under the header, as on every other page
 })();
 </script>
 <script src="journeys.js?v=20261212a"></script>
