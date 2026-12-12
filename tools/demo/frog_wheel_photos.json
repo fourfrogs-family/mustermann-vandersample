@@ -22,17 +22,6 @@
   "hero": false
  },
  {
-  "f": "P200_Lefaux_garden-chair_1965.jpg",
-  "ahn": [
-   5
-  ],
-  "title": "June in the back garden",
-  "year": "about 1965",
-  "place": "Portland, Oregon",
-  "caption": "June taking a rest in a lawn chair in the 1960s.",
-  "hero": true
- },
- {
   "f": "P200_Lefaux_portrait_1946.jpg",
   "ahn": [
    5
@@ -64,17 +53,6 @@
   "place": "Moline, Illinois",
   "caption": "Rose at the war-plant switchboard in Moline in 1943, where Hank kept calling for numbers he did not need.",
   "hero": true
- },
- {
-  "f": "P400_Tresample_washing-line_1955.jpg",
-  "ahn": [
-   7
-  ],
-  "title": "Rose hanging out the washing",
-  "year": "about 1955",
-  "place": "Moline, Illinois",
-  "caption": "Rose at the washing line behind the house in Moline in the 1950s.",
-  "hero": false
  },
  {
   "f": "P101-P102_Mustermann_wedding-frog_1910.jpg",
@@ -112,17 +90,6 @@
   "hero": false
  },
  {
-  "f": "P101_Mustermann_farmhouse_1955.jpg",
-  "ahn": [
-   8
-  ],
-  "title": "Otto at the farmhouse",
-  "year": "about 1955",
-  "place": "Salem, Oregon",
-  "caption": "Otto by the farmhouse at Salem in the 1950s, with the orchard behind him.",
-  "hero": false
- },
- {
   "f": "P102_Brandt_schoolteacher_1908.jpg",
   "ahn": [
    9
@@ -132,17 +99,6 @@
   "place": "New Braunfels, Texas",
   "caption": "Clara with her school books, about 1908, two years before she married.",
   "hero": true
- },
- {
-  "f": "P102_Brandt_kitchen_1955.jpg",
-  "ahn": [
-   9
-  ],
-  "title": "Clara in her kitchen",
-  "year": "about 1955",
-  "place": "Salem, Oregon",
-  "caption": "Clara at her kitchen table in Salem in the 1950s.",
-  "hero": false
  },
  {
   "f": "P201_Lefaux_portrait_1912.jpg",
@@ -200,17 +156,6 @@
   "hero": true
  },
  {
-  "f": "P402_Gerlach_peaches_1950.jpg",
-  "ahn": [
-   15
-  ],
-  "title": "Anna Gerlach with the peaches",
-  "year": "about 1950",
-  "place": "",
-  "caption": "Anna with a crate of peaches in the 1950s.",
-  "hero": true
- },
- {
   "f": "P103_Mustermann_ranch-frog_1895.jpg",
   "ahn": [
    16
@@ -233,36 +178,36 @@
   "hero": true
  },
  {
-  "f": "P105_Brandt_forge-frog_1895.jpg",
+  "f": "P403_Tresample_smithy_1895.jpg",
   "ahn": [
-   18
+   28
   ],
-  "title": "August Brandt at his forge",
+  "title": "William Tresample at the mine smithy",
   "year": "about 1895",
-  "place": "New Braunfels, Texas",
-  "caption": "August at the anvil in his forge.",
+  "place": "Calumet, Michigan",
+  "caption": "William at the anvil in the mine smithy.",
   "hero": true
  },
  {
-  "f": "P106_Schulte_portrait_1900.jpg",
+  "f": "P404_Penrose_portrait_1900.jpg",
   "ahn": [
-   19
+   29
   ],
-  "title": "Lina Schulte",
+  "title": "Jane Penrose",
   "year": "about 1900",
-  "place": "New Braunfels, Texas",
-  "caption": "Lina in her shawl, about 1900.",
+  "place": "Calumet, Michigan",
+  "caption": "Jane in her shawl, about 1900.",
   "hero": true
  },
  {
-  "f": "P203_Lefaux_workshop_1900.jpg",
+  "f": "P303_Vandersample_workshop_1905.jpg",
   "ahn": [
-   20
+   24
   ],
-  "title": "Louis Lefaux in the cooperage",
-  "year": "about 1900",
-  "place": "St. Louis, Missouri",
-  "caption": "Louis at his workbench in the cooperage.",
+  "title": "Pieter Vandersample",
+  "year": "about 1905",
+  "place": "Lichtervelde, West Flanders",
+  "caption": "Pieter at his workbench, about 1905.",
   "hero": true
  },
  {
@@ -277,14 +222,14 @@
   "hero": true
  },
  {
-  "f": "P205_Thill_portrait_1900.jpg",
+  "f": "P203_Lefaux_portrait_1900.jpg",
   "ahn": [
-   22
+   20
   ],
-  "title": "Nicolas Thill",
+  "title": "Louis Lefaux",
   "year": "about 1900",
   "place": "St. Louis, Missouri",
-  "caption": "Nicolas in his Sunday hat, about 1900.",
+  "caption": "Louis in his Sunday hat, about 1900.",
   "hero": true
  },
  {
@@ -299,14 +244,14 @@
   "hero": true
  },
  {
-  "f": "P303_Vandersample_portrait_1905.jpg",
+  "f": "P205_Thill_portrait_1905.jpg",
   "ahn": [
-   24
+   22
   ],
-  "title": "Pieter Vandersample",
+  "title": "Nicolas Thill",
   "year": "about 1905",
-  "place": "Lichtervelde, West Flanders",
-  "caption": "Pieter in a studio portrait, about 1905.",
+  "place": "St. Louis, Missouri",
+  "caption": "Nicolas in a studio portrait, about 1905.",
   "hero": true
  },
  {
@@ -343,25 +288,25 @@
   "hero": true
  },
  {
-  "f": "P403_Tresample_portrait_1900.jpg",
+  "f": "P105_Brandt_portrait_1895.jpg",
   "ahn": [
-   28
+   18
   ],
-  "title": "William Tresample",
-  "year": "about 1900",
-  "place": "Calumet, Michigan",
-  "caption": "William in his best suit, about 1900.",
+  "title": "August Brandt",
+  "year": "about 1895",
+  "place": "New Braunfels, Texas",
+  "caption": "August in his best suit, about 1895.",
   "hero": true
  },
  {
-  "f": "P404_Penrose_portrait_1900.jpg",
+  "f": "P106_Schulte_portrait_1900.jpg",
   "ahn": [
-   29
+   19
   ],
-  "title": "Jane Penrose",
+  "title": "Lina Schulte",
   "year": "about 1900",
-  "place": "Calumet, Michigan",
-  "caption": "Jane in her lace blouse and cameo, about 1900.",
+  "place": "New Braunfels, Texas",
+  "caption": "Lina in her lace blouse and cameo, about 1900.",
   "hero": true
  }
 ]
