@@ -2837,6 +2837,8 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     const LINE_PEOPLE = {"mustermann|Mustermann": {"pid": "P107", "who": "Johann Mustermann", "n": 12, "a": [4, 8, 16, 32, 33, 64, 66, 128, 132, 256, 512, 1024]}, "mustermann|Weber": {"pid": "P109", "who": "Friedrich Weber", "n": 5, "a": [17, 34, 35, 68, 136]}, "mustermann|Brandt": {"pid": "P111", "who": "Gerhard Brandt", "n": 5, "a": [9, 18, 36, 37, 72]}, "mustermann|Schulte": {"pid": "P106", "who": "Lina Schulte", "n": 4, "a": [19, 38, 39, 76]}, "lefaux|Lefaux": {"pid": "P207", "who": "Joseph Lefaux", "n": 8, "a": [5, 10, 20, 40, 80, 160, 320, 640]}, "lefaux|Schaeffer": {"pid": "P208", "who": "Odile Schaeffer", "n": 3, "a": [41, 82, 164]}, "lefaux|Rousseau": {"pid": "P209", "who": "Pierre Rousseau", "n": 4, "a": [21, 42, 43, 84]}, "lefaux|Thill": {"pid": "P205", "who": "Nicolas Thill", "n": 10, "a": [11, 22, 23, 44, 45, 46, 47, 88, 92, 176]}, "vandersample|Vandersample": {"pid": "P301", "who": "Cyriel \"Charles\" Vandersample", "n": 16, "a": [6, 12, 24, 25, 48, 49, 50, 51, 96, 97, 98, 100, 192, 194, 384, 768]}, "vandersample|Desmet": {"pid": "P302", "who": "Elodie Desmet", "n": 8, "a": [13, 26, 27, 52, 53, 54, 55, 104]}, "tresample|Tresample": {"pid": "P403", "who": "William Tresample", "n": 12, "a": [7, 14, 28, 56, 57, 112, 114, 224, 228, 448, 896, 1792]}, "tresample|Penrose": {"pid": "P404", "who": "Jane Penrose", "n": 4, "a": [29, 58, 59, 116]}, "tresample|Gerlach": {"pid": "P405", "who": "Franz Gerlach", "n": 10, "a": [15, 30, 31, 60, 61, 62, 63, 120, 124, 240]}};
     function activeLineKeys() { return isMulti() ? state.multiLines.slice() : [state.activeLine]; }
     function activePeopleCount() {
+      // several branches picked: every line of each picked branch (ancestor numbers are per branch, so the branches add up)
+      if (state.overview) return ovList().reduce((n, b) => { const seen = new Set(); BRANCH_META[b].lineFilters.forEach((f) => ((LINE_PEOPLE[b + '|' + f.key] || {}).a || []).forEach((x) => seen.add(x))); return n + seen.size; }, 0);
       const seen = new Set();
       activeLineKeys().forEach((k) => ((LINE_PEOPLE[state.branch + '|' + k] || {}).a || []).forEach((x) => seen.add(x)));
       return seen.size;
@@ -2873,6 +2875,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     function lineDocList() {
       const out = [];
       const ks = isMulti() ? state.multiLines : [state.activeLine];
+      if (state.overview) { const fams = ovList(); DOCS.forEach((d, i) => { if (!d.x && fams.some((b) => d.b.includes(b))) out.push(i); }); return out.sort((a, b) => (DOCS[a].y || 9999) - (DOCS[b].y || 9999) || a - b); }
       DOCS.forEach((d, i) => { if (!d.x && d.b.includes(state.branch) && ks.some((k) => docInLine(d, k))) out.push(i); });
       return out.sort((a, b) => (DOCS[a].y || 9999) - (DOCS[b].y || 9999) || a - b);
     }
@@ -4482,6 +4485,15 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
   </div>
   <script>
     window.openPeople = function () {
+      if (state.overview) {   // several branches picked: the wheel with those branches
+        const fams = ovList();
+        const q2 = 'branches=' + fams.join(',');
+        document.getElementById('people-modal-title').textContent = `${fams.map(ovName).join(' + ')}: ${activePeopleCount()} ancestors`;
+        document.getElementById('people-modal-open').href = 'wheel.html?' + q2;
+        document.getElementById('people-frame').src = 'wheel.html?' + q2 + '&embed=1';
+        document.getElementById('people-modal').style.display = 'flex';
+        return;
+      }
       const b = state.branch;
       const keys = activeLineKeys();
       const one = keys.length === 1 ? LINE_PEOPLE[b + '|' + keys[0]] : null;
@@ -4860,6 +4872,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           + '</div>';
       }).join('');
       el.querySelectorAll('.ov-line').forEach((btn) => btn.addEventListener('click', () => { ovOpenBranch(btn.dataset.b); setActiveLine(btn.dataset.line); }));
+      paintLinePills();   // the ancestors and documents counts cover every picked branch
     }
     function ovPanelRender() {
       ovLinePills();
