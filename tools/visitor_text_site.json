@@ -1,0 +1,42 @@
+{
+ "_about": "Example archive: wording for tools/visitor_text.py. The page banner already says every person and record is fictional (it stays on every page), so person text doesn't repeat it (Halley 12 Dec 2026).",
+ "rules": [
+  [
+   "^Fictional\\. (.)",
+   "\\1"
+  ],
+  [
+   "\\s*Made up, like everything here, but this is how a real research note reads\\.",
+   ""
+  ],
+  [
+   "^Made up: (.)",
+   "\\1"
+  ],
+  [
+   "\\s*\\(Like everyone here, they are fictional\\.\\)",
+   ""
+  ],
+  [
+   " \\(the church book is made up\\):",
+   ":"
+  ],
+  [
+   "^Fictional example: the ",
+   "The "
+  ],
+  [
+   "^In a real archive, this note says which records prove the link to the parents\\.$",
+   "",
+   "proofNote"
+  ]
+ ],
+ "banned": [
+  "^Fictional\\. ",
+  "^Made up: ",
+  "Made up, like everything here",
+  "Like everyone here, they are fictional",
+  "^In a real archive, this note says"
+ ],
+ "skip_files": []
+}
