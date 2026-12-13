@@ -4,7 +4,7 @@ claude/rules-proposed-showcase-naming.md). "Demo" is kept for the future demo fo
 comments are left alone. Safe to run again. Run from the repo root:  python3 -I tools/example_family_wording.py"""
 import glob, os
 MAP = [
-    ('Demo archive: all people, places and records are fictional.', 'Example family archive: all people, places and records are fictional.'),
+    ('Demo archive: all people and records are fictional.', 'Example family archive: all people and records are fictional.'),
     ('made for this demo archive', 'made for this example family archive'),
     ('Fictional demo record:', 'Sample record made for this example family archive.'),  # 12 Dec 2026: fewer 'fictional' lines (founder)
     ('Fictional (demo)', 'Fictional (example)'),
