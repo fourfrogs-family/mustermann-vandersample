@@ -1,0 +1,412 @@
+{
+ "archive": "Mustermann & Vandersample Family Archive",
+ "demo": true,
+ "description": "Family Mysteries: open questions an example family is still working on. All people and records are fictional.",
+ "intro": "Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Things already found are in <a href=\"discoveries.html\">Discoveries</a>. Know something that could help? <a href=\"share.html?kind=memory\">Share a memory</a> or <a href=\"share.html?kind=fix\">send a correction</a>.",
+ "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You send it yourself; this page never sends anything. In this example archive the offices, costs and addresses are made up.",
+ "foot": "Your answers stay on this page. They aren't saved and change nothing on the family tree. In a real archive, a family member could suggest a new question, and it would be looked over before anyone else saw it.",
+ "questions": [
+  {
+   "id": "johann-parents",
+   "b": "mustermann",
+   "q": "Who were Johann Mustermann's parents?",
+   "status": "Open question",
+   "tree": "Probable",
+   "records": [
+    {
+     "b": "Passenger list, ship Hessenland, Bremen to Galveston, 1846",
+     "t": "Gives Johann's age and his home village, Romrod. It doesn't name his parents."
+    },
+    {
+     "b": "Romrod church book",
+     "t": "Heinrich Mustermann and Anna Elisabeth Wagner are the only Mustermann couple in the village with a son of Johann's age."
+    },
+    {
+     "b": "Baptism",
+     "t": "None found for Johann."
+    }
+   ],
+   "suggests": "Heinrich and Anna Elisabeth are probably his parents. It fits well, but no record names them as his parents.",
+   "missing": "A record that names Johann's parents.",
+   "where": [
+    "Johann's marriage to Anna Maria Ruppert, Romrod, 1838. Church marriage entries often name the groom's father.",
+    "His death record, Fredericksburg, Texas, 1879."
+   ],
+   "clue": {
+    "legend": "Does the 1846 passenger list name Johann's parents?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "Yes"
+     },
+     {
+      "k": "y",
+      "t": "No"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. It gives his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
+     "n": "Look again: the list gives only his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
+     "u": "Open Johann on the family tree to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P107",
+     "t": "Johann on the family tree, with the passenger list"
+    },
+    {
+     "href": "wheel.html?person=P115",
+     "t": "Heinrich Mustermann"
+    },
+    {
+     "href": "wheel.html?person=P116",
+     "t": "Anna Elisabeth Wagner"
+    }
+   ],
+   "short": "Johann's parents",
+   "asks": [
+    "romrod",
+    "fburg"
+   ],
+   "answers": [
+    {
+     "from": "Romrod parish office, a reply to your email",
+     "t": "They found Johann's 1838 marriage entry. It calls the groom \"Johann, son of Heinrich Mustermann, farmer of Romrod\".",
+     "sure": "Strong: written at the time, and it names his father."
+    },
+    {
+     "from": "A cousin, Frieda Mustermann",
+     "t": "Frieda has the family Bible. Heinrich and Anna Elisabeth are written in the front, with Johann's birth below them.",
+     "sure": "Good: a family paper, though written down later."
+    },
+    {
+     "from": "A record found",
+     "t": "Johann's 1879 death record from Fredericksburg names his father as Heinrich. His mother's name is left blank.",
+     "sure": "Fair: his son gave the details after Johann died."
+    }
+   ],
+   "answersEnd": "Together these could move Heinrich from Probable to Proven once the family has looked them over. Here nothing changes: these answers are made up."
+  },
+  {
+   "id": "jan-parents",
+   "b": "vandersample",
+   "q": "Who were Jan Vandersample's parents?",
+   "status": "Open question",
+   "tree": "Probable",
+   "records": [
+    {
+     "b": "Death record, Lichtervelde, 1889",
+     "t": "Names Jan's parents as Petrus Vandersample and Isabella Maes. The details were given by a grandson, more than sixty years after Jan was born."
+    }
+   ],
+   "suggests": "Petrus and Isabella are probably his parents. A grandson could only repeat what the family told him, so this is good evidence but not proof.",
+   "missing": "A record made at the time by someone who knew.",
+   "where": [
+    "Jan's baptism, Lichtervelde, 1824. Baptisms name both parents.",
+    "His marriage to Rosalie Dewulf, Lichtervelde, 1852. Civil marriage records name the parents of both."
+   ],
+   "clue": {
+    "legend": "Who gave the details on Jan's death record?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "His parents"
+     },
+     {
+      "k": "y",
+      "t": "A grandson"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. He was born decades after Jan, so he was passing on what he had been told. That is why the tree says Probable, not Proven.",
+     "n": "Look again: his parents had died long before 1889. A grandson gave the details, decades after Jan was born, which is why the tree says Probable, not Proven.",
+     "u": "The record says a grandson gave the details, decades after Jan was born. That is why the tree says Probable, not Proven."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P307",
+     "t": "Jan on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P309",
+     "t": "Petrus Vandersample"
+    },
+    {
+     "href": "wheel.html?person=P310",
+     "t": "Isabella Maes"
+    }
+   ],
+   "short": "Jan's parents",
+   "asks": [
+    "lichtervelde"
+   ],
+   "answers": [
+    {
+     "from": "Lichtervelde town archive, a reply to your letter",
+     "t": "Jan's 1824 baptism names his parents as Petrus Vandersample and Isabella Maes.",
+     "sure": "Strong: written the week he was born."
+    },
+    {
+     "from": "A cousin in Ghent",
+     "t": "She sent a photo of Petrus's gravestone. It doesn't mention Jan.",
+     "sure": "No help for this question, but it is kept with Petrus."
+    }
+   ],
+   "answersEnd": "One strong record names both parents. Here nothing changes: these answers are made up."
+  },
+  {
+   "id": "which-richard",
+   "b": "tresample",
+   "q": "Which Richard Tresample is ours?",
+   "status": "Open question",
+   "tree": "Working theory",
+   "records": [
+    {
+     "b": "Camborne parish baptisms",
+     "t": "Two boys named Richard Tresample were baptised within three years of each other. One was the son of Thomas Tresample and Elizabeth Uren. The other Richard's family is still being traced."
+    },
+    {
+     "b": "Burial, Camborne, 1780",
+     "t": "Richard Tresample, with an age at death. Ages at burial were often a guess."
+    }
+   ],
+   "suggests": "The age at burial points to about 1696, so the tree matches our Richard to Thomas and Elizabeth's son. With two Richards born so close together, the age alone can't tell them apart.",
+   "missing": "Anything that ties our Richard to one father.",
+   "where": [
+    "Thomas Tresample's will or burial, Camborne, 1724. A will may name his son.",
+    "Richard's marriage to Jane Pascoe, Camborne, 1730.",
+    "The other Richard's later life: if he died young or moved away, ours is easier to tell apart."
+   ],
+   "clue": {
+    "legend": "Is the Richard buried in 1780 the same boy as Thomas and Elizabeth's son?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "Same person"
+     },
+     {
+      "k": "n2",
+      "t": "Different people"
+     },
+     {
+      "k": "y",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "That is where the records leave it. The age at burial fits both boys, so the question stays open and both baptisms stay linked to it.",
+     "n": "It may be, but the records can't show it yet: the age at burial fits both boys. The tree keeps it as a working theory until a will or another record decides.",
+     "n2": "It may be, but the records can't show it yet: the age at burial fits both boys. The tree keeps it as a working theory until a will or another record decides."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P421",
+     "t": "Richard on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P423",
+     "t": "Thomas Tresample"
+    },
+    {
+     "href": "wheel.html?person=P424",
+     "t": "Elizabeth Uren"
+    }
+   ],
+   "short": "Which Richard",
+   "asks": [
+    "camborne"
+   ],
+   "answers": [
+    {
+     "from": "Camborne parish records, a reply to your email",
+     "t": "Thomas Tresample's 1724 will leaves \"my son Richard\" a pewter dish.",
+     "sure": "Helps: Thomas had a son Richard alive in 1724. It doesn't yet say which Richard."
+    },
+    {
+     "from": "A record found",
+     "t": "The other Richard Tresample was buried in 1712, aged 15.",
+     "sure": "Strong: if the other boy died young, ours must be Thomas's son."
+    }
+   ],
+   "answersEnd": "With the other Richard buried young, the family could mark this one settled. Here nothing changes: these answers are made up."
+  },
+  {
+   "id": "anton-parents",
+   "b": "mustermann",
+   "q": "Who were Anton Mustermann's parents?",
+   "status": "Open question",
+   "tree": "Working theory",
+   "records": [
+    {
+     "b": "Baptism",
+     "t": "None found for Anton, born about 1675."
+    },
+    {
+     "b": "Romrod church book",
+     "t": "Konrad Mustermann and Katharina Seipp are the only Mustermann couple in Romrod in those years with a son of the right age."
+    }
+   ],
+   "suggests": "Konrad and Katharina may be his parents. It fits, but it is a working theory, and every generation behind it on the tree is only as sure as this link.",
+   "missing": "Any record that names Anton's parents.",
+   "where": [
+    "Anton's marriage to Katharina Scherer, Romrod, 1708.",
+    "Konrad Mustermann's burial or estate papers, Romrod, 1706."
+   ],
+   "clue": {
+    "legend": "If this link turned out wrong, what would happen to Konrad and Katharina's ancestors on this line?",
+    "opts": [
+     {
+      "k": "n",
+      "t": "They stay"
+     },
+     {
+      "k": "y",
+      "t": "They come off this line"
+     },
+     {
+      "k": "u",
+      "t": "Not sure yet"
+     }
+    ],
+    "say": {
+     "y": "Right. Everything behind a working theory rests on it. That is why the tree marks this link, so nobody builds on it as if it were proven.",
+     "n": "Look again: if Anton isn't their son, they aren't his ancestors, and everyone behind them would come off this line. That is why the tree marks this link as a working theory.",
+     "u": "Everything behind a working theory rests on it: if Anton isn't their son, Konrad, Katharina and their ancestors would come off this line."
+    }
+   },
+   "links": [
+    {
+     "href": "wheel.html?person=P121",
+     "t": "Anton on the family tree"
+    },
+    {
+     "href": "wheel.html?person=P123",
+     "t": "Konrad Mustermann"
+    },
+    {
+     "href": "wheel.html?person=P124",
+     "t": "Katharina Seipp"
+    }
+   ],
+   "short": "Anton's parents",
+   "asks": [
+    "romrod"
+   ],
+   "answers": [
+    {
+     "from": "Romrod parish office, a reply to your email",
+     "t": "Anton's 1708 marriage entry doesn't name his father.",
+     "sure": "No help: some answers are a dead end."
+    },
+    {
+     "from": "A record found",
+     "t": "Konrad Mustermann's 1706 burial entry says he left \"a son Anton, 31 years\".",
+     "sure": "Strong: it names Anton, and the age fits."
+    }
+   ],
+   "answersEnd": "One record now ties Anton to Konrad. Here nothing changes: these answers are made up."
+  }
+ ],
+ "asks": [
+  {
+   "id": "romrod",
+   "short": "Romrod parish office",
+   "who": "Romrod parish office (example)",
+   "kind": "email",
+   "costShort": "About $15 (example)",
+   "cost": "About $15 for a copy, paid when they reply (example).",
+   "time": "Usually two to six weeks (example).",
+   "holds": "Romrod's church books: baptisms, marriages and burials from the 1600s on.",
+   "why": "Church marriage entries often name the groom's father, and burials can name a dead man's children.",
+   "email": {
+    "to": "parish-office@example.org",
+    "subject": "Copy of a marriage entry: Johann Mustermann, Romrod, 1838",
+    "body": "Hello,\n\nI am researching my family history. Could you send me a copy of this entry from the church book, and tell me the cost?\n\nMarriage: Johann Mustermann and Anna Maria Ruppert\nPlace: Romrod\nYear: 1838\n\nI am also looking for the marriage of Anton Mustermann and Katharina Scherer, Romrod, 1708.\n\nThank you,\n[Your name]\n[Your email]"
+   },
+   "next": "They write back with the cost and how to pay, then send a photo or copy of the page. Offices like this may answer in German; a translation tool can help you read it."
+  },
+  {
+   "id": "fburg",
+   "short": "county records office",
+   "who": "Fredericksburg county records office (example)",
+   "kind": "form",
+   "costShort": "$10 (example)",
+   "cost": "$10 a copy, paid by card on their form (example).",
+   "time": "About two weeks by post (example).",
+   "holds": "Death records for the county from the 1870s on.",
+   "why": "Death records sometimes name the person's father and mother.",
+   "form": {
+    "fields": [
+     {
+      "label": "Name on the record",
+      "value": "Johann Mustermann"
+     },
+     {
+      "label": "Year of death",
+      "value": "1879"
+     },
+     {
+      "label": "Place of death",
+      "value": "Fredericksburg, Texas"
+     },
+     {
+      "label": "Your name",
+      "value": "[Your name]"
+     },
+     {
+      "label": "Your address",
+      "value": "[Your address]"
+     }
+    ]
+   },
+   "pay": "On the real form, the next page asks for your card. The copy costs $10 (example).",
+   "next": "The copy comes by post. If they can't find the record, most offices tell you, and some keep the fee for the search."
+  },
+  {
+   "id": "lichtervelde",
+   "short": "Lichtervelde town archive",
+   "who": "Lichtervelde town archive (example)",
+   "kind": "post",
+   "costShort": "$12 (example)",
+   "cost": "$12 by check (example).",
+   "time": "Four to eight weeks (example).",
+   "holds": "Baptisms from the parish and civil marriages from the town hall.",
+   "why": "Baptisms name both parents, and civil marriages name the parents of the bride and groom.",
+   "post": {
+    "letter": "To the town archive,\n\nI am researching my family history. Could you send me a copy of these two records?\n\n1. Baptism of Jan Vandersample, Lichtervelde, 1824\n2. Marriage of Jan Vandersample and Rosalie Dewulf, Lichtervelde, 1852\n\nI enclose a check for the fee.\n\nThank you,\n[Your name]\n[Your address]\n[Your email]",
+    "payee": "Lichtervelde Town Archive (example)",
+    "amount": "$12.00",
+    "address": "Town archive (example)\nTown Hall\nLichtervelde\nBelgium"
+   },
+   "next": "They post the copies back to you. If the fee is different, they will write first."
+  },
+  {
+   "id": "camborne",
+   "short": "Camborne parish records",
+   "who": "Camborne parish records (example)",
+   "kind": "email",
+   "costShort": "Free to ask (example)",
+   "cost": "Free to ask; copies about $8 each (example).",
+   "time": "About a month (example).",
+   "holds": "Camborne baptisms, marriages and burials, and copies of local wills.",
+   "why": "A will can name a man's sons, which can tell two boys with the same name apart.",
+   "email": {
+    "to": "camborne-records@example.org",
+    "subject": "Will of Thomas Tresample, Camborne, 1724",
+    "body": "Hello,\n\nI am researching the Tresample family of Camborne. Do you hold a will or burial for Thomas Tresample, who died in Camborne in 1724? If so, how can I get a copy, and what does it cost?\n\nI am also looking for the marriage of Richard Tresample and Jane Pascoe, Camborne, 1730.\n\nThank you,\n[Your name]\n[Your email]"
+   },
+   "next": "They reply with what they found and the cost of copies."
+  }
+ ]
+}
