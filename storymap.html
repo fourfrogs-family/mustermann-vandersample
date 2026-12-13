@@ -623,6 +623,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 <style id="tl-key-css">/* The dashed-edge key follows you down the Timeline (founder, 13 Dec 2026) */
 .tl-key{position:sticky;top:0;z-index:6;margin:0 -8px 12px;padding:8px;background:rgb(250,249,246);box-shadow:0 6px 8px -8px rgba(53,31,56,.35)}
 </style>
+<script src="/assets/engine/v1.5.0/place-names.js"></script>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>
@@ -1279,6 +1280,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     // ---- Modern place wording, applied once so every view reads the same ----
     function modernizeText(str) {
       if (typeof str !== 'string' || !str) return str;
+      if (window.FFPlace) return FFPlace.full(str);   // shared place rule (engine place-names.js)
       return str
         .replace(/\bTwp\b\.?/gi, 'Township')
         .replace(/\bTp\b\.?/gi, 'Township')
@@ -1303,7 +1305,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       Object.values(BRANCH_META).forEach((meta) => {
         (meta.history || []).forEach((h) => {
           h.place = modernizeText(h.place);
-          h.title = modernizeText(h.title);
+          h.title = window.FFPlace ? FFPlace.spell(h.title) : modernizeText(h.title);
         });
       });
     })();
