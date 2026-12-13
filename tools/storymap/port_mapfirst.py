@@ -67,13 +67,25 @@ for e in EV:
     g = groups.setdefault(hit[0], {'id': hit[0], 'n': e['pl'], 'lat': hit[2], 'lng': hit[3], 'ev': [], 'names': Counter()})
     g['ev'].append(e); g['names'][e['pl']] += 1
 
+def close(r, lat, lng, km=75):
+    """A StoryMap stop and a Wheel place share a town only when they are within km of each other
+    (Halley, 13 Dec 2026: places that share a name are told apart by evidence, never by the name)."""
+    import math
+    try:
+        a, b = math.radians(float(r.get('lat'))), math.radians(lat)
+        d = math.radians(lng - float(r.get('lng')))
+    except (TypeError, ValueError):
+        return False
+    return 6371 * math.acos(min(1, math.sin(a) * math.sin(b) + math.cos(a) * math.cos(b) * math.cos(d))) <= km
+
+
 def era_text(name, lat, lng):
     for r in ERAS:
         if abs(r.get('lat', 0) - lat) < 0.05 and abs(r.get('lng', 0) - lng) < 0.05:
             return r.get('hook', '')
     first = norm(name.split(',')[0])
-    for r in ERAS:
-        if norm(r.get('loc', '').split(',')[0]) == first:
+    for r in ERAS:   # same town name AND close by: a name alone is not enough (Fairfield, CT is not Fairfield, WA)
+        if norm(r.get('loc', '').split(',')[0]) == first and close(r, lat, lng):
             return r.get('hook', '')
     return ''
 
@@ -95,7 +107,7 @@ def era_rows(lat, lng, name):
     first = norm(name.split(',')[0])
     for i, r in enumerate(ERAS):
         near = abs(r.get('lat', 0) - lat) < 0.05 and abs(r.get('lng', 0) - lng) < 0.05
-        if near or norm(r.get('loc', '').split(',')[0]) == first:
+        if near or (norm(r.get('loc', '').split(',')[0]) == first and close(r, lat, lng)):
             out.append((i, {'y': r.get('era', ''), 't': r.get('hook', ''), 'b': r.get('branch', ''), 's': r.get('s', 0) or 0}))
     return out
 
