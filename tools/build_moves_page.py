@@ -41,12 +41,19 @@ for m in sorted(moves, key=lambda x: (x[1], x[0])):
     n = note_for(m)
     miles = f"{m[2]:,} miles" if m[2] >= 1 else ""
     rows.append(
-        f'<li style="--c:{col}"><span class="y">{m[1]}</span><div><p class="w">{e(m[5])} '
+        f'<li style="--c:{col}" data-b="{e(m[0])}"><span class="y">{m[1]}</span><div><p class="w">{e(m[5])} '
         f'<span class="b">· {e(b)} branch</span></p>'
         f'<p class="r">{e(m[3])} <span aria-hidden="true">→</span><span class="sr"> to </span> {e(m[4])}'
         f'{" <span class=\"mi\">(" + miles + ", as the crow flies)</span>" if miles else ""}</p>'
         f'{"<p class=n>" + e(n) + "</p>" if n else ""}</div></li>'
     )
+
+# a share link (?share=…) hides the moves of branches not shared (branch-share.js hides [data-b] rows; 06 F-bs-c, 13 Dec 2026)
+import importlib.util as _u, os as _os
+_spec = _u.spec_from_file_location("bsi", ROOT / "tools" / "branch_share_install.py"); _bsi = _u.module_from_spec(_spec); _spec.loader.exec_module(_bsi)
+_cwd = _os.getcwd(); _os.chdir(ROOT)
+SHARE_TAG = f'<script src="{_bsi.ENGINE}" data-branches="{_bsi.branches()}"></script>'
+_os.chdir(_cwd)
 
 page = f"""<!DOCTYPE html>
 <html lang="en">
@@ -56,6 +63,7 @@ page = f"""<!DOCTYPE html>
 <title>Moves as a list: Mustermann &amp; Vandersample Family Archive</title>
 <meta name="description" content="Every move the example family made, in date order, as a light list. All people are fictional.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+{SHARE_TAG}
 <!-- Written by tools/build_moves_page.py from discoveries-data.js. Do not edit by hand. -->
 <style>
 :root{{--ink:#2a1a2c;--muted:#4a4250;--page:#f8f5ee;--line:#e4dccf;--purple:#351f38;--lime:#cad942}}
