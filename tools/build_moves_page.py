@@ -93,7 +93,7 @@ p{{margin:0}}
 <ol>
 {chr(10).join(rows)}
 </ol>
-<p class="end">Every person and record here is made up. Real towns and ports are used only as settings.</p>
+<p class="end">Real towns and ports are used only as settings.</p>
 </main>
 </div>
 <script src="/assets/engine/{FOOTER_V}/ff-footer.js" data-variant="archive" defer></script>
