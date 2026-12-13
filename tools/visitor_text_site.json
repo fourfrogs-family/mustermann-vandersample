@@ -27,7 +27,8 @@
   ],
   [
    "^In a real archive, this note says which records prove the link to the parents\\.$",
-   ""
+   "",
+   "proofNote"
   ]
  ],
  "banned": [
