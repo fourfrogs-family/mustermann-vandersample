@@ -541,17 +541,6 @@
   "hero": true
  },
  {
-  "f": "img-ei0pp7w1ve.jpg",
-  "ahn": [
-   65
-  ],
-  "title": "Anna Elisabeth Wagner, cased portrait",
-  "year": "about 1850",
-  "place": "Romrod, Upper Hesse",
-  "caption": "Anna Elisabeth in her bonnet and lace collar, a cased portrait from about 1850.",
-  "hero": true
- },
- {
   "f": "img-rq1zzlc7w6.jpg",
   "ahn": [
    68
@@ -560,17 +549,6 @@
   "year": "about 1850",
   "place": "Weilburg, Nassau",
   "caption": "Johannes in his dark coat and bow tie, a cased portrait from about 1850.",
-  "hero": true
- },
- {
-  "f": "img-1m4541iq21.jpg",
-  "ahn": [
-   77
-  ],
-  "title": "Anna Maria Lüers, cased portrait",
-  "year": "about 1850",
-  "place": "Wildeshausen, Oldenburg",
-  "caption": "Anna Maria in a dark dress with a white collar, a cased portrait from about 1850.",
   "hero": true
  }
 ]
