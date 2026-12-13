@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "calendar.html", "discoveries.html", "storymap.html", "wheel.html",
          "add-date.html", "share.html", "404.html", "memory-hopper-trial.html"]
 V = "20261207b"
-NOTE = '<p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p>'
+NOTE = '<p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p>'
 
 for name in PAGES:
     p = ROOT / name
