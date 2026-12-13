@@ -17,7 +17,8 @@
   <meta property="og:image:alt" content="The Mustermann & Vandersample family wheel, an example family archive where every person is made up" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="fonts/fonts.css" />
-  <script src="pictures-web.js"></script><script src="pictures.js"></script>
+  <script src="/assets/engine/v1.1.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script>
+<script src="pictures-web.js"></script><script src="pictures.js"></script>
 <link rel="stylesheet" href="vendor/tailwind-wheel.css" />
   <script src="vendor/d3.v7.min.js"></script>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
@@ -254,7 +255,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=20261212e" />
 <script src="brand.js?v=20261207b" defer></script>
-<script src="/assets/engine/v1.0.0/ff-footer.js" data-variant="archive" defer></script>
+<script src="/assets/engine/v1.1.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
   @media (min-width:900px) and (max-width:1151px) {
@@ -325,7 +326,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     #chart-container { padding-bottom: 112px; }
   }
 </style>
-<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.0.0/family-lines.js"></script>
+<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.1.0/family-lines.js"></script>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>
@@ -644,6 +645,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     // =========================================================================
     // 2. APPLICATION STATE
     // =========================================================================
+    let WHEEL_HOME = 1;   // where the wheel comes back to: 1, or where a share link's branches meet (branch-share.js)
+    function underHome(a) { while (a > WHEEL_HOME) a = Math.floor(a / 2); return a === WHEEL_HOME; }
     const state = {
       maxGen: (window.innerWidth < 640 ? 4 : 6),   // a11y B2: a phone opens on 4 generations, so names can be 12 px
       geometry: '210',       // '210' or '360'
@@ -1344,7 +1347,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
             .attr('font-size', a11yPhoneNames() ? a11yPx(12) + 'px' : '10px')
             .attr('font-weight', '600')
             .attr('font-family', 'Inter, sans-serif')
-            .text(p.private ? 'Private' : '');
+            .text(p.private ? (+p.ahn === WHEEL_HOME && WHEEL_HOME > 1 ? 'Family' : 'Private') : '');
           if (!p.private) {
             const hub = labelG.select('text.wedge-label[data-ahn="' + d.ahn + '"]').attr('fill', textColor).attr('font-size', a11yPhoneNames() ? a11yPx(12) + 'px' : '9px');
             const first = p.hubTop || (p.given || p.name || '').split(' ')[0];
@@ -1705,7 +1708,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       {
         Object.keys(BRANCHES).forEach(key => {
           const b = BRANCHES[key];
-          const wholeFamily = !state.activeFilter && !state.multiFilter.size && state.rootAhn === 1;
+          const wholeFamily = !state.activeFilter && !state.multiFilter.size && state.rootAhn === WHEEL_HOME;
           const isActive = wholeFamily || state.activeFilter === key || state.multiFilter.has(key);   // all four lit when the whole family shows
           const btn = document.createElement('button');
           btn.style.cssText = HEAD_PILL_CSS;
@@ -1758,7 +1761,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       }
 
       function addAllPill(byBranch) {
-        const none = byBranch ? (!state.activeFilter && !state.multiFilter.size && state.rootAhn === 1) : (!state.countrySel.size && !state.countryNone);
+        const none = byBranch ? (!state.activeFilter && !state.multiFilter.size && state.rootAhn === WHEEL_HOME) : (!state.countrySel.size && !state.countryNone);
         const allBtn = document.createElement('button');
         allBtn.style.cssText = byBranch ? HEAD_PILL_CSS : PILL_CSS;
         if (!byBranch) allBtn.style.fontWeight = '600';
@@ -1839,7 +1842,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     function updateBranchBadge() {
       const em = document.getElementById('branch-emblem'), bd = document.getElementById('branch-badge');
       if (!em || !bd) return;
-      let label = 'All branches', col = '#2a1a2c', letter = 'A';
+      let label = window.FFShare && FFShare.on ? FFShare.names().replace(/,? and /, ' + ') : 'All branches', col = '#2a1a2c', letter = 'A';
       if (state.multiFilter.size) { label = [...state.multiFilter].join(' + '); letter = '+'; }
       else if (state.rootAhn !== 1) {
         const key = branchOfRoot() || getBranchForSlot(state.rootAhn);
@@ -1858,7 +1861,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         el.classList.remove('hidden');
         return;
       }
-      if (state.rootAhn === 1) { el.classList.add('hidden'); return; }
+      if (state.rootAhn === WHEEL_HOME) { el.classList.add('hidden'); return; }
       const q = ANCESTORS[state.rootAhn];
       const who = !q ? 'this ancestor' : (q.private ? (q.rel || 'a living relative') : q.name);
       let known = 0; for (const k in ANCESTORS) { if (+k !== state.rootAhn && relOf(+k) !== null) known++; }
@@ -1868,7 +1871,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     // Put any ancestor at the centre: their own fan then runs as far back as the Depth setting.
     function centreWheelOn(ahn, openCard = true, keepSeveral = false) {
       state.depthPickedFor = null;   // a hand-picked depth lasts only for the person it was picked on
-      state.rootAhn = ahn && ahn >= 1 ? ahn : 1;
+      state.rootAhn = ahn && ahn >= 1 && underHome(ahn) ? ahn : WHEEL_HOME;
       if (!keepSeveral) state.multiFilter = new Set();
       state.activeFilter = state.colorMode === 'branch' ? branchOfRoot() : null;
       hoveredAhn = null;
@@ -1877,14 +1880,14 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       updateRootBanner();
       syncSectionLinks();
       if (state.selectedAhn && relOf(state.selectedAhn) === null) state.selectedAhn = null;
-      if (ahn && ahn !== 1 && openCard) selectAncestor(ahn, false);
+      if (ahn && state.rootAhn !== WHEEL_HOME && openCard) selectAncestor(state.rootAhn, false);
       else if (state.selectedAhn) { renderDossier(state.selectedAhn); applyVisualStates(); }
       else if (!document.getElementById('dossier-panel').classList.contains('dossier-closed')) closeDossier();
       fitChartToViewport(true);
     }
     function selectAncestor(ahn, openMobile = false) {
-      if (state.rootAhn !== 1 && relOf(ahn) === null) {
-        state.rootAhn = 1;
+      if (state.rootAhn !== WHEEL_HOME && relOf(ahn) === null) {
+        state.rootAhn = WHEEL_HOME;
         state.activeFilter = null;
         syncSectionLinks();
         renderLegend();
@@ -1924,9 +1927,9 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       // One line per relative: a label, then the name as a link. Nobody known there: plain words, no link.
       function navBtnHtml(label, targetAhn, targetP) {
         const lab = `<span class="w-14 shrink-0 text-[10px] uppercase tracking-wider font-semibold text-muted" style="display:inline-block;width:3.5rem">${label}</span>`;
-        if (!targetAhn) return '';
+        if (!targetAhn || !underHome(+targetAhn)) return '';
         if (!targetP) return `<div class="flex items-baseline gap-2 py-1">${lab}<span class="text-xs text-muted italic">unknown</span></div>`;
-        const displayName = targetP.private ? 'Private' : targetP.name;
+        const displayName = targetP.private ? (+targetAhn === WHEEL_HOME && WHEEL_HOME > 1 ? 'Their family' : 'Private') : targetP.name;
         const sub = targetP.private ? '' : (targetP.lifespan || '');
         return `<div class="flex items-baseline gap-2 py-1">${lab}<button onclick="selectAncestor(${targetAhn}, true)" class="min-w-0 text-left text-xs font-semibold text-ink underline decoration-hairline underline-offset-2 hover:decoration-ink truncate">${escapeHtml(displayName)}</button>${sub ? `<span class="shrink-0 text-[10px] text-muted">${escapeHtml(sub)}</span>` : ''}</div>`;
       }
@@ -2574,6 +2577,53 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       else window.prompt('Copy this link', url);
     };
   </script>
+<script id="branch-share-wheel">
+/* Share just these branches (branch-share.js): the Wheel keeps only the shared branches' people and is centred
+   where they meet (Hiam + Berg: their daughter's family; one branch: that grandparent). Nothing runs without a share link. */
+(function () {
+  if (!window.FFShare || !FFShare.on) return;
+  const keep = Object.keys(BRANCH_ROOT).filter((k) => FFShare.has(k.toLowerCase()));
+  if (!keep.length) return;
+  const slots = keep.map((k) => BRANCH_ROOT[k]);
+  const under = (a, r) => { while (a > r) a = Math.floor(a / 2); return a === r; };
+  let home = slots[0]; while (home > 1 && !slots.every((x) => under(x, home))) home = Math.floor(home / 2);
+  const path = []; for (let a = home; a >= 1; a = Math.floor(a / 2)) path.push(a);
+  Object.keys(ANCESTORS).forEach((k) => { const a = +k; if (!path.includes(a) && !slots.some((x) => under(a, x))) delete ANCESTORS[k]; });
+  Object.keys(BRANCHES).forEach((k) => { if (!keep.includes(k)) delete BRANCHES[k]; });
+  Object.keys(BRANCH_ROOT).forEach((k) => { if (!keep.includes(k)) delete BRANCH_ROOT[k]; });
+  // living relatives below the meeting point stay private; their brothers and sisters are not listed
+  Object.keys(FAMILY).forEach((k) => { const p = ANCESTORS[k]; if (!p || p.private) delete FAMILY[k]; });
+  // a shared link carries only pictures that are on the site (Drive-only items need a family sign-in) and
+  // no sharer's name ("shared by First Last" becomes "shared by a family member"; credit is opt-in, 12 Dec 2026)
+  const CREDIT = /shared by (?!a family member|the )([A-Z][\p{L}\w.'-]*(?: \([\p{L}\w.'-]+\))?(?: [A-Z][\p{L}\w.'-]*)+)/gu;
+  const clean = (o) => { if (typeof o === 'string') return o.replace(CREDIT, 'shared by a family member');
+    if (o && typeof o === 'object') Object.keys(o).forEach((k) => { o[k] = clean(o[k]); }); return o; };
+  Object.values(ANCESTORS).forEach((p) => { if (Array.isArray(p.src)) p.src = p.src.filter((k) => SRC[k] && SRC[k].f); clean(p); });
+  Object.keys(SRC).forEach((k) => { if (!SRC[k].f) delete SRC[k]; else clean(SRC[k]); });
+  // living relatives the keeper chose to name on share links (tools/branch_share_names.json): name only, never dates or places
+  const NAMED = {};
+  Object.values(ANCESTORS).forEach((p) => { const n = p.private && NAMED[p.pid]; if (!n) return;
+    const g = [2 * p.ahn, 2 * p.ahn + 1].map((a) => ANCESTORS[a]).filter((q) => q && !q.private).map((q) => q.given || q.name);
+    Object.assign(p, { private: false, living: true, name: n.name, given: n.given, surname: n.surname || '', sex: n.sex || p.sex, images: [], src: [], notes: '', proofNote: '',
+      rel: g.length ? g.join(' and ') + ((n.sex || p.sex) === 'F' ? "'s daughter" : (n.sex || p.sex) === 'M' ? "'s son" : "'s child") : p.rel }); });
+  const h = ANCESTORS[home];
+  if (h && h.private) {
+    const g = [2 * home, 2 * home + 1].map((a) => ANCESTORS[a]).filter((p) => p && !p.private).map((p) => p.given || p.name);
+    h.name = 'Family'; h.given = 'Family'; h.rel = g.length ? g.join(' and ') + "'s family" : 'Their family'; h.images = []; h.src = [];
+  }
+  WHEEL_HOME = home; state.rootAhn = home;
+  document.addEventListener('DOMContentLoaded', () => setTimeout(() => { try { updateRootBanner(); } catch (e) {} }, 0));   // the badge names the shared branches
+  // the list view starts at the meeting point too
+  window.addEventListener('load', () => {
+    const sec = document.getElementById('tree-list'); if (!sec) return;
+    let li = sec.querySelector(':scope > ul > li');
+    for (let i = 0; li && i < path.length - 1; i++) li = li.querySelector(':scope > ul > li');   // 1 -> ... -> home: one parent each step
+    const top = sec.querySelector(':scope > ul > li'); if (li && top && li !== top) top.replaceWith(li);
+    if (li && h && h.private) { const n = li.querySelector('.tl-n'), m = li.querySelector('.tl-m'); if (n) n.textContent = 'Their family'; if (m) m.textContent = h.rel + ' (living, kept private)'; }
+    const sub = sec.querySelector('.tl-sub'); if (sub) sub.textContent = sub.textContent.replace(/^\d+ people, starting from the home generation/, Object.values(ANCESTORS).filter((p) => !p.private).length + ' people, starting from ' + (h && h.private ? h.rel : (h ? h.name : 'the centre')));
+  });
+})();
+</script>
 
   <!-- Share a photo or record: one dialog for the whole site. Set SHARE_FORM.url when the form exists. -->
   <div id="share-modal" style="display:none;position:fixed;inset:0;z-index:5000;background:rgba(30,36,33,.55);align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif">
@@ -3227,7 +3277,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   sync();
 })();
 </script>
-<script src="/assets/engine/v1.0.0/tree-list.js"></script>
+<script src="/assets/engine/v1.1.0/tree-list.js"></script>
 <script id="ff-key-arrows">
 /* Wheel colour key on a phone: one row with arrows at both ends that fade at the end (Halley's pick A, 4 Dec 2026;
    tools/wheel_key_arrows.py). From 641 px up the row wraps and the arrows are hidden by brand.css. */
