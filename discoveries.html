@@ -2835,7 +2835,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 December 2026).
   // Remove a page's name from this list when it is ready to show there. Staging shows everything.
   (function () {
-    var NOT_LIVE_YET = ['numbers', 'subway'];   // Numbers and Subway map not finished (owner, 4 December 2026)
+    var NOT_LIVE_YET = ['subway'];   // Subway map not finished (owner, 4 December 2026). Numbers shown like the family archives (pending Halley's call, 06 N-1)
     if (!/(^|\.)fourfrogs\.family$/.test(location.hostname)) return;
     NOT_LIVE_YET.forEach(function (v) { delete VIEWS[v]; Array.prototype.forEach.call(document.querySelectorAll('[data-view="' + v + '"]'), function (el) { el.remove(); }); });
   })();
