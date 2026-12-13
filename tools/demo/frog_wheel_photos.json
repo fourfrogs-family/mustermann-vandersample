@@ -462,5 +462,93 @@
   "place": "Fredericksburg, Texas",
   "caption": "Johann in his dark coat and neckcloth for a tintype at Fredericksburg, about 1860.",
   "hero": false
+ },
+ {
+  "f": "img-tnhrvotk90.jpg",
+  "ahn": [
+   33
+  ],
+  "title": "Anna Maria Ruppert, studio portrait",
+  "year": "about 1885",
+  "place": "Fredericksburg, Texas",
+  "caption": "Anna Maria in her best bustle dress for a studio portrait at Fredericksburg, about 1885.",
+  "hero": false
+ },
+ {
+  "f": "img-poocj88xj4.jpg",
+  "ahn": [
+   34
+  ],
+  "title": "Friedrich Weber, cooper",
+  "year": "about 1860",
+  "place": "New Braunfels, Texas",
+  "caption": "Friedrich with his barrels for a studio portrait at New Braunfels, about 1860.",
+  "hero": false
+ },
+ {
+  "f": "img-pm7ki6pyti.jpg",
+  "ahn": [
+   35
+  ],
+  "title": "Katharina Lang, studio portrait",
+  "year": "about 1890",
+  "place": "New Braunfels, Texas",
+  "caption": "Katharina seated for a studio portrait at New Braunfels, about 1890.",
+  "hero": false
+ },
+ {
+  "f": "img-5ljaq3pcak.jpg",
+  "ahn": [
+   36
+  ],
+  "title": "Gerhard Brandt at the forge",
+  "year": "about 1870",
+  "place": "New Braunfels, Texas",
+  "caption": "Gerhard at his anvil in the forge at New Braunfels, about 1870.",
+  "hero": true
+ },
+ {
+  "f": "img-1migg4tl9e.jpg",
+  "ahn": [
+   37
+  ],
+  "title": "Margarethe Kuhlmann, studio portrait",
+  "year": "about 1900",
+  "place": "New Braunfels, Texas",
+  "caption": "Margarethe in a lace blouse for a studio portrait at New Braunfels, about 1900.",
+  "hero": true
+ },
+ {
+  "f": "img-t734hnljpm.jpg",
+  "ahn": [
+   38
+  ],
+  "title": "Hermann Schulte, farmer",
+  "year": "about 1875",
+  "place": "Wildeshausen, Oldenburg",
+  "caption": "Hermann with his hay fork, posed as a farmer near Wildeshausen, about 1875.",
+  "hero": true
+ },
+ {
+  "f": "img-oxhto46zqq.jpg",
+  "ahn": [
+   39
+  ],
+  "title": "Gesine Meyer, studio portrait",
+  "year": "about 1880",
+  "place": "Wildeshausen, Oldenburg",
+  "caption": "Gesine seated for a studio portrait at Wildeshausen, about 1880.",
+  "hero": true
+ },
+ {
+  "f": "img-rq1zzlc7w6.jpg",
+  "ahn": [
+   68
+  ],
+  "title": "Johannes Weber, cased portrait",
+  "year": "about 1850",
+  "place": "Weilburg, Nassau",
+  "caption": "Johannes in his dark coat and bow tie, a cased portrait from about 1850.",
+  "hero": true
  }
 ]
