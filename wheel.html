@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="The Mustermann & Vandersample family wheel, an example family archive where every person is made up" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="fonts/fonts.css" />
-<script src="/assets/engine/v1.2.1/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script>
+<script src="/assets/engine/v1.5.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script>
 <script src="pictures-web.js"></script><script src="pictures.js"></script>
 <link rel="stylesheet" href="vendor/tailwind-wheel.css" />
   <script src="vendor/d3.v7.min.js"></script>
@@ -256,7 +256,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=20261213hdr" />
 <script src="brand.js?v=20261213hdr" defer></script>
-<script src="/assets/engine/v1.2.1/ff-footer.js" data-variant="archive" defer></script>
+<script src="/assets/engine/v1.5.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
   @media (min-width:900px) and (max-width:1151px) {
@@ -327,7 +327,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     #chart-container { padding-bottom: 112px; }
   }
 </style>
-<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.2.1/family-lines.js"></script>
+<script src="family-lines-data.js?v=671c07ca"></script><script src="/assets/engine/v1.5.0/family-lines.js"></script>
+<script src="/assets/engine/v1.5.0/place-names.js"></script>
 </head>
 <body class="flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>
@@ -914,6 +915,56 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         s.family = true;
       }
     });
+    // ff-profile-photos:start (tools/profile_photos.py; do not edit by hand)
+    const FF_PROFILE = {};
+    const FF_GROUP = [];
+    const FF_CONTEXT = [];
+    const ffFile = (u) => { let s = String(u || '').split('?')[0].split('/').pop(); try { s = decodeURIComponent(s); } catch (e) {} return s; };
+    // The card's picture: only this person, their best picture (ideally adult), never a group photo whole.
+    function ffProfile(p, imgs) {
+      if (!p || p.private) return null;
+      const pick = FF_PROFILE[p.pid];
+      if (pick && pick.none) return null;
+      if (pick) {
+        const idx = imgs.findIndex((im) => ffFile(im.url) === pick.src);
+        if (idx >= 0) return { idx, url: pick.crop ? IMG_DIR + encodeURIComponent(pick.crop) : imgs[idx].url, alt: pick.alt || imgs[idx].title, crop: !!pick.crop, img: imgs[idx] };
+      }
+      const by = parseInt(String(p.birthDate || p.lifespan || '').match(/\d{4}/) || '', 10);
+      const isGroup = (im) => FF_GROUP.includes(ffFile(im.url)) || (im.pp && im.pp.length > 1) || /\b(and|with)\b|group|families|gathering|portraits of/i.test(im.title || '');
+      const isChild = (im) => {
+        if (/\b(as a (child|boy|girl|baby)|years? old|young (girl|boy)|baby)\b/i.test(im.title || '')) return true;
+        const y = parseInt(String(im.year || '').match(/\d{4}/) || '', 10);
+        return !!(y && by && y - by < 16);
+      };
+      const order = [(im) => !im.family && !isChild(im), (im) => !isChild(im), (im) => !im.family, () => true];
+      for (const ok of order) {
+        const idx = imgs.findIndex((im) => im.type === 'Portrait' && !isGroup(im) && ok(im));
+        if (idx >= 0) return { idx, url: imgs[idx].url, alt: imgs[idx].title, crop: false, img: imgs[idx] };
+      }
+      return null;
+    }
+    // No portrait: a context picture of a place in the person's life, clearly labelled as the place.
+    function ffContext(p) {
+      if (!p || p.private || !FF_CONTEXT.length) return null;
+      const yrs = String(p.lifespan || '').match(/\d{4}/g) || [];
+      const b = yrs[0] ? +yrs[0] : null, d = yrs[1] ? +yrs[1] : (b ? b + 80 : null);
+      for (const [label, date, pid] of (p.life || [])) {
+        const hit = FF_CONTEXT.find((c) => (c.places || []).includes(pid) && (!c.from || !b || (c.from <= d + 10 && (c.to || c.from) >= b - 10)));
+        if (hit) return hit;
+      }
+      return null;
+    }
+    function ffContextHtml(p) {
+      const c = ffContext(p); if (!c) return '';
+      const who = escapeHtml((p.given || p.name || '').split(' ')[0]);
+      return `<figure class="ff-context pt-3 border-t border-hairline">
+              <h3 class="text-[10px] uppercase tracking-widest font-semibold text-muted mb-2">The place</h3>
+              <img src="${escapeHtml(IMG_DIR + encodeURIComponent(c.f))}" alt="${escapeHtml(c.t)}" loading="lazy" class="w-full rounded-md border border-hairline" onerror="this.closest('figure').remove()" />
+              <figcaption class="mt-1.5 text-xs text-ink leading-relaxed">${escapeHtml(c.t)} <span class="text-muted">A picture of the place, not of ${who}.</span>
+                <span class="block text-[11px] text-muted mt-0.5">${c.source ? `<a href="${escapeHtml(c.source)}" target="_blank" rel="noopener" class="underline">${escapeHtml(c.credit)}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (opens in a new tab)</span></a>` : escapeHtml(c.credit)}</span></figcaption>
+            </figure>`;
+    }
+    // ff-profile-photos:end
     function getImages(p) {
       if (!p || p.private) return [];
       const all = (p.images || []).concat((p.src || []).map(k => SRC[k]).filter(Boolean));
@@ -1023,7 +1074,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       stops.forEach((s, i) => {
         const icon = L.divIcon({ className: '', html: `<div class="life-pin" style="background:${color}">${i + 1}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
         const lines = s.events.map(e => `${escapeHtml(e.label)}${e.date ? ' ' + escapeHtml(e.date) : ''}`).join('<br>');
-        L.marker(pts[i], { icon }).addTo(lifeMap).bindPopup(`<strong>${escapeHtml(s.place.n)}</strong><br>${lines}`);
+        L.marker(pts[i], { icon }).addTo(lifeMap).bindPopup(`<strong>${escapeHtml(window.FFPlace ? FFPlace.full(s.place.n) : s.place.n)}</strong><br>${lines}`);
       });
       if (pts.length === 1) {
         lifeMap.setView(pts[0], 7);
@@ -2103,14 +2154,14 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       // Vital facts grid
       const facts = [];
       if (p.birthDate || p.birthPlace) {
-        facts.push({ label: 'Born', value: [p.birthDate, p.birthPlace].filter(Boolean).join(' • ') });
+        facts.push({ label: 'Born', value: [p.birthDate, window.FFPlace ? FFPlace.full(p.birthPlace) : p.birthPlace].filter(Boolean).join(' • ') });
       }
       if (p.deathDate || p.deathPlace) {
         const ageStr = p.ageAtDeath ? ` (age ~${p.ageAtDeath})` : '';
-        facts.push({ label: 'Died', value: [p.deathDate, p.deathPlace].filter(Boolean).join(' • ') + ageStr });
+        facts.push({ label: 'Died', value: [p.deathDate, window.FFPlace ? FFPlace.full(p.deathPlace) : p.deathPlace].filter(Boolean).join(' • ') + ageStr });
       }
       if (p.burial) {
-        facts.push({ label: 'Burial', value: p.burial });
+        facts.push({ label: 'Burial', value: window.FFPlace ? FFPlace.full(p.burial) : p.burial });
       }
       if (p.emigrationYear) {
         facts.push({ label: 'Emigration', value: `c. ${p.emigrationYear}` });
@@ -2123,8 +2174,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       let imagesHtml = '';
       const imgs = getImages(p);
       // A portrait that is public comes first; a family-only one is used if that is all there is.
-      let portraitIdx = imgs.findIndex(im => im.type === 'Portrait' && !im.family);
-      if (portraitIdx < 0) portraitIdx = imgs.findIndex(im => im.type === 'Portrait');
+      const prof = ffProfile(p, imgs);  // profile_photos.py
+      const portraitIdx = prof ? prof.idx : -1;
       if (imgs.length > 0) {
         const thumbOf = (img, idx) => `
           <button
@@ -2223,10 +2274,11 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 
           <!-- Portrait (when there is one), Name & Visually Separate Lifespan -->
           <div class="flex items-start gap-3.5">
-          ${portraitIdx >= 0 ? `
-            <button onclick="openLightbox(${ahn}, ${portraitIdx})" title="${escapeHtml(imgs[portraitIdx].title)}" class="shrink-0 w-[84px] h-[104px] rounded-md overflow-hidden border border-hairline bg-[#ECE7DC] hover:border-ink transition-colors focus:outline-none">
-              <img src="${escapeHtml(imgs[portraitIdx].url)}" alt="${escapeHtml(imgs[portraitIdx].title)}" onerror="this.closest('button').remove()" class="w-full h-full object-cover" style="object-position: ${imgFocus(imgs[portraitIdx].url) === '50% 50%' ? '50% 12%' : imgFocus(imgs[portraitIdx].url)}; ${cropStyle(imgs[portraitIdx])}" ${turnOf(imgs[portraitIdx]) ? `data-turn="${turnOf(imgs[portraitIdx])}"` : ''} />
-            </button>` : ''}
+          ${prof ? `
+            <button onclick="openLightbox(${ahn}, ${prof.idx})" title="${escapeHtml(prof.crop ? 'See the whole photo: ' + prof.img.title : prof.img.title)}" class="shrink-0 w-[84px] h-[104px] rounded-md overflow-hidden border border-hairline bg-[#ECE7DC] hover:border-ink transition-colors focus:outline-none">
+              <img src="${escapeHtml(prof.url)}" alt="${escapeHtml(prof.alt)}" onerror="this.closest('button').remove()" class="w-full h-full object-cover" style="${prof.crop ? 'object-position: 50% 20%;' : `object-position: ${imgFocus(prof.url) === '50% 50%' ? '50% 12%' : imgFocus(prof.url)}; ${cropStyle(prof.img)}`}" ${!prof.crop && turnOf(prof.img) ? `data-turn="${turnOf(prof.img)}"` : ''} />
+            </button>` : `
+            <div class="ff-noportrait shrink-0 w-[84px] h-[104px] rounded-md border border-hairline bg-[#ECE7DC] flex items-center justify-center font-serif text-2xl text-muted" aria-hidden="true">${escapeHtml(((p.given || p.name || '').trim()[0] || '') + ((p.surname || '').trim()[0] || ''))}</div>`}
           <div class="min-w-0 flex-1">
             <h2 class="font-serif text-2xl font-semibold text-ink leading-snug">${escapeHtml(p.name)}</h2>
             ${p.otherNames ? `<div class="text-xs text-muted italic mt-0.5">Also recorded as: ${escapeHtml(p.otherNames)}</div>` : ''}
@@ -2250,6 +2302,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           <!-- Tree Navigation (with the generation line) -->
           ${treeNavHtml(true, true)}
           ${familyHtml(ahn)}
+          ${prof ? '' : ffContextHtml(p)}
 
           <!-- Life Map -->
           ${lifeStops.length > 0 ? `
@@ -2263,7 +2316,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
                 ${lifeStops.map((s, i) => `
                   <li class="flex gap-2 text-xs leading-snug">
                     <span class="life-pin shrink-0" style="background:${lifeColor}; width:18px; height:18px; font-size:10px; border-width:0; box-shadow:none">${i + 1}</span>
-                    <span><span class="font-medium text-ink">${escapeHtml(s.place.n)}</span><br><span class="text-muted">${s.events.map(e => escapeHtml(e.label) + (e.date ? ' ' + escapeHtml(e.date) : '')).join(' &bull; ')}</span></span>
+                    <span><span class="font-medium text-ink">${escapeHtml(window.FFPlace ? FFPlace.full(s.place.n) : s.place.n)}</span><br><span class="text-muted">${s.events.map(e => escapeHtml(e.label) + (e.date ? ' ' + escapeHtml(e.date) : '')).join(' &bull; ')}</span></span>
                   </li>
                 `).join('')}
               </ol>
@@ -2274,7 +2327,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           ${p.notes ? `
             <div class="pt-3 border-t border-hairline">
               <h3 class="text-[10px] uppercase tracking-widest font-semibold text-muted mb-1.5">Biographical Notes</h3>
-              <p class="text-[13px] text-ink leading-relaxed">${ffNoteHtml(p.notes)}</p>
+              <p class="text-[13px] text-ink leading-relaxed">${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.notes) : p.notes)}</p>
             </div>
           ` : ''}
 
@@ -2283,14 +2336,14 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
             <div class="p-3.5 rounded-lg border border-hairline bg-[#F6F3EC]">
               <div class="text-[10px] uppercase tracking-widest font-semibold text-muted">Military Service &bull; ${escapeHtml(m.conflict)}</div>
               ${m.unit ? `<div class="text-xs font-semibold text-ink mt-1">${escapeHtml(m.unit)}${m.dates ? ` (${escapeHtml(m.dates)})` : ''}</div>` : ''}
-              ${m.notes ? `<p class="text-xs text-muted leading-relaxed mt-1">${ffNoteHtml(m.notes)}</p>` : ''}
+              ${m.notes ? `<p class="text-xs text-muted leading-relaxed mt-1">${ffNoteHtml(window.FFPlace ? FFPlace.prose(m.notes) : m.notes)}</p>` : ''}
             </div>
           `).join('')}
 
           <!-- Research Uncertainty Note (only when uncertain) -->
           ${p.uncertainty && p.proofNote ? `
             <div class="p-3 rounded-md bg-parchment border border-hairline text-xs text-muted leading-relaxed">
-              <span class="font-semibold text-ink">Research Note (${escapeHtml(p.uncertainty)}):</span> ${ffNoteHtml(p.proofNote)}
+              <span class="font-semibold text-ink">Research Note (${escapeHtml(p.uncertainty)}):</span> ${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.proofNote) : p.proofNote)}
               ${({P107:'johann-parents',P307:'jan-parents',P421:'which-richard',P121:'anton-parents'})[p.pid] ? `<a class="ff-myst-link" href="mysteries.html?from=${p.pid}#${({P107:'johann-parents',P307:'jan-parents',P421:'which-richard',P121:'anton-parents'})[p.pid]}" style="display:inline-flex;align-items:center;min-height:44px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:.3em">Investigate in Family Mysteries</a>` : ''}
             </div>
           ` : ''}
@@ -2770,7 +2823,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     // Which Wheel people have a family story, worked out from the stories on the StoryMap. Refreshed by this tool.
     const STORY_PEOPLE = /*STORY-PEOPLE-START*/{"P109": ["The town the sea took"], "P110": ["The town the sea took"], "P107": ["Four children and one oxcart"], "P108": ["Four children and one oxcart"], "P105": ["A letter, a ticket and a proposal"], "P106": ["A letter, a ticket and a proposal"], "P101": ["Apples instead of cotton"], "P102": ["Apples instead of cotton"], "P100": ["Born on the Fourth of July", "A medic and a nurse"], "P200": ["A medic and a nurse", "Named for the month"], "P207": ["Strangers at Le Havre, engaged in New Orleans"], "P208": ["Strangers at Le Havre, engaged in New Orleans"], "P203": ["The sister who stayed", "Eight days up the river"], "P204": ["Eight days up the river"], "P206": ["A hundred and one candles"], "P201": ["Named for the month", "Marcel in France"], "P301": ["The round trip that took seven years", "Remi went first"], "P302": ["The round trip that took seven years"], "P303": ["The round trip that took seven years"], "P310": ["Two presents or none"], "P308": ["The cholera summer"], "P307": ["The cholera summer"], "P401": ["Twenty minutes apart"], "P405": ["The night the oranges froze"], "P406": ["The night the oranges froze"], "P403": ["A pasty in every lunch pail"], "P404": ["A pasty in every lunch pail"], "P400": ["The switchboard and the machinist"], "P300": ["The switchboard and the machinist"]}/*STORY-PEOPLE-END*/;
     // The stories themselves (year, place, text), copied from the StoryMap by this tool so a person's page can show them.
-    const STORY_TEXT = /*STORY-TEXT-START*/{"The town the sea took": {"y": 1844, "p": "Indianola (Carlshafen), Texas", "d": "Friedrich and Katharina Weber landed on an open beach in December 1844 with a barrel of nails, two featherbeds and a cooper's tools. The landing place grew into the port of Indianola, the town that greeted German settlers for thirty years. Then the hurricanes of 1875 and 1886 washed it away so completely that today it's a historical marker and a few fishing piers. Katharina outlived the town she arrived in by thirteen years, and liked to say so."}, "Four children and one oxcart": {"y": 1846, "p": "Fredericksburg, Texas", "d": "Johann Mustermann walked most of the way from Galveston to the hills, because the oxcart was full of children and Anna Maria. Little Johann Georg, aged seven, was allowed to hold the reins on the flat bits. They reached the new town of Fredericksburg in May 1846, and Wilhelm was born in a log house there that August. Three-year-old Konrad didn't survive the first winter. The family never talked about the journey without talking about him."}, "A letter, a ticket and a proposal": {"y": 1881, "p": "New Braunfels, Texas", "d": "August Brandt left Oldenburg at eight and grew up a Texan, but he never forgot the little girl next door. In 1880 he wrote to her: one letter, one steamship ticket and one question. Lina Schulte, eighteen and very sure of herself, crossed alone through Hamburg and New York, took four days of trains to Texas, looked him over on the station platform and said yes. (She told her grandchildren she'd have said yes in the letter, but wanted to check his teeth first.)"}, "Apples instead of cotton": {"y": 1911, "p": "Salem, Oregon", "d": "Otto Mustermann read one railroad pamphlet about Oregon apples and decided Texas was too hot for a carpenter. In 1911 he and Clara packed a boxcar with tools, furniture and a crate of Texas pecans and rode it most of the way to Salem. The pecan tree Clara planted never fruited. The apple orchard did, and fed three generations."}, "Born on the Fourth of July": {"y": 1919, "p": "Salem, Oregon", "d": "Walt Mustermann arrived during the 1919 Independence Day parade, and for the rest of his life he insisted the fireworks were for him. His children went along with it. His grandchildren still do."}, "A medic and a nurse": {"y": 1945, "p": "St. Louis, Missouri", "d": "Walt was an Army medic and June was an Army nurse, and they met over a patient who refused to take his medicine from either of them. They teamed up, won, and kept teaming up. They married in June 1947, of course, because June wouldn't hear of any other month."}, "Strangers at Le Havre, engaged in New Orleans": {"y": 1852, "p": "Le Havre, France", "d": "Joseph Lefaux was a Norman mill hand, Odile Schaeffer was an Alsatian vine-grower's daughter, and they didn't speak quite the same French. They met on the quay at Le Havre in March 1852, waiting for the same cotton ship. By the time it docked in New Orleans seven weeks later they were engaged. They married in June, and Odile spent fifty years correcting his pronunciation."}, "The sister who stayed": {"y": 1885, "p": "New Orleans, Louisiana", "d": "When Louis Lefaux took his family upriver to St. Louis in 1885, his sister Célestine stood on the levee and refused to come. New Orleans was home, she said, and St. Louis had winters. She was right about the winters. They wrote to each other every month for forty-four years, and she never once went north to visit."}, "Eight days up the river": {"y": 1885, "p": "St. Louis, Missouri", "d": "Louis and Amélie Lefaux took a sternwheeler up the Mississippi with a crate of cooper's tools and a caged canary named Monsieur. Eight days later they landed at St. Louis. Monsieur sang the whole way and lived another eleven years."}, "A hundred and one candles": {"y": 1966, "p": "St. Louis, Missouri", "d": "Catherine Weydert was born in a Luxembourg village in 1865 and was still telling everyone what to do in 1966. At her hundredth birthday party she counted the candles and announced one was missing. At her hundred-and-first, she counted again and said it was about right."}, "Named for the month": {"y": 1921, "p": "St. Louis, Missouri", "d": "Marcel Lefaux had a list of saints' names ready for a daughter, but when she arrived on the third of June he looked out of the window and said 'June'. Margaret was too tired to argue, and June spent her whole life explaining that no, she wasn't named after anyone."}, "Marcel in France": {"y": 1918, "p": "St. Louis, Missouri", "d": "Marcel Lefaux was sent to France in 1918 and was the only man in his company who could read the road signs. He was promoted to corporal for it, and sent home a postcard of Normandy addressed to a grandfather who'd left it seventy years earlier."}, "The round trip that took seven years": {"y": 1913, "p": "Lichtervelde, West Flanders", "d": "Charles Vandersample sailed for America in 1910 with one suitcase and a promise to send money home. In the summer of 1913 a letter said his father was failing, so he went back to Lichtervelde to say goodbye, planning to stay six weeks. His father died in July. Then the war came in August 1914, and Charles was stuck in occupied Flanders for the next five years. He did the only sensible thing and married the girl from Roeselare he'd been walking out with (Elodie, who apparently had opinions about this). In March 1920 they sailed for New York together. He liked to say the second crossing was first class compared to the first. It wasn't, but that's how he told it."}, "Two presents or none": {"y": 1795, "p": "Lichtervelde, West Flanders", "d": "Isabella Maes was baptised on Christmas Day 1795, and for the rest of her life she insisted that meant she got two presents or none at all. Her grandchildren said she never once accepted none."}, "Remi went first": {"y": 1906, "p": "Moline, Illinois", "d": "Remi Vandersample was the first of the family to cross, in 1906. He wrote home that the plow works in Moline were hiring and that the Belgian club had a decent bowling lane. His little brother Charles came four years later, mostly for the bowling."}, "The cholera summer": {"y": 1866, "p": "Lichtervelde, West Flanders", "d": "Cholera came to Lichtervelde in the late summer of 1866. Little Maria Vandersample died on the second of September and her mother Rosalie two days later. Jan was left with three children and a loom. He never remarried, and his daughter Isabella kept house for him until he died."}, "Twenty minutes apart": {"y": 1890, "p": "Calumet, Michigan", "d": "Thomas and John Tresample were born twenty minutes apart in March 1890, and nobody outside the family could tell them apart. They swapped places at school, at the mine and, according to family legend, once at a dance. Thomas always said he was the older one. John always said he was the better-looking one."}, "The night the oranges froze": {"y": 1895, "p": "San Antonio, Florida", "d": "Franz Gerlach came from Westphalia to grow oranges in a German Catholic colony in Florida, and for eleven years it worked. Then came the Great Freeze of the winter of 1894–1895. In one February night every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country, where at least the cold was expected."}, "A pasty in every lunch pail": {"y": 1879, "p": "Calumet, Michigan", "d": "William Tresample left Cornwall at sixteen with his father's tin-mining skills and his mother's pasty recipe. Both were in demand in America. He went down the mines in Pennsylvania and then Michigan, and Jane's pasties became so famous at the Calumet mine that the Finnish miners started bringing their own versions to compare."}, "The switchboard and the machinist": {"y": 1943, "p": "Moline, Illinois", "d": "Rose Tresample left Calumet in 1943 to work the switchboard at a Moline war plant. Hank Vandersample was home on leave and kept calling the operator to ask for numbers he didn't need. By the third call she knew his voice. They married in June 1946, after he came home for good."}, "A week before the Armistice": {"y": 1918, "p": "Calumet, Michigan", "d": "Anton Gerlach, the first of the Gerlach children born in Michigan, was killed in France on the fourth of November 1918, a week before the war ended. His mother kept his last letter in her missal for the rest of her life."}}/*STORY-TEXT-END*/;
+    const STORY_TEXT = /*STORY-TEXT-START*/{"The town the sea took": {"y": 1844, "p": "Indianola (Carlshafen), Texas", "d": "Friedrich and Katharina Weber landed on an open beach in December 1844 with a barrel of nails, two featherbeds and a cooper's tools. The landing place grew into the port of Indianola, the town that greeted German settlers for thirty years. Then the hurricanes of 1875 and 1886 washed it away so completely that today it's a historical marker and a few fishing piers. Katharina outlived the town she arrived in by thirteen years, and liked to say so."}, "Four children and one oxcart": {"y": 1846, "p": "Fredericksburg, Texas", "d": "The oxcart was full of children and Anna Maria, so Johann Mustermann walked most of the way from Galveston to the hills. Little Johann Georg, aged seven, was allowed to hold the reins on the flat bits. They reached the new town of Fredericksburg in May 1846, and Wilhelm was born in a log house there that August. Three-year-old Konrad didn't survive the first winter. The family never talked about the journey without talking about him."}, "A letter, a ticket and a proposal": {"y": 1881, "p": "New Braunfels, Texas", "d": "August Brandt left Oldenburg at eight and grew up a Texan, but he never forgot the little girl next door. In 1880 he wrote to her: one letter, one steamship ticket and one question. Lina Schulte, eighteen and very sure of herself, crossed alone through Hamburg and New York, took four days of trains to Texas, looked him over on the station platform and said yes. (She told her grandchildren she'd have said yes in the letter, but wanted to check his teeth first.)"}, "Apples instead of cotton": {"y": 1911, "p": "Salem, Oregon", "d": "Otto Mustermann read one railroad pamphlet about Oregon apples and decided Texas was too hot for a carpenter. In 1911 he and Clara packed a boxcar with tools, furniture and a crate of Texas pecans and rode it most of the way to Salem. The pecan tree Clara planted never fruited. The apple orchard did, and fed three generations."}, "Born on the Fourth of July": {"y": 1919, "p": "Salem, Oregon", "d": "Walt Mustermann arrived during the 1919 Independence Day parade, and for the rest of his life he insisted the fireworks were for him. His children went along with it. His grandchildren still do."}, "A medic and a nurse": {"y": 1945, "p": "St. Louis, Missouri", "d": "Walt was an Army medic and June was an Army nurse, and they met over a patient who refused to take his medicine from either of them. They teamed up, won, and kept teaming up. They married in June 1947, of course, because June wouldn't hear of any other month."}, "Strangers at Le Havre, engaged in New Orleans": {"y": 1852, "p": "Le Havre, France", "d": "Joseph Lefaux was a Norman mill hand. Odile Schaeffer was an Alsatian vine-grower's daughter. They didn't speak quite the same French. They met on the quay at Le Havre in March 1852, waiting for the same cotton ship, and by the time it docked in New Orleans seven weeks later they were engaged. They married in June. Odile spent fifty years correcting his pronunciation."}, "The sister who stayed": {"y": 1885, "p": "New Orleans, Louisiana", "d": "When Louis Lefaux took his family upriver to St. Louis in 1885, his sister Célestine stood on the levee and refused to come. New Orleans was home, she said, and St. Louis had winters. She was right about the winters. They wrote to each other every month for forty-four years. She never once went north to visit."}, "Eight days up the river": {"y": 1885, "p": "St. Louis, Missouri", "d": "Louis and Amélie Lefaux took a sternwheeler up the Mississippi with a crate of cooper's tools and a caged canary named Monsieur. Eight days later they landed at St. Louis. Monsieur sang the whole way. He lived another eleven years."}, "A hundred and one candles": {"y": 1966, "p": "St. Louis, Missouri", "d": "Catherine Weydert was born in a Luxembourg village in 1865 and was still telling everyone what to do in 1966. At her hundredth birthday party she counted the candles and announced one was missing. At her hundred-and-first, she counted again and said it was about right."}, "Named for the month": {"y": 1921, "p": "St. Louis, Missouri", "d": "Marcel Lefaux had a list of saints' names ready for a daughter, but when she arrived on the third of June he looked out of the window and said 'June'. Margaret was too tired to argue, and June spent her whole life explaining that no, she wasn't named after anyone."}, "Marcel in France": {"y": 1918, "p": "St. Louis, Missouri", "d": "Marcel Lefaux was sent to France in 1918 and was the only man in his company who could read the road signs. He was promoted to corporal for it, and sent home a postcard of Normandy addressed to a grandfather who'd left it seventy years earlier."}, "The round trip that took seven years": {"y": 1913, "p": "Lichtervelde, West Flanders", "d": "Charles Vandersample sailed for America in 1910 with one suitcase and a promise to send money home. In the summer of 1913 a letter said his father was failing, so he went back to Lichtervelde to say goodbye, planning to stay six weeks. His father died in July. Then the war came in August 1914, and Charles was stuck in occupied Flanders for the next five years. He did the only sensible thing and married the girl from Roeselare he'd been walking out with (Elodie, who apparently had opinions about this). In March 1920 they sailed for New York together. He liked to say the second crossing was first class compared to the first. It wasn't, but that's how he told it."}, "Two presents or none": {"y": 1795, "p": "Lichtervelde, West Flanders", "d": "Isabella Maes was baptised on Christmas Day 1795. For the rest of her life she insisted that meant she got two presents or none at all. Her grandchildren said she never once accepted none."}, "Remi went first": {"y": 1906, "p": "Moline, Illinois", "d": "Remi Vandersample was the first of the family to cross, in 1906. He wrote home that the plow works in Moline were hiring and that the Belgian club had a decent bowling lane. His little brother Charles came four years later, mostly for the bowling."}, "The cholera summer": {"y": 1866, "p": "Lichtervelde, West Flanders", "d": "Cholera came to Lichtervelde in the late summer of 1866. Little Maria Vandersample died on the second of September. Her mother Rosalie died two days later. Jan was left with three children and a loom. He never remarried, and his daughter Isabella kept house for him until he died."}, "Twenty minutes apart": {"y": 1890, "p": "Calumet, Michigan", "d": "Thomas and John Tresample were born twenty minutes apart in March 1890, and nobody outside the family could tell them apart. They swapped places at school, at the mine and, according to family legend, once at a dance. Thomas always said he was the older one. John always said he was the better-looking one."}, "The night the oranges froze": {"y": 1895, "p": "San Antonio, Florida", "d": "Franz Gerlach came from Westphalia to grow oranges in a German Catholic colony in Florida, and for eleven years it worked. Then came the Great Freeze of the winter of 1894–1895. In one February night every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country, where at least the cold was expected."}, "A pasty in every lunch pail": {"y": 1879, "p": "Calumet, Michigan", "d": "William Tresample left Cornwall at sixteen with his father's tin-mining skills and his mother's pasty recipe. Both were in demand in America. He went down the mines in Pennsylvania and then Michigan, and Jane's pasties became so famous at the Calumet mine that the Finnish miners started bringing their own versions to compare."}, "The switchboard and the machinist": {"y": 1943, "p": "Moline, Illinois", "d": "Rose Tresample left Calumet in 1943 to work the switchboard at a Moline war plant. Hank Vandersample was home on leave, and he kept calling the operator to ask for numbers he didn't need. By the third call she knew his voice. They married in June 1946, after he came home for good."}, "A week before the Armistice": {"y": 1918, "p": "Calumet, Michigan", "d": "Anton Gerlach was the first of the Gerlach children born in Michigan. He was killed in France on the fourth of November 1918, a week before the war ended. His mother kept his last letter in her missal for the rest of her life."}}/*STORY-TEXT-END*/;
     // A person's page lists the family stories they appear in, oldest first, just above the "Share a photo" button.
     { const inner = renderDossier;
       renderDossier = function (ahn) {
@@ -3383,7 +3436,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   sync();
 })();
 </script>
-<script src="/assets/engine/v1.2.1/tree-list.js"></script>
+<script src="/assets/engine/v1.5.0/tree-list.js"></script>
 <script id="ff-key-arrows">
 /* Wheel colour key on a phone: one row with arrows at both ends that fade at the end (Halley's pick A, 4 Dec 2026;
    tools/wheel_key_arrows.py). From 641 px up the row wraps and the arrows are hidden by brand.css. */
