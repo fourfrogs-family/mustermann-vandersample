@@ -4,7 +4,7 @@
  "description": "Family Mysteries: open questions an example family is still working on. All people and records are fictional.",
  "intro": "Each question keeps what the records say apart from what they only suggest. Nothing here is settled until a record settles it. Things already found are in <a href=\"discoveries.html\">Discoveries</a>. Know something that could help? <a href=\"share.html?kind=memory\">Share a memory</a> or <a href=\"share.html?kind=fix\">send a correction</a>.",
  "askIntro": "The offices that hold the records these questions need, with the cost and the words to send. You send it yourself; this page never sends anything. In this example archive the offices, costs and addresses are made up.",
- "foot": "Your answers stay on this page. They aren't saved and change nothing on the family tree. In a real archive, a family member could suggest a new question, and it would be looked over before anyone else saw it.",
+ "foot": "This is a made-up example family. What you send still reaches the people who run this site, so they can see how the page is used. Nothing changes on the example tree.",
  "questions": [
   {
    "id": "johann-parents",
@@ -15,7 +15,27 @@
    "records": [
     {
      "b": "Passenger list, ship Hessenland, Bremen to Galveston, 1846",
-     "t": "Gives Johann's age and his home village, Romrod. It doesn't name his parents."
+     "t": "Gives Johann's age and his home village, Romrod. It doesn't name his parents.",
+     "img": [
+      {
+       "f": "img-umjcci9gd5.jpg",
+       "t": "Passenger list, ship Hessenland, Bremen to Galveston",
+       "k": "Passenger list",
+       "kd": "1846",
+       "c": "The Mustermanns on the passenger list of the barque Hessenland, Bremen to Galveston, early 1846.",
+       "sx": "Sample record made for this example family archive.",
+       "pp": [
+        [
+         "Johann Mustermann",
+         "P107"
+        ],
+        [
+         "Anna Maria Ruppert",
+         "P108"
+        ]
+       ]
+      }
+     ]
     },
     {
      "b": "Romrod church book",
@@ -51,13 +71,13 @@
     "say": {
      "y": "Right. It gives his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
      "n": "Look again: the list gives only his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
-     "u": "Open Johann on the family tree to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof."
+     "u": "Open Johann on the Family Wheel to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof."
     }
    },
    "links": [
     {
      "href": "wheel.html?person=P107",
-     "t": "Johann on the family tree, with the passenger list"
+     "t": "Johann on the Family Wheel, with the passenger list"
     },
     {
      "href": "wheel.html?person=P115",
@@ -90,7 +110,12 @@
      "sure": "Fair: his son gave the details after Johann died."
     }
    ],
-   "answersEnd": "Together these could move Heinrich from Probable to Proven once the family has looked them over. Here nothing changes: these answers are made up."
+   "answersEnd": "Together these could move Heinrich from Probable to Proven once the family has looked them over. Here nothing changes: these answers are made up.",
+   "help": {
+    "ask": "Do you know of a record that names Johann's parents?",
+    "fields": [],
+    "need": "A record naming his parents"
+   }
   },
   {
    "id": "jan-parents",
@@ -135,7 +160,7 @@
    "links": [
     {
      "href": "wheel.html?person=P307",
-     "t": "Jan on the family tree"
+     "t": "Jan on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P309",
@@ -162,7 +187,12 @@
      "sure": "No help for this question, but it is kept with Petrus."
     }
    ],
-   "answersEnd": "One strong record names both parents. Here nothing changes: these answers are made up."
+   "answersEnd": "One strong record names both parents. Here nothing changes: these answers are made up.",
+   "help": {
+    "ask": "Do you know of a record made in Jan's lifetime that names his parents?",
+    "fields": [],
+    "need": "A record from his lifetime"
+   }
   },
   {
    "id": "which-richard",
@@ -212,7 +242,7 @@
    "links": [
     {
      "href": "wheel.html?person=P421",
-     "t": "Richard on the family tree"
+     "t": "Richard on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P423",
@@ -239,7 +269,12 @@
      "sure": "Strong: if the other boy died young, ours must be Thomas's son."
     }
    ],
-   "answersEnd": "With the other Richard buried young, the family could mark this one settled. Here nothing changes: these answers are made up."
+   "answersEnd": "With the other Richard buried young, the family could mark this one settled. Here nothing changes: these answers are made up.",
+   "help": {
+    "ask": "Do you know anything that ties our Richard to one father?",
+    "fields": [],
+    "need": "Which father is right"
+   }
   },
   {
    "id": "anton-parents",
@@ -288,7 +323,7 @@
    "links": [
     {
      "href": "wheel.html?person=P121",
-     "t": "Anton on the family tree"
+     "t": "Anton on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P123",
@@ -315,7 +350,17 @@
      "sure": "Strong: it names Anton, and the age fits."
     }
    ],
-   "answersEnd": "One record now ties Anton to Konrad. Here nothing changes: these answers are made up."
+   "answersEnd": "One record now ties Anton to Konrad. Here nothing changes: these answers are made up.",
+   "help": {
+    "ask": "Do you know of a record that names Anton's parents, or have you heard other names for them?",
+    "fields": [
+     {
+      "k": "name",
+      "label": "Names you've heard for his parents, if any"
+     }
+    ],
+    "need": "His parents' names"
+   }
   }
  ],
  "asks": [
@@ -396,7 +441,7 @@
    "short": "Camborne parish records",
    "who": "Camborne parish records (example)",
    "kind": "email",
-   "costShort": "Free to ask (example)",
+   "costShort": "About $8 (example)",
    "cost": "Free to ask; copies about $8 each (example).",
    "time": "About a month (example).",
    "holds": "Camborne baptisms, marriages and burials, and copies of local wills.",
