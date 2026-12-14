@@ -333,6 +333,15 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
 @media (max-width: 760px) { #myst { padding: 16px; } #myst .myst-go { flex: 1 1 100%; justify-content: center; } }
 </style>
 <script src="/assets/engine/v1.5.1/place-names.js"></script>
+<style id="home-finds-css">
+  /* Home review (founder, 13 Dec 2026): Wheel, Map, Timeline and Finds share the row equally. */
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .disc-links { flex-wrap: wrap !important; }
+  .disc-links a { flex: 1 1 calc(50% - 8px) !important; }
+  #disc .extras { margin: 12px 0 0 !important; font: 400 15px/1.4 Inter, system-ui, sans-serif; }
+  #disc .extras a { color: var(--muted); text-decoration: underline; text-underline-offset: .25em; }
+  #disc .extras a:hover, #disc .extras a:focus-visible { color: var(--ink); }
+</style>
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>
@@ -378,7 +387,7 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
           </g>
         </svg>
         <span class="eyebrow">Who they were</span>
-        <h2>Family tree</h2>
+        <h2>Wheel</h2>
         <p>Every known ancestor on one fan chart. Tap a name for their page.</p>
         <span class="go">Open the family tree</span>
       </a>
@@ -414,6 +423,19 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
         <p>Every stop in date order, beside what the world was doing.</p>
         <span class="go">Open the timeline</span>
       </a>
+      <a class="card" href="discoveries.html">
+        <svg viewBox="0 0 300 150" aria-hidden="true">
+          <rect x="40" y="22" width="120" height="96" rx="10" fill="#C08A2E" opacity=".22"/>
+          <rect x="58" y="42" width="84" height="8" rx="4" fill="#C08A2E" opacity=".6"/><rect x="58" y="60" width="64" height="8" rx="4" fill="#C08A2E" opacity=".45"/><rect x="58" y="78" width="74" height="8" rx="4" fill="#C08A2E" opacity=".45"/>
+          <circle cx="184" cy="78" r="40" fill="#EAE4D8" stroke="#4A6FA5" stroke-width="9"/>
+          <path d="M213 107 L250 140" stroke="#4A6FA5" stroke-width="12" stroke-linecap="round"/>
+          <path d="M170 64 l8 14 l-8 14 M188 64 l8 14 l-8 14" fill="none" stroke="#9C4A6B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+        </svg>
+        <span class="eyebrow">What we found</span>
+        <h2>Finds</h2>
+        <p>Fun facts, ocean crossings, family stories, old newspapers and open questions.</p>
+        <span class="go">Open Finds</span>
+      </a>
     </div>
 
     <section id="disc" aria-labelledby="disc-h">
@@ -423,13 +445,16 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
         <span class="disc-say"><span class="disc-t" id="disc-t"></span><span id="disc-more"></span></span></div>
       </div>
       <div class="disc-body">
-        <h2 id="disc-h">Discoveries</h2>
+        <h2 id="disc-h">Finds</h2>
         <p>Boat races, a shelf of stories and the family in the papers.</p>
         <div class="disc-links">
           <a href="across.html"><svg viewBox="0 0 48 34" width="34" height="24" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 4v21M25 2v23M36 5v20M2 20l12-13v13zM16 5h6l1 6h-8zM15 12.500h8l1 8h-10zM27 3h6l1 6h-8zM26 10.500h8l1 10h-10z"/><path d="M3 25h43l-4 7H8z" fill="currentColor"/></g></svg><span>Crossings<small>Ocean voyages</small></span></a>
           <a href="discoveries.html?view=stories"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M10 3v18M5 3h5M5 21h5M14.500 5.500l4.500-1.200 3.500 14-4.500 1.200z"/><path d="M2 21h20"/></svg><span>Bookshelf<small>Family stories</small></span></a>
           <a href="discoveries.html?view=papers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v15a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v11a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/></svg><span>Newspapers<small>Old clippings</small></span></a>
+          <a href="mysteries.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21M8.500 8.500a2 2 0 1 1 2.500 1.900c-.5.2-.5.6-.5 1.100M10.500 13.500v.01"/></svg><span>Mysteries<small>Open questions</small></span></a>
         </div>
+        <!-- Pricing placement (founder, 13 Dec 2026): never pushed; a quiet way in from Finds, the account menu, a wall or the footer. -->
+        <p class="extras"><a href="https://fourfrogs.family/pricing/">Get extras for your Wheel</a></p>
       </div>
     </section>
 
