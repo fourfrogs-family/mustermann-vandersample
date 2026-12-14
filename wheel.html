@@ -254,8 +254,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=20261213acct" />
-<script src="brand.js?v=20261213acct" defer></script>
+<link rel="stylesheet" href="brand.css?v=20261213b2" />
+<script src="brand.js?v=20261213b2" defer></script>
 <script src="/assets/engine/v1.5.1/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -568,22 +568,22 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       Mustermann: {
         name: "Mustermann",
         color: '#4A6FA5',
-        surnames: "Grandpa Walt • Mustermann • Weber • Brandt"
+        surnames: "Mustermann • Weber • Brandt"
       },
       Lefaux: {
         name: "Lefaux",
         color: '#9C4A6B',
-        surnames: "Grandma June • Lefaux • Rousseau • Thill"
+        surnames: "Lefaux • Rousseau • Thill"
       },
       Vandersample: {
         name: "Vandersample",
         color: '#C08A2E',
-        surnames: "Grandpa Hank • Vandersample • Desmet"
+        surnames: "Vandersample • Desmet"
       },
       Tresample: {
         name: "Tresample",
         color: '#3E7B5A',
-        surnames: "Grandma Rose • Tresample • Penrose • Gerlach"
+        surnames: "Tresample • Penrose • Gerlach"
       }
     };
 
@@ -1312,6 +1312,73 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
       });
     }
 
+    // DEEPLBL-13DEC (Halley, 13 Dec 2026): at every Depth, every name from the 4th ring out is one size and weight.
+    // It runs along its ring when the wedge is wider than the ring is deep, else along the radius; never upside down;
+    // shortened with "…", and left out where not even three letters fit (the person stays in the list and search).
+    // One size for every name from the 4th ring out, at every Depth: the size follows the Depth setting only.
+    const ffOneSizeNames = true;
+    function ffDeepPx() { const n = shownGen(); return n <= 5 ? 8.4 : n === 6 ? 7.6 : n === 7 ? 6.8 : n === 8 ? 6.2 : n === 9 ? 5.8 : 5.4; }
+    // A name is never cut. If the whole proper name doesn't fit, a whole part is left out, in this order (Halley,
+    // 13 Dec 3:04 / 3:06 pm PT): the full name as recorded; without the nickname; the name they were known by + the
+    // birth surname (a woman's maiden name before her middle name: "Peggy Berg"); first + birth surname; the known-by
+    // name alone; the first name alone. A known-by name comes only from the record: a nickname in quotes in the name,
+    // or a one-word other name listed first (e.g. otherNames "Peggy; ...").
+    function ffNameChoices(p) {
+      if (!p) return [];
+      if (p.private) return ['Private'];
+      const raw = String(p.name || '').replace(/\s+/g, ' ').trim(), q = raw.match(/["\u201C]([^"\u201D]+)["\u201D]/);
+      let known = q ? q[1].trim() : '';
+      if (!known && p.otherNames) {
+        const o = String(p.otherNames).split(';')[0].trim(), first0 = String(p.given || '').split(' ')[0];
+        if (/^[A-Z][a-z\u00C0-\u017F]+$/.test(o) && o !== first0) known = o;
+      }
+      const words = raw.replace(/["\u201C][^"\u201D]+["\u201D]/, ' ').replace(/\([^)]*\)/g, ' ').split(' ').filter(Boolean);
+      const first = words[0] || '', sur = String(p.surname || '').trim();
+      const si = sur ? words.lastIndexOf(sur.split(' ')[0]) : -1;
+      const last = si > 0 ? words.slice(si).join(' ') : (sur || (words.length > 1 ? words[words.length - 1] : ''));
+      const out = [raw, words.join(' ')];
+      if (known && last) out.push(known + ' ' + last);
+      if (first && last) out.push(first + ' ' + last);
+      if (known) out.push(known);
+      out.push(first);
+      return [...new Set(out.map((x) => x.trim()).filter(Boolean))];
+    }
+    function ffDeepName(labelG, d, p, rMid, textColor, hasDot) {
+      const choices = ffNameChoices(p), px = ffDeepPx();
+      if (!choices.length) return;
+      const depth = d.outerR - d.innerR, span = d.endAngle - d.startAngle, wide = span * rMid > depth * 1.15;
+      const norm = (((d.midAngle * 180 / Math.PI) % 360) + 360) % 360;
+      const pad = Math.min(0.04, span * 0.08), a0 = d.startAngle + pad, a1 = d.endAngle - pad;
+      // room each way: along the ring (needs the ring deep enough for one line) or out from the centre (needs the wedge
+      // wide enough for one line). The name goes the way that shows the most of it (Halley, 3:02 pm PT).
+      const along = px * 1.1 <= depth ? (a1 - a0) * rMid : 0;
+      const radial = px * 1.1 <= span * rMid ? depth - 6 - (hasDot ? 9 : 0) : 0;
+      if (!along && !radial) return;
+      const g = labelG.append('g').attr('class', 'wedge-label').attr('data-ahn', d.ahn);
+      const t = (sel) => sel.attr('dominant-baseline', 'central').attr('fill', textColor).attr('font-size', px + 'px')
+        .attr('font-weight', '400').attr('font-family', 'Inter, sans-serif');
+      const probe = t(g.append('text')), width = (c) => { probe.text(c); try { return probe.node().getComputedTextLength(); } catch (e) { return 0; } };
+      let pick = null, useAlong = false;
+      for (const c of choices) {
+        const w = width(c), fa = w <= along, fr = w <= radial;
+        if (fa || fr) { pick = c; useAlong = fa && fr ? wide : fa; break; }
+      }
+      probe.remove();
+      if (!pick) { g.remove(); return; }
+      if (useAlong) {
+        const upright = !(norm > 90 && norm < 270);
+        const r = rMid, from = upright ? a0 : a1, to = upright ? a1 : a0, id = 'ffdeep-' + d.ahn;
+        g.append('path').attr('id', id).attr('fill', 'none').attr('stroke', 'none')
+          .attr('d', `M ${r * Math.sin(from)} ${-r * Math.cos(from)} A ${r} ${r} 0 ${(a1 - a0) > Math.PI ? 1 : 0} ${upright ? 1 : 0} ${r * Math.sin(to)} ${-r * Math.cos(to)}`);
+        t(g.append('text')).append('textPath').attr('href', '#' + id).attr('startOffset', '50%').attr('text-anchor', 'middle').text(pick);
+      } else {
+        const rText = rMid - (hasDot ? 4.5 : 0), left = norm > 180 && norm < 360;
+        const rot = (d.midAngle * 180 / Math.PI) - 90 + (left ? 180 : 0);
+        g.attr('transform', `translate(${rText * Math.sin(d.midAngle)}, ${-rText * Math.cos(d.midAngle)}) rotate(${rot})`);
+        t(g.append('text')).attr('text-anchor', 'middle').text(pick);
+      }
+    }
+
     function getRingRadii(maxGen) {
       if (maxGen <= 4) return [0, 66, 160, 290, 445].slice(0, maxGen + 1);
       if (maxGen === 5) return [0, 56, 126, 212, 316, 445];
@@ -1548,10 +1615,11 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
             fitPx -= 0.3;
             nameText.attr('font-size', `${fitPx}px`);
           }
-          let shown = fullName;
-          while (measure() > room && shown.length > 4) {
-            shown = shown.slice(0, -1);
-            nameText.select('textPath').text(shown.trim() + '…');
+          // DEEPLBL-13DEC: never cut a name; leave out a whole part instead (ffNameChoices)
+          if (measure() > room) {
+            const ffCh = ffNameChoices(p); let ffOk = false;
+            for (const c of ffCh) { nameText.select('textPath').text(c); if (measure() <= room) { ffOk = true; break; } }
+            if (!ffOk) nameText.select('textPath').text('');
           }
 
           if (twoLines) {
@@ -1594,6 +1662,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           if (estW > room) fontSize = Math.max(3.6, fontSize * room / estW);
           const rText = rMid - (hasDot ? 4.5 : 0);
 
+          if (ffOneSizeNames) ffDeepName(labelG, d, p, rMid, textColor, hasDot);   // DEEPLBL-13DEC
+          else {
           const gText = labelG.append('g')
             .attr('class', 'wedge-label')
             .attr('data-ahn', d.ahn)
@@ -1607,6 +1677,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
             .attr('font-weight', d.gen <= 5 ? '500' : '400')
             .attr('font-family', 'Inter, sans-serif')
             .text(label);
+          }
 
           // Tiny archival dot near outer edge if person has GitHub images
           if (getImages(p).length > 0) {

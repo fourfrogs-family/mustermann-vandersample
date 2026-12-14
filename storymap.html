@@ -355,8 +355,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=20261213acct" />
-<script src="brand.js?v=20261213acct" defer></script>
+<link rel="stylesheet" href="brand.css?v=20261213b2" />
+<script src="brand.js?v=20261213b2" defer></script>
 <script src="/assets/engine/v1.5.1/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -637,7 +637,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
 #tl-key-pop .sw-lore{background:#EEF5F3;border:1px solid #9CC1BA}
 #tl-key-pop .sw-doc{background:#fff;border:1px solid rgba(42,26,44,.5);border-left-width:4px}
 #tl-key-pop .sw-loc{width:auto;height:auto;font:600 12px Inter,system-ui,sans-serif;color:#2a1a2c;margin-top:1px}
-@media (max-width:700px){#tl-key-w{margin-left:8px}}
+@media (max-width:700px){#tl-key-w{margin-left:8px}#tl-key-pop{position:fixed;left:8px;right:8px;top:auto;bottom:64px;width:auto;max-width:none;max-height:65vh}}   /* a phone: a sheet above the site bar, never under it (06 L-tk-a); the script moves it to <body> there */
 </style>
 <script src="/assets/engine/v1.5.1/place-names.js"></script>
 </head>
@@ -935,9 +935,9 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           <div id="tl-key-pop" role="dialog" aria-labelledby="tl-key-h" hidden>
             <h2><span id="tl-key-h">What the Timeline shows</span><button type="button" id="tl-key-close">Close</button></h2>
             <ul>
-              <li><span class="sw sw-dash" aria-hidden="true"></span><span><b>Dashed edge:</b> the move rests on a family tree or a best guess, not on a record.</span></li>
+              <li><span class="sw sw-dash" aria-hidden="true"></span><span><b>Dashed edge:</b> from a family tree.</span></li>
               <li><span class="sw sw-hist" aria-hidden="true"></span><span><b>Historical context:</b> what was happening in the world at the time.</span></li>
-              <li><span class="sw sw-lore" aria-hidden="true"></span><span><b>Family lore:</b> a story handed down in the family, not proven by a record.</span></li>
+              <li><span class="sw sw-lore" aria-hidden="true"></span><span><b>Family lore:</b> a story handed down in the family.</span></li>
               <li><span class="sw sw-doc" aria-hidden="true"></span><span><b>Photos &amp; documents:</b> a photo or record you can open.</span></li>
               <li><span class="sw sw-loc" aria-hidden="true">Map &rarr;</span><span><b>Locate on Map:</b> shows the place on the map.</span></li>
             </ul>
@@ -1017,7 +1017,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1644–2016",
     "subtitle": "Mustermann • Weber • Brandt • Schulte",
     "headline": "From Hesse, Nassau and Oldenburg to the Texas Hill Country, then west to Oregon",
-    "summary": "Grandpa Walt's side. Three German families reached Texas in the 1840s and 1860s, landing at Galveston, Indianola and New York. They helped found New Braunfels and Fredericksburg, and in 1911 Otto and Clara made a second migration, west to the Oregon apple country.",
+    "summary": "The family of Walter \"Walt\" Mustermann (1919 to 2004). Three German families reached Texas in the 1840s and 1860s, landing at Galveston, Indianola and New York. They helped found New Braunfels and Fredericksburg, and in 1911 Otto and Clara made a second migration, west to the Oregon apple country.",
     "people": 49,
     "lineFilters": [
       {
@@ -1079,7 +1079,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1690–2016",
     "subtitle": "Lefaux • Schaeffer • Rousseau • Thill",
     "headline": "From Normandy, Alsace, Bordeaux and Luxembourg to New Orleans and up the river to St. Louis",
-    "summary": "Grandma June's side. A Norman, an Alsatian and a Bordeaux family met in French-speaking New Orleans; a generation later the Lefauxs took a steamboat up the Mississippi to St. Louis, where a Luxembourg family had just arrived by way of Rotterdam.",
+    "summary": "The family of June Lefaux (1921 to 2016). A Norman, an Alsatian and a Bordeaux family met in French-speaking New Orleans; a generation later the Lefauxs took a steamboat up the Mississippi to St. Louis, where a Luxembourg family had just arrived by way of Rotterdam.",
     "people": 45,
     "lineFilters": [
       {
@@ -1141,7 +1141,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1687–2011",
     "subtitle": "Vandersample • Desmet",
     "headline": "From the flax country of Flanders to Moline, by way of New York, and back again",
-    "summary": "Grandpa Hank's side. Charles Vandersample crossed to Moline by way of New York in 1910, went home in 1913 to see his dying father, was trapped by the war for five years, and came back with his bride in 1920.",
+    "summary": "The family of Henry \"Hank\" Vandersample (1921 to 1998). Charles Vandersample crossed to Moline by way of New York in 1910, went home in 1913 to see his dying father, was trapped by the war for five years, and came back with his bride in 1920.",
     "people": 35,
     "lineFilters": [
       {
@@ -1195,7 +1195,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     "years": "1660–2011",
     "subtitle": "Tresample • Penrose • Gerlach",
     "headline": "From Cornish tin mines and a Westphalian town to the Michigan copper country",
-    "summary": "Grandma Rose's side. Two Cornish mining families crossed to the Pennsylvania coal fields and then to Michigan copper. A Westphalian family grew oranges in a Florida colony until the Great Freeze sent them north to the same mines.",
+    "summary": "The family of Rose Tresample (1924 to 2011). Two Cornish mining families crossed to the Pennsylvania coal fields and then to Michigan copper. A Westphalian family grew oranges in a Florida colony until the Great Freeze sent them north to the same mines.",
     "people": 49,
     "lineFilters": [
       {
@@ -1243,6 +1243,29 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     ]
   }
 };
+
+    /* ERA-PEOPLE-13DEC */
+    // Names on the Map of moves and Timeline link to their Family tree cards. tools/era_people_13dec.js writes this list.
+    const ERA_PEOPLE = {"mustermann|1753|1844|50.4836|8.2636":{"Friedrich Weber":"P109"},"mustermann|1845|1911|29.703|-98.1245":{"Otto Mustermann":"P101","Clara Brandt":"P102","Lina Schulte":"P106"},"mustermann|1791|1881|52.8986|8.4344":{"Gerhard Brandt":"P111"},"lefaux|1885|1983|38.627|-90.1994":{"Catherine Weydert":"P206"},"vandersample|1920|2011|41.5067|-90.5151":{"Rose Tresample":"P400"},"tresample|1802|1887|50.233|-5.226":{"Jane Penrose":"P404"},"tresample|1887|1975|47.2466|-88.4538":{"Thomas Tresample":"P401","Anna Gerlach":"P402"}};
+    function ffEscText(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function ffLinkPeople(html, era) {
+      const m = era && ERA_PEOPLE[[era.branch, era.s, era.e, era.lat, era.lng].join('|')];
+      if (!m || !html) return html || '';
+      let out = String(html);
+      Object.keys(m).forEach((name) => {
+        // the first time each name appears, outside any tag or existing link
+        const parts = out.split(/(<a\b[\s\S]*?<\/a>|<[^>]+>)/);
+        for (let i = 0; i < parts.length; i += 2) {
+          const at = parts[i].indexOf(name);
+          if (at < 0) continue;
+          parts[i] = parts[i].slice(0, at) + '<a class="ff-person" href="wheel.html?person=' + m[name] + '" onclick="event.stopPropagation()">' + name + '</a>' + parts[i].slice(at + name.length);
+          break;
+        }
+        out = parts.join('');
+      });
+      return out;
+    }
+    /* /ERA-PEOPLE-13DEC */
 
     const ALL_ERAS = [
       {"branch": "mustermann", "era": "1644–1846", "loc": "Romrod, Upper Hesse", "anc": "Johann Mustermann & Anna Maria Ruppert; their parents and grandparents back to 1644", "lines": "Mustermann", "s": 1644, "e": 1846, "lat": 50.7136, "lng": 9.2214, "bridge": "The Mustermann line begins in a hill village of Upper Hesse.", "hook": "Six generations of Mustermann weavers worked here on the poor soil of the Vogelsberg. In the hunger years of the 1840s, whole villages in Hesse sold up for Texas."},
@@ -2278,7 +2301,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           <div class="text-[10px] font-bold uppercase tracking-wider mb-0.5 pr-5" style="color:${branchColor};">${era.era} &bull; ${era.lines}</div>
           <h3 class="font-serif text-base font-bold text-ink leading-snug mb-1.5">${era.loc}</h3>
           ${photoBlock}
-          <p class="text-xs text-ink italic mb-2 pl-2.5" style="border-left: 2px solid ${branchColor};">${era.hook}</p>
+          <p class="text-xs text-ink italic mb-2 pl-2.5" style="border-left: 2px solid ${branchColor};">${ffLinkPeople(era.hook, era)}</p>
           ${moreBlock}
 
         </div>
@@ -2351,7 +2374,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
         };
 
         const yrStr = arc.yL === arc.yA ? `${arc.yL}` : `${arc.yL}–${arc.yA}`;
-        const statusLabel = !isSolid ? (arc.statusLabel || 'Probable / Theory') : '';
+        const statusLabel = '';   // PLAIN-13DEC: the dashed edge shows it
         const popupHtml = `
           <div class="p-3.5">
             <div class="text-[10px] font-bold uppercase tracking-wider mb-0.5 pr-5" style="color:${arcColor};">${yrStr} &bull; ${statusLabel || 'Migration'} &bull; ${arc.shared ? arc.shared.join(' + ') : arc.lines}</div>
@@ -2536,7 +2559,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           const bridgeEl = document.createElement('div');
           bridgeEl.className = 'era-bridge pl-3.5 py-1 border-l-2 border-hairline text-xs italic font-serif text-inkMuted leading-relaxed';
           bridgeEl.dataset.idx = localIdx;
-          bridgeEl.textContent = era.bridge;
+          bridgeEl.innerHTML = ffLinkPeople(ffEscText(era.bridge), era);
           cardsContainer.appendChild(bridgeEl);
         }
 
@@ -2551,11 +2574,11 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
             <span class="text-[11px] font-medium text-inkMuted truncate">${era.lines}</span>
           </div>
           <h3 class="font-serif text-base font-bold text-ink group-hover:text-branch transition-colors mb-1.5">${era.loc}</h3>
-          <p class="text-xs text-ink/90 leading-relaxed mb-2.5">${era.hook}</p>
+          <p class="text-xs text-ink/90 leading-relaxed mb-2.5">${ffLinkPeople(era.hook, era)}</p>
           ${era.theory ? `
             <div class="text-[11px] text-amber-950 bg-[#FDF6E9] border border-[#B47B2B]/35 rounded-lg p-2.5 mb-2.5 leading-relaxed">
               <span class="font-bold uppercase tracking-wider text-[10px] text-[#8C5A2B] block mb-0.5">Hypothesis / Educated Guess</span>
-              ${era.theory}
+              ${ffLinkPeople(era.theory, era)}
             </div>
           ` : ''}
           <div id="era-photos-${era.gIdx}" class="hidden mt-2.5 flex flex-wrap gap-1.5"></div>
@@ -3839,7 +3862,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       const items = [];
       ALL_ERAS.forEach((e, g) => {
         if (!branches.includes(e.branch) || !tlInLine(e.branch, e.lines)) return;
-        items.push({ year: e.s, title: e.loc, place: e.era, category: tag(e.branch, e.lines), kl: 'Lived here', rest: tlRest(e.era, e.s), desc: e.hook, lat: e.lat, lng: e.lng, isHist: false, docs: eraDocs[g] || [], b: e.branch, col: BRANCH_META[e.branch].color, kind: 'e', idx: g });
+        items.push({ year: e.s, title: e.loc, place: e.era, category: tag(e.branch, e.lines), kl: 'Lived here', rest: tlRest(e.era, e.s), desc: e.hook, descHtml: ffLinkPeople(e.hook, e), lat: e.lat, lng: e.lng, isHist: false, docs: eraDocs[g] || [], b: e.branch, col: BRANCH_META[e.branch].color, kind: 'e', idx: g });
       });
       if (state.tlShowDocs) {
         // The stand-out documents get a block of their own, at their year.
@@ -3868,7 +3891,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           year: m.yL,
           title: `${m.who}: ${m.from} → ${m.to}`,
           place: m.yL === m.yA ? `${m.yL}` : `${m.yL}–${m.yA}`,
-          category: tag(m.branch, isUncertain ? `${statusText} • ${m.lines}` : `Migration (${m.lines})`),
+          category: tag(m.branch, `Migration (${m.lines})`),
           kl: 'Moved', rest: m.yA && m.yA !== m.yL ? 'arrived ' + m.yA : '', dashed: isUncertain,   // T1, T2
           desc: m.storyNote || `Moved from ${m.from} to ${m.to}.`,
           lat: m.tLat,
@@ -3947,7 +3970,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
               <div>
                 <div class="text-sm font-serif font-bold text-ink">${it.title}</div>
                 ${(it.kl || it.rest) ? `<div class="text-[11px] text-inkMuted mb-1">${[it.kl, it.rest].filter(Boolean).join(' &bull; ')}</div>` : ''}
-                <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
+                <p class="text-xs text-ink/90 leading-relaxed">${it.descHtml || it.desc}</p>
                 ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="mt-1.5 flex items-center gap-2 text-[11px] font-semibold text-ink hover:underline"><img src="${escAttr(it.doc.u)}" alt="" loading="lazy" class="w-10 h-10 rounded object-cover border border-hairline" />View document &rarr;</button>` : docStripHtml(it.docs)}
               </div>
             </div>
@@ -3972,7 +3995,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
                   ${docHeroHtml(it)}
                   <h3 class="font-serif text-base font-bold text-ink mt-1">${it.title}</h3>
                   ${it.rest ? `<div class="text-[11px] font-medium text-inkMuted mb-2">${it.rest}</div>` : ''}
-                  <p class="text-xs text-ink/90 leading-relaxed">${it.desc}</p>
+                  <p class="text-xs text-ink/90 leading-relaxed">${it.descHtml || it.desc}</p>
                   <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
                     ${it.kind ? `<a href="${tlHref(it.kind, it.idx)}" onclick="return tlGo('${it.kind}', ${it.idx}, event)" class="text-xs font-semibold text-branch hover:underline">Show on the map &rarr;</a>` : ''}
                     ${it.isDoc ? `<button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="text-xs font-semibold text-branch hover:underline">View full size &rarr;</button>` : ''}
@@ -5937,13 +5960,14 @@ window.addEventListener('load', () => setTimeout(() => {
 </script>
 <script id="tl-key-js">/* TLKEY-13DEC: open/close the Timeline key (Esc, Close, or a click outside) */
 (function(){var b=document.getElementById('tl-key-btn'),p=document.getElementById('tl-key-pop'),c=document.getElementById('tl-key-close');if(!b||!p)return;
-function fit(){p.style.left='';p.style.right='';p.style.width='';p.style.maxHeight='';var r=p.getBoundingClientRect(),z=r.width/p.offsetWidth||1;
+function fit(){p.style.left='';p.style.right='';p.style.width='';p.style.maxHeight='';if(matchMedia('(max-width:700px)').matches)return;var r=p.getBoundingClientRect(),z=r.width/p.offsetWidth||1;
 p.style.width=Math.min(340,(innerWidth-16)/z)+'px';r=p.getBoundingClientRect();
 p.style.maxHeight=Math.max(160,(innerHeight-r.top-64)/z)+'px';if(r.left<8){var w=document.getElementById('tl-key-w').getBoundingClientRect();p.style.right='auto';p.style.left=((Math.max(8,Math.min(w.left,innerWidth-8-r.width))-w.left)/z)+'px'}}
-function set(o,f){p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){fit();c.focus()}else if(f){b.focus()}}
+function home(){var w=document.getElementById('tl-key-w'),narrow=matchMedia('(max-width:700px)').matches;if(narrow&&p.parentElement!==document.body)document.body.appendChild(p);else if(!narrow&&p.parentElement!==w)w.appendChild(p)}
+function set(o,f){if(o)home();p.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o){fit();c.focus()}else if(f){b.focus()}}
 b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden)});c.addEventListener('click',function(){set(false,true)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)set(false,true)});
-document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target))set(false)});})();
+document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target)&&!p.contains(e.target))set(false)});})();
 </script>
 </body>
 </html>
