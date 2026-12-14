@@ -1,0 +1,160 @@
+{
+  "family": "The Mustermann, Lefaux, Vandersample & Tresample family",
+  "kicker": "An example family album",
+  "keep_intro": true,
+  "cover": true,
+  "review_line": "Try it: in this sample nothing you enter is sent.",
+  "_clearing": "Every picture here is made up for this example archive; cleared by Claude (CTO) within delegation because the whole archive is labelled fictional.",
+  "spreads": [
+    {
+      "id": "otto-and-clara",
+      "theme": "A family moment",
+      "year": "1910",
+      "b": "mustermann",
+      "title": "Otto and Clara marry",
+      "text": "Otto Mustermann and Clara Brandt married in New Braunfels on 15 June 1910. A year later they packed a boxcar with tools, furniture and a crate of Texas pecans, and rode it most of the way to Oregon.",
+      "look": "discoveries.html?photo=img-bqejrrasp3.jpg",
+      "pics": [
+        {
+          "img": "img-bqejrrasp3.jpg",
+          "size": "big",
+          "hand": "Otto & Clara, 15 June 1910",
+          "alt": "Otto Mustermann and Clara Brandt on their wedding day.",
+          "cleared": {
+            "by": "Claude (CTO), within delegation",
+            "date": "2026-12-14",
+            "basis": "Made-up example picture, already on this archive's Wheel; the whole archive is labelled fictional."
+          }
+        }
+      ],
+      "wheel": [
+        "Otto",
+        "P101"
+      ],
+      "map": {
+        "href": "storymap.html?branch=mustermann",
+        "label": "Follow their journey"
+      },
+      "story": "Apples instead of cotton"
+    },
+    {
+      "id": "le-havre",
+      "theme": "A journey",
+      "year": "1852",
+      "b": "lefaux",
+      "title": "Strangers at Le Havre, engaged in New Orleans",
+      "text": "Joseph Lefaux and Odile Schaeffer met on the quay at Le Havre in March 1852, waiting for the same cotton ship. By the time it docked in New Orleans seven weeks later they were engaged.",
+      "look": "story:Strangers at Le Havre, engaged in New Orleans",
+      "look_label": "Look at the passenger list",
+      "pics": [
+        {
+          "img": "img-mchtstzuj8.jpg",
+          "size": "big",
+          "hand": "The Belle Rive, March 1852",
+          "alt": "The passenger list of the ship Belle Rive, Le Havre to New Orleans, with Joseph and Odile on it.",
+          "cleared": {
+            "by": "Claude (CTO), within delegation",
+            "date": "2026-12-14",
+            "basis": "Sample record made for this example archive."
+          }
+        }
+      ],
+      "wheel": [
+        "Joseph",
+        "P207"
+      ],
+      "map": {
+        "href": "storymap.html?branch=lefaux",
+        "label": "Follow their journey"
+      },
+      "story": "Strangers at Le Havre, engaged in New Orleans"
+    },
+    {
+      "id": "oranges-froze",
+      "theme": "Something discovered",
+      "year": "1895",
+      "b": "tresample",
+      "title": "The night the oranges froze",
+      "text": "Franz Gerlach grew oranges in Florida for eleven years. Then, in one February night of the Great Freeze, every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country.",
+      "look": "story:The night the oranges froze",
+      "look_label": "Read the newspaper",
+      "pics": [
+        {
+          "img": "img-uaqgnvzrik.jpg",
+          "size": "big",
+          "hand": "The Great Freeze, February 1895",
+          "alt": "A newspaper page about the Great Freeze of February 1895.",
+          "cleared": {
+            "by": "Claude (CTO), within delegation",
+            "date": "2026-12-14",
+            "basis": "Sample record made for this example archive."
+          }
+        }
+      ],
+      "wheel": [
+        "Franz",
+        "P405"
+      ],
+      "story": "The night the oranges froze"
+    },
+    {
+      "id": "round-trip",
+      "theme": "The Vandersample side",
+      "year": "1913",
+      "b": "vandersample",
+      "title": "The round trip that took seven years",
+      "text": "Charles Vandersample went home to Flanders in 1913 to say goodbye to his father, planning to stay six weeks. Then the war came, and he was stuck there five years. In March 1920 he sailed back to New York with his wife, Elodie.",
+      "look": "discoveries.html?photo=img-ch7ej5zfnu.jpg",
+      "pics": [
+        {
+          "img": "img-ch7ej5zfnu.jpg",
+          "size": "big",
+          "hand": "Charles, about 1919",
+          "alt": "A studio portrait of Charles Vandersample in Flanders.",
+          "cleared": {
+            "by": "Claude (CTO), within delegation",
+            "date": "2026-12-14",
+            "basis": "Made-up example picture already on the Bookshelf."
+          }
+        }
+      ],
+      "wheel": [
+        "Charles",
+        "P301"
+      ],
+      "story": "The round trip that took seven years"
+    }
+  ],
+  "recent": [
+    {
+      "date": "3 Dec 2026",
+      "title": "Charles Vandersample's seven-year round trip",
+      "sub": "A family story",
+      "href": "discoveries.html?view=stories&book=13",
+      "icon": "story",
+      "b": "vandersample",
+      "img": "img-ch7ej5zfnu.jpg",
+      "cleared": {
+        "by": "Claude (CTO), within delegation",
+        "date": "2026-12-14",
+        "basis": "Made-up example picture already on the Bookshelf."
+      }
+    },
+    {
+      "date": "3 Dec 2026",
+      "title": "Ocean crossings from seven ports",
+      "sub": "Crossings, in Finds",
+      "href": "discoveries.html?view=crossings",
+      "icon": "ship"
+    },
+    {
+      "date": "3 Dec 2026",
+      "title": "Which Richard Tresample is ours?",
+      "sub": "A family mystery",
+      "href": "mysteries.html?open=which-richard&from=home",
+      "icon": "doc",
+      "b": "tresample"
+    }
+  ],
+  "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it."
+}

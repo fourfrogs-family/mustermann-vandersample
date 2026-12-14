@@ -6,7 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="/assets/feedback/ff-feedback.js" defer></script>
-<script src="/assets/engine/v1.7.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js"></script><script src="/assets/engine/explore/v1.0.1/explore.js"></script><script src="/assets/engine/explore/v1.0.1/nav-shell.js" defer></script><!-- /EXPLORE-NAV-14DEC -->
+<script src="/assets/engine/v1.7.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js"></script><script src="/assets/engine/explore/v1.1.0/explore.js"></script><script src="/assets/engine/explore/v1.1.0/nav-shell.js" defer></script><!-- /EXPLORE-NAV-14DEC -->
 <script>
     /* Light route (Halley, 7 Dec 2026, 3:53 pm PT): on Save-Data or a 2G-class connection, open the plain list
        of moves before the map's ~1 MB loads. ?map=1 always shows the map; the list links back here with it. */
@@ -693,7 +693,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     <!-- Site sections: Wheel, StoryMap, Timeline -->
     <div class="site-nav-spacer" aria-hidden="true"></div>
     <nav class="site-nav" aria-label="Sections">
-      <a href="wheel.html" class="site-tab"><span class="ff-lg">Family tree</span><span class="ff-sm">Tree</span></a>
+      <a href="wheel.html" class="site-tab"><span class="ff-lg">Family Wheel</span><span class="ff-sm">Wheel</span></a>
       <button type="button" id="tab-storymap" class="site-tab is-current"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></button>
       <button type="button" id="tab-timeline" class="site-tab">Timeline</button>
       <a href="calendar.html" class="site-tab">Calendar</a>
@@ -5618,7 +5618,7 @@ window.addEventListener('load', () => setTimeout(() => {
 
   function stop() {
     on = false; btn.setAttribute('aria-pressed', 'false');
-    map.removeLayer(layer);
+    map.removeLayer(layer); try { document.dispatchEvent(new CustomEvent('ff-place-shown', { detail: {} })); } catch (e) {}   /* place-outlines-14dec */
     stage.classList.remove('ph-on'); side.classList.remove('ph-on'); document.body.classList.remove('ph-mode'); panel.hidden = true;
     setTimeout(() => { try { map.invalidateSize(); } catch (e) {}
       try { highlightEra(state.activeEraIndex); } catch (e) { const r = document.getElementById('reset-overview-btn'); if (r) r.click(); } }, 30);
@@ -5650,6 +5650,7 @@ window.addEventListener('load', () => setTimeout(() => {
       panel.querySelector('.ph-prev').disabled = k <= 0;
       panel.querySelector('.ph-next').disabled = k < 0 || k >= sc.length - 1; }
     panel.querySelectorAll('.ph-list button').forEach((b) => { if (+b.dataset.i === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    try { document.dispatchEvent(new CustomEvent('ff-place-shown', { detail: { id: p.id, quiet: !!quiet } })); } catch (e) {}   /* place-outlines-14dec */
     if (!quiet && !wide()) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   }
 
@@ -6236,6 +6237,144 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
     ['click', 'change'].forEach((t) => document.addEventListener(t, (e) => { if (depth && !e.target.closest('.ffs-ctl')) setTimeout(note, 450); }));
   }
   if (document.readyState === 'complete') setTimeout(build, 1300); else window.addEventListener('load', () => setTimeout(build, 1300));
+})();
+</script>
+<style id="place-outlines-14dec">
+  /* Council map review pass 3b (tools/place_outlines_14dec.js): the picked place's outline and its "Modern boundary" note */
+  .leaflet-tooltip.ffo-tip { padding: 2px 8px; border: 1px solid #351f38; border-radius: 999px; background: #fff; color: #2a1a2c; font: 600 12px Inter, system-ui, sans-serif; box-shadow: none; }
+  .leaflet-tooltip.ffo-tip::before { display: none; }
+</style>
+<script id="place-outlines-14dec-js">
+/* Council map review pass 3b (tools/place_outlines_14dec.js): outlines for places that are a country, US state or county.
+   Modern boundaries (Natural Earth; US Census 2017), simplified. A town keeps its ring: it is never drawn as an area. */
+(function () {
+  const OUT = {};
+  const WHAT = { country: 'Modern border', state: 'Modern state boundary', county: 'Modern county boundary' };
+  let grp = null;
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clear() { if (grp) { try { map.removeLayer(grp); } catch (e) {} grp = null; } }
+  document.addEventListener('ff-place-shown', (ev) => {
+    clear();
+    const d = ev.detail || {}, o = d.id && OUT[d.id];
+    const name = document.querySelector('#ph-panel .ph-name');
+    if (name) { const old = name.querySelector('.ffo-sr'); if (old) old.remove(); }
+    if (!o || typeof map === 'undefined') return;
+    // its own pane: Places hides the journeys' overlay pane, and the outline sits under the place dots
+    if (!map.getPane('ffoPane')) { const pn = map.createPane('ffoPane'); pn.style.zIndex = 450; pn.style.pointerEvents = 'none'; }
+    if (!map.getPane('ffoTip')) { const pt = map.createPane('ffoTip'); pt.style.zIndex = 650; pt.style.pointerEvents = 'none'; }
+    grp = L.layerGroup();
+    L.polygon(o.r, { color: '#fff', weight: 6, opacity: 0.9, fill: false, interactive: false, pane: 'ffoPane' }).addTo(grp);
+    const line = L.polygon(o.r, { color: '#351f38', weight: 2.5, opacity: 1, fillColor: '#351f38', fillOpacity: 0.07, interactive: false, pane: 'ffoPane' }).addTo(grp);
+    const b = line.getBounds();
+    L.tooltip({ permanent: true, direction: 'top', className: 'ffo-tip', offset: [0, -2], pane: 'ffoTip' }).setLatLng([b.getNorth(), b.getCenter().lng]).setContent(WHAT[o.k]).addTo(grp);
+    grp.addTo(map);
+    if (name) { const s = document.createElement('span'); s.className = 'ffo-sr'; s.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'; s.textContent = ' (outlined on the map: ' + WHAT[o.k].toLowerCase() + ')'; name.appendChild(s); }
+    if (!d.quiet) setTimeout(() => { try { map.flyToBounds(b, { padding: [40, 40], maxZoom: 9, duration: 0.8, animate: !still() }); } catch (e) {} }, 0);
+  });
+})();
+</script>
+<style id="map-key-strip-14dec">
+  /* the Map key is a strip in the toolbar row, beside its button, not a box over the map (tools/map_key_strip_14dec.js) */
+  html body #mf-tools:has(#map-legend:not(.hidden)) { min-width: 0 !important; flex: 1 1 auto; }
+  html body #mf-tools > .mk-wrap { display: flex; align-items: center; gap: 4px; flex: 1 1 0; min-width: 0; }
+  html body #mf-tools > .mk-wrap:has(> #map-legend.hidden) { display: none; }
+  html body #mf-tools > .mk-wrap > .mk-arrow { flex: none; width: 44px; height: 44px; border: 1px solid #e4dccf; border-radius: 10px; background: #fff; color: #2a1a2c; font: 600 20px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  html body #mf-tools > .mk-wrap > .mk-arrow[hidden] { display: none; }
+  html body #mf-tools > .mk-wrap > .mk-arrow:disabled { opacity: .35; cursor: default; }
+  html body #mf-tools > .mk-wrap > .mk-arrow:focus-visible { outline: 3px solid #b79fba; outline-offset: 2px; }
+  html body #mf-tools #map-legend { scroll-behavior: smooth; position: static !important; inset: auto !important; z-index: auto !important; transform: none !important;
+    display: flex; flex-wrap: nowrap; align-items: center; gap: 0 18px; flex: 1 1 0; min-width: 0; max-width: 100%; min-height: 44px; box-sizing: border-box;
+    margin: 0 !important; padding: 0 14px !important; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+    background: #fff !important; border: 1px solid #e4dccf !important; border-radius: 10px !important; box-shadow: none !important; backdrop-filter: none !important;
+    font: 400 13px/1.3 Inter, system-ui, sans-serif !important; color: #2a1a2c; }
+  html body #mf-tools #map-legend.hidden { display: none !important; }
+  html body #mf-tools #map-legend > * { margin: 0 !important; flex: none; white-space: nowrap; }
+  html body #mf-tools #map-legend > .hidden, html body #mf-tools #map-legend .hidden { display: none !important; }
+  html body #mf-tools #map-legend > div:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* "Map key" title: the button beside it already says so */
+  html body #mf-tools #map-legend #legend-line-keys:not(.hidden) { display: flex !important; gap: 0 14px; align-items: center; }
+  html body #mf-tools #map-legend #legend-line-keys > * { margin: 0 !important; white-space: nowrap; }
+  html body #mf-tools #map-legend > div:last-child { padding: 0 0 0 14px !important; border: 0 !important; border-left: 1px solid #e4dccf !important; color: #5b5160; }
+  @media (max-width: 600px) { html body #mf-tools > .mk-wrap { flex: 1 0 100%; order: 99; } }   /* a phone has no room beside the button: the strip takes its own line */
+</style>
+<script id="map-key-strip-14dec-js">
+/* Map key strip (tools/map_key_strip_14dec.js): move the page's own key into the toolbar row, right after its button */
+(function () {
+  function place() {
+    const btn = document.getElementById('legend-toggle-btn'), key = document.getElementById('map-legend');
+    if (!btn || !key || !btn.parentElement || btn.parentElement.id !== 'mf-tools') return setTimeout(place, 150);
+    if (key.parentElement && key.parentElement.classList.contains('mk-wrap')) return;
+    const wrap = document.createElement('div'); wrap.className = 'mk-wrap';
+    const arrow = (cls, label, ch, d) => { const a = document.createElement('button'); a.type = 'button'; a.className = 'mk-arrow ' + cls; a.setAttribute('aria-label', label); a.textContent = ch;
+      a.addEventListener('click', () => key.scrollBy({ left: d * Math.max(120, key.clientWidth * 0.7), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); return a; };
+    const prev = arrow('mk-prev', 'Earlier items in the map key', '‹', -1), next = arrow('mk-next', 'More of the map key', '›', 1);
+    btn.insertAdjacentElement('afterend', wrap); wrap.append(prev, key, next);
+    key.setAttribute('role', 'group'); key.setAttribute('aria-label', 'Map key');
+    btn.setAttribute('aria-controls', 'map-legend');
+    const sync = () => { const over = key.scrollWidth > key.clientWidth + 2; prev.hidden = next.hidden = !over;
+      prev.disabled = key.scrollLeft <= 2; next.disabled = key.scrollLeft + key.clientWidth >= key.scrollWidth - 2; };
+    key.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync);
+    new MutationObserver(() => setTimeout(sync, 0)).observe(key, { attributes: true, childList: true, subtree: true, attributeFilter: ['class', 'style'] });
+    new MutationObserver(() => setTimeout(sync, 60)).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    sync();
+  }
+  if (document.readyState === 'complete') setTimeout(place, 700); else window.addEventListener('load', () => setTimeout(place, 700));
+})();
+</script>
+<style id="map-controls-row-14dec">
+  /* zoom, Fit, Map style and Depth in the toolbar row, not on the map (tools/map_controls_row_14dec.js) */
+  html body #mf-tools > .mc-row { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; order: 50; }
+  html body #mf-tools > .mc-row .leaflet-control-zoom { display: flex; margin: 0 !important; border: 1px solid #C9C2B4 !important; border-radius: 10px !important; overflow: hidden; box-shadow: none !important; background: #fff; }
+  html body #mf-tools > .mc-row .leaflet-control-zoom a { width: 44px !important; height: 42px !important; line-height: 42px !important; font-size: 22px !important; border: 0 !important; border-radius: 0 !important; color: #2a1a2c; background: #fff; text-decoration: none !important; }
+  html body #mf-tools > .mc-row .leaflet-control-zoom a + a { border-left: 1px solid #e4dccf !important; }
+  html body #mf-tools > .mc-row .leaflet-control-zoom a.leaflet-disabled { color: #b5adb8; }
+  html body #mf-tools > .mc-row .leaflet-control-zoom a:focus-visible { outline: 3px solid #b79fba !important; outline-offset: -3px !important; }
+  html body #mf-tools > .mc-row .ffs-ctl { flex-direction: row !important; align-items: center !important; gap: 8px !important; margin: 0 !important; float: none !important; clear: none !important; }
+  html body #mf-tools > .mc-row .ffs-ctl > button, html body #mf-tools > .mc-row .ffs-ctl .ffs-depth { box-shadow: none !important; white-space: nowrap; }
+  html body #mf-tools > .mc-row .ffs-ctl.ffs-tight .ffs-depth { position: static !important; }
+  html body #mf-tools:has(> .mc-row) { flex-wrap: wrap !important; min-width: 0 !important; row-gap: 8px; }
+  html body #mf-bar:has(#ffs-gen-note:not(:empty)) { position: relative; z-index: 1100; }
+  /* Depth's note (how many places aren't tied to a person) hangs just under the Depth box while a depth is picked */
+  html body #mf-tools > .mc-row .ffs-ctl { position: relative !important; }
+  html body #mf-tools > .mc-row .ffs-gen-note { position: absolute !important; top: calc(100% + 6px) !important; right: 0 !important; left: auto !important; width: max-content !important; max-width: 240px; z-index: 1100;
+    padding: 5px 10px !important; background: #fff !important; border: 1px solid #e4dccf !important; border-radius: 10px !important; box-shadow: 0 4px 12px rgba(42,26,44,.14) !important; font-size: 12.5px !important; line-height: 1.35 !important; color: #2a1a2c !important; }
+  html body #mf-tools > .mc-row .ffs-gen-note:empty { display: none; }
+  html body #mf-tools > .mc-row .ffs-menu { top: calc(100% + 6px) !important; z-index: 1200 !important; }
+  html body .leaflet-container.ffs-map-raised { z-index: 0 !important; }   /* the menu now drops from the bar, which already sits above the map */
+  html body #mf-bar:has(.ffs-menu:not([hidden])) { position: relative; z-index: 1100; }
+  html body #mf-tools > .mc-row { flex: 1 0 100%; margin-left: 0; flex-wrap: wrap; row-gap: 8px; }   /* the controls always have their own line, so the Map key strip keeps the whole first row and nothing moves when it opens */
+  html body #mf-tools > .mc-row .ffs-depth { min-height: 44px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; } html body #mf-tools > .mc-row .ffs-depth select { min-height: 44px; height: 44px; margin: -1px 0; }   /* a full 44 px target */
+  @media (max-width: 600px) { html body #mf-tools > .mc-row .ffs-ctl { flex-wrap: wrap !important; row-gap: 8px !important; } html body #mf-tools > .mc-row #ffs-fit span, html body #mf-tools > .mc-row #ffs-style .ffs-name { display: none; } html body #mf-tools > .mc-row .ffs-depth > span:first-child { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } html body #mf-tools > .mc-row, html body #mf-tools > .mc-row .ffs-ctl { column-gap: 4px !important; } html body #mf-tools > .mc-row { flex-wrap: nowrap !important; align-items: flex-start; } html body #mf-tools > .mc-row .ffs-ctl { flex: 1 1 0 !important; min-width: 0 !important; } html body #mf-tools > .mc-row .ffs-depth { padding-left: 6px; padding-right: 2px; } html body #mf-tools > .mc-row #ffs-style { min-width: 44px; padding-left: 0; padding-right: 0; justify-content: center; } }
+</style>
+<script id="map-controls-row-14dec-js">
+/* Map controls off the map (tools/map_controls_row_14dec.js): move the page's own zoom, Fit, Map style and Depth into the toolbar row */
+(function () {
+  function place() {
+    const tools = document.getElementById('mf-tools'), ctl = document.querySelector('#map .ffs-ctl, #mf-tools .ffs-ctl');
+    const zoom = (typeof map !== 'undefined' && map.zoomControl && map.zoomControl.getContainer()) || document.querySelector('#map .leaflet-control-zoom');
+    if (!tools || !ctl || !zoom || !document.getElementById('ffs-gen')) return setTimeout(place, 150);
+    let row = tools.querySelector(':scope > .mc-row');
+    if (!row) { row = document.createElement('div'); row.className = 'mc-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Map controls'); tools.appendChild(row); }
+    if (zoom.parentElement !== row) row.appendChild(zoom);
+    if (ctl.parentElement !== row) row.appendChild(ctl);
+    ctl.classList.remove('ffs-tight');
+    // the Map style menu drops down under its own button (pass 2 placed it beside the button on the map)
+    const sb = document.getElementById('ffs-style'), menu = document.getElementById('ffs-menu');
+    if (sb && menu && !sb.dataset.mcRow) {
+      sb.dataset.mcRow = '1';
+      const under = () => {   // under its button, kept on screen; set only when it changes, so the observer never loops
+        const set = (k, v) => { if (menu.style.getPropertyValue(k) !== v) menu.style.setProperty(k, v, 'important'); };
+        set('top', 'calc(100% + 6px)');
+        const r = menu.getBoundingClientRect(), vw = document.documentElement.clientWidth, z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+        let left = sb.offsetLeft; const cur = parseFloat(menu.style.getPropertyValue('left'));
+        const right = r.right + (isNaN(cur) ? 0 : (left - cur) * z);
+        if (r.width && right > vw - 8) left = Math.max(0, Math.round(left - (right - (vw - 8)) / z));
+        set('left', left + 'px'); };
+      sb.addEventListener('click', () => setTimeout(under, 0));
+      new MutationObserver(() => { if (!menu.hidden) under(); }).observe(menu, { attributes: true, attributeFilter: ['hidden', 'style'] });
+    }
+    try { map.invalidateSize(); } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(place, 1500); else window.addEventListener('load', () => setTimeout(place, 1500));
 })();
 </script>
 </body>
