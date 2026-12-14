@@ -10,12 +10,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script src="/assets/feedback/ff-feedback.js" defer></script>
-<title>Discoveries: Mustermann &amp; Vandersample Family Archive</title>
+<title>Finds: Mustermann &amp; Vandersample Family Archive</title>
 <link rel="icon" href="favicon.ico" sizes="48x48" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Discoveries: Mustermann &amp; Vandersample Family Archive" />
+<meta property="og:title" content="Finds: Mustermann &amp; Vandersample Family Archive" />
 <meta property="og:description" content="An example family archive with a fictional family: a family wheel, a migration StoryMap, a timeline, a calendar and Discoveries. All people and records are fictional." />
 <meta property="og:url" content="https://fourfrogs.family/mustermann-vandersample/discoveries.html" />
 <meta property="og:image" content="https://fourfrogs.family/mustermann-vandersample/site-preview.png" />
@@ -619,6 +619,14 @@
   @media (prefers-reduced-motion: reduce) { .card { transition:none; } .card:hover { transform:none; } }
 </style>
 <style id="papers-css">
+/* FINDS-13DEC: a real clipping is a scanned picture; its caption and source sit under it as small plain notes */
+.clip-scan { --z: 1; margin: 0; width: calc(460px * var(--z)); max-width: 100%; }
+.clip-scan img { display: block; width: 100%; height: auto; background: #ece8de; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+.pp-note { max-width: 460px; margin: 8px 0 0; font: 400 15px/1.5 Inter, system-ui, sans-serif; color: #f1e7cf; }
+.pp-note.src { font-size: 13px; color: #e4dccf; }
+.pp-bar .tb[hidden] { display: none; }
+#view-papers .pp-bar .tb { min-height: 44px; }
+
 /* Newspapers (Halley, 7 Dec 2026, 3:55 pm): each clipping looks like a scanned newsprint clipping in a viewer,
    with a slim tool bar above it (turn, zoom, highlight, transcript). No real site's look or name is copied. */
 #view-papers { max-width: 980px; margin: 0 auto; padding: 8px 16px 20px; scroll-margin-top: 0; }
@@ -1057,12 +1065,11 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     <a href="storymap.html" class="site-tab"><span class="ff-lg">Map of moves</span><span class="ff-sm">Map</span></a>
     <a href="storymap.html?view=timeline" class="site-tab">Timeline</a>
     <a href="calendar.html" class="site-tab">Calendar</a>
-    <a href="discoveries.html" class="site-tab is-current" aria-current="page">Discoveries</a>
+    <a href="discoveries.html" class="site-tab is-current" aria-current="page">Finds</a>
   </nav>
   <a class="site-home" href="index.html" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></a>
 </header>
 <div class="bar" id="disc-sub"><span class="dseg" id="switch" role="group" aria-label="Discoveries pages">
-  <a href="discoveries.html?view=migrations" data-view="migrations" class="site-tab">Migrations and maps</a>
   <a href="discoveries.html?view=stories" data-view="stories" class="site-tab">Bookshelf</a>
   <a href="discoveries.html?view=papers" data-view="papers" class="site-tab">Newspapers</a>
   <a href="discoveries.html?view=numbers" data-view="numbers" class="site-tab">Graphs and charts</a>
@@ -1079,7 +1086,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   </script>
   
 <main id="view-cards">
-  <h1 class="sronly">Discoveries</h1>
+  <h1 class="sronly">Finds</h1>
   <!-- Fun facts live here and on the home page only (owner's decision); the Numbers page is charts alone. -->
   <div class="factcard" id="num-fact" hidden></div>
   <div class="cards">
@@ -1091,7 +1098,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
         <rect x="156" y="52" width="34" height="50" rx="5" fill="#3E7B5A" opacity=".7"/>
         <text x="208" y="70" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="40" fill="#2a1a2c">No. 1</text>
       </svg>
-      <span class="eyebrow">Family records</span>
+      <span class="eyebrow">Family statistics</span>
       <h2>Graphs and charts</h2>
       <p>Charts to play with: who was alive in any year, what they were doing at your age, the four branches as trading cards, names, birthdays and countries.</p>
       <span class="go">Open Graphs and charts &rarr;</span>
@@ -1126,7 +1133,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
       <p>The family in the papers: a sneak thief in rubber boots, a groom who led the first waltz at 73, and an age that grew by eight years on the wire.</p>
       <span class="go">Open the Newspapers &rarr;</span>
     </a>
-    <a class="card" href="discoveries.html?view=migrations" data-view="migrations">
+    <a class="card" href="storymap.html#journeys">
       <svg viewBox="0 0 300 110" aria-hidden="true">
         <rect x="14" y="10" width="272" height="92" rx="10" fill="#EEF2F1"/>
         <path d="M14 30 Q50 22 70 40 Q84 60 66 80 Q50 96 14 98 Z" fill="#E6DFD0"/>
@@ -1137,9 +1144,9 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
         <circle cx="244" cy="62" r="5" fill="#9C4A6B"/><circle cx="60" cy="72" r="5" fill="#9C4A6B"/>
       </svg>
       <span class="eyebrow">Europe to America</span>
-      <h2>Migrations and maps</h2>
-      <p>How the family moved, on a map: Across the ocean.</p>
-      <span class="go">Open Migrations and maps &rarr;</span>
+      <h2>Big journeys</h2>
+      <p>The family&rsquo;s big journeys are on the Map of moves now.</p>
+      <span class="go">Open the Map of moves &rarr;</span>
     </a>
   </div>
 </main>
@@ -2986,7 +2993,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   /* ---- pills, views, history ---- */
   /* ---- Newspapers (Halley, 7 Dec 2026): one clipping at a time, oldest first, in the branches that are on ---- */
   var papers = { i: 0, z: 1, hl: false, tx: false };
-  function paperList() { return (window.DISCOVERY_PAPERS || []).filter(function (x) { return has(x.b); }); }
+  function paperList() { return (window.DISCOVERY_PAPERS || []).filter(function (x) { var bs = x.bs || (x.b ? [x.b] : []); return bs.length ? bs.some(has) : (isAll() && !(window.FFShare && FFShare.on)); }); }   // FINDS-13DEC scan: a clipping with no branch shows only when everything is shown
   var PP_NAMES = new RegExp('\\b(' + Object.keys(BRNAME).map(function (k) { return BRNAME[k]; }).join('|') + ')\\b', 'g');
   function ppText(t) { var h = esc(t); return papers.hl ? h.replace(PP_NAMES, '<mark>$1</mark>') : h; }
   function renderPapers() {
@@ -2995,6 +3002,8 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     if (state.paper !== null && state.paper !== undefined) { var w = L.indexOf((window.DISCOVERY_PAPERS || [])[state.paper]); if (w >= 0) papers.i = w; state.paper = null; }
     papers.i = (papers.i + L.length) % L.length;
     var x = L[papers.i], head = 'The ' + x.mast + ', ' + x.date;
+    var scan = !!x.img; document.getElementById('pp-hl').hidden = scan; document.getElementById('pp-txb').hidden = scan && !x.tx;
+    if (scan) { renderScan(L, x, st, tx); return; }
     document.getElementById('pp-say').textContent = L.length + ' clipping' + (L.length === 1 ? '' : 's') + ', ' + L[0].y + ' to ' + L[L.length - 1].y;
     st.innerHTML = '<article class="clip" style="--z:' + papers.z + '" aria-label="' + esc('Newspaper clipping: ' + x.head + '. ' + head) + '"><p class="mast">' + esc(head) + '</p>' +
       '<h2>' + ppText(x.head) + '</h2><span class="rule" aria-hidden="true"></span><p class="deck2">' + ppText(x.deck) + '</p><span class="rule" aria-hidden="true"></span><div class="body">' + x.body.map(function (t) { return '<p>' + ppText(t) + '</p>'; }).join('') + '</div></article>' +
@@ -3004,8 +3013,24 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     tx.hidden = !papers.tx;
     document.getElementById('pp-n').textContent = (papers.i + 1) + ' of ' + L.length;
     document.getElementById('pp-out').disabled = papers.z <= 0.8; document.getElementById('pp-in').disabled = papers.z >= 1.6;
+    ppTxState(tx);
   }
-  function turnPaper(d) { papers.i += d; renderPapers(); }
+  function ppTxState(tx) { var b = document.getElementById('pp-txb'); b.setAttribute('aria-pressed', !tx.hidden); b.setAttribute('aria-expanded', !tx.hidden); }
+  function renderScan(L, x, st, tx) {   // FINDS-13DEC: a real clipping from the family's own papers
+    var ys = L.map(function (z) { return z.y; }).filter(Boolean);
+    document.getElementById('pp-say').textContent = L.length + ' clipping' + (L.length === 1 ? '' : 's') + (ys.length ? ', ' + ys[0] + (ys[ys.length - 1] !== ys[0] ? ' to ' + ys[ys.length - 1] : '') : '');
+    var who = (x.who || []).map(function (w) { var q = w[1] && PEOPLE.find(function (z) { return z.id === w[1]; }); return q ? '<a href="wheel.html?person=' + encodeURIComponent(w[1]) + '">' + esc(w[0]) + '</a>' : esc(w[0]); });
+    var bs = x.bs || (x.b ? [x.b] : []);
+    st.innerHTML = '<figure class="clip-scan" style="--z:' + papers.z + '"><img src="' + esc(x.img) + '" alt="' + esc('Newspaper clipping: ' + x.head) + '" decoding="async"></figure>' +
+      '<p class="pp-tag">' + bs.map(function (b) { return '<span class="dot" style="background:' + col(b) + '"></span>'; }).join('') + '<b>' + esc(x.head) + '</b></p>' +
+      (x.cap ? '<p class="pp-note">' + esc(x.cap) + '</p>' : '') + (who.length ? '<p class="pp-who">In this clipping: ' + who.join(', ') + '</p>' : '') +
+      (x.cite ? '<p class="pp-note src">' + esc(x.cite) + '</p>' : '');
+    tx.innerHTML = x.tx ? '<h2>Transcript</h2><p>' + esc(x.tx) + '</p>' + (x.cite ? '<p class="src">' + esc(x.cite) + '</p>' : '') : ''; tx.hidden = !(x.tx && papers.tx);
+    document.getElementById('pp-n').textContent = (papers.i + 1) + ' of ' + L.length;
+    document.getElementById('pp-out').disabled = papers.z <= 0.8; document.getElementById('pp-in').disabled = papers.z >= 1.6;
+    ppTxState(tx);
+  }
+  function turnPaper(d) { papers.i += d; papers.tx = false; renderPapers(); }   // FINDS-13DEC-b: each clipping opens without its transcript
   function ppToggle(id, k) { var b = document.getElementById(id); b.addEventListener('click', function () { papers[k] = !papers[k]; b.setAttribute('aria-pressed', papers[k]); renderPapers(); }); }
   document.getElementById('pp-prev').addEventListener('click', function () { turnPaper(-1); });
   document.getElementById('pp-next').addEventListener('click', function () { turnPaper(1); });
@@ -3014,7 +3039,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
   ppToggle('pp-hl', 'hl'); ppToggle('pp-txb', 'tx');
   document.getElementById('view-papers').addEventListener('keydown', function (e) { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowLeft') turnPaper(-1); if (e.key === 'ArrowRight') turnPaper(1); });
 
-  var VIEWS = { migrations: ['Migrations and maps', function () {}], numbers: ['Graphs and charts', renderNumbers], stories: ['Bookshelf', renderStories], papers: ['Newspapers', renderPapers], crossings: ['Crossings', renderCrossings], subway: ['Subway map', renderSubway] };
+  var VIEWS = { numbers: ['Graphs and charts', renderNumbers], stories: ['Bookshelf', renderStories], papers: ['Newspapers', renderPapers], crossings: ['Crossings', renderCrossings], subway: ['Subway map', renderSubway] };
   // LIVE-HIDE: pages still being tried out on staging are left off the live copy at fourfrogs.family (owner, 3 December 2026).
   // Remove a page's name from this list when it is ready to show there. Staging shows everything.
   (function () {
@@ -3036,13 +3061,14 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
     Array.prototype.forEach.call(document.querySelectorAll('#switch .site-tab'), function (a) { var on = a.getAttribute('data-view') === state.view; a.classList.toggle('is-current', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     renderPills();
     if (!VIEWS[state.view]) renderFact();
-    document.title = inside ? VIEWS[state.view][0] + ': Family Discoveries' : 'Family Discoveries';
+    document.title = inside ? VIEWS[state.view][0] + ': Finds' : 'Finds';
     if (inside) {
       VIEWS[state.view][1]();
     }
   }
   function read() {
     var q = new URLSearchParams(location.search), v = q.get('view'), b = q.get('branch');
+    if (v === 'migrations') { location.replace('storymap.html#journeys'); return; }   // FINDS-13DEC: old address; the big journeys live on the Map of moves
     state.view = VIEWS[v] ? v : 'cards';
     state.branch = 'all'; (b || '').split(',').forEach(function (k) { if (BRNAME[k]) toggleBranch(k); });
     if (!b && window.FFLines) FFLines.branches().forEach(function (k) { if (BRNAME[k]) toggleBranch(k); });   // the branches last picked on any page
