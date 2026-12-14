@@ -33,9 +33,9 @@ FROG = ('<svg class="ff-bar-frog" viewBox="0 0 64 62" width="24" height="23" ari
         '<circle cx="45" cy="21" r="2" fill="#2a1a2c"/><path d="M21 43 Q32 51 43 43" fill="none" stroke="#2a1a2c" '
         'stroke-width="2" stroke-linecap="round"/><ellipse cx="17" cy="58" rx="8" ry="4" fill="#a9b636"/>'
         '<ellipse cx="47" cy="58" rx="8" ry="4" fill="#a9b636"/></svg>')
-NOTE_OLD = '<p class="demo-note" role="note">Example family archive: all people, places and records are fictional.</p>'
+NOTE_OLD = '<p class="demo-note" role="note">Example family archive: all people and records are fictional.</p>'
 NOTE_NEW = ('<div class="demo-note ff-bar"><a class="ff-bar-mark" href="/">' + FROG + '<span>Four Frogs Family</span></a>'
-            '<p class="ff-bar-note" role="note">Example family archive: all people, places and records are fictional.</p></div>')
+            '<p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>')
 
 
 def fix(name):

@@ -2,10 +2,10 @@
   "site": "mustermann-vandersample",
   "img_dir": "",
   "branches": {
-    "Mustermann": "Grandpa Walt • Mustermann • Weber • Brandt",
-    "Lefaux": "Grandma June • Lefaux • Rousseau • Thill",
-    "Vandersample": "Grandpa Hank • Vandersample • Desmet",
-    "Tresample": "Grandma Rose • Tresample • Penrose • Gerlach"
+    "Mustermann": "Mustermann • Weber • Brandt",
+    "Lefaux": "Lefaux • Rousseau • Thill",
+    "Vandersample": "Vandersample • Desmet",
+    "Tresample": "Tresample • Penrose • Gerlach"
   },
   "site_name": "Mustermann &amp; Vandersample",
   "git_branches": [
