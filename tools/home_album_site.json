@@ -3,7 +3,6 @@
   "kicker": "An example family album",
   "keep_intro": true,
   "cover": true,
-  "extras_link": "/pricing/",
   "review_line": "Try it: in this sample nothing you enter is sent.",
   "_clearing": "Every picture here is made up for this example archive; cleared by Claude (CTO) within delegation because the whole archive is labelled fictional.",
   "spreads": [
@@ -45,7 +44,7 @@
       "b": "lefaux",
       "title": "Strangers at Le Havre, engaged in New Orleans",
       "text": "Joseph Lefaux and Odile Schaeffer met on the quay at Le Havre in March 1852, waiting for the same cotton ship. By the time it docked in New Orleans seven weeks later they were engaged.",
-      "look": "discoveries.html?photo=img-mchtstzuj8.jpg",
+      "look": "story:Strangers at Le Havre, engaged in New Orleans",
       "look_label": "Look at the passenger list",
       "pics": [
         {
@@ -77,7 +76,7 @@
       "b": "tresample",
       "title": "The night the oranges froze",
       "text": "Franz Gerlach grew oranges in Florida for eleven years. Then, in one February night of the Great Freeze, every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country.",
-      "look": "discoveries.html?photo=img-uaqgnvzrik.jpg",
+      "look": "story:The night the oranges froze",
       "look_label": "Read the newspaper",
       "pics": [
         {
@@ -156,5 +155,6 @@
       "icon": "doc",
       "b": "tresample"
     }
-  ]
+  ],
+  "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it."
 }
