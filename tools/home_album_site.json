@@ -32,7 +32,7 @@
         "P101"
       ],
       "map": {
-        "href": "storymap.html?branch=mustermann",
+        "href": "storymap.html?branch=mustermann&line=Mustermann&stop=6",
         "label": "Follow their journey"
       },
       "story": "Apples instead of cotton"
@@ -64,8 +64,8 @@
         "P207"
       ],
       "map": {
-        "href": "storymap.html?branch=lefaux",
-        "label": "Follow their journey"
+        "href": "across.html?j=M10&branch=lefaux",
+        "label": "Follow their crossing"
       },
       "story": "Strangers at Le Havre, engaged in New Orleans"
     },
@@ -95,7 +95,11 @@
         "Franz",
         "P405"
       ],
-      "story": "The night the oranges froze"
+      "story": "The night the oranges froze",
+      "map": {
+        "href": "storymap.html?branch=tresample&line=Gerlach&stop=24",
+        "label": "The grove on the map"
+      }
     },
     {
       "id": "round-trip",
@@ -122,7 +126,11 @@
         "Charles",
         "P301"
       ],
-      "story": "The round trip that took seven years"
+      "story": "The round trip that took seven years",
+      "map": {
+        "href": "across.html?j=M16&branch=vandersample",
+        "label": "Follow his crossing"
+      }
     }
   ],
   "recent": [
