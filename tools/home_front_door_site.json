@@ -1,0 +1,66 @@
+{
+  "family": "The Mustermann, Lefaux, Vandersample & Tresample family",
+  "kicker": "Example family archive",
+  "layout": "lead",
+  "keep_intro": true,
+  "extras_link": "/pricing/",
+  "review_line": "Try it: in this sample nothing you enter is sent.",
+  "feature": [
+    {
+      "kind": "photo",
+      "img": "img-bqejrrasp3.jpg",
+      "year": "1910",
+      "title": "Otto and Clara's wedding",
+      "caption": "Otto Mustermann and Clara Brandt on their wedding day, New Braunfels, 15 June 1910.",
+      "people": [
+        [
+          "Otto Mustermann",
+          "P101"
+        ],
+        [
+          "Clara Brandt",
+          "P102"
+        ]
+      ],
+      "story": "Apples instead of cotton",
+      "wheel": [
+        "Otto",
+        "P101"
+      ],
+      "cleared": {
+        "by": "Claude (CTO), within delegation",
+        "date": "2026-12-14",
+        "basis": "Made-up example picture, already shown on this archive's Wheel; the whole archive is labelled fictional."
+      },
+      "b": "mustermann"
+    }
+  ],
+  "recent": [
+    {
+      "date": "3 Dec 2026",
+      "title": "Charles Vandersample's seven-year round trip",
+      "sub": "A family story",
+      "href": "discoveries.html?view=stories&book=13",
+      "icon": "story",
+      "img": "img-ch7ej5zfnu.jpg",
+      "cleared": {
+        "by": "Claude (CTO), within delegation",
+        "date": "2026-12-14",
+        "basis": "Made-up example picture already on the Bookshelf."
+      },
+      "b": "vandersample"
+    },
+    {
+      "date": "3 Dec 2026",
+      "title": "Ocean crossings from seven ports",
+      "sub": "Crossings, in Finds",
+      "href": "discoveries.html?view=crossings",
+      "icon": "ship"
+    }
+  ],
+  "question": {
+    "text": "Which Richard Tresample is ours?",
+    "href": "mysteries.html",
+    "b": "tresample"
+  }
+}
