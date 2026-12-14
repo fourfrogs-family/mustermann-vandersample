@@ -113,7 +113,8 @@
    "answersEnd": "Together these could move Heinrich from Probable to Proven once the family has looked them over. Here nothing changes: these answers are made up.",
    "help": {
     "ask": "Do you know of a record that names Johann's parents?",
-    "fields": []
+    "fields": [],
+    "need": "A record naming his parents"
    }
   },
   {
@@ -189,7 +190,8 @@
    "answersEnd": "One strong record names both parents. Here nothing changes: these answers are made up.",
    "help": {
     "ask": "Do you know of a record made in Jan's lifetime that names his parents?",
-    "fields": []
+    "fields": [],
+    "need": "A record from his lifetime"
    }
   },
   {
@@ -270,7 +272,8 @@
    "answersEnd": "With the other Richard buried young, the family could mark this one settled. Here nothing changes: these answers are made up.",
    "help": {
     "ask": "Do you know anything that ties our Richard to one father?",
-    "fields": []
+    "fields": [],
+    "need": "Which father is right"
    }
   },
   {
@@ -355,7 +358,8 @@
       "k": "name",
       "label": "Names you've heard for his parents, if any"
      }
-    ]
+    ],
+    "need": "His parents' names"
    }
   }
  ],
