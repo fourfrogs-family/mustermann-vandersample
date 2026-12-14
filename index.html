@@ -338,6 +338,8 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
   .cards { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   .disc-links { flex-wrap: wrap !important; }
   .disc-links a { flex: 1 1 calc(50% - 8px) !important; }
+  .card .hw-sm { display: none; }
+  @media (max-width: 640px) { .card .hw-lg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .card .hw-sm { display: inline; } }
   #disc .extras { margin: 12px 0 0 !important; font: 400 15px/1.4 Inter, system-ui, sans-serif; }
   #disc .extras a { color: var(--muted); text-decoration: underline; text-underline-offset: .25em; }
   #disc .extras a:hover, #disc .extras a:focus-visible { color: var(--ink); }
@@ -387,7 +389,7 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
           </g>
         </svg>
         <span class="eyebrow">Who they were</span>
-        <h2>Wheel</h2>
+        <h2><span class="hw-lg">Family Wheel</span><span class="hw-sm" aria-hidden="true">Wheel</span></h2>
         <p>Every known ancestor on one fan chart. Tap a name for their page.</p>
         <span class="go">Open the family tree</span>
       </a>
