@@ -550,5 +550,60 @@
   "place": "Weilburg, Nassau",
   "caption": "Johannes in his dark coat and bow tie, a cased portrait from about 1850.",
   "hero": true
+ },
+ {
+  "f": "img-i1a6yapgwy.jpg",
+  "ahn": [
+   10
+  ],
+  "title": "Marcel Lefaux on the streetcar",
+  "year": "about 1935",
+  "place": "St. Louis, Missouri",
+  "caption": "Marcel in his cap at the front of his streetcar in St. Louis, about 1935.",
+  "hero": false
+ },
+ {
+  "f": "img-xio1u3f1cb.jpg",
+  "ahn": [
+   11
+  ],
+  "title": "Margaret Thill on the porch",
+  "year": "about 1960",
+  "place": "St. Louis, Missouri",
+  "caption": "Margaret in a flowered dress on her porch in St. Louis, about 1960.",
+  "hero": false
+ },
+ {
+  "f": "img-0ymi0v5kej.jpg",
+  "ahn": [
+   20
+  ],
+  "title": "Louis Lefaux, cooper",
+  "year": "about 1880",
+  "place": "New Orleans, Louisiana",
+  "caption": "Louis with a barrel hoop among the barrels for a studio portrait at New Orleans, about 1880.",
+  "hero": false
+ },
+ {
+  "f": "img-1hckq8qvp5.jpg",
+  "ahn": [
+   21
+  ],
+  "title": "Amélie Rousseau in her hat",
+  "year": "about 1930",
+  "place": "St. Louis, Missouri",
+  "caption": "Amélie in her wide hat with her handbag on the porch in St. Louis, about 1930.",
+  "hero": false
+ },
+ {
+  "f": "img-6jcgpbl5e1.jpg",
+  "ahn": [
+   22
+  ],
+  "title": "Nicolas Thill in his boater",
+  "year": "about 1930",
+  "place": "St. Louis, Missouri",
+  "caption": "Nicolas in his boater and tweed suit in a St. Louis yard, about 1930.",
+  "hero": false
  }
 ]
