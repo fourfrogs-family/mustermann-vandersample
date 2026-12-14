@@ -71,13 +71,13 @@
     "say": {
      "y": "Right. It gives his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
      "n": "Look again: the list gives only his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
-     "u": "Open Johann on the family tree to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof."
+     "u": "Open Johann on the Family Wheel to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof."
     }
    },
    "links": [
     {
      "href": "wheel.html?person=P107",
-     "t": "Johann on the family tree, with the passenger list"
+     "t": "Johann on the Family Wheel, with the passenger list"
     },
     {
      "href": "wheel.html?person=P115",
@@ -160,7 +160,7 @@
    "links": [
     {
      "href": "wheel.html?person=P307",
-     "t": "Jan on the family tree"
+     "t": "Jan on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P309",
@@ -242,7 +242,7 @@
    "links": [
     {
      "href": "wheel.html?person=P421",
-     "t": "Richard on the family tree"
+     "t": "Richard on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P423",
@@ -323,7 +323,7 @@
    "links": [
     {
      "href": "wheel.html?person=P121",
-     "t": "Anton on the family tree"
+     "t": "Anton on the Family Wheel"
     },
     {
      "href": "wheel.html?person=P123",
