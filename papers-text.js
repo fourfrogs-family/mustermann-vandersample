@@ -1,3 +1,3 @@
 /* Newspapers transcripts and name boxes (Finds > Newspapers), from tools/papers_text.json by tools/papers_daily_15dec.py.
    Do not edit by hand. A clipping from 1964 on, or listed in "held", is never shown as a scan or transcribed (copyright). */
-window.FF_PAPER_TEXT = {"texts":{},"boxes":{},"held":[]};
+window.FF_PAPER_TEXT = {"texts":{},"boxes":{"img-umjcci9gd5.jpg":[[0.143,0.4619,0.0753,0.0375],[0.229,0.4602,0.0818,0.0381]],"img-yffqpmsb88.jpg":[[0.2585,0.0967,0.1278,0.0659]],"img-zk7kd654p6.jpg":[[0.6772,0.3739,0.1263,0.0523]],"img-7spewaijxg.jpg":[[0.3352,0.3151,0.1085,0.0154],[0.4653,0.3155,0.1852,0.015]],"img-tmzkbrs4p3.jpg":[[0.3125,0.5655,0.2142,0.0312],[0.5631,0.5659,0.1869,0.036]]},"held":[]};
