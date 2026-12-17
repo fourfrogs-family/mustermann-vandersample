@@ -81,7 +81,10 @@ for r in ROWS:
          'n': [p['name'] for p in people], 'l': ' '.join(lines + [p['name'].lower() for p in people]).lower(),
          'w': toks, 'sx': 'Source: ' + PHOTO, 'kd': r['year'], 'pp': [[p['name'], p['pid']] for p in people],
          'hh': r['title'], 'hk': hk, 'z': 1, 'lk': [branch + '|' + l for l in lines], 'sample': 1, 'frog': 1}
-    if best:
+    # A known town in the master Places sheet takes precedence over regional matches.
+    if 'lat' in r and 'lng' in r:
+        d['la'], d['lo'] = r['lat'], r['lng']
+    elif best:
         d['la'], d['lo'] = E[best[1]]['lat'], E[best[1]]['lng']
     D.append(d)
 s = s[:a] + json.dumps(D, ensure_ascii=False) + s[b:]
