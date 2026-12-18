@@ -457,7 +457,7 @@ function renderDay() {
     const j = document.getElementById('jump'); if (j) j.addEventListener('click', () => { state.m = n.m; state.d = n.d; rememberDay(); render(); });
   } else box.innerHTML = ev.map((e) => card(e, false)).join('');
   // Every day offers to add a date for it (the form fills in the day and month).
-  box.insertAdjacentHTML('beforeend', `<p class="day-add"><a href="add-date.html?month=${state.m}&amp;day=${state.d}">+ Add a date for ${state.d} ${MN[state.m - 1]}</a></p>`);
+  box.insertAdjacentHTML('beforeend', `<p class="day-add"><a id="calendar-add-date" href="add-date.html?from=calendar-day&amp;month=${state.m}&amp;day=${state.d}">+ Add a date for ${state.d} ${MN[state.m - 1]}</a></p>`);
 }
 function card(e, full) {
     const c = (BR[e.b] || ['', '#4a4250'])[1];
@@ -577,6 +577,10 @@ document.getElementById('day-list').addEventListener('click', (event) => {
   }
 });
 window.addEventListener('pageshow', (event) => {
+  if (location.hash === '#calendar-add-date') {
+    requestAnimationFrame(() => document.getElementById('calendar-add-date')?.focus());
+    return;
+  }
   const navigation = performance.getEntriesByType('navigation')[0];
   const profileHref = history.state?.calendarDay?.profileHref;
   if (!profileHref || (!event.persisted && navigation?.type !== 'back_forward')) return;
