@@ -145,6 +145,19 @@ KINDS = [   # key, label on the page, the Wheel's kind words (first part of "hk"
     ('other', 'Other papers', {'Book page', 'Land record', 'Land patent', 'Will', 'Letter', 'Map', 'Record'}),
 ]
 KIND_OF = {w: k for k, _, ws in KINDS for w in ws}
+# FQC-061 (Founder QC 17 Dec): a record filed under the generic kind word "Record" is sorted by what its title says,
+# so "Birth certificate of Walter" and "Baptism of Otto" sit in Births, marriages, deaths, not Other papers.
+TITLE_KIND = [(re.compile(r'^(?:birth|baptism|christening|death|burial|marriage|wedding)\b', re.I), 'bmd'),
+              (re.compile(r'\bcensus\b', re.I), 'census')]
+
+
+def kind_for(kind_word, title):
+    k = KIND_OF[kind_word]
+    if kind_word == 'Record':
+        for rx, tk in TITLE_KIND:
+            if rx.search(title or ''):
+                return tk
+    return k
 PHOTO_TYPES = {'Portrait', 'Family photo', 'Family Photo'}
 MODERN = 2010
 NOT_RECORD_TYPES = {'Newspaper', 'Obituary'}   # those live in the Newspapers tab
@@ -203,7 +216,7 @@ def add(f, kind_word, typ, title, caption, cite, ylab, place, pids):
     elif typ in NOT_RECORD_TYPES:
         return
     elif kind_word in KIND_OF and not (year_of(ylab, title) or 0) >= MODERN:   # recent trip photos of memorials and signs are not original records
-        sect, kind = 'records', KIND_OF[kind_word]
+        sect, kind = 'records', kind_for(kind_word, title)
     else:
         return
     if not on_site(f):
@@ -422,7 +435,7 @@ JS = r"""
   var arx = { mode: 'grid', kind: 'all', person: '', dec: '' };
   function arPlace(pl) { return !pl ? '' : window.FFPlace ? FFPlace.short(pl) : pl.replace(/\s*\/[^,]*/, ''); }   // place-names rule (13 Dec): one name
   function arShare() { return !!(window.FFShare && FFShare.on); }
-  function arSeen(x) { return x.bs.some(has); }
+  function arSeen(x) { return x.bs.some(has) && matchesPerson(arPeople(x).map(function (q) { return q[1]; })); }
   function arPeople(x) { return x.pp.filter(function (q) { return !arShare() || has(q[2]); }); }
   function arWho(x) { return arPeople(x).map(function (q) { return '<a href="wheel.html?person=' + encodeURIComponent(q[1]) + '">' + esc(q[0]) + '</a>'; }).join(', '); }
   function arView(x) { return { f: x.f, k: x.k, kd: [x.yl, arPlace(x.pl)].filter(Boolean).join(' · '), t: x.t, c: x.c, sx: x.sx, pp: arPeople(x).map(function (q) { return [q[0], q[1]]; }) }; }
@@ -457,11 +470,11 @@ JS = r"""
     var ppl = {}, decs = {}, all = {};
     byKind.forEach(function (x) { var d = arDec(x); if (d) decs[d] = 1; });
     if (arx.dec && !decs[arx.dec]) arx.dec = '';
-    base.forEach(function (x) { arPeople(x).forEach(function (q) { all[q[1]] = q[0]; }); });
+    base.forEach(function (x) { arPeople(x).forEach(function (q) { if (matchesPerson([q[1]], q[2])) all[q[1]] = q[0]; }); });
     byKind.forEach(function (x) { if (!arx.dec || arDec(x) === +arx.dec) arPeople(x).forEach(function (q) { ppl[q[1]] = (ppl[q[1]] || 0) + 1; }); });
     // Everyone we may show can be found (DISCOVERY_PEOPLE leaves out private and possibly living people; a share link names only its branches).
     var names = {};
-    PEOPLE.forEach(function (p) { if (has(p.br)) names[p.id] = p.n; });
+    PEOPLE.forEach(function (p) { if (has(p.br) && matchesPerson([p.id], p.br)) names[p.id] = p.n; });
     Object.keys(all).forEach(function (id) { names[id] = all[id]; });
     if (arx.person && !names[arx.person]) arx.person = '';
     var yrs = function (id) { var p = PEOPLE.find(function (z) { return z.id === id; }); return p && p.b && p.b.y ? ' (born ' + (p.b.q === 'c' ? 'about ' : '') + p.b.y + ')' : ''; };

@@ -236,6 +236,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
       <p class="note" id="wait" role="status" hidden></p>
       <div class="actions">
         <button type="submit" class="btn go" id="send">Add the date (practice)</button>
+        <a class="btn" id="cancel" href="calendar.html" hidden>Cancel</a>
         <span class="small practice-only">Nothing is sent from this page.</span>
       </div>
     </form>
@@ -454,6 +455,21 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     $('back').href = backHref; $('back-t').textContent = t;
     $('done-back').href = backHref; $('done-back').textContent = t;
   }
+  // Keep the original Calendar day separate from any date edited in the form.
+  var qs = new URLSearchParams(location.search);
+  var qm = Number(qs.get('month')), qd = Number(qs.get('day'));
+  var DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var validMonth = Number.isInteger(qm) && qm >= 1 && qm <= 12;
+  var validDay = validMonth && Number.isInteger(qd) && qd >= 1 && qd <= DAYS[qm - 1];
+  if (qs.get('from') === 'calendar-day' && validDay) {
+    var returnUrl = new URL(backHref.startsWith('calendar.html') ? backHref : 'calendar.html', location.href);
+    returnUrl.searchParams.set('d', qm + '-' + qd);
+    returnUrl.searchParams.delete('view');
+    backHref = 'calendar.html' + returnUrl.search + '#calendar-add-date';
+    backName = 'the Calendar';
+    $('cancel').href = backHref;
+    $('cancel').hidden = false;
+  }
   syncBack();
   // ---- Places already on the site, under "Where?"
   var PLACES = /*PLACES-START*/[["ANTWERP_PORT","Antwerp docks"],["BALTIMORE","Baltimore, Maryland"],["BOLBEC","Bolbec, Normandy"],["BORDEAUX","Bordeaux"],["BRAKEL","Brakel, Westphalia"],["BREMEN_PORT","Bremerhaven (port of Bremen)"],["CALUMET_MI","Calumet, Michigan"],["CAMBORNE","Camborne, Cornwall"],["CHATENOIS","Châtenois, Alsace"],["FREDERICKSBURG_TX","Fredericksburg, Texas"],["GALVESTON_TX","Galveston, Texas"],["HAMBURG_PORT","Hamburg harbor"],["HOSINGEN","Hosingen, Luxembourg"],["INDIANOLA_TX","Indianola (Carlshafen), Texas"],["LE_HAVRE","Le Havre"],["LICHTERVELDE","Lichtervelde, West Flanders"],["LIVERPOOL_PORT","Liverpool docks"],["MOLINE_IL","Moline, Illinois"],["NEW_BRAUNFELS_TX","New Braunfels, Texas"],["NEW_ORLEANS","New Orleans, Louisiana"],["NEW_YORK_PORT","New York harbor"],["PHILADELPHIA","Philadelphia, Pennsylvania"],["PORTLAND_OR","Portland, Oregon"],["POTTSVILLE_PA","Pottsville, Pennsylvania"],["REDRUTH","Redruth, Cornwall"],["ROESELARE","Roeselare, West Flanders"],["ROMROD","Romrod, Upper Hesse"],["ROTTERDAM_PORT","Rotterdam, Holland America quay"],["SALEM_OR","Salem, Oregon"],["SAN_ANTONIO_FL","San Antonio, Florida"],["ST_LOUIS_MO","St. Louis, Missouri"],["WEILBURG","Weilburg, Nassau"],["WILDESHAUSEN","Wildeshausen, Oldenburg"]]/*PLACES-END*/;
@@ -493,14 +509,11 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   $('living').addEventListener('change', syncPrivacy);
 
   // Arriving from a Calendar day: add-date.html?month=5&day=3 fills them in.
-  try {
-    var qs = new URLSearchParams(location.search), qm = +qs.get('month'), qd = +qs.get('day');
-    if (qm >= 1 && qm <= 12) { $('month').value = String(qm); if (qd >= 1 && qd <= 31) $('day').value = String(qd); }
-  } catch (e) {}
+  if (validMonth) $('month').value = String(qm);
+  if (validDay) $('day').value = String(qd);
 
   // ---- Checking and the practice "add"
   var MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  var DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   var ERR_Q = { who: 'q-who', event: 'q-event', when: 'q-when', name: 'q-me' };
   var FOCUS = { who: 'who', event: null, when: 'year' };
   function showErr(k, msg) { var e = $(k + '-err'); e.textContent = msg; e.hidden = false; $(ERR_Q[k]).classList.add('has-err'); }
