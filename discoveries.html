@@ -1532,6 +1532,22 @@ function round(pool,seed){
 
 function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,places}){
  const pool=[], ids=new Set(people.map(p=>p.id));
+ // Halley 19 Dec 1 pm audit: a find is a settled, specific fact about named people. Open questions live in Family Mysteries,
+ // vague counts are left out, and every person named is linked to the Wheel.
+ const FIND_FIX={};
+ const fixOf=t=>{for(const k in FIND_FIX)if(t.startsWith(k))return FIND_FIX[k];return t};
+ const pForms=new Map();
+ for(const p of people){const n=String(p.n||'').replace(/^(Col|Rev|Dr|Capt|Lt|Gen|Maj|Deacon|Elder)\.?\s+/,'').replace(/\s*["(\u201C][^")\u201D]+[")\u201D]\s*/g,' ').replace(/\s+/g,' ').trim(),w=n.split(' ');
+  const nick=String(p.n||'').match(/["(\u201C]([^")\u201D]+)[")\u201D]/);
+  for(const f of new Set([n,w.length>2?w[0]+' '+w[w.length-1]:'',nick&&/^[A-Z][a-z]+$/.test(nick[1])?nick[1]+' '+w[w.length-1]:''])){if(!f||!/ /.test(f))continue;pForms.set(f,pForms.has(f)&&pForms.get(f)!==p.id?'-':p.id)}}
+ const pList=[...pForms].filter(([,id])=>id!=='-').sort((a,b)=>b[0].length-a[0].length);
+ function linkPeople(body){
+  const done=new Set([...body.querySelectorAll('a[href^="wheel.html?person="]')].map(a=>a.getAttribute('href').split('=')[1]));
+  for(const [f,id] of pList){if(done.has(id))continue;
+   const walk=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);let node;
+   while((node=walk.nextNode())){if(node.parentElement.closest('a'))continue;const i=node.data.search(new RegExp('(?<![\\p{L}])'+f.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&')+'(?![\\p{L}])','u'));
+    if(i<0)continue;const a=document.createElement('a');a.href='wheel.html?person='+encodeURIComponent(id);const rest=node.splitText(i);rest.splitText(f.length);a.textContent=rest.data;rest.replaceWith(a);done.add(id);break}}
+ }
  const yearLink=(n,branch)=>'storymap.html?view=timeline&year='+n+(branch?'&branch='+encodeURIComponent(branch):branches.length===1?'&branch='+encodeURIComponent(branches[0]):'&branches='+encodeURIComponent(branches.join(',')));
  const placeNames=new Map();
  for(const [name,id,bs] of places)if(bs.some(b=>branches.includes(b)))placeNames.set(name,{id,b:bs.find(b=>branches.includes(b))});
@@ -1543,7 +1559,8 @@ function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,place
   if(!number(a)||+a.n<=0)return;
   if(+a.n===1&&!a.year&&!a.money)return;   // Halley 19 Dec: a 1 on the counter says nothing surprising
   const body=document.createElement('div');
-  let raw=money?f.t.replace(/^dollars?,?\s*/i,''):f.t;   // FQC-031: no stray comma after the amount
+  const fixed=fixOf(f.t);if(fixed===null||/\b(from|in|since) 0\b|\b0 alone\b/.test(fixed))return;   // never a year 0
+  let raw=money?fixed.replace(/^dollars?,?\s*/i,''):fixed;   // FQC-031: no stray comma after the amount
   if(x && +f.n===2675 && raw.includes('Hangman Creek') && x.who?.includes("P032") && x.b==="harris")raw='bought John William Stenson 160 acres on Hangman Creek near Spokane in 1889.';
   if(x){
    body.innerHTML=spText({d:raw,who:x.who});
@@ -1583,6 +1600,8 @@ function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,place
    const first=body.querySelector('a[href^="wheel.html?person="]');
    a.href=first?.getAttribute('href')||'wheel.html';a.label=first?'See on the Wheel':'Explore the Wheel';
   }
+  linkPeople(body);
+  if(!x&&!body.querySelector('a[href^="wheel.html?person="]'))return;   // a count about no one in particular is not a find
   a.html=body.innerHTML;a.text=body.textContent;
   a.weight=Math.max(1,Math.min(100,Number(f.intrigue||f.weight||x?.intrigue)|| (x? (money||x.st||f.n>=10000?14:7):body.querySelector('a')?3:1)));
   a.key=hash([a.n,a.pre,a.text,x?.t,x?.b].join('|'));pool.push(a);
@@ -1644,7 +1663,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
    if(f.jump){jump.href=f.jump;jump.setAttribute('aria-label',num+' on the Timeline')}
    else{jump.removeAttribute('href');jump.removeAttribute('aria-label')}
    const body=f.html||opts.esc(f.t),lower=/^(<[^>]+>)*\s*[a-z]/.test(body);   // Halley 19 Dec 1 pm: a sentence that carries on from the number starts with it
-   caption.innerHTML=(lower?'<b class="ff-n">':'<span class="sr">')+(f.pre?opts.esc(lower?f.pre[0].toUpperCase()+f.pre.slice(1):f.pre)+' ':'')+num+(lower?'</b> ':' </span>')+body;
+   caption.innerHTML=(lower?'<b class="ff-n">':'<span class="sr">')+(f.pre?opts.esc(lower?f.pre[0].toUpperCase()+f.pre.slice(1):f.pre)+' ':'')+(lower&&/^\d{5,}$/.test(num)?Number(num).toLocaleString('en-US'):num)+(lower?'</b> ':' </span>')+body;
    read.textContent=f.label||'';read.removeAttribute('data-fr');
    if(f.href){read.href=f.href;if(f.book!=null)read.dataset.fr='story:'+f.book}
    else read.removeAttribute('href');
@@ -2335,6 +2354,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       while ((m = re.exec(t)) && spSkip(t, m.index + m[1].length, f, SP_BY[id])) {}
       if (!m) return;
       var s = m.index + m[1].length, e = s + m[2].length;
+      var nx = f.indexOf(' ') < 0 && t.slice(e).match(/^ ([A-Z\u00C0-\u024F][a-z\u00C0-\u024F'\u2019-]+)/);   // Halley 19 Dec: a first name followed by a family surname from this story links as the whole name ("Margaret Hoisington")
+      if (nx && ids.some(function (j) { return String(SP_BY[j].n).replace(/\s*["(][^")]+[")]\s*/g, ' ').trim().split(' ').pop() === nx[1]; })) e += nx[0].length;
       if (hits.some(function (h) { return s < h[1] && e > h[0]; })) return;
       hits.push([s, e, id]); done[id] = 1;
     });
@@ -3130,9 +3151,9 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     var MV = (selectedPerson() ? [] : (window.DISCOVERY_MOVES || [])).filter(function (m) { return has(m[0]) && m[2] >= 100; }).sort(function (a, b) { return b[2] - a[2] || a[1] - b[1]; });
     if (MV.length) f(MV[0][2], 'miles as the crow flies: ' + esc(MV[0][5]) + ' from ' + esc(MV[0][3]) + ' to ' + esc(MV[0][4]) + ' in ' + MV[0][1] + ', the longest single move' + (SEL().length === 1 ? ' in the ' + BRNAME[SEL()[0]] + ' branch' : ' in the family') + '.' + (VIEWS.numbers ? ' <a href="discoveries.html?view=numbers&amp;chart=miles" data-view="numbers">See every mile</a>.' : ''));
     if (St.length > 3) {
-      var sy = {}; St.forEach(function (x) { sy[x.y] = (sy[x.y] || 0) + 1; }); var syk = Object.keys(sy).sort(function (a, b) { return sy[b] - sy[a]; });
+      var sy = {}; St.forEach(function (x) { if (x.y > 0) sy[x.y] = (sy[x.y] || 0) + 1; }); var syk = Object.keys(sy).sort(function (a, b) { return sy[b] - sy[a]; });
       if (sy[syk[0]] > 1) f(sy[syk[0]], 'family stories come from ' + syk[0] + ' alone, the busiest year on the Bookshelf.');
-      f(St[St.length - 1].y - St[0].y, 'years of storytelling on the shelf, from ' + St[0].y + ' to ' + St[St.length - 1].y + '.');
+      var dY = St.map(function (x) { return x.y; }).filter(function (y) { return y > 0; }); if (dY.length > 1) f(Math.max.apply(null, dY) - Math.min.apply(null, dY), 'years of storytelling on the shelf, from ' + Math.min.apply(null, dY) + ' to ' + Math.max.apply(null, dY) + '.');
     }
     if (EV.length > 20) {
       f(EV.length, 'dated family events on the <a href="calendar.html">Calendar</a>: births, weddings and more.');
