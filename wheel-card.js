@@ -490,7 +490,7 @@
     var myst = by.mystery ? (by.mystery[0].matches('a') ? by.mystery[0] : by.mystery[0].querySelector('a.ff-myst-link')) : null;
     if (myst) { myst.classList.add('wc-btn'); myst.style.cssText = ''; acts.appendChild(myst); if (by.mystery[0] !== myst) by.mystery[0].remove(); }
     if (centreBtn) acts.insertAdjacentHTML('beforeend', centreBtn);
-    if (copyBtn) { copyBtn.className = 'wc-btn'; copyBtn.textContent = 'Copy link'; copyBtn.setAttribute('aria-label', 'Copy a link to ' + p.name); copyBtn.setAttribute('aria-live', 'polite'); acts.appendChild(copyBtn); }
+    if (copyBtn) { copyBtn.className = 'wc-btn'; copyBtn.textContent = 'Copy link to profile'; copyBtn.setAttribute('aria-label', 'Copy link to profile for ' + p.name); copyBtn.setAttribute('aria-live', 'polite'); acts.appendChild(copyBtn); }
     if (!acts.children.length) acts.remove();
     (by.identity || []).forEach(function (n) { n.remove(); });
     (by.meta || []).forEach(function (n) { n.remove(); });
