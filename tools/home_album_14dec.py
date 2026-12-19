@@ -357,7 +357,7 @@ WHEEL_SVG = ('<svg viewBox="0 0 300 150"><g transform="translate(150,146)">'
 # through only the ones the visitor can see. Without JS every spread shows, one under another.
 ALBUM_JS = '''<script id="fa-album-js">(function () {
   var al = document.querySelector('.fa-album'); if (!al || al.classList.contains('fa-none')) return;
-  var KEY = 'ff-album:' + location.pathname, SEEN = 'ff-album-cover:' + location.pathname;
+  var ALBUM_PATH = location.pathname.replace(/index\\.html$/, ''), KEY = 'ff-album:' + ALBUM_PATH, SEEN = 'ff-album-cover:' + ALBUM_PATH;   // / and /index.html are the same Home (C7 FQC-058 smoke)
   var all = [].slice.call(al.querySelectorAll('.fa-spread')), bar = al.querySelector('.fa-bar'), nav = al.querySelector('.fa-tabs');
   var live = al.querySelector('.fa-live'), cover = al.querySelector('.fa-cover');
   var ok = all.filter(function (s) { return getComputedStyle(s).display !== 'none'; });
@@ -447,7 +447,9 @@ ALBUM_JS = '''<script id="fa-album-js">(function () {
       put(SEEN, '1', localStorage); openCover(false); even(); wideNext();
       var h = ok[at].querySelector('h2'); h.tabIndex = -1; h.focus();
     });
-    if (!get(SEEN, localStorage) && !saved) openCover(true);
+    // FQC-058: a new arrival at Home starts at the cover. Keep the saved spread for opening the album.
+    var navigation = performance.getEntriesByType('navigation')[0];
+    if (!navigation || navigation.type === 'navigate' || (!get(SEEN, localStorage) && !saved)) openCover(true);
     var vc = document.querySelector('.fa-view-cover');
     if (vc) { vc.hidden = false; vc.addEventListener('click', function (e) { e.preventDefault(); openCover(true); al.scrollIntoView({ block: 'nearest' }); }); }
   }
