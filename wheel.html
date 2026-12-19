@@ -1198,7 +1198,9 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     function updateFittedLabelVisibility() {
       const labels = document.getElementById('fit-svg-names');
       const panel = document.getElementById('diagram-names');
-      svg.classed('fit-name-key', !labels.hidden && panel.open && currentTransform.k * ffDeepPx() < 12);
+      // Hotfix 19 Dec (Halley: "mustermann wheel is broken"): the names stay in their slices at every zoom, as before
+      // 18 Dec; the names key beside the Wheel is extra help, it never takes the names out of the Wheel.
+      svg.classed('fit-name-key', false);
     }
 
     function initZoom() {
