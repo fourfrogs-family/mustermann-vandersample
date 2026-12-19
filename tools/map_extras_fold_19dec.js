@@ -38,20 +38,30 @@ const STYLE = `<style id="${TAG}">
   html body #mf-tools.mxf-icons #ffs-fit, html body #mf-tools.mxf-icons #ffs-style { min-width: 44px; padding-left: 0 !important; padding-right: 0 !important; justify-content: center; }
   /* one Explore patterns control: ‹ [pattern ▾] › (as on the Wheel), the family's patterns inside its menu */
   html body #mf-tools .mxp-wrap { display: flex; align-items: center; gap: 4px; flex: none; order: -1; }
-  html body #mf-tools .mxp-wrap #map-pick { order: 0 !important; width: 190px; max-width: 190px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body #mf-tools .mxp-wrap #map-pick, html body #mf-tools #map-pick.mxp-fixed { flex: 0 0 190px !important; order: 0 !important; width: 190px; max-width: 190px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 1279px) { html body #mf-tools .mxp-wrap #map-pick, html body #mf-tools #map-pick.mxp-fixed { flex-basis: 150px !important; width: 150px; max-width: 150px; } }
   html body #mf-tools .mxp-arrow { flex: none; width: 44px; height: 44px; border: 1px solid #e4dccf; border-radius: 10px; background: #fff; color: #2a1a2c; font: 600 20px/1 Inter, system-ui, sans-serif; cursor: pointer; }
   html body #mf-tools .mxp-arrow[hidden] { display: none; }
   html body #mf-tools .mxp-arrow:focus-visible { outline: 3px solid #b79fba; outline-offset: 2px; }
   html body .mxp-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   html body .mxp-sec { border-top: 1px solid #e4dccf; margin-top: 8px; padding-top: 6px; }
   html body .mxp-sec[hidden] { display: none !important; }
-  html body .mxp-sec > h3 { margin: 4px 6px; font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b5c6e; }
   html body .mxp-sec #gh-story-context, html body .mxp-sec #map-context { display: block; padding: 0 6px 4px !important; background: transparent !important; }
   html body .mxp-sec #gh-story-context[hidden], html body .mxp-sec #map-context[hidden] { display: none !important; }
   html body .mxp-sec #gh-story-context summary { min-height: 44px !important; display: flex; align-items: center; cursor: pointer; font: 500 15px/1.3 Inter, system-ui, sans-serif; }
   html body .mxp-sec p { font: 400 14px/1.45 Inter, system-ui, sans-serif; margin: 4px 0 8px; white-space: normal; }
   html body .mxp-sec #gh-story-context p > button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: #351f38; font: 600 15px/1.3 Inter, system-ui, sans-serif; text-decoration: underline; text-align: left; cursor: pointer; }
   html body .mxp-sec a { text-decoration: underline; color: #5a3d6b; font-weight: 600; }
+  /* one look for the whole menu (Halley 19 Dec: "the pills and the patterns in the family don't look cohesive"): both
+     sections get the same small heading, and the family's patterns are the same pills as the map layers */
+  html body .mxp-h, html body .mxp-sec > h3 { margin: 2px 4px 6px; font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b5c6e; }
+  html body .mxp-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 2px; }
+  html body #ffx-bar .mxp-chips .mxp-chip { max-width: 100% !important; height: auto !important; min-height: 44px; white-space: normal !important; text-align: left; line-height: 1.25; }
+  html body .mxp-sec #gh-story-context > details > summary, html body .mxp-sec #map-context > button { display: none !important; }
+  html body .mxp-sec #gh-story-context > details:not([open]) { display: none; }
+  html body .mxp-sec #gh-story-context > details[open] > div, html body .mxp-sec #map-context-panel:not([hidden]) { display: block; margin: 8px 0 2px; padding: 4px 12px; background: #f6f0e6; border-radius: 12px; }
+  html body .mxp-sec #gh-story-context, html body .mxp-sec #map-context { padding: 0 !important; }
+  html body #ffx-bar.qc-picker .pick-close { position: sticky; bottom: -12px; z-index: 2; width: calc(100% + 24px); margin: 10px -12px -12px; border-radius: 0 0 13px 13px; box-shadow: 0 -8px 10px -4px #fff; }
   @media (max-width: 600px) { html body #mf-tools > .mxf > .mxf-pop { position: fixed; left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; max-height: 70vh; } }
 </style>
 `;
@@ -116,6 +126,35 @@ const SCRIPT = `<script id="${TAG}-js">
     if (p.d) p.d.open = true; else if (p.t.getAttribute('aria-expanded') !== 'true') p.t.click();
     pick.textContent = p.label + ' \u25be'; pick.setAttribute('aria-label', 'Explore patterns: ' + p.label);
     label.textContent = 'Showing ' + p.label + ', pattern ' + (cur + 1) + ' of ' + list.length;
+    paint();
+  }
+  // a second press on the pattern that is showing takes it off the map again
+  function clear(pick, label) {
+    const mc = document.getElementById('map-context'), t = mc && mc.querySelector(':scope > button');
+    if (t && t.getAttribute('aria-expanded') === 'true') t.click();
+    [].forEach.call(document.querySelectorAll('#gh-story-context > details'), (d) => { d.open = false; });
+    cur = -1; pick.textContent = 'Explore patterns \u25be'; pick.removeAttribute('aria-label');
+    if (label) label.textContent = 'No pattern shown';
+    paint();
+  }
+  let paint = () => {};
+  // the family's patterns as pills, built like the layer pills above them (same .ffx-chip, same round icon)
+  const ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><circle cx="12" cy="6.5" r="2.4"/><path d="M7.4 15l3.4-6.4M16.6 15l-3.4-6.4"/></svg>';
+  const GEN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M7 7h10M7 7v5M17 7v5M4 12h6M14 12h6M4 12v5M10 12v5M14 12v5M20 12v5"/></svg>';
+  function chips(sec, pick) {
+    let row = sec.querySelector('.mxp-chips');
+    if (!row) { row = document.createElement('div'); row.className = 'mxp-chips'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Patterns in the family'); sec.querySelector('h3').after(row); }
+    const list = patterns(), key = list.map((p) => p.label).join('|');
+    if (row.dataset.key !== key) {
+      row.dataset.key = key; row.textContent = '';
+      list.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ffx-chip mxp-chip'; b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = '<span class="ffx-ic" style="--c:#5a3d6b">' + (p.t ? GEN : ICON) + '</span>'; b.append(document.createTextNode(p.label));
+        b.addEventListener('click', () => { const live = document.querySelector('.mxp-live'); if (cur === i) clear(pick, live); else { show(i, pick, live || document.createElement('span'));
+          setTimeout(() => { const c = sec.querySelector('#gh-story-context > details[open] > div, #map-context-panel:not([hidden])'); if (c && c.scrollIntoView) try { c.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 120); } });
+        row.append(b); });
+    }
+    paint = () => { [].forEach.call(row.children, (b, i) => b.setAttribute('aria-pressed', String(i === cur))); };
+    paint();
   }
   function unify() {
     const pick = document.getElementById('map-pick'), bar = pick && document.getElementById(pick.getAttribute('aria-controls'));
@@ -126,16 +165,19 @@ const SCRIPT = `<script id="${TAG}-js">
       const h = document.createElement('h3'); h.textContent = 'Patterns in the family'; sec.append(h);
       const done = bar.querySelector('.pick-close'); if (done) bar.insertBefore(sec, done); else bar.append(sec); }
     blocks.forEach((b) => { if (b.parentElement !== sec) sec.append(b); });
-    const syncSec = () => { const empty = blocks.every((b) => b.hidden || !b.childElementCount); sec.hidden = empty; arrows(); };
+    if (!bar.querySelector('.mxp-h')) { const first = bar.querySelector('.ffx-row'); if (first) { const h = document.createElement('h3'); h.className = 'mxp-h'; h.textContent = 'Show on the map'; first.before(h); } }
+    const syncSec = () => { const empty = blocks.every((b) => b.hidden || !b.childElementCount); sec.hidden = empty; arrows(); chips(sec, pick); };
     blocks.forEach((b) => { if (!b.dataset.mxp) { b.dataset.mxp = '1'; new MutationObserver(syncSec).observe(b, { attributes: true, attributeFilter: ['hidden'], childList: true }); } });
     function arrows() {
-      let wrap = pick.closest('.mxp-wrap');
+      // one wrap only: the controls-row script can move the picker out of it, and then it goes back between its arrows
+      let wrap = pick.closest('.mxp-wrap') || document.querySelector('.mxp-wrap');
+      if (wrap && pick.parentElement !== wrap) wrap.insertBefore(pick, wrap.querySelector('.mxp-next'));
       if (!wrap) {
         wrap = document.createElement('div'); wrap.className = 'mxp-wrap'; pick.before(wrap);
         const mk = (cls, txt, aria, d) => { const a = document.createElement('button'); a.type = 'button'; a.className = 'mxp-arrow ' + cls; a.textContent = txt; a.setAttribute('aria-label', aria);
           a.addEventListener('click', () => show(cur < 0 ? (d > 0 ? 0 : -1) : cur + d, pick, live)); return a; };
         const live = document.createElement('span'); live.className = 'mxp-live'; live.setAttribute('aria-live', 'polite');
-        wrap.append(mk('mxp-prev', '\u2039', 'Previous pattern', -1), pick, mk('mxp-next', '\u203a', 'Next pattern', 1), live);
+        pick.classList.add('mxp-fixed'); wrap.append(mk('mxp-prev', '\u2039', 'Previous pattern', -1), pick, mk('mxp-next', '\u203a', 'Next pattern', 1), live);
       }
       const n = patterns().length; [].forEach.call(wrap.querySelectorAll('.mxp-arrow'), (a) => { a.hidden = n < 2; });
     }
@@ -151,9 +193,10 @@ const SCRIPT = `<script id="${TAG}-js">
   if (document.readyState === 'complete') setTimeout(go, 0); else window.addEventListener('load', () => setTimeout(go, 0));
   // Map style menu (Halley 19 Dec: "you can't see satellite"): on a short map the menu ran past the map's bottom edge and
   // its last choice was cut off. It now always fits inside the map; when there is not room for every choice it scrolls.
-  function fitStyleMenu() {
-    const menu = document.getElementById('ffs-menu'), mapEl = document.getElementById('map');
-    if (!menu || !mapEl) return setTimeout(fitStyleMenu, 200);
+  function fitStyleMenu(id) {
+    id = id || 'ffs-menu';
+    const menu = document.getElementById(id), mapEl = document.getElementById('map');
+    if (!menu || !mapEl) return setTimeout(() => fitStyleMenu(id), 200);
     if (menu.dataset.mxfFit) return; menu.dataset.mxfFit = '1';
     const fit = () => {
       if (menu.hidden) { menu.style.removeProperty('max-height'); return; }
@@ -168,10 +211,12 @@ const SCRIPT = `<script id="${TAG}-js">
       if (r.bottom > bottom) { menu.style.setProperty('max-height', Math.max(96, Math.floor((bottom - r.top) / z)) + 'px', 'important'); menu.style.setProperty('overflow-y', 'auto', 'important'); }
       const on = menu.querySelector('.ffs-on'); if (on && on.scrollIntoView) try { on.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     };
-    new MutationObserver(() => setTimeout(fit, 0)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
-    window.addEventListener('resize', () => setTimeout(fit, 0));
+    new MutationObserver(() => setTimeout(fit, 30)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+    window.addEventListener('resize', () => setTimeout(fit, 30));
   }
   fitStyleMenu();
+  // the Explore patterns menu too (Halley 19 Dec screenshot: its Done button was cut off under the play bar)
+  fitStyleMenu('ffx-bar');
   // Fit and Map style back in the toolbar row (Halley 19 Dec: "this is where terrain and fit were before and i like it").
   // The Explore patterns button (#map-pick) also carries the class .ffs-ctl, so the controls-row script moved it instead of
   // the real Fit / Map style control, which stayed on the map. Put each where it belongs: the picker beside Places, the
@@ -194,7 +239,11 @@ const SCRIPT = `<script id="${TAG}-js">
     const sb = document.getElementById('ffs-style'), tools = document.getElementById('mf-tools'), row = tools && tools.querySelector(':scope > .mc-row');
     if (!sb || !row) { if (++ctlTries < 60) setTimeout(ctlRow, 150); return; }
     const ctl = sb.closest('.ffs-ctl'), pick = document.getElementById('map-pick');
-    if (pick && pick.parentElement === row) { const places = document.getElementById('mf-places'); if (places && places.parentElement === tools) places.after(pick); else tools.insertBefore(pick, row); }
+    const wrap = tools.querySelector('.mxp-wrap'), places = document.getElementById('mf-places');
+    if (pick && wrap) {   // the picker lives between its arrows; the controls-row script may have moved it (it carries .ffs-ctl too)
+      if (pick.parentElement !== wrap) { const nx = wrap.querySelector('.mxp-next'); wrap.insertBefore(pick, nx); }
+      if (wrap.parentElement === row) { if (places && places.parentElement === tools) places.after(wrap); else tools.insertBefore(wrap, row); }
+    } else if (pick && pick.parentElement === row) { if (places && places.parentElement === tools) places.after(pick); else tools.insertBefore(pick, row); }
     if (ctl && ctl.parentElement !== row) { ctl.classList.remove('ffs-tight'); row.appendChild(ctl); try { map.invalidateSize(); } catch (e) {} icons(tools); }
     if (ctl && !tools.dataset.mxfIcons) { tools.dataset.mxfIcons = '1'; const re = () => setTimeout(() => icons(tools), 60);
       window.addEventListener('resize', re); new MutationObserver(re).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
