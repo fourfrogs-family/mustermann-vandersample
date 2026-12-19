@@ -1316,6 +1316,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 
       updateReadableNames();
       const t = d3.zoomIdentity.translate(tx, ty).scale(scale);
+      if (!zoomBehavior) return;   // 06 F-nv-a: called before initZoom (name rail sized during first render); boot fits again after initZoom
       if (animate) {
         svg.transition().duration(450).ease(d3.easeCubicOut).call(zoomBehavior.transform, t);
       } else {
