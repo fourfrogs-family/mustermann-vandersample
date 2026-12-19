@@ -472,6 +472,7 @@
   #v-close:hover { background:var(--hair); }
   #v-close .bk { display:none; }
   #viewer .zoom-box { position:relative; flex:1 1 auto; min-height:260px; display:flex; align-items:center; justify-content:center; overflow:auto; padding:18px; background:#181C1A; }
+  @media (min-width:641px){ #viewer:not(.np) .zoom-box { height:calc(65vh + 36px); flex:0 1 auto; } }   /* FQC-050: the picture area keeps one size, so Previous and Next don't move as pictures change */
   #v-img { max-width:100%; max-height:65vh; object-fit:contain; border-radius:4px; cursor:zoom-in; box-shadow:0 6px 18px rgba(0,0,0,.4); }
   #v-img.is-zoomed { cursor:zoom-out; max-width:none; max-height:none; width:240%; }
   #viewer .varrow { position:absolute; top:50%; transform:translateY(-50%); width:46px; height:46px; border-radius:999px; border:1px solid rgba(255,255,255,.5); background:rgba(24,28,26,.72); color:#fff; font-size:28px; line-height:1; cursor:pointer; }
@@ -499,6 +500,7 @@
     #v-count { order:9; margin-left:10px; }
     #v-title { font-size:15px; }
     #viewer .zoom-box { min-height:0; flex:1 1 0; padding:6px; }
+    #viewer:not(.np) .varrow { position:fixed; top:50dvh; }   /* FQC-050: arrows stay put on phones when a caption or title is longer */
     #v-img:not(.is-zoomed) { max-height:100%; }
     #viewer .vbar { padding:10px 14px; }
   }
@@ -1061,7 +1063,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=e49d6606" />
 <script src="pictures-web.js?v=f8d7dc2a"></script><script src="pictures.js?v=025cdd3f"></script>
-<script src="brand.js?v=703ca09b" defer></script>
+<script src="brand.js?v=a04d8962" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
@@ -1186,7 +1188,7 @@ main#view-numbers .mi-tw td i { display:inline-block; width:10px; height:10px; b
 </style>
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
 <style id="finds-cards-14dec">.cards{gap:16px!important}.card{padding:18px!important}.card svg{height:80px!important;margin-bottom:10px!important}.card h2{margin:4px 0 6px!important;font-size:22px!important}.card p{flex:0 0 auto!important;margin:0 0 10px!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.card .go{margin-top:auto}@media (min-width:1200px){html:not(.ff-big) .cards{grid-template-columns:repeat(5,1fr)!important;width:min(1232px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}}html body #disc-sub > #ff-lines{order:-1!important;margin-left:0!important}</style><!-- /finds-cards-14dec -->
-<!-- PICTURE-FRAMES-14DEC --><script src="picture-frames-data.js?v=4631932b"></script><script src="ff-pictures.js?v=27f8b274"></script><!-- /PICTURE-FRAMES-14DEC -->
+<!-- PICTURE-FRAMES-14DEC --><script src="picture-frames-data.js?v=c3fbd88d"></script><script src="ff-pictures.js?v=27f8b274"></script><!-- /PICTURE-FRAMES-14DEC -->
 <style id="finds-room-14dec">
 /* Finds as a family discovery room (Council Finds review, 14 Dec 2026). tools/finds_room_14dec.py */
 #view-cards { max-width:1180px; margin:0 auto; padding:12px 24px 40px; }
@@ -1315,7 +1317,7 @@ html.ff-big .fr-grid { grid-template-columns:repeat(auto-fill, minmax(200px, 1fr
 .pd-mini .bd { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; text-align: justify; hyphens: auto; }
 .pd-st:not(.lead) .pd-mini .bd { display: none; }
 .pd-t { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; height: 5.6em; font-size: 14px; line-height: 1.4; text-align: justify; hyphens: auto; }
-.pd-t::first-letter { font-weight: 700; }
+.pd-t::first-letter { font-weight: 700; font-size: 1.15em; line-height: 0; }   /* FQC-029 (18 Dec): the bold first letter a little taller, on the same baseline; line spacing unchanged */
 .pd-m { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; height: 1.35em; overflow: hidden; font: 500 11px/1.35 Inter, system-ui, sans-serif; color: #4a4250; white-space: nowrap; }
 .pd-m .pp { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #2a1a2c; }
 .pd-m .pp svg { width: 12px; height: 12px; }
@@ -1531,8 +1533,9 @@ function prepare({facts,stories,storySeen,branches,people,spText,esc,lines,place
   const a={n:f.n,pre:money&&f.pre==='$'?'':f.pre||'',money,year:!!f.year,group:x?x.b+'|'+(x.who?.[0]||k):'counts'};
   if(+a.n===+x?.y && +a.n>1000)a.year=true;
   if(!number(a)||+a.n<=0)return;
+  if(+a.n===1&&!a.year&&!a.money)return;   // Halley 19 Dec: a 1 on the counter says nothing surprising
   const body=document.createElement('div');
-  let raw=money?f.t.replace(/^dollars?\s*/i,''):f.t;
+  let raw=money?f.t.replace(/^dollars?,?\s*/i,''):f.t;   // FQC-031: no stray comma after the amount
   if(x && +f.n===2675 && raw.includes('Hangman Creek') && x.who?.includes("P032") && x.b==="harris")raw='bought John William Stenson 160 acres on Hangman Creek near Spokane in 1889.';
   if(x){
    body.innerHTML=spText({d:raw,who:x.who});
@@ -1858,7 +1861,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 </div>
 
 <script src="calendar-data.js?v=6b97cf08"></script>
-<script src="discoveries-data.js?v=b19ffd87"></script><script src="charts-14dec.js?v=78076663"></script>
+<script src="discoveries-data.js?v=5b1ce42e"></script><script src="charts-14dec.js?v=78076663"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script src="papers-data.js?v=5cfb4fb5"></script>
 <script src="papers-text.js?v=acc96ad3"></script>
