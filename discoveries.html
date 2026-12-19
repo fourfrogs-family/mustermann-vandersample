@@ -1433,6 +1433,7 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
   </script>
   
 <style id="ff-reveal-css">
+#fr-sur .ff-n{font-weight:700;color:#ffda8a}
 #fr-sur{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 20% -40%,#613950,transparent 68%),#2e1b32;color:#fffbef;padding:clamp(18px,3vw,36px);box-shadow:0 4px 9px #39243c19}
 #fr-sur:after{content:"";position:absolute;inset:7px;border:1px solid #ffda8a45;border-radius:14px;pointer-events:none}
 #fr-sur h2{display:flex;align-items:center;gap:9px;color:#ffda8a;font:700 14px/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase}#fr-sur .frog{width:41px;height:38px;flex:none}#fr-sur h2:after{content:"";height:1px;flex:1;background:#ffda8a42;margin-left:9px}
@@ -1490,7 +1491,7 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
 @media(max-width:680px){#fr-sur .ff-counter-action{justify-content:center}}
 #fr-sur .ff-copy .ff-counter-action{flex:none;justify-content:flex-start;min-height:0;margin-top:12px}   /* under the question (Halley 19 Dec) */
 </style>
-<script src="/assets/engine/find-counter-v1.js"></script>
+<script src="/assets/engine/find-counter-v1.js?v=98328ad78a"></script>
 <script id="ff-reveal-js">
 (function(){
 "use strict";
@@ -1642,7 +1643,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
    root.querySelector('.ff-prefix').textContent=f.pre||'';
    if(f.jump){jump.href=f.jump;jump.setAttribute('aria-label',num+' on the Timeline')}
    else{jump.removeAttribute('href');jump.removeAttribute('aria-label')}
-   caption.innerHTML='<span class="sr">'+(f.pre?opts.esc(f.pre)+' ':'')+num+' </span>'+(f.html||opts.esc(f.t));
+   const body=f.html||opts.esc(f.t),lower=/^(<[^>]+>)*\s*[a-z]/.test(body);   // Halley 19 Dec 1 pm: a sentence that carries on from the number starts with it
+   caption.innerHTML=(lower?'<b class="ff-n">':'<span class="sr">')+(f.pre?opts.esc(lower?f.pre[0].toUpperCase()+f.pre.slice(1):f.pre)+' ':'')+num+(lower?'</b> ':' </span>')+body;
    read.textContent=f.label||'';read.removeAttribute('data-fr');
    if(f.href){read.href=f.href;if(f.book!=null)read.dataset.fr='story:'+f.book}
    else read.removeAttribute('href');
