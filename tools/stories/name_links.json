@@ -4,12 +4,12 @@
  "links": [
   {"text": "Le Havre", "kind": "place", "search": "Le Havre, France"},
   {"text": "New Orleans", "kind": "place", "search": "New Orleans, Louisiana"},
-  {"text": "New York", "kind": "place", "search": "New York City, New York"},
   {"text": "Great Freeze", "kind": "event", "search": "freeze"},
   {"text": "Remi Vandersample", "kind": "person"},
   {"text": "Anton Gerlach", "kind": "person"}
  ],
  "plain": [
+  {"text": "New York", "why": "a state and a city: left plain so a state is never sent to the city map (06 F-b2-b)"},
   {"text": "Little Johann Georg", "why": "child not on the Wheel"},
   {"text": "Three-year-old Konrad", "why": "description"},
   {"text": "Little Maria Vandersample", "why": "child not on the Wheel"},
