@@ -64,6 +64,30 @@
       });
     });
   })();
+  // Birth order: the year in the list entry ("b. 1895", "1900–1931"), else the person's own birth date on the Wheel.
+  // Undated people keep their recorded order and go after the dated ones.
+  function byBirth(list) {
+    var yr = function (c) {
+      var m = /(\d{4})/.exec(String(c.y || '')) || (c.a && ANCESTORS[c.a] ? /(\d{4})/.exec(String(ANCESTORS[c.a].birthDate || ANCESTORS[c.a].lifespan || '')) : null);
+      return m ? +m[1] : Infinity;
+    };
+    return list.map(function (c, i) { return { c: c, i: i, y: yr(c) }; })
+      .sort(function (x, y) { return (x.y - y.y) || (x.i - y.i); }).map(function (x) { return x.c; });
+  }
+  // Level 2 lists (Siblings, Children): birth order, and the "your line" tag gives way to the years (visitor-text rule)
+  function tidyL2Lists(root) {
+    [].slice.call(root.querySelectorAll('.wc-l2 div[style*="columns"]')).forEach(function (box) {
+      var items = [].slice.call(box.children);
+      items.forEach(function (it) {
+        [].slice.call(it.querySelectorAll('span')).forEach(function (sp) { if (/^\s*your line\s*$/i.test(sp.textContent)) sp.remove(); });
+      });
+      var yr = function (it) { var t = it.querySelector('.text-muted'), m = t && /(\d{4})/.exec(t.textContent); return m ? +m[1] : Infinity; };
+      items.map(function (it, i) { return { it: it, i: i, y: yr(it) }; })
+        .sort(function (x, y) { return (x.y - y.y) || (x.i - y.i); })
+        .forEach(function (x) { box.appendChild(x.it); });
+      box.classList.add('wc-l2-cols');
+    });
+  }
   function childrenOf(ahn) {
     var f = typeof FAMILY !== 'undefined' ? FAMILY[ahn] : null;
     return ((f && f.k) || []).filter(function (c) { return c && c.n; }).map(function (c) {
@@ -194,9 +218,14 @@
     '.wc-family{margin:8px 0 0}.wc-row{display:grid;align-items:baseline}.wc-l1 .wc-plainname{min-height:44px;align-items:center;text-decoration:none;cursor:default;font-weight:500}',
     '.wc-l1 .wc-family{margin:8px 0 0;padding-top:2px;border-top:1px solid #e4dccf;border-bottom:0}.wc-l1 .wc-row{border-top:0}',
     '.wc-l1 .wc-row{grid-template-columns:76px minmax(0,1fr);padding:1px 0}',
-    '.wc-l1 .wc-row strong{font-size:13px;color:#4a4250;padding-top:10px;line-height:1.2}',
+    '.wc-l1 .wc-row strong{font-size:13px;color:#4a4250;padding-top:14px;line-height:1.2}',
     '.wc-l1 .wc-row>div{display:flex;flex-wrap:wrap;column-gap:14px;align-items:center;padding:0}',
-    '.wc-l1 .wc-family .wc-kid{display:inline-flex;margin:-4px 0;padding:0;font-size:14px}',
+    '.wc-l1 .wc-family .wc-kid{display:inline-flex;margin:0;padding:0;font-size:14px}',
+    // a long list: its label on top, the names in 2-3 columns across the whole card, one 44px tap line per name
+    '.wc-l1 .wc-row.wc-long{grid-template-columns:1fr}.wc-l1 .wc-long strong{padding-top:4px}',
+    '.wc-l1 .wc-long>div{display:block;columns:3 124px;column-gap:12px}',
+    '.wc-l1 .wc-long .wc-kid{display:flex;margin:0;min-height:44px;width:fit-content;max-width:100%;break-inside:avoid;font-size:13.5px}',
+    '.wc-l2-cols>div{break-inside:avoid}.wc-l2-cols>div>span.text-muted{white-space:nowrap}',
     '.wc-l1 .wc-rest{display:contents}.wc-l1 .wc-rest[hidden]{display:none}',
     '.wc-l1 .wc-more-k{color:#594c57}',
     '.wc-l1 .wc-go .wc-kid{font-weight:500}',
@@ -483,17 +512,16 @@
     var kidsList = childrenOf(ahn);
     // Compact card (Halley 19 Dec 2026, "bad bad use of space on the cards"): the same layout as the family archives.
     // Parents, the other parent and Children share one narrow label column; names run along the line.
-    var famRow = function (title, list, keep) {
+    var famRow = function (title, list, order) {
       list = list.filter(Boolean); if (!list.length) return '';
-      keep = keep || 5;
+      if (order) list = byBirth(list);
       var names = list.map(function (c) { return c.a ? '<button type="button" class="wc-kid" data-wc-sel="' + c.a + '">' + esc(c.n) + '</button>' : '<span class="wc-kid wc-plainname">' + esc(c.n) + '</span>'; });
-      var html = names.slice(0, list.length > keep + 1 ? keep : names.length).join('');
-      if (list.length > keep + 1) html += '<span class="wc-rest" hidden>' + names.slice(keep).join('') + '</span><button type="button" class="wc-kid wc-more-k" aria-label="Show ' + (list.length - keep) + ' more ' + title.toLowerCase() + '">+ ' + (list.length - keep) + ' more</button>';
-      return '<div class="wc-row"><strong>' + title + '</strong><div>' + html + '</div></div>';
+      // Halley 19 Dec: a long list sits in 2-3 columns (read down, then across) in birth order, never one long scroll
+      return '<div class="wc-row' + (list.length > 3 ? ' wc-long' : '') + '"><strong>' + title + '</strong><div>' + names.join('') + '</div></div>';
     };
     var other = ahn > 1 ? (ahn % 2 ? ahn - 1 : ahn + 1) : 0;
     var kidsHtml = famRow('Parents', [vis(ahn * 2), vis(ahn * 2 + 1)]) + (other ? famRow('Co-parent', [vis(other)]) : '') +
-      famRow('Children', kidsList.map(function (c) { return { a: c.a, n: c.n }; }));
+      famRow('Children', kidsList.map(function (c) { return { a: c.a, n: c.n, y: c.y }; }), 1);
     var feat = '';
     if (titles.length) {
       var t = pickStory(p, titles);
@@ -542,6 +570,7 @@
     root.innerHTML = '';
     root.className = 'wc-card';
     root.appendChild(l1); root.appendChild(l2);
+    tidyL2Lists(root);
     if (typeof fixTurns === 'function') fixTurns(root);
 
     root.addEventListener('click', function (e) {
