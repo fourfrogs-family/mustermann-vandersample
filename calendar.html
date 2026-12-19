@@ -576,21 +576,33 @@ document.getElementById('day-list').addEventListener('click', (event) => {
     rememberDay(link.getAttribute('href'));
   }
 });
+// F-057-a: the family-lines row can rebuild the day list after we focus it (no back/forward cache).
+// For a short while after a return, put focus back on the same link whenever the list is rebuilt.
+function holdReturnFocus(find) {
+  const apply = () => { const t = find(); if (t?.getClientRects().length && document.activeElement !== t) t.focus({ preventScroll: true }); return t; };
+  requestAnimationFrame(apply);
+  const list = document.getElementById('day-list');
+  if (!list || !window.MutationObserver) return;
+  const lost = () => { const a = document.activeElement; return !a || a === document.body || !a.isConnected; };
+  const mo = new MutationObserver(() => { if (lost()) apply(); });
+  mo.observe(list, { childList: true, subtree: true });
+  const stop = () => { mo.disconnect(); ['keydown', 'pointerdown'].forEach((t) => removeEventListener(t, stop, true)); };
+  ['keydown', 'pointerdown'].forEach((t) => addEventListener(t, stop, true));
+  setTimeout(stop, 3000);
+}
 window.addEventListener('pageshow', (event) => {
   if (location.hash === '#calendar-add-date') {
-    requestAnimationFrame(() => document.getElementById('calendar-add-date')?.focus());
+    holdReturnFocus(() => document.getElementById('calendar-add-date'));
     return;
   }
   const navigation = performance.getEntriesByType('navigation')[0];
   const profileHref = history.state?.calendarDay?.profileHref;
   if (!profileHref || (!event.persisted && navigation?.type !== 'back_forward')) return;
-  requestAnimationFrame(() => {
+  holdReturnFocus(() => {
     const links = document.querySelectorAll('#day-list a[href^="wheel.html?person="]');
-    const link = Array.from(links).find((item) => item.getAttribute('href') === profileHref);
-    const target = link || document.querySelector('#grid .day.sel');
-    if (target?.getClientRects().length) target.focus();
-    rememberDay();
+    return Array.from(links).find((item) => item.getAttribute('href') === profileHref) || document.querySelector('#grid .day.sel');
   });
+  rememberDay();
 });
 render();
 </script>
