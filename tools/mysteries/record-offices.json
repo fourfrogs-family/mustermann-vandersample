@@ -1,0 +1,56 @@
+{
+ "_about": "Example record offices for the sample archive's Who to ask for records (19 Dec 2026). Every office here is made up, marked (example), and uses example.org, so nothing a visitor writes reaches a real office. tools/mysteries/record_requests.py matches each record the sample family doesn't have to these by place and year, the same way the real archives do.",
+ "demo": true,
+ "checked": "19 December 2026",
+ "offices": [
+  {
+   "id": "tx-example",
+   "who": "Texas Vital Records Office (example)",
+   "short": "Texas Vital Records (example)",
+   "match": {"place": "Texas", "types": ["Born", "Married", "Died"], "from": 1840, "to": 2100},
+   "kind": "post",
+   "costShort": "$20 (example)",
+   "cost": "$20 a search, with one copy if they find it (example).",
+   "holds": "Births, marriages and deaths in Texas (example).",
+   "post": {
+    "letter": "To the Vital Records Office\n\nPlease send me a copy of the {recordWord} below, for family history.\n\n{facts}\n\nI enclose a check for $20.00.\n\n[Your name]\n[Your postal address]",
+    "payee": "Texas Vital Records (example)",
+    "amount": "$20.00",
+    "address": "Vital Records Office (example)\nPO Box 100\nAustin, TX 00000"
+   },
+   "next": "They post the copy to you (example).",
+   "sources": []
+  },
+  {
+   "id": "mo-example",
+   "who": "Missouri State Archives (example)",
+   "short": "Missouri State Archives (example)",
+   "match": {"place": "Missouri|Illinois", "types": ["Born", "Married", "Died"], "from": 1840, "to": 2100},
+   "kind": "email",
+   "costShort": "Free to ask (example)",
+   "cost": "Asking is free. A copy costs about $5 (example).",
+   "holds": "Old births, marriages and deaths along the Mississippi (example).",
+   "email": {
+    "to": "reference@example.org",
+    "subject": "Copy of a {year} record: {name}",
+    "body": "Hello,\n\nI am researching my family history. Could you send me a copy of this record, and tell me the cost?\n\n{facts}\n\nThank you,\n[Your name]\n[Your email]"
+   },
+   "next": "They write back with the cost and how to pay (example).",
+   "sources": []
+  },
+  {
+   "id": "mi-example",
+   "who": "State Records Office (example)",
+   "short": "State Records Office (example)",
+   "match": {"place": "Michigan|Louisiana|Oregon", "types": ["Born", "Married", "Died"], "from": 1840, "to": 2100},
+   "kind": "form",
+   "costShort": "$15 (example)",
+   "cost": "$15 a copy (example).",
+   "holds": "Births, marriages and deaths in Michigan, Louisiana and Oregon (example).",
+   "form": {"url": "https://example.org/vital-records", "label": "Open their form"},
+   "pay": "Pay $15 on their form (example).",
+   "next": "They post the copy to you (example).",
+   "sources": []
+  }
+ ]
+}
