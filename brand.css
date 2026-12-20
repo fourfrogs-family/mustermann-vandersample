@@ -632,3 +632,10 @@ html.ff-big #viewer .vbox { max-height: calc(92vh / 1.25); overflow: auto; }
 html.ff-big #viewer .tx-panel { max-height: calc(34vh / 1.25); }
 @media (max-width: 640px) { html.ff-big #viewer .vbox { height: calc(100dvh / 1.25); max-height: calc(100dvh / 1.25); } }
 /* /VIEWER-BIG-14DEC */
+
+/* N14-WHEEL phone row (ported 20 Dec 2026 from georgeson-hiam/harris-ledford brand.css, 06 L-hh-a): on a phone Explore
+   patterns and Depth are as wide as the search box, so the Depth row no longer runs off a 320 px screen with Bigger text. */
+@media (max-width: 640px) {
+  #wh-bar .lens-pick { display: flex !important; width: 100% !important; }
+  #wh-bar .lens-pick > #lens-btn, #wh-bar .lens-pick > .whb-box { flex: 1 1 auto !important; width: auto !important; min-width: 0; }
+}
