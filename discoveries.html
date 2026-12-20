@@ -2570,7 +2570,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   /*STORY-PEOPLE-JS: names link to the Wheel, "People in this story", "Back then" (tools/stories/story_people.py) */
   var SP_BY = {}, SP_PAR = {};
   PEOPLE.forEach(function (p) { SP_BY[p.id] = p; });
-  var SP_AKA = /*NAME-ALIASES*/{}/*NAME-ALIASES-END*/, SP_LINKS = /*NAME-LINKS*/[["Remi Vandersample","person",""],["Anton Gerlach","person",""],["Great Freeze","event","freeze"],["New Orleans","place","New Orleans, Louisiana"],["Le Havre","place","Le Havre, France"]]/*NAME-LINKS-END*/;
+  var SP_AKA = /*NAME-ALIASES*/{}/*NAME-ALIASES-END*/, SP_LINKS = /*NAME-LINKS*/[["Remi Vandersample","person",""],["Anton Gerlach","person",""],["Great Freeze","event","freeze"],["New Orleans","place","New Orleans, Louisiana"],["Le Havre","place","Le Havre, France"]]/*NAME-LINKS-END*/, SP_PLAIN = /*NAME-PLAIN*/[]/*NAME-PLAIN-END*/;
   PEOPLE.forEach(function (p) { (p.ev || []).forEach(function (e) { if (e[1] === 'child' && SP_BY[e[4]]) (SP_PAR[e[4]] = SP_PAR[e[4]] || []).push(p.id); }); });
   function spOf(p, kind) { var o = []; (p.ev || []).forEach(function (e) { if (e[1] === kind && SP_BY[e[4]] && o.indexOf(e[4]) < 0) o.push(e[4]); }); return o; }
   function spYears(p) {
@@ -2693,6 +2693,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       while ((m = re.exec(t)) && skip && skip(m.index + m[1].length)) {}
       return m ? [m.index + m[1].length, m.index + m[1].length + m[2].length] : null;
     };
+    // phrases the keeper list keeps plain (name_links.json "plain" with "block": true) block any link inside them (06 F-sf-g: "Mary Wunder Van De" linked P127)
+    SP_PLAIN.forEach(function (w) { var at = find(w); if (at) add(at[0], at[1], null, 'plain'); });
     // each person's FIRST mention in the text, whichever of their forms it uses (06 F-b2-a: "Elizabeth" won over an earlier "Rose"); longer wins a tie
     var best = {};
     forms.forEach(function (f) {
@@ -2722,6 +2724,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     });
     hits.sort(function (a, b) { return a[0] - b[0]; });
     var html = '', at = 0;
+    hits = hits.filter(function (h) { return h[2]; });
     hits.forEach(function (h) {
       var out = /^https:/.test(h[2]) ? ' target="_blank" rel="noopener noreferrer"' : '';
       html += esc(t.slice(at, h[0])) + '<a class="who" href="' + esc(h[2]) + '"' + out + '>' + esc(t.slice(h[0], h[1])) + '</a>'; at = h[1];
