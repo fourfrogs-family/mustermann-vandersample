@@ -1487,6 +1487,8 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
 @media(min-width:681px){#fr-sur .ff-reels{margin-top:4px}}
 @media(min-width:981px){#fr-sur .ff-row{grid-template-columns:26% minmax(0,1fr) auto}#fr-sur .stack p{font-size:clamp(18px,1.5vw,22px)}}
 @media(max-width:980px) and (min-width:681px){#fr-sur .ff-row{grid-template-columns:32% minmax(0,1fr)}}
+@media(max-width:680px){#fr-sur .ff-nav{max-width:100%;gap:0}#fr-sur .ff-nav button{width:40px}}   /* L-sf-c: at 320 + Bigger text the counter fits, so nothing scrolls sideways */
+#fr-sur{overflow-x:clip}
 </style>
 <style id="disc-split-19dec">/* DISC-SPLIT-19DEC: tools/disc_split_19dec.py. Discoveries and Collection share this file */
 #view-cards[data-part="disc"] .fr-top,#view-cards[data-part="disc"] .fr-col{display:none!important}
