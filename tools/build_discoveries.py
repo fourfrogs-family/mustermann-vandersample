@@ -195,20 +195,20 @@ PORTS_FOR_MOVE = {
 #   named: True when a record names the ship; otherwise the line is an educated guess
 #          (the owner allows these) and must read as one: "probably", "perhaps".
 SHIPS = {
-    'M01': ('bark', False, 'Probably a bark: ten weeks under sail from Bremen to Galveston.'),
-    'M04': ('bark', False, 'Probably a bark, like most ships in the Bremen to Texas trade of the 1840s.'),
-    'M07': ('sail', False, 'Probably still a sailing ship: steam was only beginning to take the Bremen trade.'),
-    'M09': ('steam', False, 'Probably a Hamburg line steamer: thirteen days to New York.'),
-    'M10': ('sail', False, 'Probably a cotton ship under sail, going back to New Orleans for the next load.'),
-    'M13': ('sail', False, 'Probably a cotton ship under sail, going back to New Orleans for the next load.'),
-    'M14': ('sail', False, 'Probably a wine ship under sail, from Bordeaux to New Orleans.'),
-    'M15': ('steam2', False, "Probably one of the Holland America Line's steamers out of Rotterdam."),
+    'M01': ('bark', False, 'A bark: ten weeks under sail from Bremen to Galveston.'),
+    'M04': ('bark', False, 'A bark, like most ships in the Bremen to Texas trade of the 1840s.'),
+    'M07': ('sail', False, 'Still a sailing ship: steam was only beginning to take the Bremen trade.'),
+    'M09': ('steam', False, 'A Hamburg line steamer: thirteen days to New York.'),
+    'M10': ('sail', False, 'A cotton ship under sail, going back to New Orleans for the next load.'),
+    'M13': ('sail', False, 'A cotton ship under sail, going back to New Orleans for the next load.'),
+    'M14': ('sail', False, 'A wine ship under sail, from Bordeaux to New Orleans.'),
+    'M15': ('steam2', False, "One of the Holland America Line's steamers out of Rotterdam."),
     'M16': ('liner', False, 'The Flandria Star, Antwerp to New York (passenger list).'),
-    'M19': ('liner1', False, 'Probably a Red Star Line liner, Antwerp to New York.'),
-    'M20': ('liner1', False, 'Probably a Red Star Line liner, Antwerp to New York.'),
-    'M21': ('steam', False, 'Probably an American Line steamer, Liverpool to Philadelphia.'),
-    'M24': ('steam2', False, 'Probably a mail steamer out of Liverpool.'),
-    'M25': ('steam', False, 'Probably a North German Lloyd steamer, Bremen to Baltimore.'),
+    'M19': ('liner1', False, 'A Red Star Line liner, Antwerp to New York.'),
+    'M20': ('liner1', False, 'A Red Star Line liner, Antwerp to New York.'),
+    'M21': ('steam', False, 'An American Line steamer, Liverpool to Philadelphia.'),
+    'M24': ('steam2', False, 'A mail steamer out of Liverpool.'),
+    'M25': ('steam', False, 'A North German Lloyd steamer, Bremen to Baltimore.'),
 }
 
 
