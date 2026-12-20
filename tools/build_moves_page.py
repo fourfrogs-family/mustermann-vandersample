@@ -63,18 +63,19 @@ page = f"""<!DOCTYPE html>
 <title>Moves as a list: Mustermann &amp; Vandersample Family Archive</title>
 <meta name="description" content="Every move the example family made, in date order, as a light list. All people are fictional.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
 {SHARE_TAG}
 <!-- Written by tools/build_moves_page.py from discoveries-data.js. Do not edit by hand. -->
 <style>
 :root{{--ink:#2a1a2c;--muted:#4a4250;--page:#f8f5ee;--line:#e4dccf;--purple:#351f38;--lime:#cad942}}
 *{{box-sizing:border-box}}
-body{{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+body{{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
 .strip{{background:var(--purple);color:#f1e7cf;text-align:center;font-size:15px;padding:6px 12px}}
 .wrap{{max-width:46rem;margin:0 auto;padding:16px 16px 40px}}
 .top{{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}}
 .top a{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:#fff}}
 .top a:focus-visible,.top a:hover{{background:var(--ink);color:#fff;outline:none}}
-h1{{font:700 28px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}}
+h1{{font:700 20px/1.3 "Playfair Display",Georgia,serif;margin:0 0 6px}}   /* brand fonts, compact title (sitewide QC 19 Dec) */
 .sub{{color:var(--muted);margin:0 0 18px}}
 ol{{list-style:none;margin:0;padding:0}}
 li{{display:grid;grid-template-columns:3.4em 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}}
