@@ -232,13 +232,180 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
   .card .go { font-size: 0; } .card .go::after { font-size: .9rem; content: "\2192"; }
 }
 </style>
-<script src="/assets/engine/v1.8.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=8fead8ce"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.2/explore.js"></script><script src="/assets/engine/explore/v1.1.2/nav-shell.js" defer></script><!-- /EXPLORE-NAV-14DEC -->
+<script id="branch-share-sides">
+/* A couple's two sides shared together (Halley, 19 Dec 2026: "when i'm in the hiam-berg view only, wunder and hiam
+   would appear under different lines instead of grouped under hiam"): on this page each side splits into its two
+   grandparent lines, so the children's four grandparents are four families of their own (Hiam, Wunder, Berg, Zbytovsky).
+   Runs before explore.js reads the families. Nothing runs without such a share link. Same people and ids. */
+(function () {
+  // runs the moment explore-people-data.js sets FF_PEOPLE (this script sits before the EXPLORE-NAV blocks, which
+  // explore_nav_14dec.py owns and rewrites), so the split is done before explore.js reads the families
+  // (on pages without the Family lines comment it sits before branch-share.js, so the share is read only then)
+  if (!window.FF_PEOPLE) { let v; Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, get: () => v,
+    set: (x) => { Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, writable: true, value: x }); try { split(); } catch (e) {} } }); return; }
+  split();
+  function split() {
+  if (!window.FFShare || !FFShare.on || FFShare.keys.length !== 2) return;
+  if (!window.FF_LINES_DATA || !Array.isArray(FF_LINES_DATA.branches)) return;
+  const COLOURS = {"mustermann": "#4A6FA5", "lefaux": "#9C4A6B", "vandersample": "#C08A2E", "tresample": "#3E7B5A"};   // the archive's branch colours, in its order
+  const P = window.FF_PEOPLE || [], A = {}; P.forEach((p) => { if (p && p.id && p.a) A[p.id] = +p.a; });
+  const B = FF_LINES_DATA.branches, root = {};
+  B.forEach((b) => P.forEach((p) => { if (p.b === b.key && p.a && (!root[b.key] || p.a < root[b.key])) root[b.key] = +p.a; }));
+  const r = FFShare.keys.map((k) => root[k]).sort((x, y) => x - y);
+  if (r.length !== 2 || !r[0] || r[1] !== r[0] + 1 || r[0] % 2) return;
+  const home = r[0] / 2, top = (a) => { while (a > 4 * home + 3) a = Math.floor(a / 2); return a; };
+  const spare = Object.keys(COLOURS).filter((k) => FFShare.keys.indexOf(k) < 0).map((k) => COLOURS[k]);
+  const lines = {}, out = [], moved = {}, sub = {};
+  P.forEach((p) => { if (p.a && +p.a >= 4 * home) { const g = top(+p.a); if (g <= 4 * home + 3) (sub[g] = sub[g] || []).push(p); } });
+  const last = (n) => String(n || '').replace(/\s*\(.*?\)|,.*$/g, '').trim().split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).pop() || '';
+  [2 * home, 2 * home + 1].forEach((sideA, j) => {
+    const b = B.find((x) => root[x.key] === sideA); if (!b) return;
+    const by = {};   // grandparent slot -> its lines, each cut to that grandparent's people
+    (b.lines || []).forEach((l) => {
+      const as = (l.pids || []).map((i) => A[i]).filter((a) => a && a >= 4 * home); if (!as.length) return;
+      const g = top(Math.min.apply(null, as));
+      const pids = (l.pids || []).filter((i) => !A[i] || A[i] < 4 * home || top(A[i]) === g);
+      (by[g] = by[g] || []).push(Object.assign({}, l, { pids: pids }));
+    });
+    [2 * sideA, 2 * sideA + 1].forEach((g, i) => {
+      const who = (sub[g] || []).find((p) => +p.a === g);
+      let ls = by[g] || [];
+      const name = i === 0 ? b.name : (ls[0] ? (ls[0].label || ls[0].key) : last(who && who.n));
+      if (!name) return;
+      const key = i === 0 ? b.key : name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+      const color = i === 0 ? b.color : (spare[j] || b.color);
+      if (!ls.length) ls = [{ key: name.replace(/[^A-Za-z]/g, '') || 'Line', label: name, color: color, text: '#FFFFFF', pids: (sub[g] || []).map((p) => p.id) }];
+      lines[g] = { key: key, name: name, color: color, surnames: ls.map((l) => l.label).join(' • ') };
+      out.push({ key: key, name: name, color: color, lines: ls });
+      if (i) (sub[g] || []).forEach((p) => { moved[p.id] = key; });
+    });
+  });
+  if (out.length !== 4) return;
+  B.length = 0; out.forEach((x) => B.push(x));
+  P.forEach((p) => { if (moved[p.id]) p.b = moved[p.id]; });
+  const extra = out.map((x) => x.key), has = FFShare.has;
+  FFShare.has = (b) => (typeof b === 'string' && extra.indexOf(b.toLowerCase()) >= 0) || has(b);
+  const known = []; FFShare.known.forEach((k) => { known.push(k); const x = out.find((o, n) => n % 2 && out[n - 1].key === k); if (x) known.push(x.key); });
+  FFShare.known = known;   // the Branch key lists each side's two lines together, in the archive's order
+  // explore v1.1.12 drives a page's own tabs with this: each family is its side's tab plus (for a page with a Family lines
+  // row, the StoryMap) that family's lines, by the side's line keys
+  const native = {}; out.forEach((o, n) => { const side = out[n - (n % 2)].key; native[o.key] = { tab: side, lines: o.lines.map((l) => side + '|' + l.key) }; });
+  window.FF_SIDE = { home: home, lines: lines, native: native };
+  // Every page (Halley, 19 Dec 2026: "make sure it is carried onto the other pages, too"): a page's records still carry the
+  // side's key (a Wunder birth says hiam), so the keep() that pages ask goes by the people in the record: a record counts for
+  // each of the four families its people belong to.
+  const fam = {}, inLines = {};   // a relative off the Wheel (a sibling, a child) goes by the one family whose lines name them
+  out.forEach((o) => o.lines.forEach((l) => (l.pids || []).forEach((id) => { (inLines[id] = inLines[id] || {})[o.key] = 1; })));
+  Object.keys(inLines).forEach((id) => { const k = Object.keys(inLines[id]); if (k.length === 1) fam[id] = k[0]; });
+  P.forEach((p) => { if (p && p.id && p.b && (moved[p.id] || !fam[p.id])) fam[p.id] = p.b; });
+  const sides = FFShare.keys.slice();
+  const fkeys = out.map((o) => o.key);
+  const fams = (list, b) => { const f = []; (list || []).forEach((id) => { const k = fam[id]; if (k && fkeys.indexOf(k) >= 0 && f.indexOf(k) < 0) f.push(k); }); return f.length ? f : [b]; };
+  const wrap = (keep) => function (list, b) {
+    if (!b || sides.indexOf(b) < 0) return keep.apply(this, arguments);
+    const f = fams(list, b); return f.some((k) => keep.call(this, list, k));
+  };
+  // A page that asks keep() only while lines are picked (the journey maps) is told the picked families' lines, so
+  // picking Hiam, Wunder, Berg or Zbytovsky narrows it to that family's people too.
+  const famLines = () => {
+    const st = window.FFExplore && FFExplore.state ? FFExplore.state() : null; if (!st || st.p || st.l) return [];
+    const ks = st.cmp ? st.cmp : (st.b ? [st.b] : []);
+    if (!ks.length || !ks.every((k) => fkeys.indexOf(k) >= 0)) return [];
+    const r = []; ks.forEach((k) => (out.find((o) => o.key === k).lines || []).forEach((l) => r.push(k + '|' + l.key))); return r;
+  };
+  ['FFLines', 'FFExplore'].forEach((name) => {
+    let v = window[name];
+    const fix = (x) => {
+      if (x && typeof x.keep === 'function' && !x.keep.ffSides) { x.keep = wrap(x.keep); x.keep.ffSides = 1; }
+      if (x && name === 'FFLines' && typeof x.active === 'function' && !x.active.ffSides) { const a = x.active; x.active = function () { const r = a.apply(this, arguments); return r && r.length ? r : famLines(); }; x.active.ffSides = 1; }
+      return x;
+    };
+    if (v) { fix(v); return; }
+    Object.defineProperty(window, name, { configurable: true, enumerable: true, get: () => v, set: (x) => { v = fix(x); } });
+  });
+  window.FF_SIDE.fams = fams;
+  // The journey maps (Map of moves layers: JM_DATA) colour and filter by family: each journey takes the family of its
+  // people, or, with no people listed, the one family its surnames belong to; the map key gets all four families.
+  const sur = {}, note = (w, k) => { w = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); if (w.length > 2) (sur[w] = sur[w] || {})[k] = 1; };
+  P.forEach((p) => { if (p && p.n && fkeys.indexOf(fam[p.id]) >= 0) note(last(p.n), fam[p.id]); });
+  out.forEach((o) => o.lines.forEach((l) => String(l.label || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => note(w, o.key))));
+  const byName = (t) => { const f = []; String(t || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => { const m = sur[w.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')]; const k = m && Object.keys(m); if (k && k.length === 1 && f.indexOf(k[0]) < 0) f.push(k[0]); }); return f; };
+  const maps = (d) => {
+    if (!d || !Array.isArray(d.journeys) || !d.groups || Array.isArray(d.groups) || d.ffSides) return d;
+    const set = (j, k) => { if (k === j.group) return; const o = j.group; j.group = k; if (typeof j.groups === 'string') j.groups = k; else if (Array.isArray(j.groups)) j.groups = j.groups.map((x) => (x === o ? k : x)); };
+    const open = [], tally = {};
+    d.journeys.forEach((j) => {
+      if (!j || sides.indexOf(j.group) < 0) return;
+      let f = (j.pids || []).length ? fams(j.pids, j.group).filter((k) => fkeys.indexOf(k) >= 0) : [];
+      if (!(j.pids || []).length) f = byName(j.title + ' ' + (Array.isArray(j.people) ? j.people.map((x) => (x && (x.n || x.name)) || x).join(' ') : (j.people || '')));
+      if (f.length === 1) { (tally[j.group] = tally[j.group] || {})[f[0]] = (tally[j.group][f[0]] || 0) + 1; set(j, f[0]); }
+      else if (!f.length && !(j.pids || []).length) open.push([j, j.group]);
+    });
+    // a journey that names nobody in the tree (early settlers on a Volga map) goes with the family that most of this map's
+    // journeys from the same side went to
+    open.forEach(([j, g]) => { const t = tally[g] || {}, k = Object.keys(t).sort((a, b) => t[b] - t[a])[0]; if (k) set(j, k); });
+    const g = {}; out.forEach((o) => { if (d.groups[o.key] || d.journeys.some((j) => j && j.group === o.key)) g[o.key] = [o.name, o.color]; });
+    Object.keys(d.groups).forEach((k) => { if (!g[k] && fkeys.indexOf(k) < 0) g[k] = d.groups[k]; });
+    d.groups = g; d.ffSides = 1; return d;
+  };
+  // run fn on window[name] once its data file sets it (after branch-share.js has cut it)
+  const after = (name, fn) => {
+    const dsc = Object.getOwnPropertyDescriptor(window, name);
+    if (dsc && 'value' in dsc) { fn(dsc.value); return; }
+    if (dsc && !dsc.configurable) return;
+    let v;
+    Object.defineProperty(window, name, { configurable: true, enumerable: true,
+      get: () => (dsc && dsc.get ? dsc.get() : v),
+      set: (x) => { if (dsc && dsc.set) { dsc.set(x); fn(dsc.get()); } else { v = x; fn(v); } } });
+    if (dsc && dsc.get && dsc.get()) fn(dsc.get());
+  };
+  after('JM_DATA', maps);
+  // Discoveries (Halley 19 Dec: "carried onto the other pages"): its records name a side; each takes the family of its
+  // people (or, with none, of its surnames), and the page's own family list gains the two new families.
+  const one = (f, b) => (f.length && fkeys.indexOf(f[0]) >= 0 ? f[0] : b);
+  const reKey = (x, b, ids, text) => { if (sides.indexOf(b) < 0) return b; const f = ids && ids.length ? fams(ids, b).filter((k) => fkeys.indexOf(k) >= 0) : []; return one(f.length ? f : byName(text), b); };
+  after('DISCOVERY_PEOPLE', (d) => (d || []).forEach((p) => { if (p && p.br) p.br = reKey(p, p.br, [p.id], p.n); }));
+  // (DISCOVERY_CROSSINGS stay keyed by side: Across the ocean builds its map from them and the map step above re-keys it)
+  after('DISCOVERY_STORIES', (d) => (d || []).forEach((x) => { if (x && x.b) { const n = reKey(x, x.b, x.who, x.t + ' ' + x.d); if (Array.isArray(x.branches)) x.branches = x.branches.map((k) => (k === x.b ? n : k)); x.b = n; } }));
+  after('DISCOVERY_MOVES', (d) => (d || []).forEach((m) => { if (Array.isArray(m) && sides.indexOf(m[0]) >= 0) m[0] = reKey(m, m[0], null, m[5]); }));
+  after('FAMILY_FUN_FACTS', (d) => (d || []).forEach((x) => { if (x && x.b) x.b = reKey(x, x.b, null, x.t + ' ' + (x.pre || '')); }));
+  const only = FFShare.only;   // a page's own family table ([key, name] pairs, as Discoveries has) gains Wunder after Hiam etc.
+  FFShare.only = function (list, key) {
+    const r = only.apply(this, arguments);
+    if (Array.isArray(list) && list.length && Array.isArray(list[0]) && typeof list[0][0] === 'string' && typeof list[0][1] === 'string' && !list.ffSides) {
+      const o = list.slice(); list.length = 0;
+      o.forEach((x) => { list.push(x); const n = out.findIndex((y) => y.key === x[0]); if (n >= 0 && n % 2 === 0 && out[n + 1]) list.push([out[n + 1].key, out[n + 1].name].concat(x.slice(2))); });
+      list.ffSides = 1;
+    }
+    return r;
+  };
+  try {   // their colours, for pages that colour by var(--family)
+    const st = document.createElement('style'); st.id = 'branch-share-sides-colours';
+    st.textContent = ':root{' + out.map((o) => '--' + o.key + ':' + o.color).join(';') + '}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  // Halley, 19 Dec 2026 (postcard scan showed only Hiam and Berg coloured): a side view opens on all four families. A family
+  // choice saved on the full archive (localStorage) must not narrow it, so this tab gets its own starting choice, Everyone,
+  // unless the visitor already picked something in this side view. A choice of exactly the two sides also means Everyone here.
+  try {
+    const base = location.pathname.replace(/[^/]*$/, ''), vk = 'ff-visit:ff-explore:' + base;
+    let v = null; try { v = JSON.parse(sessionStorage.getItem(vk) || 'null'); } catch (e) { v = null; }
+    const both = v && Array.isArray(v.cmp) && v.cmp.length === 2 && FFShare.keys.every((k) => v.cmp.indexOf(k) >= 0);
+    if (!v || both) {
+      sessionStorage.setItem(vk, '{}');
+      sessionStorage.setItem('ff-visit:ff-family-lines:' + base, JSON.stringify({ branches: known.slice(), lines: [] }));
+    }
+  } catch (e) { /* storage off: nothing saved to narrow it either */ }
+  }
+})();
+</script>
+<script src="/assets/engine/v1.8.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.13/explore.js"></script><script src="/assets/engine/explore/v1.1.13/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=643f501c" />
+<link rel="stylesheet" href="brand.css?v=dc15ebbc" />
 <script src="pictures-web.js?v=f8d7dc2a"></script><script src="pictures.js?v=025cdd3f"></script>
-<script src="brand.js?v=0ee31c36" defer></script>
-<script src="/assets/engine/v1.8.0/ff-footer.js" data-variant="archive" defer></script>
+<script src="brand.js?v=a04d8962" defer></script>
+<script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="otd-tidy-css">
   #otd{align-items:center;gap:16px;padding:14px 18px 14px 14px}
   #otd .leaf{align-self:center;color:var(--ink);text-decoration:none;transition:box-shadow .15s,transform .15s}
@@ -333,7 +500,7 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
 @media (max-width: 760px) { #myst { padding: 16px; } #myst .myst-go { flex: 1 1 100%; justify-content: center; } }
 </style>
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
-<!-- PICTURE-FRAMES-14DEC --><script src="picture-frames-data.js?v=c4efb7b6"></script><script src="ff-pictures.js?v=27f8b274"></script><!-- /PICTURE-FRAMES-14DEC -->
+<!-- PICTURE-FRAMES-14DEC --><script src="picture-frames-data.js?v=c3fbd88d"></script><script src="ff-pictures.js?v=27f8b274"></script><!-- /PICTURE-FRAMES-14DEC -->
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>
@@ -353,7 +520,7 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
 <div class="wrap fa">
   <main>
 <header class="top fa-top"><h1 class="fa-sr">The Mustermann, Lefaux, Vandersample &amp; Tresample family</h1><p class="lede">This is what a Four Frogs family archive looks like: one family's tree, stories, photos and records in one place.</p><p class="orient">Archives aren't open yet, and there's nothing to buy. <a href="https://fourfrogs.family/your-family/#waitlist">Join the waitlist</a> · <a href="https://fourfrogs.family/privacy/">Privacy notice</a></p></header>
-<section class="fa-album" aria-label="Family album" aria-roledescription="album"><div class="fa-cover" hidden><div class="fa-cover-in"><span class="fa-cover-pic"><img src="thumbs/img-bqejrrasp3.jpg" alt="" decoding="async"></span><p class="fa-cover-k">The living family album</p><p class="fa-cover-t">The Mustermann, Lefaux, Vandersample &amp; Tresample family</p><button type="button" class="fa-open">Open the album</button></div></div><div class="fa-book"><div class="fa-pages"><article class="fa-spread fa-has-pic" id="fa-otto-and-clara" data-spread="otto-and-clara" data-b="mustermann" aria-labelledby="fa-otto-and-clara-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?photo=img-bqejrrasp3.jpg" class="fa-ph"><img src="img-bqejrrasp3.jpg" alt="Otto Mustermann and Clara Brandt on their wedding day." decoding="async"></a><figcaption class="fa-hand">Otto &amp; Clara, 15 June 1910</figcaption></figure></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">A family moment · 1910</p><h2 id="fa-otto-and-clara-h">Otto and Clara marry</h2><p class="fa-text">Otto Mustermann and Clara Brandt married in New Braunfels on 15 June 1910. A year later they packed a boxcar with tools, furniture and a crate of Texas pecans, and rode it most of the way to Oregon.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?photo=img-bqejrrasp3.jpg">Look closely <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P101">Meet Otto</a></li><li><a href="storymap.html?branch=mustermann&amp;line=Mustermann&amp;stop=6">Follow their journey</a></li><li><a href="discoveries.html?view=stories&amp;book=12">Read the story</a></li></ul></div></article><article class="fa-spread fa-has-pic" id="fa-le-havre" data-spread="le-havre" data-b="lefaux" aria-labelledby="fa-le-havre-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?view=stories&amp;book=3" class="fa-ph"><img src="img-mchtstzuj8.jpg" alt="The passenger list of the ship Belle Rive, Le Havre to New Orleans, with Joseph and Odile on it." decoding="async"></a><figcaption class="fa-hand">The Belle Rive, March 1852</figcaption></figure></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">A journey · 1852</p><h2 id="fa-le-havre-h">Strangers at Le Havre, engaged in New Orleans</h2><p class="fa-text">Joseph Lefaux and Odile Schaeffer met on the quay at Le Havre in March 1852, waiting for the same cotton ship. By the time it docked in New Orleans seven weeks later they were engaged.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?view=stories&amp;book=3">Look at the passenger list <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P207">Meet Joseph</a></li><li><a href="across.html?j=M10&amp;branch=lefaux">Follow their crossing</a></li></ul></div></article><article class="fa-spread fa-has-pic" id="fa-oranges-froze" data-spread="oranges-froze" data-b="tresample" aria-labelledby="fa-oranges-froze-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?view=stories&amp;book=10" class="fa-ph"><img src="img-uaqgnvzrik.jpg" alt="A newspaper page about the Great Freeze of February 1895." decoding="async"></a><figcaption class="fa-hand">The Great Freeze, February 1895</figcaption></figure></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">Something discovered · 1895</p><h2 id="fa-oranges-froze-h">The night the oranges froze</h2><p class="fa-text">Franz Gerlach grew oranges in Florida for eleven years. Then, in one February night of the Great Freeze, every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?view=stories&amp;book=10">Read the newspaper <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P405">Meet Franz</a></li><li><a href="storymap.html?branch=tresample&amp;line=Gerlach&amp;stop=24">The grove on the map</a></li></ul></div></article><article class="fa-spread fa-has-pic" id="fa-round-trip" data-spread="round-trip" data-b="vandersample" aria-labelledby="fa-round-trip-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?photo=img-ch7ej5zfnu.jpg" class="fa-ph"><img src="img-ch7ej5zfnu.jpg" alt="A studio portrait of Charles Vandersample in Flanders." decoding="async"></a><figcaption class="fa-hand">Charles, about 1919</figcaption></figure></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">The Vandersample side · 1913</p><h2 id="fa-round-trip-h">The round trip that took seven years</h2><p class="fa-text">Charles Vandersample went home to Flanders in 1913 to say goodbye to his father, planning to stay six weeks. Then the war came, and he was stuck there five years. In March 1920 he sailed back to New York with his wife, Elodie.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?photo=img-ch7ej5zfnu.jpg">Look closely <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P301">Meet Charles</a></li><li><a href="across.html?j=M16&amp;branch=vandersample">Follow his crossing</a></li><li><a href="discoveries.html?view=stories&amp;book=13">Read the story</a></li></ul></div></article><article class="fa-spread fa-cal" id="fa-calendar" data-spread="calendar" aria-labelledby="fa-calendar-h"><div class="fa-left"><a class="fa-leaf" id="otd-leaf" href="calendar.html" aria-label="Open the family calendar"><span class="fa-leaf-mo" id="otd-mo"></span><span class="fa-leaf-dd" id="otd-dd"></span><span class="fa-leaf-wd" id="fa-cal-wd"></span></a><div class="fa-month" id="fa-cal-month" hidden><p class="fa-month-h" id="fa-cal-month-h">Later this month</p><ul id="fa-cal-list"></ul></div></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">The family calendar</p><h2 id="fa-calendar-h">On this day</h2><div id="otd" class="fa-otd"><div class="lines" id="otd-list"></div></div><p class="fa-acts"><a class="fa-btn" id="fa-cal-go" href="calendar.html">Open the family calendar <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="calendar.html">Birthdays and anniversaries, month by month</a></li></ul></div></article></div><nav class="fa-tabs" aria-label="Turn to" hidden><ul><li data-b="mustermann"><button type="button" class="fa-th fa-c0" data-to="otto-and-clara"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>A family moment</span></button></li><li data-b="lefaux"><button type="button" class="fa-th fa-c1" data-to="le-havre"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>A journey</span></button></li><li data-b="tresample"><button type="button" class="fa-th fa-c2" data-to="oranges-froze"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg><span>Something discovered</span></button></li><li data-b="vandersample"><button type="button" class="fa-th fa-c3" data-to="round-trip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20C9 15 12 13 19 4"/><path d="M9 15c-2-1-3-3-3-5M12 12c2 0 4-1 5-3M15 8c-1-2-1-3 0-5"/></svg><span>The Vandersample side</span></button></li><li><button type="button" class="fa-th fa-ccal" data-to="calendar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg><span>Calendar</span></button></li></ul></nav></div><div class="fa-bar" hidden><button type="button" class="fa-prev" aria-label="Previous page"><span aria-hidden="true">‹</span></button><span class="fa-dots"><button type="button" class="fa-dot" data-to="otto-and-clara" data-b="mustermann" aria-label="A family moment: Otto and Clara marry"></button><button type="button" class="fa-dot" data-to="le-havre" data-b="lefaux" aria-label="A journey: Strangers at Le Havre, engaged in New Orleans"></button><button type="button" class="fa-dot" data-to="oranges-froze" data-b="tresample" aria-label="Something discovered: The night the oranges froze"></button><button type="button" class="fa-dot" data-to="round-trip" data-b="vandersample" aria-label="The Vandersample side: The round trip that took seven years"></button><button type="button" class="fa-dot" data-to="calendar" aria-label="Calendar: on this day"></button></span><button type="button" class="fa-next" aria-label="Next page"><span aria-hidden="true">›</span></button><span class="fa-flip" aria-hidden="true">Flip through more family moments</span></div><p class="fa-live" aria-live="polite"></p></section>
+<section class="fa-album" aria-label="Family album" aria-roledescription="album"><div class="fa-cover" hidden><div class="fa-cover-in"><span class="fa-cover-pic"><img src="thumbs/img-bqejrrasp3.jpg" alt="" decoding="async"></span><p class="fa-cover-k">The living family album</p><p class="fa-cover-t">The Mustermann, Lefaux, Vandersample &amp; Tresample family</p><button type="button" class="fa-open">Open the album</button></div></div><div class="fa-book"><div class="fa-pages"><article class="fa-spread fa-has-pic" id="fa-otto-and-clara" data-spread="otto-and-clara" data-b="mustermann" aria-labelledby="fa-otto-and-clara-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?photo=img-bqejrrasp3.jpg" class="fa-ph"><img src="img-bqejrrasp3.jpg" alt="Otto Mustermann and Clara Brandt on their wedding day." decoding="async"></a><figcaption class="fa-hand">Otto &amp; Clara, 15 June 1910</figcaption></figure><div class="fa-alt" hidden><div class="fa-rec"><p class="fa-rec-t">This picture didn’t load</p><p class="fa-rec-p">Otto Mustermann and Clara Brandt on their wedding day.</p></div></div></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">A family moment · 1910</p><h2 id="fa-otto-and-clara-h">Otto and Clara marry</h2><p class="fa-text">Otto Mustermann and Clara Brandt married in New Braunfels on 15 June 1910. A year later they packed a boxcar with tools, furniture and a crate of Texas pecans, and rode it most of the way to Oregon.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?photo=img-bqejrrasp3.jpg">Look closely <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P101">Meet Otto</a></li><li><a href="storymap.html?branch=mustermann&amp;line=Mustermann&amp;stop=6">Follow their journey</a></li><li><a href="discoveries.html?view=stories&amp;book=12">Read the story</a></li></ul></div></article><article class="fa-spread fa-has-pic" id="fa-le-havre" data-spread="le-havre" data-b="lefaux" aria-labelledby="fa-le-havre-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?view=stories&amp;book=3" class="fa-ph"><img src="img-mchtstzuj8.jpg" alt="The passenger list of the ship Belle Rive, Le Havre to New Orleans, with Joseph and Odile on it." decoding="async"></a><figcaption class="fa-hand">The Belle Rive, March 1852</figcaption></figure><div class="fa-alt" hidden><div class="fa-rec"><p class="fa-rec-t">This picture didn’t load</p><p class="fa-rec-p">The passenger list of the ship Belle Rive, Le Havre to New Orleans, with Joseph and Odile on it.</p></div></div></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">A journey · 1852</p><h2 id="fa-le-havre-h">Strangers at Le Havre, engaged in New Orleans</h2><p class="fa-text">Joseph Lefaux and Odile Schaeffer met on the quay at Le Havre in March 1852, waiting for the same cotton ship. By the time it docked in New Orleans seven weeks later they were engaged.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?view=stories&amp;book=3">Look at the passenger list <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P207">Meet Joseph</a></li><li><a href="across.html?j=M10&amp;branch=lefaux">Follow their crossing</a></li></ul></div></article><article class="fa-spread fa-has-pic" id="fa-oranges-froze" data-spread="oranges-froze" data-b="tresample" aria-labelledby="fa-oranges-froze-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?view=stories&amp;book=10" class="fa-ph"><img src="img-uaqgnvzrik.jpg" alt="A newspaper page about the Great Freeze of February 1895." decoding="async"></a><figcaption class="fa-hand">The Great Freeze, February 1895</figcaption></figure><div class="fa-alt" hidden><div class="fa-rec"><p class="fa-rec-t">This picture didn’t load</p><p class="fa-rec-p">A newspaper page about the Great Freeze of February 1895.</p></div></div></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">Something discovered · 1895</p><h2 id="fa-oranges-froze-h">The night the oranges froze</h2><p class="fa-text">Franz Gerlach grew oranges in Florida for eleven years. Then, in one February night of the Great Freeze, every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?view=stories&amp;book=10">Read the newspaper <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P405">Meet Franz</a></li><li><a href="storymap.html?branch=tresample&amp;line=Gerlach&amp;stop=24">The grove on the map</a></li></ul></div></article><article class="fa-spread fa-has-pic" id="fa-round-trip" data-spread="round-trip" data-b="vandersample" aria-labelledby="fa-round-trip-h"><div class="fa-left"><figure class="fa-pf fa-big fa-tl"><a href="discoveries.html?photo=img-ch7ej5zfnu.jpg" class="fa-ph"><img src="img-ch7ej5zfnu.jpg" alt="A studio portrait of Charles Vandersample in Flanders." decoding="async"></a><figcaption class="fa-hand">Charles, about 1919</figcaption></figure><div class="fa-alt" hidden><div class="fa-rec"><p class="fa-rec-t">This picture didn’t load</p><p class="fa-rec-p">A studio portrait of Charles Vandersample in Flanders.</p></div></div></div><div class="fa-spine" aria-hidden="true"></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">The Vandersample side · 1913</p><h2 id="fa-round-trip-h">The round trip that took seven years</h2><p class="fa-text">Charles Vandersample went home to Flanders in 1913 to say goodbye to his father, planning to stay six weeks. Then the war came, and he was stuck there five years. In March 1920 he sailed back to New York with his wife, Elodie.</p><p class="fa-acts"><a class="fa-btn" href="discoveries.html?photo=img-ch7ej5zfnu.jpg">Look closely <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="wheel.html?person=P301">Meet Charles</a></li><li><a href="across.html?j=M16&amp;branch=vandersample">Follow his crossing</a></li><li><a href="discoveries.html?view=stories&amp;book=13">Read the story</a></li></ul></div></article><article class="fa-spread fa-cal" id="fa-calendar" data-spread="calendar" aria-labelledby="fa-calendar-h"><div class="fa-left"><a class="fa-leaf" id="otd-leaf" href="calendar.html" aria-label="Open the family calendar"><span class="fa-leaf-mo" id="otd-mo"></span><span class="fa-leaf-dd" id="otd-dd"></span><span class="fa-leaf-wd" id="fa-cal-wd"></span></a><div class="fa-month" id="fa-cal-month" hidden><p class="fa-month-h" id="fa-cal-month-h">Later this month</p><ul id="fa-cal-list"></ul></div></div><div class="fa-spine" aria-hidden="true"><span class="fa-gdate" id="fa-gdate"></span></div><div class="fa-right"><div class="fa-card"><p class="fa-eyebrow">The family calendar</p><h2 id="fa-calendar-h">On this day</h2><div id="otd" class="fa-otd"><div class="lines" id="otd-list"></div></div><p class="fa-acts"><a class="fa-btn" id="fa-cal-go" href="calendar.html">Open the family calendar <span aria-hidden="true">→</span></a></p></div><ul class="fa-links"><li><a href="calendar.html">Birthdays and anniversaries, month by month</a></li></ul></div></article></div><nav class="fa-tabs" aria-label="Turn to" hidden><ul><li data-b="mustermann"><button type="button" class="fa-th fa-c0" data-to="otto-and-clara"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>A family moment</span></button></li><li data-b="lefaux"><button type="button" class="fa-th fa-c1" data-to="le-havre"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>A journey</span></button></li><li data-b="tresample"><button type="button" class="fa-th fa-c2" data-to="oranges-froze"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg><span>Something discovered</span></button></li><li data-b="vandersample"><button type="button" class="fa-th fa-c3" data-to="round-trip"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20C9 15 12 13 19 4"/><path d="M9 15c-2-1-3-3-3-5M12 12c2 0 4-1 5-3M15 8c-1-2-1-3 0-5"/></svg><span>The Vandersample side</span></button></li><li><button type="button" class="fa-th fa-ccal" data-to="calendar"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg><span>Calendar</span></button></li></ul></nav></div><div class="fa-bar" hidden><button type="button" class="fa-prev" aria-label="Previous page"><span aria-hidden="true">‹</span></button><span class="fa-dots"><button type="button" class="fa-dot" data-to="otto-and-clara" data-b="mustermann" aria-label="A family moment: Otto and Clara marry"></button><button type="button" class="fa-dot" data-to="le-havre" data-b="lefaux" aria-label="A journey: Strangers at Le Havre, engaged in New Orleans"></button><button type="button" class="fa-dot" data-to="oranges-froze" data-b="tresample" aria-label="Something discovered: The night the oranges froze"></button><button type="button" class="fa-dot" data-to="round-trip" data-b="vandersample" aria-label="The Vandersample side: The round trip that took seven years"></button><button type="button" class="fa-dot" data-to="calendar" aria-label="Calendar: on this day"></button></span><button type="button" class="fa-next"><span class="fa-nx">Next page</span><span class="fa-nx-a" aria-hidden="true">›</span></button></div><p class="fa-live" aria-live="polite"></p></section>
 <nav class="fa-three" aria-label="More ways in"><ul><li><span class="fa-3i"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c.5-4 3-6 6-6s5.5 2 6 6M14 14c3 0 5.5 2 6 6"/></svg></span><span><a href="wheel.html">Explore the family <span aria-hidden="true">→</span></a><small>People, places and generations</small></span></li><li><span class="fa-3i"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></span><span><a href="share.html">Share a memory <span aria-hidden="true">→</span></a><small>Add your photos and stories <a class="fa-3x" href="add-date.html">or add a date</a></small></span></li><li><span class="fa-3i"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/></svg></span><span><a href="mysteries.html">Help solve a mystery <span aria-hidden="true">→</span></a><small>Name faces and fill in the gaps</small></span></li></ul><p class="fa-review">Try it: in this sample nothing you enter is sent.</p></nav>
 <section id="whats-new" class="fa-new" aria-labelledby="wn-h"><h2 id="wn-h" class="fa-h">Recently found</h2><ul class="fa-new-list"><li data-b="vandersample"><a href="discoveries.html?view=stories&amp;book=13"><span class="fa-nthumb"><img src="thumbs/img-ch7ej5zfnu.jpg" alt="" decoding="async" loading="lazy"></span><span class="fa-nt"><b>Charles Vandersample&#x27;s seven-year round trip</b><small>3 Dec 2026 · A family story</small></span></a></li><li><a href="discoveries.html?view=crossings"><span class="fa-nthumb fa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16h18l-3 5H6z"/><path d="M12 3v11M12 4l6 8h-6"/></svg></span><span class="fa-nt"><b>Ocean crossings from seven ports</b><small>3 Dec 2026 · Crossings, in Discoveries</small></span></a></li><li data-b="tresample"><a href="mysteries.html?open=which-richard&amp;from=home"><span class="fa-nthumb fa-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="fa-nt"><b>Which Richard Tresample is ours?</b><small>3 Dec 2026 · A family mystery</small></span></a></li></ul></section>
 <p class="fa-foot"><a href="share-branches.html">Share just some branches</a> <a href="#" class="fa-view-cover" hidden>View album cover</a></p>
@@ -460,6 +627,16 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
 .fa #otd.fa-otd { display: block; max-width: none; margin: 4px 0 14px; padding: 0; border: 0; background: none; }
 .fa #otd.fa-otd .ln { display: block !important; margin: 0 0 8px !important; padding-left: 15px; font: 400 15px/1.45 Inter, system-ui, sans-serif; }
 .fa #otd.fa-otd .ln i { margin-left: -15px; }
+/* FQC-015: notebook rules under the calendar lines, and a small date block in the gutter (no extra frame) */
+.fa-cal #otd.fa-otd { background: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(90, 120, 160, .2) 27px 28px); }
+.fa-cal #otd.fa-otd .ln { margin: 0 !important; line-height: 28px; }
+.fa-cal .fa-spine { display: flex; align-items: center; justify-content: center; }
+.fa-gdate { display: block; width: 26px; padding: 4px 0 3px; background: #fffdf6; border: 1px solid #d9c9a6; border-radius: 4px; text-align: center; color: #6b5444;
+  font: 600 9px/1.1 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 1px 2px rgba(60, 30, 10, .15); }
+.fa-gdate:empty { display: none; }
+.fa-gdate b { display: block; font: 700 13px/1.1 "Playfair Display", Georgia, serif; color: var(--fa-burg); letter-spacing: 0; }
+.fa-alt[hidden], .fa-left > .fa-rec[hidden] { display: none; }
+.fa-rec-p { margin: 0 0 6px; font-size: .95rem; line-height: 1.4; }
 .fa-tabs { padding: 6px 0; }
 .fa-tabs[hidden] { display: none; }
 .fa-tabs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; height: 100%; }
@@ -468,18 +645,23 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
   border: 0; border-radius: 0 14px 14px 0; cursor: pointer; font: 700 .95rem/1.15 "Playfair Display", Georgia, serif; text-align: center; box-shadow: 2px 2px 4px rgba(0, 0, 0, .2); transition: transform .15s; }
 .fa-th.fa-c0 { background: var(--fa-ochre); color: #3a2410; } .fa-th.fa-c1 { background: var(--fa-olive); color: #23260b; }
 .fa-th.fa-c2 { background: var(--fa-red); color: #fff; } .fa-th.fa-c3 { background: var(--fa-orange); color: #2e1608; } .fa-th.fa-c4 { background: #c9a27a; color: #2e1a0c; }
-.fa-th[aria-current="true"] { transform: translateX(6px); box-shadow: 4px 3px 6px rgba(0, 0, 0, .3), inset 4px 0 0 rgba(255, 255, 255, .55); }
+.fa-th[aria-current="true"] { transform: translateX(10px); box-shadow: 4px 3px 6px rgba(0, 0, 0, .3), inset 0 0 0 3px rgba(255, 253, 246, .9); }
+/* FQC-013: the open page's tab is marked by more than colour: it stands out, has a cream edge and an underlined name */
+.fa-th[aria-current="true"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Under the book: round Previous / Next, a dot for each spread, and a handwritten nudge. */
 .fa-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 0 2px; }
 .fa-bar[hidden] { display: none; }
 .fa-bar button.fa-prev, .fa-bar button.fa-next { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #b79c6a; background: #f1e4c4; color: var(--fa-burg); font: 700 26px/1 Georgia, serif; cursor: pointer; box-shadow: 0 2px 3px rgba(0, 0, 0, .12); }
+/* FQC-013: Next names the page it turns to */
+.fa-bar button.fa-next { width: auto; min-height: 48px; height: auto; border-radius: 24px; padding: 4px 12px 4px 18px; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; }
+.fa-nx { font: 600 1rem/1.25 Inter, system-ui, sans-serif; }
+.fa-nx-a { font: 700 26px/1 Georgia, serif; }
 .fa-bar button:disabled { opacity: .4; cursor: default; }
 .fa-dots { display: inline-flex; gap: 0; }
 .fa-dot { width: 28px; height: 44px; border: 0; background: none; cursor: pointer; position: relative; }
 .fa-dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: #d6c49c; }
-.fa-dot[aria-current="true"]::after { background: var(--fa-burg); }
+.fa-dot[aria-current="true"]::after { background: var(--fa-burg); width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; }
 .fa-dot:focus-visible { outline: 3px solid var(--fa-burg); outline-offset: -6px; border-radius: 8px; }
-.fa-flip { font-family: "Caveat", cursive; font-weight: 600; font-size: 1.3rem; color: var(--fa-mut); margin-left: 8px; }
 .fa-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 /* The cover: first visit, or View album cover. */
 .fa-cover { background: linear-gradient(160deg, #7a2a40, #5c1d2f); border-radius: 14px; min-height: 424px; padding: 28px; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 32px rgba(60, 24, 34, .32);
@@ -487,8 +669,8 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
 .fa-cover[hidden] { display: none; }
 .fa-covered .fa-book, .fa-covered .fa-bar { display: none; }
 .fa-cover-in { text-align: center; border: 2px solid rgba(217, 164, 65, .6); border-radius: 8px; padding: 26px 34px; max-width: 580px; }
-.fa-cover-pic { display: inline-block; background: #fffdf6; padding: 6px; transform: rotate(-1.5deg); margin-bottom: 14px; }
-.fa-cover-pic img { display: block; width: 180px; height: 120px; object-fit: cover; }
+.fa-cover-pic { display: block; position: relative; box-sizing: border-box; width: min(192px, 100%); height: 132px; margin-inline: auto; background: #fffdf6; padding: 6px; transform: rotate(-1.5deg); margin-bottom: 14px; }
+.fa-cover-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }   /* Halley 19 Dec "bad cropping": the whole photo, never a cut-off head */
 .fa-cover-k { margin: 0; font: 600 12px/1.4 Inter, system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #ecc97a; }
 .fa-cover-t { margin: 6px 0 18px; font: 700 clamp(1.5rem, 3.4vw, 2.3rem)/1.15 "Playfair Display", Georgia, serif; color: #f2d58f; text-shadow: 0 1px 0 rgba(0, 0, 0, .45), 0 -1px 0 rgba(255, 255, 255, .12); }
 .fa-open { min-height: 48px; padding: 0 24px; border-radius: 10px; border: 0; background: var(--fa-ochre); color: #2e1a0c; font: 700 16px/1 Inter, system-ui, sans-serif; cursor: pointer; }
@@ -539,7 +721,6 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   .fa-tabs { display: none !important; }
   .fa-album { display: flex; flex-direction: column; }
   .fa-bar { order: -1; padding: 0 0 8px; }
-  .fa-flip { display: none; }
   .fa-spread { grid-template-columns: minmax(0, 1fr); min-height: 0; box-shadow: none; }
   .fa-spine { display: none; }
   .fa-left, .fa-right { background: var(--fa-cream); }
@@ -556,6 +737,11 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   .fa-cover { min-height: 340px; padding: 18px; }
   .fa-cover-in { padding: 20px 16px; }
 }
+@media (max-width: 599px) {   /* FQC-013 on phones: Previous left, the named Next right, the dots under them */
+  .fa-bar { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
+  .fa-dots { order: 3; flex-basis: 100%; justify-content: center; }
+  .fa-bar button.fa-next { flex: 1 1 0; min-width: 0; }   /* fills the row, so it keeps one place and size on every page */
+}
 @media (max-width: 480px) {
   .fa-left { padding: 12px 10px 4px; }
   .fa-rec, .fa-only-rec .fa-rec { padding: 12px 14px 10px; }
@@ -568,13 +754,37 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
 </style>
 <script id="fa-album-js">(function () {
   var al = document.querySelector('.fa-album'); if (!al || al.classList.contains('fa-none')) return;
-  var KEY = 'ff-album:' + location.pathname, SEEN = 'ff-album-cover:' + location.pathname;
+  var ALBUM_PATH = location.pathname.replace(/index\.html$/, ''), KEY = 'ff-album:' + ALBUM_PATH, SEEN = 'ff-album-cover:' + ALBUM_PATH;   // / and /index.html are the same Home (C7 FQC-058 smoke)
   var all = [].slice.call(al.querySelectorAll('.fa-spread')), bar = al.querySelector('.fa-bar'), nav = al.querySelector('.fa-tabs');
   var live = al.querySelector('.fa-live'), cover = al.querySelector('.fa-cover');
   var ok = all.filter(function (s) { return getComputedStyle(s).display !== 'none'; });
   if (!ok.length) return;
   al.classList.add('fa-js');
   var at = 0;
+  // FQC-013: the forward control names the page it turns to (the tab / dot name of that spread)
+  function theme(s) { var d = bar && bar.querySelector('.fa-dot[data-to="' + s.getAttribute('data-spread') + '"]'); return d ? d.getAttribute('aria-label').split(':')[0] : s.querySelector('h2').textContent; }
+  function wideNext() {   // the same width on every page, so Previous, the dots and Next never move (the "fixed" rule)
+    var nb = bar && bar.querySelector('.fa-next'), nx = nb && nb.querySelector('.fa-nx'); if (!nx || al.classList.contains('fa-covered')) return;   // measured once the cover is opened (06 F-al-a)
+    var tall = innerWidth < 600, keep = nx.textContent, w = 0;   // phones: the button fills its row, so keep its height instead
+    nb.style.minWidth = ''; nb.style.minHeight = '';
+    ok.slice(1).map(theme).concat(['']).forEach(function (t) { nx.textContent = t ? 'Next: ' + t : 'Last page'; w = Math.max(w, tall ? nb.offsetHeight : nb.offsetWidth); });
+    nx.textContent = keep; nb.style[tall ? 'minHeight' : 'minWidth'] = w + 'px';
+  }
+  // FQC-012: a picture that does not load leaves no empty frame. Its spread falls back to typed words.
+  function broken(im) {
+    var cp = im.closest('.fa-cover-pic'); if (cp) { cp.remove(); return; }
+    var sp = im.closest('.fa-spread'), fig = im.closest('.fa-pf'); if (fig) fig.remove();
+    if (!sp || sp.querySelector('.fa-pf')) return;
+    sp.classList.remove('fa-has-pic'); sp.classList.add('fa-only-rec', 'fa-nopic');
+    var a = sp.querySelector('.fa-alt'), t = sp.querySelector('.fa-text[data-nopic]');
+    if (a) { [].forEach.call(sp.querySelectorAll('.fa-left > .fa-rec'), function (r) { r.hidden = true; }); a.hidden = false; }
+    if (t) t.textContent = t.getAttribute('data-nopic');
+    [].forEach.call(sp.querySelectorAll('.fa-look'), function (l) { l.parentNode.remove(); });
+    even();
+  }
+  [].forEach.call(al.querySelectorAll('img'), function (im) {
+    if (im.complete && !im.naturalWidth) broken(im); else im.addEventListener('error', function () { broken(im); });
+  });
   function get(k, st) { try { return st.getItem(k); } catch (e) { return null; } }
   function put(k, v, st) { try { st.setItem(k, v); } catch (e) {} }
   function show(i, how) {
@@ -583,7 +793,8 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
     at = i;
     all.forEach(function (s) { s.classList.toggle('fa-on', s === ok[at]); s.classList.remove('fa-fwd', 'fa-back'); });
     if (turn) { void ok[at].offsetWidth; ok[at].classList.add(turn); }
-    if (bar) { bar.querySelector('.fa-prev').disabled = at === 0; bar.querySelector('.fa-next').disabled = at === ok.length - 1; }
+    if (bar) { bar.querySelector('.fa-prev').disabled = at === 0; bar.querySelector('.fa-next').disabled = at === ok.length - 1;
+      bar.querySelector('.fa-nx').textContent = at < ok.length - 1 ? 'Next: ' + theme(ok[at + 1]) : 'Last page'; }
     [].forEach.call(al.querySelectorAll('.fa-th, .fa-dot'), function (b) {
       if (b.getAttribute('data-to') === ok[at].getAttribute('data-spread')) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
@@ -605,11 +816,11 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   var saved = get(KEY, sessionStorage), start = 0;
   ok.forEach(function (s, i) { if (s.getAttribute('data-spread') === saved) start = i; });
   show(start); even();
-  addEventListener('load', even); addEventListener('resize', even);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(even);
+  addEventListener('load', function () { even(); wideNext(); }); addEventListener('resize', function () { even(); wideNext(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { even(); wideNext(); });
   [].forEach.call(al.querySelectorAll('.fa-spread img'), function (im) { if (!im.complete) im.addEventListener('load', even); });
   if (bar && ok.length > 1) {
-    bar.hidden = false;
+    bar.hidden = false; wideNext();
     bar.querySelector('.fa-next').addEventListener('click', function () { show(at + 1, 1); });
     bar.querySelector('.fa-prev').addEventListener('click', function () { show(at - 1, 1); });
   }
@@ -626,14 +837,16 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   function openCover(on) {
     if (!cover) return;
     cover.hidden = !on; al.classList.toggle('fa-covered', on);
-    if (on) cover.querySelector('.fa-open').focus();
+    if (on) cover.querySelector('.fa-open').focus({ preventScroll: true });   /* TAB-BAR-FIXED-15DEC */
   }
   if (cover) {
     cover.querySelector('.fa-open').addEventListener('click', function () {
-      put(SEEN, '1', localStorage); openCover(false); even();
+      put(SEEN, '1', localStorage); openCover(false); even(); wideNext();
       var h = ok[at].querySelector('h2'); h.tabIndex = -1; h.focus();
     });
-    if (!get(SEEN, localStorage) && !saved) openCover(true);
+    // FQC-058: a new arrival at Home starts at the cover. Keep the saved spread for opening the album.
+    var navigation = performance.getEntriesByType('navigation')[0];
+    if (!navigation || navigation.type === 'navigate' || (!get(SEEN, localStorage) && !saved)) openCover(true);
     var vc = document.querySelector('.fa-view-cover');
     if (vc) { vc.hidden = false; vc.addEventListener('click', function (e) { e.preventDefault(); openCover(true); al.scrollIntoView({ block: 'nearest' }); }); }
   }
@@ -645,6 +858,7 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   var now = new Date(), m = now.getMonth() + 1, d = now.getDate(), q = m + '-' + d;
   var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   var wd = document.getElementById('fa-cal-wd'); if (wd) wd.textContent = WD[now.getDay()];
+  var gd = document.getElementById('fa-gdate'); if (gd) gd.innerHTML = '<b>' + d + '</b>' + MN[m - 1].slice(0, 3);
   var go = document.getElementById('fa-cal-go'); if (go) go.href = 'calendar.html?d=' + q;
   var h = document.getElementById('fa-calendar-h'); if (h) h.textContent = 'On this day, ' + d + ' ' + MN[m - 1];
   var later = E.filter(function (e) { return e.m === m && e.d > d; }).sort(function (a, b) { return a.d - b.d || (a.y || 0) - (b.y || 0); });
@@ -683,7 +897,7 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
     box.innerHTML = ev.slice(0, 3).map(line).join('') + (ev.length > 3 ? '<span class="ln more" style="display:block"><a href="calendar.html?d=' + m + '-' + d + '">and ' + (ev.length - 3) + ' more</a></span>' : '');
   } else {
     var key = function (e) { return ((e.m - m + 12) % 12) * 40 + (e.d - d) + (e.m === m && e.d < d ? 480 : 0); };
-    var n = E.slice().sort(function (a, b) { return key(a) - key(b); })[0];
+    var n = E.filter(function (e) { return e.d; }).sort(function (a, b) { return key(a) - key(b); })[0];   /* FQC-017: month-only rows are not days */
     function relDay(m, d) { var t = new Date(); t.setHours(0, 0, 0, 0); var x = new Date(t.getFullYear(), m - 1, d); if (x < t) x.setFullYear(x.getFullYear() + 1); var n = Math.round((x - t) / 864e5); return n === 1 ? 'tomorrow, ' : (n > 1 && n < 7 ? ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()] + ', ' : ''); }
     box.innerHTML = '<span class="ln" style="display:block;color:#4a4250">Nothing recorded for today. Next: ' + relDay(n.m, n.d) + '<a href="calendar.html?d=' + n.m + '-' + n.d + '">' + n.d + ' ' + MN[n.m - 1] + '</a></span>';
   }

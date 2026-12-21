@@ -35,39 +35,34 @@ CSS = r'''<style id="papers-daily-15dec">
 #view-papers[data-mode="daily"] { max-width: 1240px; }
 #view-papers[data-mode="daily"] .pp-bar, #view-papers[data-mode="daily"] .pp-front, #view-papers[data-mode="daily"] .pp-view { display: none !important; }
 #view-papers:not([data-mode="daily"]) .pd { display: none; }
-.pd-bar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: thin; }
 .pd-tb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 999px;
-  border: 1px solid #2a1a2c; background: #fff; color: #2a1a2c; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
-.pd-tb:hover { background: #F2EEE6; }
-.pd-tb[aria-pressed="true"] { background: #2a1a2c; color: #fff; }
-.pd-tb[disabled] { opacity: .4; cursor: default; background: #fff; }
+  border: 1px solid #1d1b19; background: transparent; color: #1d1b19; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.pd-tb:hover { background: rgba(29,27,25,.08); }
+.pd-tb[disabled] { opacity: .35; cursor: default; background: transparent; }
 .pd-tb:focus-visible, .pd-sel:focus-visible { outline: 3px solid #351f38; outline-offset: 2px; }
 .pd-tb.rd { padding: 0; width: 44px; }
-/* the section tabs look like the Finds tabs above them (the brand's own navigation) */
-.pd-secs { display: inline-flex; flex: none; gap: 2px; padding: 0; border-radius: 999px; background: #351f38; }
-.pd-secs .pd-tb { border: 0; background: transparent; color: #f1e7cf; font: 500 15px/1 Inter, system-ui, sans-serif; padding: 0 16px; }
-.pd-secs .pd-tb:hover { background: rgba(241,231,207,.12); }
-.pd-secs .pd-tb[aria-pressed="true"] { background: #cad942; color: #351f38; }
-.pd-secs .pd-tb[disabled] { background: transparent; opacity: .45; }
-.pd-secs .pd-tb:focus-visible { outline: 3px solid #cad942; outline-offset: 2px; }
-.pd-s { display: none; }
-@media (max-width: 430px) { .pd-secs .pd-l { display: none; } .pd-s { display: inline; } .pd-secs .pd-tb { padding: 0 4px; } }
-@media (max-width: 600px) { html.ff-big .pd-secs .pd-l { display: none; } html.ff-big .pd-s { display: inline; } html.ff-big .pd-secs .pd-tb { padding: 0 3px; font-size: 12px; } html.ff-big .pd-secs { gap: 0; } }
-@media (max-width: 360px) { html.ff-big .pd-secs { flex-wrap: wrap; border-radius: 22px; row-gap: 2px; } }   /* C7 F-gz-a: the tab row wraps rather than pan the page */
 .pd-tb svg { width: 18px; height: 18px; }
-#pd-n { flex: none; min-width: 7.6em; text-align: center; font: 600 13px/1 Inter, system-ui, sans-serif; color: #2a1a2c; }
-.pd-gap { flex: none; width: 1px; height: 26px; margin: 0 4px; background: #d9cfbd; }
-.pd-sel { flex: none; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid #2a1a2c; background: #fff; color: #2a1a2c; font: 600 13px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.pd-s { display: none; }
+/* Halley 15 Dec 11:56 am PT: the sections read like a newspaper's own index, under the masthead, each with its article count */
+.pd-secs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; margin: 6px 0 0; border-top: 3px double #1d1b19; }
+.pd-secs .pd-tb { flex: 0 1 auto; gap: 7px; border: 0; border-left: 1px solid #8f877a; border-radius: 0; padding: 0 14px; font: 700 13px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: .08em; text-transform: uppercase; }
+.pd-secs .pd-tb:first-child { border-left: 0; }
+.pd-secs .pd-tb[aria-pressed="true"] { background: #1d1b19; color: #f4f1e9; }
+.pd-secs .pd-tb:focus-visible { outline-offset: -3px; }
+.pd-c { display: inline-block; min-width: 2ch; padding: 2px 5px; border: 1px solid currentColor; border-radius: 999px; font: 700 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: 0; text-align: center; }
+.sr-pd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pd-line { grid-column: 1 / -1; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 44px; align-items: center; gap: 10px; margin: 0; padding: 4px 0; border-top: 1px solid #1d1b19; border-bottom: 1px solid #1d1b19;
+  font-size: 12px; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; }
+.pd-line .pd-where { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 14px; text-align: center; min-width: 0; }
+.pd-line #pd-sec { font-weight: 700; }
+#pd-date, #pd-pg { display: none; }
+.pd-sel { flex: none; min-height: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid #1d1b19; background: transparent; color: #1d1b19; font: 600 13px/1 Inter, system-ui, sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
 .pd-page { --c: 4; --pic: 150px; --lpic: 330px; box-sizing: border-box; padding: 12px 18px 16px; color: #1d1b19; font-family: Georgia, 'Times New Roman', serif;
   background-color: #efebe1; background-image: linear-gradient(170deg, #f4f1e9, #e9e4d8 60%, #e2dbcc); box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 6px 18px rgba(42,26,44,.14); }
 .pd-mast { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 10px; }
 .pd-ear { margin: 0 0 6px; padding: 4px 6px; border: 1px solid #1d1b19; font: 600 10px/1.25 Inter, system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; justify-self: start; max-width: 11em; }
 .pd-ear.r { justify-self: end; text-align: right; }
 .pd-name { margin: 0; font: 700 44px/1 'Old English Text MT', 'UnifrakturCook', 'Playfair Display', Georgia, serif; letter-spacing: -.01em; text-align: center; white-space: nowrap; }
-.pd-line { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; margin: 6px 0 0; padding: 3px 0; border-top: 3px double #1d1b19; border-bottom: 1px solid #1d1b19;
-  font-size: 12px; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-.pd-line span { overflow: hidden; text-overflow: ellipsis; }
-.pd-line #pd-sec { font-weight: 700; }
 .pd-cols { display: grid; grid-template-columns: repeat(var(--c), minmax(0, 1fr)); grid-auto-flow: row dense; margin: 0 0 0 -1px; overflow: hidden; }
 .pd-st { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; padding: 10px 12px 12px; border: 0; border-left: 1px solid #8f877a; border-bottom: 1px solid #8f877a;
   border-radius: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
@@ -85,7 +80,7 @@ CSS = r'''<style id="papers-daily-15dec">
 .pd-mini .bd { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; text-align: justify; hyphens: auto; }
 .pd-st:not(.lead) .pd-mini .bd { display: none; }
 .pd-t { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; height: 5.6em; font-size: 14px; line-height: 1.4; text-align: justify; hyphens: auto; }
-.pd-t::first-letter { font-weight: 700; }
+.pd-t::first-letter { font-weight: 700; font-size: 1.15em; line-height: 0; }   /* FQC-029 (18 Dec): the bold first letter a little taller, on the same baseline; line spacing unchanged */
 .pd-m { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; height: 1.35em; overflow: hidden; font: 500 11px/1.35 Inter, system-ui, sans-serif; color: #4a4250; white-space: nowrap; }
 .pd-m .pp { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #2a1a2c; }
 .pd-m .pp svg { width: 12px; height: 12px; }
@@ -109,15 +104,17 @@ CSS = r'''<style id="papers-daily-15dec">
   .pd-ear { display: none; }
   .pd-name { font-size: min(30px, 8.5vw); white-space: normal; }
   html.ff-big .pd-name { font-size: min(30px, 6.8vw); }
-  .pd-line #pd-date { display: none; }
-  .pd-bar { flex-wrap: wrap; overflow: visible; row-gap: 6px; }
-  .pd-bar .pd-gap { display: none; }
-  .pd-secs { order: 9; flex: 1 1 100%; }
-  .pd-secs .pd-tb { flex: 1 1 auto; padding: 0 5px; font-size: 14px; }
-  #pd-n { min-width: 0; flex: 1 1 auto; }
+  .pd-secs .pd-tb { flex: 1 1 auto; padding: 0 8px; border-left: 0; }   /* wrapped rows: no stray rules */
+  .pd-line { grid-template-columns: 44px minmax(0, 1fr) 44px; row-gap: 4px; }
+  .pd-line .pd-sel { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }
 html.ff-big .pd-page { --c: 3; }
+@media (max-width: 430px) { .pd-secs .pd-l { display: none; } .pd-s { display: inline; } .pd-secs .pd-tb { padding: 0 6px; letter-spacing: .04em; }
+  .pd-line .pd-where { flex-direction: column; align-items: center; min-height: 2.7em; letter-spacing: .02em; } }   /* section over count: two lines on every page, so the arrows never move */
+@media (max-width: 600px) { html.ff-big .pd-secs .pd-l { display: none; } html.ff-big .pd-s { display: inline; } html.ff-big .pd-secs .pd-tb { padding: 0 5px; letter-spacing: .02em; } }   /* the index wraps, never pans (C7 F-gz-a) */
 @media (max-width: 900px) { html.ff-big .pd-page { --c: 1; } html.ff-big .pd-st.lead { grid-column: span 1; } }
+html.ff-big .pd-secs .pd-l { display: none; } html.ff-big .pd-s { display: inline; } html.ff-big .pd-secs .pd-tb { padding-left: 11px; padding-right: 11px; }   /* 06 L-np-a: Bigger text keeps the seven sections on one row on a desktop */
+@media (max-width: 1180px) { .pd-secs .pd-l { display: none; } .pd-s { display: inline; } }   /* 06 L-np-b: short labels below 1180 px keep one row */
 /* the shared viewer in paper mode: one size for every clipping */
 #viewer .v-art, #viewer .v-marks[hidden] { display: none; }
 #viewer.np .vbox { height: min(92vh, 860px); }
@@ -168,18 +165,11 @@ html.ff-big #viewer.np .zoom-box { zoom: .8; }   /* Bigger text zooms the page; 
 
 HTML = '''  <!-- PAPERS-DAILY-15DEC page -->
   <div class="pd" id="pd">
-    <div class="pd-bar" role="group" aria-label="Turn the paper">
-      <button type="button" class="pd-tb rd" id="pd-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <span id="pd-n" aria-live="polite"></span>
-      <button type="button" class="pd-tb rd" id="pd-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      <span class="pd-gap" aria-hidden="true"></span>
-      <span class="pd-secs" role="group" aria-label="Sections"><button type="button" class="pd-tb" data-sec="front" aria-pressed="false"><span class="pd-l">Front page</span><span class="pd-s">Front</span></button><button type="button" class="pd-tb" data-sec="news" aria-pressed="false"><span class="pd-l">Family news</span><span class="pd-s">News</span></button><button type="button" class="pd-tb" data-sec="wed" aria-pressed="false">Weddings</button><button type="button" class="pd-tb" data-sec="obit" aria-pressed="false"><span class="pd-l">Obituaries</span><span class="pd-s">Obits</span></button><button type="button" class="pd-tb" data-sec="all" aria-pressed="false">All</button></span>
-      <select class="pd-sel" id="pd-yrs" aria-label="Years"><option value="">All years</option></select>
-    </div>
     <article class="pd-page" id="pd-page" aria-labelledby="pd-name">
       <header class="pd-mast">
         <p class="pd-ear l" id="pd-earl"></p><h2 class="pd-name" id="pd-name">@@MASTHEAD@@</h2><p class="pd-ear r" id="pd-earr">Every story is about your family</p>
-        <p class="pd-line"><span id="pd-date"></span><span id="pd-sec"></span><span id="pd-pg"></span></p>
+        <nav class="pd-secs" aria-label="Sections of the paper"><button type="button" class="pd-tb" data-sec="front" aria-pressed="false"><span class="pd-l">Front page</span><span class="pd-s">Front</span> <span class="pd-c" data-n="front">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="news" aria-pressed="false"><span class="pd-l">Family news</span><span class="pd-s">News</span> <span class="pd-c" data-n="news">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="wed" aria-pressed="false">Weddings <span class="pd-c" data-n="wed">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="obit" aria-pressed="false"><span class="pd-l">Obituaries</span><span class="pd-s">Obits</span> <span class="pd-c" data-n="obit">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="cook" aria-pressed="false">Cooking <span class="pd-c" data-n="cook">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="travel" aria-pressed="false">Travel <span class="pd-c" data-n="travel">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="all" aria-pressed="false"><span class="pd-l">All articles</span><span class="pd-s">All</span> <span class="pd-c" data-n="all">0</span><span class="sr-pd" data-w="1"> articles</span></button></nav>
+        <div class="pd-line" role="group" aria-label="Turn the paper"><button type="button" class="pd-tb rd" id="pd-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><p class="pd-where" style="margin:0"><span id="pd-sec"></span><span id="pd-n" aria-live="polite"></span><span id="pd-date"></span><span id="pd-pg"></span></p><select class="pd-sel" id="pd-yrs" aria-label="Years"><option value="">All years</option></select><button type="button" class="pd-tb rd" id="pd-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
       </header>
       <div class="pd-cols" id="pd-cols" role="list"></div>
     </article>
@@ -195,8 +185,11 @@ JS = r'''
      story about this family, and each story opened in the shared picture viewer at one fixed size. Built by
      tools/papers_daily_15dec.py; do not edit by hand. */
   var PD_TX = window.FF_PAPER_TEXT || { texts: {}, boxes: {}, held: [] };
-  var PD_SEC = [['front', 'Front page'], ['news', 'Family news'], ['wed', 'Weddings'], ['obit', 'Obituaries'], ['all', 'All stories']];
-  var PD_KIND = { news: 'Family news', wed: 'Wedding', obit: 'Obituary' };
+  var PD_SEC = [['front', 'Front page'], ['news', 'Family news'], ['wed', 'Weddings'], ['obit', 'Obituaries'], ['cook', 'Cooking'], ['travel', 'Travel'], ['all', 'All articles']];
+  var PD_KIND = { news: 'Family news', wed: 'Wedding', obit: 'Obituary', cook: 'Cooking', travel: 'Travel' };
+  var pdSecBase = ppSec; ppSec = function (x) {   // sections follow the clipping's own headline, unless the keeper put the story in one ("secs")
+    var S = (window.FF_PAPER_TEXT || {}).secs || {}, f = x && x.img ? String(x.img).split('?')[0].slice(String(x.img).split('?')[0].lastIndexOf('/') + 1) : '', k = x && (S[f] || S['head:' + (x.head0 || x.head)]);
+    return PD_KIND[k] ? k : pdSecBase(x && x.head0 ? { head: x.head0, deck: x.deck } : x); };
   var PD_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   var pd = { pg: 0, dec: '', pages: [], keep: null, hl: false, at: null, all: false, has: {} };
   function pdBase(f) { f = String(f || ''); return f.slice(f.lastIndexOf('/') + 1); }
@@ -243,23 +236,24 @@ JS = r'''
   function pdFrontN() { return window.matchMedia('(max-width: 600px)').matches ? 2 : 4; }
   function pdList() { return ppListAll().filter(function (x) { return !pd.dec || ppDec(x) === pd.dec; }); }
   function pdBuild() {
-    var L = pdList(), per = pdPer(), pages = [], by = { news: [], wed: [], obit: [] };
+    var L = pdList(), per = pdPer(), pages = [], by = { news: [], wed: [], obit: [], cook: [], travel: [] };
     L.forEach(function (x) { by[ppSec(x)].push(x); });
-    var order = by.news.concat(by.wed, by.obit);
+    var order = by.news.concat(by.wed, by.obit, by.cook, by.travel);
     if (L.length) {   // the front page: the story with the most family in it leads, then the best of each section
       var score = function (x) { return pdWho(x).length * 10 + (pdScan(x) || !x.img ? 3 : 0) + (x.y ? 1 : 0); };
       var best = function (a) { return a.slice().sort(function (p, q) { return score(q) - score(p) || (p.y || 9999) - (q.y || 9999); }); };
       var lead = best(order)[0], front = [lead], want = pdFrontN();
-      ['obit', 'wed', 'news'].forEach(function (s) { var c = best(by[s]).filter(function (x) { return front.indexOf(x) < 0; })[0]; if (c && front.length <= want) front.push(c); });
+      ['obit', 'wed', 'news', 'cook', 'travel'].forEach(function (s) { var c = best(by[s]).filter(function (x) { return front.indexOf(x) < 0; })[0]; if (c && front.length <= want) front.push(c); });
       best(order).forEach(function (x) { if (front.length <= want && front.indexOf(x) < 0) front.push(x); });
-      pages.push({ sec: 'front', items: front });
+      pages.push({ sec: 'front', items: front, from: 1 });
     }
-    ['news', 'wed', 'obit'].forEach(function (s) { for (var i = 0; i < by[s].length; i += per) pages.push({ sec: s, items: by[s].slice(i, i + per), n: i / per + 1, of: Math.ceil(by[s].length / per) }); });
+    ['news', 'wed', 'obit', 'cook', 'travel'].forEach(function (s) { for (var i = 0; i < by[s].length; i += per) pages.push({ sec: s, items: by[s].slice(i, i + per), n: i / per + 1, of: Math.ceil(by[s].length / per), from: i + 1, tot: by[s].length }); });
     if (pd.all) {   // Halley 15 Dec: an "All" filter, every article in date order
       var A = L.slice().sort(function (p, q) { return (p.y || 9999) - (q.y || 9999); }); pages = [];
-      for (var j = 0; j < A.length; j += per) pages.push({ sec: 'all', items: A.slice(j, j + per) });
+      for (var j = 0; j < A.length; j += per) pages.push({ sec: 'all', items: A.slice(j, j + per), from: j + 1, tot: A.length });
     }
-    pd.pages = pages; pd.order = order; pd.has = { front: !!L.length, news: !!by.news.length, wed: !!by.wed.length, obit: !!by.obit.length, all: !!L.length };
+    pd.pages = pages; pd.order = order; pd.cnt = { front: pages.length && !pd.all ? pages[0].items.length : Math.min(L.length, pdFrontN() + 1), news: by.news.length, wed: by.wed.length, obit: by.obit.length, cook: by.cook.length, travel: by.travel.length, all: L.length };
+    pd.has = { front: !!L.length, news: !!by.news.length, wed: !!by.wed.length, obit: !!by.obit.length, cook: !!by.cook.length, travel: !!by.travel.length, all: !!L.length };
   }
   function pdPic(x) {
     if (pdScan(x)) { var th = (typeof frThumb === 'function' && frThumb(x.img)) || x.img; return '<img data-ffpic src="' + esc(th) + '" alt="" loading="lazy" decoding="async">'; }
@@ -277,9 +271,12 @@ JS = r'''
     var P = pd.pages, cols = document.getElementById('pd-cols');
     pd.pg = Math.min(Math.max(0, pd.pg), Math.max(0, P.length - 1));
     var pg = P[pd.pg], all = ppListAll(), ys = all.map(function (z) { return z.y; }).filter(Boolean).sort(function (a, b) { return a - b; });
-    document.getElementById('pd-earl').textContent = ys.length ? 'Stories from ' + ys[0] + (ys[ys.length - 1] !== ys[0] ? ' to ' + ys[ys.length - 1] : '') : '\u00a0';
+    document.getElementById('pd-earl').textContent = all.length ? all.length + (all.length === 1 ? ' article' : ' articles') + (ys.length ? ', ' + ys[0] + (ys[ys.length - 1] !== ys[0] ? ' to ' + ys[ys.length - 1] : '') : '') : '\u00a0';
     document.getElementById('pd-date').textContent = ys.length ? ys[0] + (ys[ys.length - 1] !== ys[0] ? ' to ' + ys[ys.length - 1] : '') : '\u00a0';
-    document.getElementById('pd-n').textContent = P.length ? 'Page ' + (pd.pg + 1) + ' of ' + P.length : '';
+    var c = pd.cnt || {}, an = function (n) { return n + (n === 1 ? ' article' : ' articles'); };
+    document.getElementById('pd-n').textContent = !pg ? '' : pg.sec === 'front' ? pg.items.length + ' of ' + an(c.all)
+      : pg.tot <= pg.items.length ? an(pg.tot) : 'Articles ' + pg.from + (pg.items.length > 1 ? '\u2013' + (pg.from + pg.items.length - 1) : '') + ' of ' + pg.tot;
+    document.querySelectorAll('#pd .pd-c[data-n]').forEach(function (e) { var k = c[e.getAttribute('data-n')] || 0; e.textContent = String(k); e.nextElementSibling.textContent = k === 1 ? ' article' : ' articles'; });
     document.getElementById('pd-prev').disabled = pd.pg <= 0; document.getElementById('pd-next').disabled = pd.pg >= P.length - 1;
     document.querySelectorAll('#pd .pd-tb[data-sec]').forEach(function (b) { var s = b.getAttribute('data-sec'); b.disabled = !pd.has[s]; b.setAttribute('aria-pressed', String(!!pg && pg.sec === s)); });
     var secName = pg ? PD_SEC.filter(function (s) { return s[0] === pg.sec; })[0][1] : '';
@@ -314,6 +311,8 @@ JS = r'''
   function pdOpen(i, from) {
     var x = (window.DISCOVERY_PAPERS || [])[i]; if (!x) return;
     var L = pd.order.indexOf(x) >= 0 ? pd.order : pdList(), list = L.map(pdItem), at = L.indexOf(x);
+    if (at < 0) return;   // KEEP-ARTICLE-21DEC: an article that is not in the list never opens as the first one in it (G3 20 Dec)
+    pdGone(false);
     pd.at = i; try { history.replaceState(null, '', url() + (url().indexOf('?') < 0 ? '?' : '&') + 'paper=' + i); } catch (e) {}
     openViewer(list, Math.max(0, at), '', from || null);
   }
@@ -390,6 +389,23 @@ JS = r'''
       var s = document.querySelector('#pd-cols [data-pp="' + ppGlobal(x) + '"]'); if (s) s.focus({ preventScroll: false });
     }
   }).observe(V, { attributes: true, attributeFilter: ['hidden'] });
+  /* KEEP-ARTICLE-21DEC (G3 20 Dec): a saved article keeps its identity. Outside the remembered branches it widens the
+     view to every branch; outside what this visitor may see at all it says so and opens nothing. An open article
+     follows a branch change: the same article in the new list, or the viewer closes. */
+  function pdGone(on) {
+    var n = document.getElementById('pd-gone'); if (!on) { if (n) n.remove(); return; }
+    if (!n) { n = document.createElement('p'); n.id = 'pd-gone'; n.setAttribute('role', 'status'); n.style.cssText = 'margin:8px 0;font-weight:600'; var p = document.getElementById('pd'); p.parentNode.insertBefore(n, p); }
+    n.textContent = 'That newspaper article is not part of what is shared here.';
+  }
+  function pdKeepOpen() {
+    if (V.hidden || !viewer.list) return; var d = viewer.list[viewer.pos]; if (!d || !d.np) return;
+    if (ppListAll().indexOf(d.x) < 0) {   // 06 F-ka-b: the article's slot is gone, so focus lands on the paper, not the page body
+      closeViewer();
+      setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && a.isConnected && !V.contains(a)) return; var s = document.getElementById('pd');   /* the paper itself: its slots are redrawn on a branch change */ if (s) { if (!s.hasAttribute('tabindex') && s.tagName !== 'BUTTON') s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: true }); } }, 0);
+      return;
+    }
+    pdOpen(ppGlobal(d.x), viewer.back);
+  }
   /* the Newspapers view now always shows the paper; ?paper=N opens that story over it */
   renderPapers = function () {
     var v = document.getElementById('view-papers'); v.setAttribute('data-mode', 'daily'); papers.mode = 'daily';
@@ -397,12 +413,14 @@ JS = r'''
     pdBuild();
     if (want !== null && want !== undefined) {
       var x = (window.DISCOVERY_PAPERS || [])[want];
+      if (x && ppListAll().indexOf(x) < 0 && !isAll()) { state.branch = 'all'; renderPills(); try { if (window.FFExplore && FFExplore.everyone && FFExplore.branches && FFExplore.branches().length) FFExplore.everyone(); } catch (e) {} pdBuild(); }   // KEEP-ARTICLE-21DEC: the header choice too, so the page, the address and the header agree
+      if (x && ppListAll().indexOf(x) < 0) { x = null; pdGone(true); try { history.replaceState(null, '', url()); } catch (e) {} } else pdGone(false);
       if (x && pd.dec && ppDec(x) !== pd.dec) { pd.dec = ''; document.getElementById('pd-yrs').value = ''; pdBuild(); }
       var w = -1; pd.pages.forEach(function (p, i) { if (w < 0 && p.sec !== 'front' && p.items.indexOf(x) >= 0) w = i; }); if (w >= 0) pd.pg = w;
       pdRender(); if (x) setTimeout(function () { pdOpen(+want, document.querySelector('#pd-cols [data-pp="' + want + '"]')); }, 0);
       return;
     }
-    pdRender();
+    pdRender(); pdKeepOpen();   // KEEP-ARTICLE-21DEC
   };
   turnPaper = function (d) {
     var a = document.activeElement; if (a && a.tagName === 'SELECT') return;
@@ -412,7 +430,7 @@ JS = r'''
   var pdLandBase = ppLand;
   ppLand = function () {
     if (state.view !== 'papers') return;
-    var b = document.querySelector('#pd .pd-bar'); if (!b) { pdLandBase(); return; }
+    var b = document.getElementById('pd-page'); if (!b) { pdLandBase(); return; }
     var h = document.querySelector('header.top'), cover = 0; if (h) { var cs = getComputedStyle(h); if (cs.position === 'sticky' || cs.position === 'fixed') cover = Math.max(0, h.offsetHeight + (parseFloat(cs.top) || 0)); }
     var y = b.getBoundingClientRect().top + window.scrollY - cover - 6; if (y > window.scrollY || y < window.scrollY) window.scrollTo(0, Math.max(0, y));
   };
@@ -420,9 +438,11 @@ JS = r'''
   document.getElementById('pd-prev').addEventListener('click', function () { turnPaper(-1); });
   document.getElementById('pd-next').addEventListener('click', function () { turnPaper(1); });
   document.querySelectorAll('#pd .pd-tb[data-sec]').forEach(function (b) { b.addEventListener('click', function () {
-    var s = b.getAttribute('data-sec'), w = -1; if (pd.all !== (s === 'all')) { pd.all = s === 'all'; pdBuild(); }
+    var s = b.getAttribute('data-sec'), w = -1; pd.want = s; pd.fell = false; if (pd.all !== (s === 'all')) { pd.all = s === 'all'; pdBuild(); }
     pd.pages.forEach(function (p, i) { if (w < 0 && p.sec === s) w = i; }); if (w >= 0) { pd.pg = w; pdRender(); pdTop(); } }); });
-  document.getElementById('pd-yrs').addEventListener('change', function (e) { pd.dec = e.target.value; pd.pg = 0; pdRender(); });
+  document.getElementById('pd-yrs').addEventListener('change', function (e) {   // FQC-062: changing Years keeps the section you were reading
+    var cur = pd.pages && pd.pages[pd.pg]; if (cur && !(pd.fell && pd.pg === 0)) pd.want = cur.sec;   // still on the stand-in page: keep wanting the old section
+    pd.dec = e.target.value; pdBuild(); var w = -1; pd.pages.forEach(function (p, i) { if (w < 0 && p.sec === pd.want) w = i; }); pd.pg = w >= 0 ? w : 0; pd.fell = w < 0; pdRender(); });
   (function () { var per = pdPer(); window.addEventListener('resize', function () { var n = pdPer(); if (n !== per) { per = n; if (state.view === 'papers' && document.getElementById('viewer').hidden) pdRender(); } }); })();
   pdYears();
   /* People and "Back then" under the caption of a newspaper article or a family record (Halley 15 Dec 2026, 9:44 pm PT):
@@ -460,26 +480,10 @@ JS = r'''
     if (w.length > 1 && /^[A-ZÀ-ɏ][a-zÀ-ɏ]{2,}$/.test(w[0])) out.push(w[0]);
     return out.filter(function (f, k) { return f && out.indexOf(f) === k; });
   }
-  function pcText(t, ids) {   // the caption, with the first mention of each person linked to their Wheel card
-    t = String(t || ''); var forms = [], owner = {};
-    ids.forEach(function (id) { pcForms(PC_P[id]).forEach(function (f) { owner[f] = owner[f] && owner[f] !== id ? '-' : id; forms.push(f); }); });
-    forms = forms.filter(function (f, k) { return owner[f] !== '-' && forms.indexOf(f) === k; }).sort(function (a, b) { return b.length - a.length; });
-    var hits = [], done = {};
-    forms.forEach(function (f) {
-      var id = owner[f]; if (done[id]) return;
-      var re = new RegExp('(^|[^A-Za-zÀ-ɏ])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-zÀ-ɏ])', 'g'), m;
-      while ((m = re.exec(t)) && PC_P[id].s !== 'F' && /Mrs\.?\s$/.test(t.slice(Math.max(0, m.index + m[1].length - 5), m.index + m[1].length))) {}
-      if (!m) return;
-      var s0 = m.index + m[1].length, e0 = s0 + m[2].length;
-      if (hits.some(function (h) { return s0 < h[1] && e0 > h[0]; })) return;
-      hits.push([s0, e0, id]); done[id] = 1;
-    });
-    hits.sort(function (a, b) { return a[0] - b[0]; });
-    var html = '', at = 0;
-    hits.forEach(function (h) { html += esc(t.slice(at, h[0])) + '<a class="pc-n" href="wheel.html?person=' + esc(h[2]) + '">' + esc(t.slice(h[0], h[1])) + '</a>'; at = h[1]; });
-    return html + esc(t.slice(at));
+  function pcText(t, ids) {   // the caption, linked by the archive's one name linker (spText: married names, variants, places; sitewide QC 19 Dec)
+    return spText({ d: String(t || ''), who: ids || [] }).replace(/<a class="who" href="wheel\.html/g, '<a class="pc-n" href="wheel.html');
   }
-  function pcKey(d) { return d.np ? (d.x && d.x.img ? pdBase(d.x.img) : 'head:' + (d.x && d.x.head || '')) : pdBase(d.f); }
+  function pcKey(d) { return d.np ? (d.x && d.x.img ? pdBase(d.x.img) : 'head:' + (d.x && (d.x.head0 || d.x.head) || '')) : pdBase(d.f); }
   var PC_US = /^(United States|USA|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Dakota Territory)$/;
   function pcRecKey(d) {   // one checked note can serve every record of a kind, year and country: "rec:Census:1900:US"
     var kd = String(d.kd || ''), y = (kd.match(/\b(1[5-9]\d\d|20\d\d)\b/) || [])[1] || '', pl = kd.split(' \u00b7 ').slice(1).join(', '), last = pl.split(/,\s*/).pop().trim();
@@ -564,14 +568,33 @@ def masthead():
     return 'The Family Paper'
 
 
+HEADS_JS = r"""/* Halley 15 Dec 2026: headlines read like a paper's. No "Newspaper item:" or "Obituary of", no year the dateline already
+   gives; a written headline from "heads" where there is one. head0 keeps the clipping's own words (sections, keys). */
+(function () {
+  var H = window.FF_PAPER_TEXT.heads || {}, MON = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\\.?';
+  function tidy(h) {
+    h = String(h || '').replace(/^(?:newspaper item|obituary|death notice|funeral notice)(?:\s+(?:of|for))?\s*[:,]?\s*/i, '')
+      .replace(new RegExp('^(?:' + MON + '\\s+)?\\d{4}:\\s*', 'i'), '').replace(new RegExp(',\\s*(?:' + MON + '\\s+)?\\d{4}$', 'i'), '')
+      .replace(/([A-Za-z])'([a-z])/g, '$1’$2').trim();
+    return h ? h.charAt(0).toUpperCase() + h.slice(1) : h;
+  }
+  (window.DISCOVERY_PAPERS || []).forEach(function (x) {
+    if (x.head0 !== undefined) return;
+    var f = x.img ? String(x.img).slice(String(x.img).lastIndexOf('/') + 1) : '';
+    x.head0 = x.head; x.head = (f && H[f]) || H['head:' + x.head] || tidy(x.head) || x.head;
+  });
+})();
+"""
+
+
 def data_js():
     d = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
     out = {'texts': d.get('texts', {}), 'boxes': d.get('boxes', {}), 'held': sorted(d.get('incopyright', {}).keys()),
            'ctx': {k: v for k, v in d.get('context', {}).items() if isinstance(v, dict) and v.get('ctx') and v.get('desk')},
-           'nation': d.get('nation', '')}   # "Back then": only notes the Research Desk checked
+           'nation': d.get('nation', ''), 'heads': d.get('heads', {}), 'secs': d.get('secs', {})}   # "Back then": only notes the Research Desk checked
     return ('/* Newspapers transcripts and name boxes (Finds > Newspapers), from tools/papers_text.json by tools/papers_daily_15dec.py.\n'
             '   Do not edit by hand. A clipping from 1964 on, or listed in "held", is never shown as a scan or transcribed (copyright). */\n'
-            'window.FF_PAPER_TEXT = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
+            'window.FF_PAPER_TEXT = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n' + HEADS_JS)
 
 
 def main():
@@ -605,7 +628,7 @@ def main():
         f.write(t)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(js)
-    print('papers_daily_15dec: discoveries.html %s, papers-text.js %d transcripts' % ('updated' if t != t0 else 'unchanged', len(json.loads(js.split('= ', 1)[1].rstrip(';\n'))['texts'])))
+    print('papers_daily_15dec: discoveries.html %s, papers-text.js %d transcripts' % ('updated' if t != t0 else 'unchanged', len(json.loads(js.split('= ', 1)[1].split(';\n', 1)[0])['texts'])))
     return 0
 
 
