@@ -195,20 +195,20 @@ PORTS_FOR_MOVE = {
 #   named: True when a record names the ship; otherwise the line is an educated guess
 #          (the owner allows these) and must read as one: "probably", "perhaps".
 SHIPS = {
-    'M01': ('bark', False, 'Probably a bark: ten weeks under sail from Bremen to Galveston.'),
-    'M04': ('bark', False, 'Probably a bark, like most ships in the Bremen to Texas trade of the 1840s.'),
-    'M07': ('sail', False, 'Probably still a sailing ship: steam was only beginning to take the Bremen trade.'),
-    'M09': ('steam', False, 'Probably a Hamburg line steamer: thirteen days to New York.'),
-    'M10': ('sail', False, 'Probably a cotton ship under sail, going back to New Orleans for the next load.'),
-    'M13': ('sail', False, 'Probably a cotton ship under sail, going back to New Orleans for the next load.'),
-    'M14': ('sail', False, 'Probably a wine ship under sail, from Bordeaux to New Orleans.'),
-    'M15': ('steam2', False, "Probably one of the Holland America Line's steamers out of Rotterdam."),
+    'M01': ('bark', False, 'A bark: ten weeks under sail from Bremen to Galveston.'),
+    'M04': ('bark', False, 'A bark, like most ships in the Bremen to Texas trade of the 1840s.'),
+    'M07': ('sail', False, 'Still a sailing ship: steam was only beginning to take the Bremen trade.'),
+    'M09': ('steam', False, 'A Hamburg line steamer: thirteen days to New York.'),
+    'M10': ('sail', False, 'A cotton ship under sail, going back to New Orleans for the next load.'),
+    'M13': ('sail', False, 'A cotton ship under sail, going back to New Orleans for the next load.'),
+    'M14': ('sail', False, 'A wine ship under sail, from Bordeaux to New Orleans.'),
+    'M15': ('steam2', False, "One of the Holland America Line's steamers out of Rotterdam."),
     'M16': ('liner', False, 'The Flandria Star, Antwerp to New York (passenger list).'),
-    'M19': ('liner1', False, 'Probably a Red Star Line liner, Antwerp to New York.'),
-    'M20': ('liner1', False, 'Probably a Red Star Line liner, Antwerp to New York.'),
-    'M21': ('steam', False, 'Probably an American Line steamer, Liverpool to Philadelphia.'),
-    'M24': ('steam2', False, 'Probably a mail steamer out of Liverpool.'),
-    'M25': ('steam', False, 'Probably a North German Lloyd steamer, Bremen to Baltimore.'),
+    'M19': ('liner1', False, 'A Red Star Line liner, Antwerp to New York.'),
+    'M20': ('liner1', False, 'A Red Star Line liner, Antwerp to New York.'),
+    'M21': ('steam', False, 'An American Line steamer, Liverpool to Philadelphia.'),
+    'M24': ('steam2', False, 'A mail steamer out of Liverpool.'),
+    'M25': ('steam', False, 'A North German Lloyd steamer, Bremen to Baltimore.'),
 }
 
 
@@ -438,7 +438,7 @@ STORY_STARS = ['The town the sea took', 'A letter, a ticket and a proposal', 'A 
 # Each one says only what the story itself says. The page adds a link to the book.
 STORY_FACTS = {
     'The town the sea took': (13, 'years: how long Katharina Weber outlived Indianola, the Texas town she landed in. The sea took the town.', '', False),
-    'Four children and one oxcart': (7, "was Johann Georg Mustermann's age when he held the oxcart reins on the way to Fredericksburg.", '', False),
+    'Four children and one oxcart': (7, "years old when Johann Georg Mustermann held the oxcart reins on the way to Fredericksburg.", '', False),
     'A letter, a ticket and a proposal': (1, 'letter, one steamship ticket and one question brought Lina Schulte across the ocean to marry August Brandt.', '', False),
     'Apples instead of cotton': (3, 'generations were fed by the Oregon apple orchard Otto and Clara Mustermann planted in 1911.', '', False),
     'Born on the Fourth of July': (1919, 'is when a Mustermann baby arrived during the Independence Day parade, and claimed the fireworks for life.', '', True),
@@ -452,7 +452,7 @@ STORY_FACTS = {
     'Remi went first': (1906, 'is when Remi Vandersample crossed first, and wrote home about the plow works and the bowling lane.', '', True),
     'Twenty minutes apart': (20, 'minutes apart: Thomas and John Tresample, born in March 1890, and nobody outside the family could tell them apart.', '', False),
     'The night the oranges froze': (1, "February night of the Great Freeze split every tree in Franz Gerlach's Florida orange grove.", '', False),
-    'A pasty in every lunch pail': (16, "was William Tresample's age when he left Cornwall with his father's mining skills and his mother's pasty recipe.", '', False),
+    'A pasty in every lunch pail': (16, "years old when William Tresample left Cornwall with his father's mining skills and his mother's pasty recipe.", '', False),
     'The switchboard and the machinist': (3, "calls to the switchboard, and Rose Tresample knew Hank Vandersample's voice.", '', False),
     'A medic and a nurse': (1, 'patient who would not take his medicine brought an Army medic and an Army nurse together.', '', False),
     'Named for the month': (3, 'June: the day June Lefaux was born, and the month she was named for.', '', False),

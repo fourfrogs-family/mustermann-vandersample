@@ -65,8 +65,8 @@ def practice_form(aid, form):
     rows = []
     for i, f in enumerate(form['fields']):
         rows.append('<label>%s<input type="text" name="f%d" autocomplete="off" /></label>' % (e(f['label']), i))
-    return ('<form class="pf" id="%s-pf" hidden><p class="pf-tag">Practice form: looks like the office\'s own form, sends nothing</p>%s'
-            '<button type="submit" class="btn main">Send request</button><p class="pf-said" role="status"></p></form>' % (aid, ''.join(rows)))
+    return ('<form class="pf" id="%s-pf" hidden><p class="pf-tag">Practice form: not a real order. Nothing is sent and nothing is paid.</p>%s'
+            '<button type="submit" class="btn main">Try sending (practice)</button><p class="pf-said" role="status"></p></form>' % (aid, ''.join(rows)))
 
 
 def ask_html(a, demo, qnames):
@@ -79,9 +79,10 @@ def ask_html(a, demo, qnames):
     k = a['kind']
     if k == 'email':
         m = a['email']
-        steps.append('<li><h4>Let us write the email for you</h4><p>This opens your own email with everything filled in. Nothing is sent until you press Send there.</p>'
-                     '<p><a class="btn main mailto" href="mailto:%s" data-to="%s" data-subject="%s" data-body="%s">Open my email with this filled in</a></p></li>'
-                     % (e(m['to']), e(m['to']), e(m['subject']), e(m['body'])))
+        steps.append('<li><h4>Let us write the email for you</h4><p>This opens your own email with everything filled in. Nothing is sent until you press Send there.%s</p>'
+                     % (' In this sample the address is made up, so it can\'t reach anyone.' if demo else '') +
+                     ('<p><a class="btn main mailto" href="mailto:%s" data-to="%s" data-subject="%s" data-body="%s">Open my email with this filled in</a></p></li>'
+                     % (e(m['to']), e(m['to']), e(m['subject']), e(m['body']))))
         steps.append('<li><h4>Or copy it in yourself</h4><p>If the button didn\'t open your email, start a new email and copy each part into the matching box.</p>%s%s%s</li>'
                      % (cbox(aid + '-to', 'To', m['to']), cbox(aid + '-sub', 'Subject', m['subject']), cbox(aid + '-msg', 'Message', m['body'], tpl=True, area=True)))
         steps.append('<li><h4>Check the square brackets, then press Send</h4><p>Anything still in [square brackets] is yours to fill in. Type your details at the top of this list and they go in for you.</p></li>')
@@ -96,7 +97,7 @@ def ask_html(a, demo, qnames):
                          % (e(f.get('open', 'It opens in a new tab, so this page stays here for the next steps.')), e(f['url']), e(f.get('label', 'Open their form'))))
         steps.append('<li><h4>Fill in these boxes</h4><p>Each box below has the same name as the box on their form. Copy, then paste it in.</p>%s</li>' % fields_html(aid, f['fields']))
         if a.get('pay'):
-            steps.append('<li><h4>Pay and send</h4><p>%s</p></li>' % e(a['pay']))
+            steps.append('<li><h4>%s</h4><p>%s</p></li>' % ('In a real archive: pay and send' if demo else 'Pay and send', e(a['pay'])))
     elif k == 'post':
         p = a['post']
         if p.get('formUrl'):
@@ -106,8 +107,8 @@ def ask_html(a, demo, qnames):
             steps.append('<li><h4>Write the letter</h4><p>Copy this letter, print it, and sign it.</p>%s</li>' % cbox(aid + '-letter', 'Letter', p['letter'], tpl=True, area=True))
         if p.get('fields'):
             steps.append('<li><h4>Fill in these boxes</h4><p>Each line below has the same name as the box on the form.</p>%s</li>' % fields_html(aid, p['fields']))
-        steps.append('<li><h4>Write a check</h4>%s%s</li>' % (cbox(aid + '-payee', 'Pay to the order of', p['payee']), cbox(aid + '-amt', 'Amount', p['amount'])))
-        steps.append('<li><h4>Mail it</h4><p>Put the form and the check in an envelope with a stamp.</p>%s</li>' % cbox(aid + '-addr', 'Address', p['address']))
+        steps.append(('<li><h4>%s</h4>%%s%%s</li>' % ('In a real archive: write a check' if demo else 'Write a check')) % (cbox(aid + '-payee', 'Pay to the order of', p['payee']), cbox(aid + '-amt', 'Amount', p['amount'])))
+        steps.append(('<li><h4>%s</h4><p>Put the form and the check in an envelope with a stamp.</p>%%s</li>' % ('In a real archive: mail it' if demo else 'Mail it')) % cbox(aid + '-addr', 'Address', p['address']))
     elif k == 'search':
         s = a['search']
         steps.append('<li><h4>Open their search</h4><p>%s</p><p><a class="btn main" href="%s" target="_blank" rel="noopener">%s<span class="my-sr"> (opens in a new tab)</span></a></p></li>'
@@ -120,6 +121,7 @@ def ask_html(a, demo, qnames):
     facts = '<dl class="ask-facts"><dt>What they hold</dt><dd>%s</dd><dt>Why it helps</dt><dd>%s</dd><dt>Cost</dt><dd>%s</dd>%s</dl>' % (
         e(a['holds']), e(a['why']), e(a['cost']), '<dt>How long</dt><dd>%s</dd>' % e(a['time']) if a.get('time') else '')
     if demo:
+        facts = '<p class="src-note"><b>Practice only:</b> this office is made up. Nothing here sends a request, places an order or takes payment.</p>' + facts
         src = '<p class="src-note">An example office, made up for this sample. In a real archive, each cost, address and form here comes from the office\'s own page, with the date we checked it.</p>'
     else:
         src = '<p class="src-note">From %s, checked %s. Costs can change, so the office\'s own page has the final say.</p>' % (

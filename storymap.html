@@ -6,7 +6,174 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="/assets/feedback/ff-feedback.js" defer></script>
-<script src="/assets/engine/v1.8.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=8fead8ce"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.6/explore.js"></script><script src="/assets/engine/explore/v1.1.6/nav-shell.js" defer></script><!-- /EXPLORE-NAV-14DEC -->
+<script id="branch-share-sides">
+/* A couple's two sides shared together (Halley, 19 Dec 2026: "when i'm in the hiam-berg view only, wunder and hiam
+   would appear under different lines instead of grouped under hiam"): on this page each side splits into its two
+   grandparent lines, so the children's four grandparents are four families of their own (Hiam, Wunder, Berg, Zbytovsky).
+   Runs before explore.js reads the families. Nothing runs without such a share link. Same people and ids. */
+(function () {
+  // runs the moment explore-people-data.js sets FF_PEOPLE (this script sits before the EXPLORE-NAV blocks, which
+  // explore_nav_14dec.py owns and rewrites), so the split is done before explore.js reads the families
+  // (on pages without the Family lines comment it sits before branch-share.js, so the share is read only then)
+  if (!window.FF_PEOPLE) { let v; Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, get: () => v,
+    set: (x) => { Object.defineProperty(window, 'FF_PEOPLE', { configurable: true, enumerable: true, writable: true, value: x }); try { split(); } catch (e) {} } }); return; }
+  split();
+  function split() {
+  if (!window.FFShare || !FFShare.on || FFShare.keys.length !== 2) return;
+  if (!window.FF_LINES_DATA || !Array.isArray(FF_LINES_DATA.branches)) return;
+  const COLOURS = {"mustermann": "#4A6FA5", "lefaux": "#9C4A6B", "vandersample": "#C08A2E", "tresample": "#3E7B5A"};   // the archive's branch colours, in its order
+  const P = window.FF_PEOPLE || [], A = {}; P.forEach((p) => { if (p && p.id && p.a) A[p.id] = +p.a; });
+  const B = FF_LINES_DATA.branches, root = {};
+  B.forEach((b) => P.forEach((p) => { if (p.b === b.key && p.a && (!root[b.key] || p.a < root[b.key])) root[b.key] = +p.a; }));
+  const r = FFShare.keys.map((k) => root[k]).sort((x, y) => x - y);
+  if (r.length !== 2 || !r[0] || r[1] !== r[0] + 1 || r[0] % 2) return;
+  const home = r[0] / 2, top = (a) => { while (a > 4 * home + 3) a = Math.floor(a / 2); return a; };
+  const spare = Object.keys(COLOURS).filter((k) => FFShare.keys.indexOf(k) < 0).map((k) => COLOURS[k]);
+  const lines = {}, out = [], moved = {}, sub = {};
+  P.forEach((p) => { if (p.a && +p.a >= 4 * home) { const g = top(+p.a); if (g <= 4 * home + 3) (sub[g] = sub[g] || []).push(p); } });
+  const last = (n) => String(n || '').replace(/\s*\(.*?\)|,.*$/g, '').trim().split(/\s+/).filter((w) => !/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).pop() || '';
+  [2 * home, 2 * home + 1].forEach((sideA, j) => {
+    const b = B.find((x) => root[x.key] === sideA); if (!b) return;
+    const by = {};   // grandparent slot -> its lines, each cut to that grandparent's people
+    (b.lines || []).forEach((l) => {
+      const as = (l.pids || []).map((i) => A[i]).filter((a) => a && a >= 4 * home); if (!as.length) return;
+      const g = top(Math.min.apply(null, as));
+      const pids = (l.pids || []).filter((i) => !A[i] || A[i] < 4 * home || top(A[i]) === g);
+      (by[g] = by[g] || []).push(Object.assign({}, l, { pids: pids }));
+    });
+    [2 * sideA, 2 * sideA + 1].forEach((g, i) => {
+      const who = (sub[g] || []).find((p) => +p.a === g);
+      let ls = by[g] || [];
+      const name = i === 0 ? b.name : (ls[0] ? (ls[0].label || ls[0].key) : last(who && who.n));
+      if (!name) return;
+      const key = i === 0 ? b.key : name.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+      const color = i === 0 ? b.color : (spare[j] || b.color);
+      if (!ls.length) ls = [{ key: name.replace(/[^A-Za-z]/g, '') || 'Line', label: name, color: color, text: '#FFFFFF', pids: (sub[g] || []).map((p) => p.id) }];
+      lines[g] = { key: key, name: name, color: color, surnames: ls.map((l) => l.label).join(' • ') };
+      out.push({ key: key, name: name, color: color, lines: ls });
+      if (i) (sub[g] || []).forEach((p) => { moved[p.id] = key; });
+    });
+  });
+  if (out.length !== 4) return;
+  B.length = 0; out.forEach((x) => B.push(x));
+  P.forEach((p) => { if (moved[p.id]) p.b = moved[p.id]; });
+  const extra = out.map((x) => x.key), has = FFShare.has;
+  FFShare.has = (b) => (typeof b === 'string' && extra.indexOf(b.toLowerCase()) >= 0) || has(b);
+  const known = []; FFShare.known.forEach((k) => { known.push(k); const x = out.find((o, n) => n % 2 && out[n - 1].key === k); if (x) known.push(x.key); });
+  FFShare.known = known;   // the Branch key lists each side's two lines together, in the archive's order
+  // explore v1.1.12 drives a page's own tabs with this: each family is its side's tab plus (for a page with a Family lines
+  // row, the StoryMap) that family's lines, by the side's line keys
+  const native = {}; out.forEach((o, n) => { const side = out[n - (n % 2)].key; native[o.key] = { tab: side, lines: o.lines.map((l) => side + '|' + l.key) }; });
+  window.FF_SIDE = { home: home, lines: lines, native: native };
+  // Every page (Halley, 19 Dec 2026: "make sure it is carried onto the other pages, too"): a page's records still carry the
+  // side's key (a Wunder birth says hiam), so the keep() that pages ask goes by the people in the record: a record counts for
+  // each of the four families its people belong to.
+  const fam = {}, inLines = {};   // a relative off the Wheel (a sibling, a child) goes by the one family whose lines name them
+  out.forEach((o) => o.lines.forEach((l) => (l.pids || []).forEach((id) => { (inLines[id] = inLines[id] || {})[o.key] = 1; })));
+  Object.keys(inLines).forEach((id) => { const k = Object.keys(inLines[id]); if (k.length === 1) fam[id] = k[0]; });
+  P.forEach((p) => { if (p && p.id && p.b && (moved[p.id] || !fam[p.id])) fam[p.id] = p.b; });
+  const sides = FFShare.keys.slice();
+  const fkeys = out.map((o) => o.key);
+  const fams = (list, b) => { const f = []; (list || []).forEach((id) => { const k = fam[id]; if (k && fkeys.indexOf(k) >= 0 && f.indexOf(k) < 0) f.push(k); }); return f.length ? f : [b]; };
+  const wrap = (keep) => function (list, b) {
+    if (!b || sides.indexOf(b) < 0) return keep.apply(this, arguments);
+    const f = fams(list, b); return f.some((k) => keep.call(this, list, k));
+  };
+  // A page that asks keep() only while lines are picked (the journey maps) is told the picked families' lines, so
+  // picking Hiam, Wunder, Berg or Zbytovsky narrows it to that family's people too.
+  const famLines = () => {
+    const st = window.FFExplore && FFExplore.state ? FFExplore.state() : null; if (!st || st.p || st.l) return [];
+    const ks = st.cmp ? st.cmp : (st.b ? [st.b] : []);
+    if (!ks.length || !ks.every((k) => fkeys.indexOf(k) >= 0)) return [];
+    const r = []; ks.forEach((k) => (out.find((o) => o.key === k).lines || []).forEach((l) => r.push(k + '|' + l.key))); return r;
+  };
+  ['FFLines', 'FFExplore'].forEach((name) => {
+    let v = window[name];
+    const fix = (x) => {
+      if (x && typeof x.keep === 'function' && !x.keep.ffSides) { x.keep = wrap(x.keep); x.keep.ffSides = 1; }
+      if (x && name === 'FFLines' && typeof x.active === 'function' && !x.active.ffSides) { const a = x.active; x.active = function () { const r = a.apply(this, arguments); return r && r.length ? r : famLines(); }; x.active.ffSides = 1; }
+      return x;
+    };
+    if (v) { fix(v); return; }
+    Object.defineProperty(window, name, { configurable: true, enumerable: true, get: () => v, set: (x) => { v = fix(x); } });
+  });
+  window.FF_SIDE.fams = fams;
+  // The journey maps (Map of moves layers: JM_DATA) colour and filter by family: each journey takes the family of its
+  // people, or, with no people listed, the one family its surnames belong to; the map key gets all four families.
+  const sur = {}, note = (w, k) => { w = String(w || '').toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); if (w.length > 2) (sur[w] = sur[w] || {})[k] = 1; };
+  P.forEach((p) => { if (p && p.n && fkeys.indexOf(fam[p.id]) >= 0) note(last(p.n), fam[p.id]); });
+  out.forEach((o) => o.lines.forEach((l) => String(l.label || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => note(w, o.key))));
+  const byName = (t) => { const f = []; String(t || '').split(/[^A-Za-zÀ-ž]+/).forEach((w) => { const m = sur[w.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')]; const k = m && Object.keys(m); if (k && k.length === 1 && f.indexOf(k[0]) < 0) f.push(k[0]); }); return f; };
+  const maps = (d) => {
+    if (!d || !Array.isArray(d.journeys) || !d.groups || Array.isArray(d.groups) || d.ffSides) return d;
+    const set = (j, k) => { if (k === j.group) return; const o = j.group; j.group = k; if (typeof j.groups === 'string') j.groups = k; else if (Array.isArray(j.groups)) j.groups = j.groups.map((x) => (x === o ? k : x)); };
+    const open = [], tally = {};
+    d.journeys.forEach((j) => {
+      if (!j || sides.indexOf(j.group) < 0) return;
+      let f = (j.pids || []).length ? fams(j.pids, j.group).filter((k) => fkeys.indexOf(k) >= 0) : [];
+      if (!(j.pids || []).length) f = byName(j.title + ' ' + (Array.isArray(j.people) ? j.people.map((x) => (x && (x.n || x.name)) || x).join(' ') : (j.people || '')));
+      if (f.length === 1) { (tally[j.group] = tally[j.group] || {})[f[0]] = (tally[j.group][f[0]] || 0) + 1; set(j, f[0]); }
+      else if (!f.length && !(j.pids || []).length) open.push([j, j.group]);
+    });
+    // a journey that names nobody in the tree (early settlers on a Volga map) goes with the family that most of this map's
+    // journeys from the same side went to
+    open.forEach(([j, g]) => { const t = tally[g] || {}, k = Object.keys(t).sort((a, b) => t[b] - t[a])[0]; if (k) set(j, k); });
+    const g = {}; out.forEach((o) => { if (d.groups[o.key] || d.journeys.some((j) => j && j.group === o.key)) g[o.key] = [o.name, o.color]; });
+    Object.keys(d.groups).forEach((k) => { if (!g[k] && fkeys.indexOf(k) < 0) g[k] = d.groups[k]; });
+    d.groups = g; d.ffSides = 1; return d;
+  };
+  // run fn on window[name] once its data file sets it (after branch-share.js has cut it)
+  const after = (name, fn) => {
+    const dsc = Object.getOwnPropertyDescriptor(window, name);
+    if (dsc && 'value' in dsc) { fn(dsc.value); return; }
+    if (dsc && !dsc.configurable) return;
+    let v;
+    Object.defineProperty(window, name, { configurable: true, enumerable: true,
+      get: () => (dsc && dsc.get ? dsc.get() : v),
+      set: (x) => { if (dsc && dsc.set) { dsc.set(x); fn(dsc.get()); } else { v = x; fn(v); } } });
+    if (dsc && dsc.get && dsc.get()) fn(dsc.get());
+  };
+  after('JM_DATA', maps);
+  // Discoveries (Halley 19 Dec: "carried onto the other pages"): its records name a side; each takes the family of its
+  // people (or, with none, of its surnames), and the page's own family list gains the two new families.
+  const one = (f, b) => (f.length && fkeys.indexOf(f[0]) >= 0 ? f[0] : b);
+  const reKey = (x, b, ids, text) => { if (sides.indexOf(b) < 0) return b; const f = ids && ids.length ? fams(ids, b).filter((k) => fkeys.indexOf(k) >= 0) : []; return one(f.length ? f : byName(text), b); };
+  after('DISCOVERY_PEOPLE', (d) => (d || []).forEach((p) => { if (p && p.br) p.br = reKey(p, p.br, [p.id], p.n); }));
+  // (DISCOVERY_CROSSINGS stay keyed by side: Across the ocean builds its map from them and the map step above re-keys it)
+  after('DISCOVERY_STORIES', (d) => (d || []).forEach((x) => { if (x && x.b) { const n = reKey(x, x.b, x.who, x.t + ' ' + x.d); if (Array.isArray(x.branches)) x.branches = x.branches.map((k) => (k === x.b ? n : k)); x.b = n; } }));
+  after('DISCOVERY_MOVES', (d) => (d || []).forEach((m) => { if (Array.isArray(m) && sides.indexOf(m[0]) >= 0) m[0] = reKey(m, m[0], null, m[5]); }));
+  after('FAMILY_FUN_FACTS', (d) => (d || []).forEach((x) => { if (x && x.b) x.b = reKey(x, x.b, null, x.t + ' ' + (x.pre || '')); }));
+  const only = FFShare.only;   // a page's own family table ([key, name] pairs, as Discoveries has) gains Wunder after Hiam etc.
+  FFShare.only = function (list, key) {
+    const r = only.apply(this, arguments);
+    if (Array.isArray(list) && list.length && Array.isArray(list[0]) && typeof list[0][0] === 'string' && typeof list[0][1] === 'string' && !list.ffSides) {
+      const o = list.slice(); list.length = 0;
+      o.forEach((x) => { list.push(x); const n = out.findIndex((y) => y.key === x[0]); if (n >= 0 && n % 2 === 0 && out[n + 1]) list.push([out[n + 1].key, out[n + 1].name].concat(x.slice(2))); });
+      list.ffSides = 1;
+    }
+    return r;
+  };
+  try {   // their colours, for pages that colour by var(--family)
+    const st = document.createElement('style'); st.id = 'branch-share-sides-colours';
+    st.textContent = ':root{' + out.map((o) => '--' + o.key + ':' + o.color).join(';') + '}';
+    (document.head || document.documentElement).appendChild(st);
+  } catch (e) {}
+  // Halley, 19 Dec 2026 (postcard scan showed only Hiam and Berg coloured): a side view opens on all four families. A family
+  // choice saved on the full archive (localStorage) must not narrow it, so this tab gets its own starting choice, Everyone,
+  // unless the visitor already picked something in this side view. A choice of exactly the two sides also means Everyone here.
+  try {
+    const base = location.pathname.replace(/[^/]*$/, ''), vk = 'ff-visit:ff-explore:' + base;
+    let v = null; try { v = JSON.parse(sessionStorage.getItem(vk) || 'null'); } catch (e) { v = null; }
+    const both = v && Array.isArray(v.cmp) && v.cmp.length === 2 && FFShare.keys.every((k) => v.cmp.indexOf(k) >= 0);
+    if (!v || both) {
+      sessionStorage.setItem(vk, '{}');
+      sessionStorage.setItem('ff-visit:ff-family-lines:' + base, JSON.stringify({ branches: known.slice(), lines: [] }));
+    }
+  } catch (e) { /* storage off: nothing saved to narrow it either */ }
+  }
+})();
+</script>
+<script src="/assets/engine/v1.8.0/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.13/explore.js"></script><script src="/assets/engine/explore/v1.1.13/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script>
     /* Light route (Halley, 7 Dec 2026, 3:53 pm PT): on Save-Data or a 2G-class connection, open the plain list
        of moves before the map's ~1 MB loads. ?map=1 always shows the map; the list links back here with it. */
@@ -357,8 +524,8 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=e49d6606" />
-<script src="brand.js?v=703ca09b" defer></script>
+<link rel="stylesheet" href="brand.css?v=dc15ebbc" />
+<script src="brand.js?v=a04d8962" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -506,6 +673,10 @@ html body:not(#ff-r4):not(.ff-r4) #tl-docs-badge { min-height: 44px; }
 html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-switch { min-height: 44px; font-size: 15px !important; box-sizing: border-box; }
 html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-switch span { font-size: 15px !important; }
 html body:not(#ff-r4):not(.ff-r4) #tl-bar .tlb-switch input:checked + div { background: var(--ff-purple) !important; }
+/* Halley 19 Dec: each switch lights up in its own colour when on, so you know which colour is which kind of event */
+html body:not(#ff-r4):not(.ff-r4) #tl-bar #tl-history-toggle:checked + div { background: #B47B2B !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar #tl-lore-toggle:checked + div { background: #3E7C73 !important; }
+html body:not(#ff-r4):not(.ff-r4) #tl-bar #tl-docs-toggle:checked + div { background: #6B4E9B !important; }
 html body:not(#ff-r4):not(.ff-r4) .tl-layout-btn { min-height: 40px; font-size: 15px !important; }
 html body:not(#ff-r4):not(.ff-r4) #tl-opts-btn { min-height: 44px; font-size: 15px !important; }
 /* Timeline entries: the words at reading size; a long run reads as a ledger (one slim block each) */
@@ -1386,7 +1557,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       scrollGuardUntil: 0,   // ignore scroll events caused by filter re-layout
       playTimer: null,
       suppressScrollObserver: false,
-      tlLayout: 'compact',
+      tlLayout: (function () { try { return localStorage.getItem('ff-tl-layout') === 'compact' ? 'compact' : 'waterfall'; } catch (e) { return 'waterfall'; } })(),   // TL-WATERFALL-19DEC: Waterfall unless the visitor picked Compact
       tlShowHistory: true,
       tlShowLore: true,
       tlShowDocs: true,
@@ -1865,24 +2036,29 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       const L = lum(x), D = lum('2a1a2c');
       return Math.max(1.05 / (L + 0.05), (L + 0.05) / (D + 0.05));
     }
-    function lineTintsFor(branchKey) {
+    function lineTintsFor(branchKey) {   // tools/line_colours_19dec.js (Halley 19 Dec 2026: "the greens are too similar")
       if (LINE_TINTS_CACHE[branchKey]) return LINE_TINTS_CACHE[branchKey];
-      const meta = BRANCH_META[branchKey];
-      const keys = meta.lineFilters.filter((f) => f.key !== 'ALL');
-      const [h, sat, l] = hexToHsl(meta.color);
-      const lightOffsets = [0, 20, -15, 30, -22, 9];
-      const hueLean = [0, 12, -10, -18, 16, 6];     // degrees: keeps the family, separates the members
-      const map = {};
-      keys.forEach((f, i) => {
-        const nl = Math.max(18, Math.min(66, l + lightOffsets[i % lightOffsets.length]));
-        const ns = Math.max(30, Math.min(80, sat + (i % 2 ? 8 : 0)));
-        // a picked chip is filled with this colour, so its name needs 4.5:1 in white or the brand dark: a mid-tone steps darker until it has it
-        let tl = nl, hex = hslToHex((h + hueLean[i % hueLean.length] + 360) % 360, ns, tl);
-        while (tl > 18 && chipContrast(hex) < 4.5) { tl -= 2; hex = hslToHex((h + hueLean[i % hueLean.length] + 360) % 360, ns, tl); }
-        map[f.key] = hex;
-      });
+      const keys = BRANCH_META[branchKey].lineFilters.filter((f) => f.key !== 'ALL'), cols = ffLinePalette(BRANCH_META[branchKey].color, keys.length), map = {};
+      keys.forEach((f, i) => { map[f.key] = cols[i]; });
       LINE_TINTS_CACHE[branchKey] = map;
       return map;
+    }
+    function ffLinePalette(base, n) {   // tools/line_colours_19dec.js: the family colour, then the most distinct colour-blind-safe colours
+      const TOL = ['#44AA99', '#117733', '#999933', '#D06A7A', '#AA4499', '#6699CC', '#DDAA33'], BG = ['#688243', '#351f38', '#e0e0e0', '#1a1a1a'];
+      const rgb = (h) => [0, 2, 4].map((i) => parseInt(String(h).replace('#', '').slice(i, i + 2), 16) / 255);
+      const lin = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)), gam = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055);
+      const SIM = [null, [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]], [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]], [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]]];
+      const lab = (c, M) => { let L = c.map(lin); if (M) L = M.map((r) => lin(gam(Math.min(1, Math.max(0, r[0] * L[0] + r[1] * L[1] + r[2] * L[2])))));
+        const l = Math.cbrt(0.4122214708 * L[0] + 0.5363325363 * L[1] + 0.0514459929 * L[2]), m = Math.cbrt(0.2119034982 * L[0] + 0.6806995451 * L[1] + 0.1073969566 * L[2]), s = Math.cbrt(0.0883024619 * L[0] + 0.2817188376 * L[1] + 0.6299787005 * L[2]);
+        return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]; };
+      const dist = (a, b) => Math.min.apply(null, SIM.map((M, i) => { const A = lab(rgb(a), M), B = lab(rgb(b), M); return Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]) * (i === 3 ? 1.3 : 1); }));
+      const out = [base];
+      while (out.length < n) {
+        let best = null, score = -1;
+        TOL.forEach((c) => { if (out.indexOf(c) >= 0) return; let m = 9; out.forEach((o) => { m = Math.min(m, dist(c, o)); }); BG.forEach((g) => { m = Math.min(m, dist(c, g) * 1.5); }); if (m > score) { score = m; best = c; } });
+        if (!best) best = out[out.length % Math.max(1, out.length)]; out.push(best);
+      }
+      return out.slice(0, n);
     }
 
     function lineColorFor(branchKey, linesStr) {
@@ -1962,7 +2138,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
           if (at < 0 || entries[at].line !== k) return;       // drawn already for another line
           hop.pos = at;
           hop.lineKey = k;
-          if (entries[at].lines.length > 1) { hop.color = BRANCH_META[branchKey].color; hop.shared = entries[at].lines.slice(); }
+          if (entries[at].lines.length > 1) { const tl = lineTintsFor(branchKey); hop.shared = entries[at].lines.slice(); hop.sharedCols = hop.shared.map((l) => tl[l] || BRANCH_META[branchKey].color); hop.color = hop.sharedCols[0]; }   // side by side: tools/map_shared_lines_19dec.js
           chain.push(hop);
         });
       });
@@ -3638,7 +3814,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     // =========================================================================
     // Family lore: the stories told and retold, each at its year. Add one by adding a line here.
     // b = branch, lk = line key, f = the file name of a clipping or record that goes with it (optional).
-    const FAMILY_LORE = [{"year": 1844, "title": "The town the sea took", "place": "Indianola (Carlshafen), Texas", "b": "mustermann", "lk": "Weber", "f": "img-ishq4hthxt.jpg", "desc": "In December 1844 Friedrich and Katharina Weber landed on an open beach with a barrel of nails, two featherbeds and a cooper's tools. The landing place grew into the port of Indianola, the town that greeted German settlers for thirty years. Then the hurricanes of 1875 and 1886 washed it away. Today it's a historical marker and a few fishing piers. Katharina outlived the town she arrived in by thirteen years, and liked to say so.", "ll": [28.5197, -96.5069], "pid": "INDIANOLA_TX", "who": ["P109", "P110"], "f_sample": 1}, {"year": 1846, "title": "Four children and one oxcart", "place": "Fredericksburg, Texas", "b": "mustermann", "lk": "Mustermann", "f": "img-umjcci9gd5.jpg", "desc": "The oxcart was full of children and Anna Maria, so Johann Mustermann walked most of the way from Galveston to the hills. Little Johann Georg, aged seven, was allowed to hold the reins on the flat bits. They reached the new town of Fredericksburg in May 1846, and Wilhelm was born in a log house there that August. Three-year-old Konrad didn't survive the first winter. The family never talked about the journey without talking about him.", "ll": [30.2752, -98.872], "pid": "FREDERICKSBURG_TX", "who": ["P107", "P108", "P149"], "f_sample": 1}, {"year": 1881, "title": "A letter, a ticket and a proposal", "place": "New Braunfels, Texas", "b": "mustermann", "lk": "Schulte", "f": "img-yffqpmsb88.jpg", "desc": "August Brandt left Oldenburg at eight and grew up a Texan, but he never forgot the little girl next door. In 1880 he wrote to her. One letter, one steamship ticket, one question. Lina Schulte, eighteen and very sure of herself, crossed alone through Hamburg and New York, rode four days of trains to Texas, looked him over on the station platform and said yes. She told her grandchildren she'd have said yes in the letter. She just wanted to check his teeth first.", "ll": [29.703, -98.1245], "pid": "NEW_BRAUNFELS_TX", "who": ["P105", "P106"], "f_sample": 1}, {"year": 1911, "title": "Apples instead of cotton", "place": "Salem, Oregon", "b": "mustermann", "lk": "Mustermann", "f": "img-p6p5yr9q7v.jpg", "desc": "Otto Mustermann read one railroad pamphlet about Oregon apples and decided Texas was too hot for a carpenter. In 1911 he and his wife Clara packed a boxcar with tools, furniture and a crate of Texas pecans, and rode it most of the way to Salem. The pecan tree Clara planted never fruited. The apple orchard did. It fed three generations.", "ll": [44.9429, -123.0351], "pid": "SALEM_OR", "who": ["P101", "P102"], "f_sample": 1}, {"year": 1919, "title": "Born on the Fourth of July", "place": "Salem, Oregon", "b": "mustermann", "lk": "Mustermann", "f": "img-7spewaijxg.jpg", "desc": "Walt Mustermann was born during the 1919 Independence Day parade, and for the rest of his life he insisted the fireworks were for him. His children went along with it. His grandchildren still do.", "ll": [44.9429, -123.0351], "pid": "SALEM_OR", "who": ["P100"], "f_sample": 1}, {"year": 1945, "title": "A medic and a nurse", "place": "St. Louis, Missouri", "b": "mustermann", "lk": "Mustermann", "f": "img-fub5dt7ium.jpg", "desc": "Walt Mustermann was an Army medic and June Lefaux was an Army nurse. They met over a patient who refused to take his medicine from either of them. They teamed up, won, and kept teaming up. They married in June 1947, of course. June wouldn't hear of any other month.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P100", "P200"], "f_sample": 1}, {"year": 1852, "title": "Strangers at Le Havre, engaged in New Orleans", "place": "Le Havre, France", "b": "lefaux", "lk": "Lefaux", "f": "img-mchtstzuj8.jpg", "desc": "Joseph Lefaux was a Norman mill hand. Odile Schaeffer was an Alsatian vine-grower's daughter. They didn't speak quite the same French. They met on the quay at Le Havre in March 1852, waiting for the same cotton ship, and by the time it docked in New Orleans seven weeks later they were engaged. They married in June. Odile spent fifty years correcting his pronunciation.", "ll": [49.4944, 0.1079], "pid": "LE_HAVRE", "who": ["P207", "P208"], "f_sample": 1}, {"year": 1885, "title": "The sister who stayed", "place": "New Orleans, Louisiana", "b": "lefaux", "lk": "Lefaux", "f": "", "desc": "When Louis Lefaux took his family upriver to St. Louis in 1885, his sister Célestine stood on the levee and refused to come. New Orleans was home, she said, and St. Louis had winters. She was right about the winters. They wrote to each other every month for forty-four years. She never once went north to visit.", "ll": [29.9511, -90.0715], "pid": "NEW_ORLEANS", "who": ["P247", "P203"]}, {"year": 1885, "title": "Eight days up the river", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Lefaux", "f": "img-zk7kd654p6.jpg", "desc": "Louis and Amélie Lefaux took a sternwheeler up the Mississippi with a crate of cooper's tools and a caged canary named Monsieur. Eight days later they landed at St. Louis. Monsieur sang the whole way. He lived another eleven years.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P203", "P204"], "f_sample": 1}, {"year": 1966, "title": "A hundred and one candles", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Thill", "f": "img-tmzkbrs4p3.jpg", "desc": "Catherine Weydert was born in a Luxembourg village in 1865 and was still telling everyone what to do in 1966. At her hundredth birthday party she counted the candles and announced one was missing. At her hundred-and-first she counted again. About right, she said.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P206"], "f_sample": 1}, {"year": 1921, "title": "Named for the month", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Lefaux", "f": "", "desc": "Marcel Lefaux had a list of saints' names ready for a daughter. When she arrived on the third of June, he looked out of the window and said 'June'. Margaret was too tired to argue. June spent her whole life explaining that no, she wasn't named after anyone.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P200", "P201"]}, {"year": 1918, "title": "Marcel in France", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Lefaux", "f": "img-9pxy4j3ys5.jpg", "desc": "Marcel Lefaux was sent to France in 1918, and he was the only man in his company who could read the road signs. That got him promoted to corporal. From there he sent home a postcard of Normandy, addressed to a grandfather who had left it seventy years earlier.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P201"], "f_sample": 1}, {"year": 1913, "title": "The round trip that took seven years", "place": "Lichtervelde, West Flanders", "b": "vandersample", "lk": "Vandersample", "f": "img-ch7ej5zfnu.jpg", "desc": "Charles Vandersample sailed for America in 1910 with one suitcase and a promise to send money home. In the summer of 1913 a letter said his father was failing, so he went back to Lichtervelde to say goodbye. He planned to stay six weeks. His father died in July. Then the war came in August 1914, and Charles was stuck in occupied Flanders for the next five years. He did the only sensible thing and married the girl from Roeselare he'd been walking out with, Elodie, who apparently had opinions about this. In March 1920 they sailed for New York together. He liked to say the second crossing was first class compared to the first. It wasn't. That's just how he told it.", "ll": [51.0333, 3.1417], "pid": "LICHTERVELDE", "who": ["P301", "P302", "P303"], "f_sample": 1}, {"year": 1795, "title": "Two presents or none", "place": "Lichtervelde, West Flanders", "b": "vandersample", "lk": "Vandersample", "f": "img-yeww7n6yy5.jpg", "desc": "Isabella Maes was baptised on Christmas Day 1795. For the rest of her life she insisted that meant she got two presents or none at all. Her grandchildren said she never once accepted none.", "ll": [51.0333, 3.1417], "pid": "LICHTERVELDE", "who": ["P310"], "f_sample": 1}, {"year": 1906, "title": "Remi went first", "place": "Moline, Illinois", "b": "vandersample", "lk": "Vandersample", "f": "", "desc": "Remi Vandersample was the first of the family to cross, in 1906. He wrote home that the plow works in Moline were hiring and that the Belgian club had a decent bowling lane. Four years later his little brother Charles followed. Mostly for the bowling.", "ll": [41.5067, -90.5151], "pid": "MOLINE_IL", "who": ["P338", "P301"]}, {"year": 1866, "title": "The cholera summer", "place": "Lichtervelde, West Flanders", "b": "vandersample", "lk": "Vandersample", "f": "", "desc": "Cholera came to Lichtervelde in the late summer of 1866. Little Maria Vandersample died on the second of September. Her mother Rosalie died two days later. Jan was left with three children and a loom. He never remarried, and his daughter Isabella kept house for him until he died.", "ll": [51.0333, 3.1417], "pid": "LICHTERVELDE", "who": ["P308", "P337", "P307"]}, {"year": 1890, "title": "Twenty minutes apart", "place": "Calumet, Michigan", "b": "tresample", "lk": "Tresample", "f": "img-jz7kvmein4.jpg", "desc": "Thomas and John Tresample were born twenty minutes apart in March 1890, and nobody outside the family could tell them apart. They swapped places at school, at the mine and, family legend says, once at a dance. Thomas always said he was the older one. John always said he was the better-looking one.", "ll": [47.2466, -88.4538], "pid": "CALUMET_MI", "who": ["P401"], "f_sample": 1}, {"year": 1895, "title": "The night the oranges froze", "place": "San Antonio, Florida", "b": "tresample", "lk": "Gerlach", "f": "img-uaqgnvzrik.jpg", "desc": "Franz Gerlach came from Westphalia to grow oranges in a German Catholic colony in Florida, and for eleven years it worked. Then came the Great Freeze of the winter of 1894–1895. In one February night every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country, where at least the cold was expected.", "ll": [28.3364, -82.2754], "pid": "SAN_ANTONIO_FL", "who": ["P405", "P406", "P458"], "f_sample": 1}, {"year": 1879, "title": "A pasty in every lunch pail", "place": "Calumet, Michigan", "b": "tresample", "lk": "Tresample", "f": "img-ryn3h7w85q.jpg", "desc": "William Tresample left Cornwall at sixteen with two things worth having: his father's tin-mining skills and his mother's pasty recipe. America wanted both. He went down the mines in Pennsylvania and then Michigan. At the Calumet mine his wife Jane's pasties got so famous that the Finnish miners started bringing their own versions to compare.", "ll": [47.2466, -88.4538], "pid": "CALUMET_MI", "who": ["P403", "P404"], "f_sample": 1}, {"year": 1943, "title": "The switchboard and the machinist", "place": "Moline, Illinois", "b": "tresample", "lk": "Tresample", "f": "img-f2qrhvvimu.jpg", "desc": "Rose Tresample left Calumet in 1943 to work the switchboard at a Moline war plant. Hank Vandersample was home on leave, and he kept calling the operator to ask for numbers he didn't need. By the third call she knew his voice. They married in June 1946, after he came home for good.", "ll": [41.5067, -90.5151], "pid": "MOLINE_IL", "who": ["P400", "P300"], "f_sample": 1}, {"year": 1918, "title": "A week before the Armistice", "place": "Calumet, Michigan", "b": "tresample", "lk": "Gerlach", "f": "", "desc": "Anton Gerlach was the first of the Gerlach children born in Michigan. He was killed in France on the fourth of November 1918, a week before the war ended. His mother kept his last letter in her missal for the rest of her life.", "ll": [47.2466, -88.4538], "pid": "CALUMET_MI", "who": ["P459"]}];
+    const FAMILY_LORE = [{"year": 1844, "title": "The town the sea took", "place": "Indianola (Carlshafen), Texas", "b": "mustermann", "lk": "Weber", "f": "img-ishq4hthxt.jpg", "desc": "In December 1844 Friedrich and Katharina Weber landed on an open beach with a barrel of nails, two featherbeds and a cooper's tools. The landing place grew into the port of Indianola, the town that greeted German settlers for thirty years. Then the hurricanes of 1875 and 1886 washed it away. Today it's a historical marker and a few fishing piers. Katharina outlived the town she arrived in by thirteen years, and liked to say so.", "ll": [28.5197, -96.5069], "pid": "INDIANOLA_TX", "who": ["P109", "P110"], "f_sample": 1}, {"year": 1846, "title": "Four children and one oxcart", "place": "Fredericksburg, Texas", "b": "mustermann", "lk": "Mustermann", "f": "img-umjcci9gd5.jpg", "desc": "The oxcart was full of children and Anna Maria, so Johann Mustermann walked most of the way from Galveston to the hills. Little Johann Georg, aged seven, was allowed to hold the reins on the flat bits. They reached the new town of Fredericksburg in May 1846, and Wilhelm was born in a log house there that August. Three-year-old Konrad didn't survive the first winter. The family never talked about the journey without talking about him.", "ll": [30.2752, -98.872], "pid": "FREDERICKSBURG_TX", "who": ["P107", "P108", "P149"], "f_sample": 1}, {"year": 1881, "title": "A letter, a ticket and a proposal", "place": "New Braunfels, Texas", "b": "mustermann", "lk": "Schulte", "f": "img-yffqpmsb88.jpg", "desc": "August Brandt left Oldenburg at eight and grew up a Texan, but he never forgot the little girl next door. In 1880 he wrote to her. One letter, one steamship ticket, one question. Lina Schulte, eighteen and very sure of herself, crossed alone through Hamburg and New York, rode four days of trains to Texas, looked him over on the station platform and said yes. She told her grandchildren she'd have said yes in the letter. She just wanted to check his teeth first.", "ll": [29.703, -98.1245], "pid": "NEW_BRAUNFELS_TX", "who": ["P105", "P106"], "f_sample": 1}, {"year": 1911, "title": "Apples instead of cotton", "place": "Salem, Oregon", "b": "mustermann", "lk": "Mustermann", "f": "img-p6p5yr9q7v.jpg", "desc": "Otto Mustermann read one railroad pamphlet about Oregon apples and decided Texas was too hot for a carpenter. In 1911 he and his wife Clara packed a boxcar with tools, furniture and a crate of Texas pecans, and rode it most of the way to Salem. The pecan tree Clara planted never fruited. The apple orchard did. It fed three generations.", "ll": [44.9429, -123.0351], "pid": "SALEM_OR", "who": ["P101", "P102"], "f_sample": 1}, {"year": 1919, "title": "Born on the Fourth of July", "place": "Salem, Oregon", "b": "mustermann", "lk": "Mustermann", "f": "img-7spewaijxg.jpg", "desc": "Walt Mustermann was born during the 1919 Independence Day parade, and for the rest of his life he insisted the fireworks were for him. His children went along with it. His grandchildren still do.", "ll": [44.9429, -123.0351], "pid": "SALEM_OR", "who": ["P100"], "f_sample": 1}, {"year": 1945, "title": "A medic and a nurse", "place": "St. Louis, Missouri", "b": "mustermann", "lk": "Mustermann", "f": "img-fub5dt7ium.jpg", "desc": "Walt Mustermann was an Army medic and June Lefaux was an Army nurse. They met over a patient who refused to take his medicine from either of them. They teamed up, won, and kept teaming up. They married in June 1947, of course. June wouldn't hear of any other month.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P100", "P200"], "f_sample": 1}, {"year": 1852, "title": "Strangers at Le Havre, engaged in New Orleans", "place": "Le Havre, France", "b": "lefaux", "lk": "Lefaux", "f": "img-mchtstzuj8.jpg", "desc": "Joseph Lefaux was a Norman mill hand. Odile Schaeffer was an Alsatian vine-grower's daughter. They didn't speak quite the same French. They met on the quay at Le Havre in March 1852, waiting for the same cotton ship, and by the time it docked in New Orleans seven weeks later they were engaged. They married in June. Odile spent fifty years correcting his pronunciation.", "ll": [49.4944, 0.1079], "pid": "LE_HAVRE", "who": ["P207", "P208"], "f_sample": 1}, {"year": 1885, "title": "The sister who stayed", "place": "New Orleans, Louisiana", "b": "lefaux", "lk": "Lefaux", "f": "", "desc": "When Louis Lefaux took his family upriver to St. Louis in 1885, his sister Célestine stood on the levee and refused to come. New Orleans was home, she said, and St. Louis had winters. She was right about the winters. They wrote to each other every month for forty-four years. She never once went north to visit.", "ll": [29.9511, -90.0715], "pid": "NEW_ORLEANS", "who": ["P247", "P203"]}, {"year": 1885, "title": "Eight days up the river", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Lefaux", "f": "img-zk7kd654p6.jpg", "desc": "Louis and Amélie Lefaux took a sternwheeler up the Mississippi with a crate of cooper's tools and a caged canary named Monsieur. Eight days later they landed at St. Louis. Monsieur sang the whole way. He lived another eleven years.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P203", "P204"], "f_sample": 1}, {"year": 1966, "title": "A hundred and one candles", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Thill", "f": "img-tmzkbrs4p3.jpg", "desc": "Catherine Weydert was born in a Luxembourg village in 1865 and was still telling everyone what to do in 1966. At her hundredth birthday party she counted the candles and announced one was missing. At her hundred-and-first she counted again. About right, she said.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P206"], "f_sample": 1}, {"year": 1921, "title": "Named for the month", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Lefaux", "f": "", "desc": "Marcel Lefaux had a list of saints' names ready for a daughter. When she arrived on the third of June, he looked out of the window and said 'June'. Margaret was too tired to argue. June spent her whole life explaining that no, she wasn't named after anyone.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P200", "P201"]}, {"year": 1918, "title": "Marcel in France", "place": "St. Louis, Missouri", "b": "lefaux", "lk": "Lefaux", "f": "img-9pxy4j3ys5.jpg", "desc": "Marcel Lefaux was sent to France in 1918, and he was the only man in his company who could read the road signs. That got him promoted to corporal. From there he sent home a postcard of Normandy, addressed to a grandfather who had left it seventy years earlier.", "ll": [38.627, -90.1994], "pid": "ST_LOUIS_MO", "who": ["P201"], "f_sample": 1}, {"year": 1913, "title": "The round trip that took seven years", "place": "Lichtervelde, West Flanders", "b": "vandersample", "lk": "Vandersample", "f": "img-ch7ej5zfnu.jpg", "desc": "Charles Vandersample sailed for America in 1910 with one suitcase and a promise to send money home. In the summer of 1913 a letter said his father was failing, so he went back to Lichtervelde to say goodbye. He planned to stay six weeks. His father died in July. Then the war came in August 1914, and Charles was stuck in occupied Flanders for the next five years. He did the only sensible thing and married the girl from Roeselare he'd been walking out with, Elodie, who had opinions about this. In March 1920 they sailed for New York together. He liked to say the second crossing was first class compared to the first. It wasn't. That's just how he told it.", "ll": [51.0333, 3.1417], "pid": "LICHTERVELDE", "who": ["P301", "P302", "P303"], "f_sample": 1}, {"year": 1795, "title": "Two presents or none", "place": "Lichtervelde, West Flanders", "b": "vandersample", "lk": "Vandersample", "f": "img-yeww7n6yy5.jpg", "desc": "Isabella Maes was baptised on Christmas Day 1795. For the rest of her life she insisted that meant she got two presents or none at all. Her grandchildren said she never once accepted none.", "ll": [51.0333, 3.1417], "pid": "LICHTERVELDE", "who": ["P310"], "f_sample": 1}, {"year": 1906, "title": "Remi went first", "place": "Moline, Illinois", "b": "vandersample", "lk": "Vandersample", "f": "", "desc": "Remi Vandersample was the first of the family to cross, in 1906. He wrote home that the plow works in Moline were hiring and that the Belgian club had a decent bowling lane. Four years later his little brother Charles followed. Mostly for the bowling.", "ll": [41.5067, -90.5151], "pid": "MOLINE_IL", "who": ["P338", "P301"]}, {"year": 1866, "title": "The cholera summer", "place": "Lichtervelde, West Flanders", "b": "vandersample", "lk": "Vandersample", "f": "", "desc": "Cholera came to Lichtervelde in the late summer of 1866. Little Maria Vandersample died on the second of September. Her mother Rosalie died two days later. Jan was left with three children and a loom. He never remarried, and his daughter Isabella kept house for him until he died.", "ll": [51.0333, 3.1417], "pid": "LICHTERVELDE", "who": ["P308", "P337", "P307"]}, {"year": 1890, "title": "Twenty minutes apart", "place": "Calumet, Michigan", "b": "tresample", "lk": "Tresample", "f": "img-jz7kvmein4.jpg", "desc": "Thomas and John Tresample were born twenty minutes apart in March 1890, and nobody outside the family could tell them apart. They swapped places at school, at the mine and, family legend says, once at a dance. Thomas always said he was the older one. John always said he was the better-looking one.", "ll": [47.2466, -88.4538], "pid": "CALUMET_MI", "who": ["P401"], "f_sample": 1}, {"year": 1895, "title": "The night the oranges froze", "place": "San Antonio, Florida", "b": "tresample", "lk": "Gerlach", "f": "img-uaqgnvzrik.jpg", "desc": "Franz Gerlach came from Westphalia to grow oranges in a German Catholic colony in Florida, and for eleven years it worked. Then came the Great Freeze of the winter of 1894–1895. In one February night every tree in his grove split open with the cold. By summer the family of ten was on a train to the Michigan copper country, where at least the cold was expected.", "ll": [28.3364, -82.2754], "pid": "SAN_ANTONIO_FL", "who": ["P405", "P406", "P458"], "f_sample": 1}, {"year": 1879, "title": "A pasty in every lunch pail", "place": "Calumet, Michigan", "b": "tresample", "lk": "Tresample", "f": "img-ryn3h7w85q.jpg", "desc": "William Tresample left Cornwall at sixteen with two things worth having: his father's tin-mining skills and his mother's pasty recipe. America wanted both. He went down the mines in Pennsylvania and then Michigan. At the Calumet mine his wife Jane's pasties got so famous that the Finnish miners started bringing their own versions to compare.", "ll": [47.2466, -88.4538], "pid": "CALUMET_MI", "who": ["P403", "P404"], "f_sample": 1}, {"year": 1943, "title": "The switchboard and the machinist", "place": "Moline, Illinois", "b": "tresample", "lk": "Tresample", "f": "img-f2qrhvvimu.jpg", "desc": "Rose Tresample left Calumet in 1943 to work the switchboard at a Moline war plant. Hank Vandersample was home on leave, and he kept calling the operator to ask for numbers he didn't need. By the third call she knew his voice. They married in June 1946, after he came home for good.", "ll": [41.5067, -90.5151], "pid": "MOLINE_IL", "who": ["P400", "P300"], "f_sample": 1}, {"year": 1918, "title": "A week before the Armistice", "place": "Calumet, Michigan", "b": "tresample", "lk": "Gerlach", "f": "", "desc": "Anton Gerlach was the first of the Gerlach children born in Michigan. He was killed in France on the fourth of November 1918, a week before the war ended. His mother kept his last letter in her missal for the rest of her life.", "ll": [47.2466, -88.4538], "pid": "CALUMET_MI", "who": ["P459"]}];
     if (window.FFShare && FFShare.on) FFShare.only(FAMILY_LORE);   // branch-share.js: before the page starts
     function tlBranchList() {
       const order = ['mustermann', 'lefaux', 'vandersample', 'tresample'].filter((b) => BRANCH_META[b]);
@@ -4450,9 +4626,11 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     });
 
     // Timeline Block Controls
+    document.querySelectorAll('.tl-layout-btn').forEach((b) => { b.className = b.dataset.layout === state.tlLayout ? 'tl-layout-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-ink text-parchment shadow-sm transition' : 'tl-layout-btn px-2.5 py-1 rounded-md text-xs font-medium text-inkMuted hover:text-ink transition'; });   // TL-WATERFALL-19DEC
     document.querySelectorAll('.tl-layout-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.tlLayout = btn.dataset.layout;
+        try { localStorage.setItem('ff-tl-layout', state.tlLayout); } catch (e) {}   // TL-WATERFALL-19DEC
         document.querySelectorAll('.tl-layout-btn').forEach((b) => {
           b.className = 'tl-layout-btn px-2.5 py-1 rounded-md text-xs font-medium text-inkMuted hover:text-ink transition';
         });
@@ -5016,9 +5194,10 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     // Room for the zoom buttons (founder, 13 Dec 2026: "washington move hidden behind +/-"): every fit keeps the moves to the right
     // of the + / - box, measured from the page, so no line or dot sits under it.
     function ovPad(wide) {
-      const tl = OV.phone ? [14, 34] : [30, 40], br = OV.phone ? [22, 84] : [wide ? 150 : 30, 90];
+      const sz = map.getSize(), tl = OV.phone ? [14, 34] : [30, Math.min(40, Math.round(sz.y * 0.12))], br = OV.phone ? [22, 84] : [wide ? Math.min(150, Math.round(sz.x * 0.08)) : 30, Math.min(90, Math.round(sz.y * 0.18))];   // journeys' right-hand room grows with the map, so a narrow map (Bigger text) is not pushed left (Halley 19 Dec)
       const z = map.zoomControl && map.zoomControl.getContainer();
-      if (z && z.offsetWidth) { const m = map.getContainer().getBoundingClientRect(), r = z.getBoundingClientRect(); tl[0] = Math.max(tl[0], Math.round(r.right - m.left) + 14); }
+      // only while the + / - box sits ON the map: since 14 Dec it lives in the toolbar row above it, and measuring it there squeezed Play's frame to a world view (founder, 19 Dec)
+      if (z && z.offsetWidth && map.getContainer().contains(z)) { const m = map.getContainer().getBoundingClientRect(), r = z.getBoundingClientRect(); tl[0] = Math.max(tl[0], Math.round(r.right - m.left) + 14); }
       return { paddingTopLeft: tl, paddingBottomRight: br };
     }
     function ovFollow(year) {
@@ -6306,20 +6485,35 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   html body #mf-tools.mc-one > #ff-lines { flex-shrink: 1; min-width: 0; }
   html body #mf-tools.mc-one > .mc-row { flex: none; margin-left: 0; flex-wrap: nowrap; order: 20; }
   html body #mf-tools.mc-one > #legend-toggle-btn { order: 30; }
-  html body #mf-tools.mc-one > .mk-wrap { order: 31; flex: 1 1 0; min-width: 240px; flex-shrink: 1; }
+  html body #mf-tools.mc-one > .mk-wrap { order: 31; flex: 1 1 0; min-width: 96px; flex-shrink: 1; }   /* the one-line band may use up to 100 px of the 240 px reserve (96 CSS px is 120 with Bigger text); the strip scrolls in what is left, so opening it never wraps the line (06 F-mr-c) */
+  @media (max-height: 500px) { html body #mf-tools.mc-one { flex-wrap: wrap !important; } html body #mf-tools.mc-one > .mk-wrap { flex-basis: 100%; } }   /* FQC-037: landscape phones, one line of buttons; the key strip opens below them */
+  /* 20 Dec (FQC-004 / F-b2-a): when the toolbar fits on one line only without the words, Fit and Map style show their icons
+     alone (names kept for screen readers and as tooltips), so the map does not lose a second 52 px row */
+  html body #mf-tools.mc-icons > .mc-row #ffs-fit span, html body #mf-tools.mc-icons > .mc-row #ffs-style .ffs-name { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+  html body #mf-tools.mc-icons > .mc-row .ffs-ctl > button { width: 44px !important; min-width: 44px !important; padding: 0 !important; justify-content: center !important; gap: 0 !important; }
+  /* the row's place is kept from the moment the toolbar is built, so the map does not drop when the controls arrive (FQC-004) */
+  @media (min-width: 601px) { html body #mf-tools > .mc-row.mc-wait { min-width: 269px; min-height: 44px; } html body #mf-tools.mc-icons > .mc-row.mc-wait { min-width: 192px; } }
+  /* the family patterns blocks fold into the Explore patterns menu once it is built; until then they stay out of sight */
+  html body #mf-tools > .mf-maps { display: none !important; }   /* the four map-style buttons go into the Map style menu; until it is built they would take a whole line for a second */
+  html body #gh-story-context:has(~ #view-storymap), html body #map-context:has(~ #view-storymap) { display: none !important; }
   @media (max-width: 600px) { html body #mf-tools > .mc-row .ffs-ctl { flex-wrap: wrap !important; row-gap: 8px !important; } html body #mf-tools > .mc-row #ffs-fit span, html body #mf-tools > .mc-row #ffs-style .ffs-name { display: none; } html body #mf-tools > .mc-row, html body #mf-tools > .mc-row .ffs-ctl { column-gap: 4px !important; } html body #mf-tools > .mc-row { flex-wrap: nowrap !important; align-items: flex-start; } html body #mf-tools > .mc-row .ffs-ctl { flex: 1 1 0 !important; min-width: 0 !important; } html body #mf-tools > .mc-row #ffs-style { min-width: 44px; padding-left: 0; padding-right: 0; justify-content: center; } }
 </style>
 <script id="map-controls-row-14dec-js">
 /* Map controls off the map (tools/map_controls_row_14dec.js): move the page's own zoom, Fit and Map style into the toolbar row */
 (function () {
   function place() {
-    const tools = document.getElementById('mf-tools'), ctl = document.querySelector('#map .ffs-ctl, #mf-tools .ffs-ctl');
+    const tools = document.getElementById('mf-tools'), ctl = (document.getElementById('ffs-style') || { closest: () => null }).closest('.ffs-ctl');   // not #map-pick, which carries .ffs-ctl too
     const zoom = (typeof map !== 'undefined' && map.zoomControl && map.zoomControl.getContainer()) || document.querySelector('#map .leaflet-control-zoom');
-    if (!tools || !ctl || !zoom || !document.getElementById('ffs-style')) return setTimeout(place, 150);
-    let row = tools.querySelector(':scope > .mc-row');
-    if (!row) { row = document.createElement('div'); row.className = 'mc-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Map controls'); tools.appendChild(row); }
+    let row = tools && tools.querySelector(':scope > .mc-row');
+    if (tools && !row) {   // keep the controls' place from the start; they fill it when the map has made them
+      row = document.createElement('div'); row.className = 'mc-row mc-wait'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Map controls'); tools.appendChild(row);
+      if (window.innerWidth > 600) fitOneLine(tools, row);
+    }
+    if (!tools || !ctl || !zoom || !document.getElementById('ffs-style')) return setTimeout(place, tools ? 50 : 30);
+    const waited = row.classList.contains('mc-wait');
     if (zoom.parentElement !== row) row.appendChild(zoom);
     if (ctl.parentElement !== row) row.appendChild(ctl);
+    if (waited) { row.classList.remove('mc-wait'); if (tools._mcDecide) tools._mcDecide(); }   // decide in the same frame, so the row never flickers
     ctl.classList.remove('ffs-tight');
     // the Map style menu drops down under its own button (pass 2 placed it beside the button on the map)
     const sb = document.getElementById('ffs-style'), menu = document.getElementById('ffs-menu');
@@ -6327,6 +6521,10 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
       sb.dataset.mcRow = '1';
       const under = () => {   // under its button, kept on screen; set only when it changes, so the observer never loops
         const set = (k, v) => { if (menu.style.getPropertyValue(k) !== v) menu.style.setProperty(k, v, 'important'); };
+        // phones stand the controls in a column on the map (tools/map_phone_room_19dec.js): the menu opens to its left,
+        // level with the top of the column, so it stays on the map and on screen
+        if (getComputedStyle(row).flexDirection === 'column') { set('top', -ctl.offsetTop + 'px'); set('left', 'auto'); set('right', 'calc(100% + 6px)'); return; }
+        if (menu.style.getPropertyValue('right')) menu.style.removeProperty('right');
         set('top', 'calc(100% + 6px)');
         const r = menu.getBoundingClientRect(), vw = document.documentElement.clientWidth, z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
         let left = sb.offsetLeft; const cur = parseFloat(menu.style.getPropertyValue('left'));
@@ -6342,7 +6540,8 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   // the DOM follows what is seen, so Tab and screen readers go left to right (06 F-mc-a): Show on map, Places, then the
   // controls and Map key in the order drawn. Only these nodes move; the browser keeps focus on a moved node.
   function domOrder(tools, row, one) {
-    const want = ['ffl-wrap', 'mf-places'].map((id) => document.getElementById(id))
+    const pick = document.getElementById('map-pick'), pw = pick && (pick.closest('.mxp-wrap') || pick);   // Explore patterns follows Places (it used to be put there by map_extras_fold's ctlRow)
+    const want = ['ffl-wrap', 'mf-places'].map((id) => document.getElementById(id)).concat([pw])
       .concat(one ? [row, document.getElementById('legend-toggle-btn'), tools.querySelector(':scope > .mk-wrap')]
                   : [document.getElementById('legend-toggle-btn'), tools.querySelector(':scope > .mk-wrap'), row])
       .filter((el) => el && el.parentElement === tools);
@@ -6355,32 +6554,73 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   // one line when everything fits with 240 px to spare for the Map key strip; rechecked when the window, text size or chips change
   function fitOneLine(tools, row) {
     if (tools.dataset.mcOne) return; tools.dataset.mcOne = '1';
-    let raf = 0, last = null;
+    let raf = 0, last = null, asked = false, settled = false;
     const decide = () => {
       raf = 0;
       const W = tools.getBoundingClientRect().width, gap = parseFloat(getComputedStyle(tools).columnGap) || 8;
+      const icons0 = tools.classList.contains('mc-icons');
+      const zm = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+      const measure = () => {
       let need = 0, n = 0;
       [].forEach.call(tools.children, (el) => {
-        if (el.classList.contains('mk-wrap')) return;
+        if (el.classList.contains('mk-wrap') || el.classList.contains('mf-maps') || el.classList.contains('mf-space')) return;   // the map-style buttons move into the Map style menu
         const r = el.getBoundingClientRect(); if (!r.width) return;
         let w = r.width;
-        if (el === row) { w = 0; let k = 0; [].forEach.call(row.children, (c) => { const cw = c.getBoundingClientRect().width; if (cw) { w += cw; k++; } }); w += Math.max(0, k - 1) * (parseFloat(getComputedStyle(row).columnGap) || 8); }
+        if (el === row && row.classList.contains('mc-wait')) w = (parseFloat(getComputedStyle(row).minWidth) || 0) * zm;   // CSS px; Bigger text zooms the page
+        else if (el === row) { w = 0; let k = 0; [].forEach.call(row.children, (c) => { const cw = c.getBoundingClientRect().width; if (cw) { w += cw; k++; } }); w += Math.max(0, k - 1) * (parseFloat(getComputedStyle(row).columnGap) || 8); }
         if (el.id === 'ff-lines') w = Math.min(w, 220);   // the line chips scroll sideways, so they can give up room
         need += w; n++;
       });
-      need += n * gap + 240;
-      const one = window.innerWidth > 600 && need <= W;
+      // the family-line chips and the Explore patterns picker arrive a moment later: count their places now
+      if (!document.getElementById('ff-lines')) { need += 220; n++; }
+      if (!document.getElementById('map-pick') && document.getElementById('map-extras-fold-19dec-js')) { need += 156 * zm; n++; }
+      const short = window.innerHeight <= 500;   // FQC-037 (19 Dec): a landscape phone keeps the map in view, so the Map key strip opens on its own line there
+      return need + n * gap + (short ? 0 : 240);
+      };
+      // words first; icons only if that is what makes one line (measured in the same frame, so nothing flickers)
+      // a band of give (the chips scroll and the key strip's 240 px is a reserve): inside it the line count stays as
+      // it is, and a first load starts on one line, so a few late pixels never move the map (06 F-mr-a)
+      // until the web fonts are in, the widths are the fallback font's: start on one line and decide for real once they
+      // are; after that the toolbar only gains a line on its own (real overflow), and gives one back only when the reader
+      // changes the window or the text size, so late fonts and buttons never move the map down and back (06 F-mr-a)
+      const fontsIn = !document.fonts || document.fonts.status === 'loaded';
+      // everything that sets the toolbar's width is in: fonts, the real controls, the family-line chips, the picker. That
+      // moment gets one fresh look, which may also give a line back (06 F-mr-b); before it, a wider band keeps one line
+      const ready = fontsIn && !row.classList.contains('mc-wait') && !!document.getElementById('ff-lines') &&
+        (!!document.getElementById('map-pick') || !document.getElementById('map-extras-fold-19dec-js'));
+      const fresh = ready && !settled; if (fresh) { settled = true; asked = true; }
+      const band = ready ? 100 : 140;   // up to 100 px comes out of the Map key strip's 240 px reserve, never out of a button
+      const fits = (x) => x <= W || (x <= W + band && (last !== false || fresh)) || (!fontsIn && last === null);
+      tools.classList.remove('mc-icons');
+      let icons = false, one = window.innerWidth > 600 && fits(measure());
+      if (!one && window.innerWidth > 600) { tools.classList.add('mc-icons'); one = icons = fits(measure()); }
+      tools.classList.toggle('mc-icons', icons);
+      if (icons !== icons0) try { map.invalidateSize(); } catch (e) {}
+      if (one && last === false && !asked) one = false;
+      asked = false;
       if (one !== last) { last = one; tools.classList.toggle('mc-one', one); try { map.invalidateSize(); } catch (e) {} }
+      if (!one && window.innerWidth > 600) {   // on two or more lines, icons alone when that saves a line (06 F-mf-c), same frame
+        tools.classList.remove('mc-icons'); const h1 = tools.getBoundingClientRect().height;
+        tools.classList.add('mc-icons'); const h2 = tools.getBoundingClientRect().height;
+        tools.classList.toggle('mc-icons', h2 < h1 - 4);
+        if (tools.classList.contains('mc-icons') !== icons0) try { map.invalidateSize(); } catch (e) {}
+      }
       domOrder(tools, row, one);
     };
     const soon = () => { if (!raf) raf = requestAnimationFrame(decide); };
+    tools._mcDecide = decide;
     decide();
-    window.addEventListener('resize', soon);
+    const ask = () => { asked = true; soon(); };
+    window.addEventListener('resize', ask);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
     new MutationObserver(() => domOrder(tools, row, !!last)).observe(tools, { childList: true });
-    if (window.ResizeObserver) { const ro = new ResizeObserver(soon); ro.observe(tools); [].forEach.call(tools.children, (c) => ro.observe(c)); [].forEach.call(row.children, (c) => ro.observe(c)); }
-    new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });   // Bigger text
+    if (window.ResizeObserver) { const ro = new ResizeObserver(soon); ro.observe(tools); [].forEach.call(tools.children, (c) => ro.observe(c)); [].forEach.call(row.children, (c) => ro.observe(c)); new MutationObserver(() => [].forEach.call(row.children, (c) => ro.observe(c))).observe(row, { childList: true }); }
+    let big = document.documentElement.classList.contains('ff-big');
+    new MutationObserver(() => { const b = document.documentElement.classList.contains('ff-big'); if (b !== big) { big = b; ask(); } else soon(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });   // Bigger text
   }
-  if (document.readyState === 'complete') setTimeout(place, 1500); else window.addEventListener('load', () => setTimeout(place, 1500));
+  // FQC-004 (19 Dec): start as soon as the page is read; place() waits for the map's own controls. Waiting for load + 1.5 s
+  // moved the controls into the bar after the map was showing, and the map jumped down.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
 })();
 </script>
 <script id="map-key-colours-16dec-js">
@@ -6403,7 +6643,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
     keys.forEach((k) => { const f = meta.lineFilters.find((x) => x.key === k); add(tints[k] || meta.color, f ? f.label : k); });
     // only the colours the map actually draws: a line whose moves are all drawn by another line (or that has none) is left out
     let drawn = null;
-    try { drawn = new Set(arcPolylines.map((q) => String((q._data || {}).color || '').toLowerCase()).filter(Boolean)); } catch (e) {}
+    try { drawn = new Set([].concat.apply([], arcPolylines.map((q) => [(q._data || {}).color].concat((q._data || {}).sharedCols || []))).map((c) => String(c || '').toLowerCase()).filter(Boolean)); } catch (e) {}
     if (drawn && drawn.size) {
       const kept = out.filter((i) => drawn.has(i.col.toLowerCase()));
       const have = new Set(kept.map((i) => i.col.toLowerCase()));
@@ -6440,6 +6680,105 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();
 </script>
+<style id="map-phone-room-19dec">
+  /* phones: one row of four labels, map controls on the map (tools/map_phone_room_19dec.js) */
+  #mf-tools > .mpr-title { display: none; }
+  #mxp-card .mpr-steps { display: none; }
+  #ffx-bar .mpr-birth { display: none; }
+  @media (max-width: 759px) {
+    html body:not(#mpr-x):not(#mpr-y) #line-filters .ov-counts, html body:not(#mpr-x):not(#mpr-y) #line-filters .ff-counts { display: none !important; }
+    html body:not(#mpr-x):not(#mpr-y) #line-filters:not(:has(> :not(.ov-counts):not(.ff-counts):not([hidden]))) { display: none !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-bar { position: relative !important; z-index: 450; padding: 4px 6px 6px !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools { position: static !important; display: flex !important; flex-wrap: wrap !important; align-items: center !important; column-gap: 5px !important; row-gap: 6px !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mpr-title.mpr-tight { display: none !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mpr-title { display: block; order: -10 !important; margin: 0 2px 0 0; font: 700 17px/44px 'Playfair Display', Georgia, serif; color: #2a1a2c; white-space: nowrap; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mxp-wrap, html body:not(#mpr-x):not(#mpr-y) #mf-tools > #map-pick { order: 1 !important; flex: none !important; width: auto !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > #mf-birth { display: none !important; }
+    html body:not(#mpr-x):not(#mpr-y) #ffx-bar .mpr-birth { display: inline-flex !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools .mxp-arrow { display: none !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #map-pick { flex: none !important; margin: 0 !important; display: inline-flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; width: auto !important; min-width: 44px !important; max-width: none !important; height: 44px !important; padding: 0 8px !important; font-size: 0 !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #map-pick::before { content: "Show \25be"; font: 600 15px/1 Inter, system-ui, sans-serif; white-space: nowrap; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #mf-places, html body:not(#mpr-x):not(#mpr-y) #mf-tools #legend-toggle-btn { flex: none !important; min-width: 44px !important; height: 44px !important; padding: 0 8px !important; font-size: 0 !important; gap: 0 !important; justify-content: center !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #mf-places { order: 2 !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #legend-toggle-btn { order: 3 !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #mf-places > *, html body:not(#mpr-x):not(#mpr-y) #mf-tools #legend-toggle-btn > * { display: none !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #mf-places::before { content: "Find"; font: 600 15px/1 Inter, system-ui, sans-serif; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools #legend-toggle-btn::before { content: "Key"; font: 600 15px/1 Inter, system-ui, sans-serif; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > :not(.mpr-title):not(.mxp-wrap):not(#map-pick):not(#mf-birth):not(#mf-places):not(#legend-toggle-btn):not(.mc-row) { order: 5 !important; flex-basis: 100% !important; }
+    /* zoom in, zoom out, Fit, Map style: a column on the map's top right corner (the map starts where the bar ends) */
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row { position: absolute !important; top: calc(100% + 10px) !important; right: 10px !important; left: auto !important;
+      display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 6px !important; width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; z-index: 2; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row > * { margin: 0 !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .leaflet-control-zoom, html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .ffs-ctl { display: flex !important; flex-direction: column !important; gap: 0 !important; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; border-radius: 10px !important; overflow: visible !important; background: #fff !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .leaflet-control-zoom a, html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .ffs-ctl > button { width: 44px !important; height: 44px !important; border-radius: 0 !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .leaflet-control-zoom a:first-child, html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .ffs-ctl > button:first-child { border-radius: 10px 10px 0 0 !important; }
+    html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .leaflet-control-zoom a:last-child, html body:not(#mpr-x):not(#mpr-y) #mf-tools > .mc-row .ffs-ctl > button:last-child { border-radius: 0 0 10px 10px !important; }
+    #mxp-card .mpr-steps { display: flex; gap: 6px; margin-top: 8px; }
+    #mxp-card .mpr-steps button { flex: 1 1 0; min-height: 44px; border: 1px solid #e4dccf; border-radius: 10px; background: #fff; color: #2a1a2c; font: 600 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+    #mxp-card .mpr-steps button[hidden] { display: none; }
+    #mxp-card .mpr-steps button:focus-visible { outline: 3px solid #b79fba; outline-offset: 2px; }
+  }
+</style>
+<script id="map-phone-room-19dec-js">
+/* tools/map_phone_room_19dec.js: phone labels keep the visible word in their accessible names; pattern steps in the card */
+(function () {
+  const mq = window.matchMedia('(max-width: 759px)');
+  const NAMES = { 'mf-places': 'Find a place', 'legend-toggle-btn': 'Map key' };
+  function pickName(pick) {
+    if (!mq.matches) { if (pick.dataset.mprName) { const o = pick.dataset.mprOld; delete pick.dataset.mprName; delete pick.dataset.mprOld; if (o) pick.setAttribute('aria-label', o); else pick.removeAttribute('aria-label'); } return; }
+    const cur = pick.getAttribute('aria-label') || '';
+    if (cur === pick.dataset.mprName) return;
+    pick.dataset.mprOld = cur;   // what the menu script last set ("Explore patterns: <name>" while a pattern is on the map)
+    const p = cur.replace(/^Explore patterns:?\s*/, '');
+    pick.dataset.mprName = 'Show on map' + (p ? ': ' + p : '');
+    pick.setAttribute('aria-label', pick.dataset.mprName);
+  }
+  function label() {
+    const tools = document.getElementById('mf-tools'); if (!tools) return false;
+    if (!tools.querySelector(':scope > .mpr-title')) { const t = document.createElement('span'); t.className = 'mpr-title'; t.setAttribute('aria-hidden', 'true'); t.textContent = 'Map'; tools.prepend(t); }
+    Object.keys(NAMES).forEach((id) => { const b = document.getElementById(id); if (!b) return;
+      if (mq.matches) { if (!b.hasAttribute('data-mpr')) { b.setAttribute('data-mpr', b.getAttribute('aria-label') || ''); b.setAttribute('aria-label', NAMES[id]); } }
+      else if (b.hasAttribute('data-mpr')) { const o = b.getAttribute('data-mpr'); b.removeAttribute('data-mpr'); if (o) b.setAttribute('aria-label', o); else b.removeAttribute('aria-label'); } });
+    const pick = document.getElementById('map-pick');
+    if (pick) { pickName(pick); if (!pick.dataset.mprObs) { pick.dataset.mprObs = '1'; new MutationObserver(() => pickName(pick)).observe(pick, { attributes: true, attributeFilter: ['aria-label'] }); } }
+    return !!pick;
+  }
+  function steps() {
+    const c = document.getElementById('mxp-card'); if (!c) return false;
+    if (c.querySelector('.mpr-steps')) return true;
+    const s = document.createElement('div'); s.className = 'mpr-steps';
+    const mk = (txt, cls) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+      b.addEventListener('click', () => { const a = document.querySelector('#mf-tools .' + cls); if (a) a.click(); }); return b; };
+    s.append(mk('\u2039 Previous pattern', 'mxp-prev'), mk('Next pattern \u203a', 'mxp-next'));
+    const sync = () => { const a = document.querySelector('#mf-tools .mxp-prev'); s.querySelectorAll('button').forEach((b) => { b.hidden = !a || a.hidden; }); };
+    c.append(s); sync();
+    const w = document.querySelector('#mf-tools .mxp-wrap'); if (w) new MutationObserver(sync).observe(w, { attributes: true, subtree: true, attributeFilter: ['hidden'] });
+    return true;
+  }
+  // Clint's "Birthplaces by generation" view (a button of its own in the row on wider screens) is a choice in Show on phones
+  function birth() {
+    const b = document.getElementById('mf-birth'); if (!b) return true;
+    const row = document.querySelector('#ffx-bar .ffx-row'); if (!row) return false;
+    if (row.querySelector('.mpr-birth')) return true;
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'ffx-chip mpr-birth'; c.textContent = 'Birthplaces by generation';
+    c.addEventListener('click', () => { const d = document.querySelector('#ffx-bar .pick-close'); if (d) d.click(); b.click(); });
+    row.append(c); return true;
+  }
+  // the page name "Map" gives way when the four would not fit on one line (very large text, narrow fonts)
+  function tight() {
+    const t = document.querySelector('#mf-tools > .mpr-title'), k = document.getElementById('legend-toggle-btn'); if (!t || !k) return;
+    t.classList.remove('mpr-tight');
+    if (!mq.matches) return;
+    const p = document.getElementById('map-pick');
+    if (p && k.getBoundingClientRect().top > p.getBoundingClientRect().top + 4) t.classList.add('mpr-tight');
+  }
+  window.addEventListener('resize', tight);
+  let n = 0;
+  function go() { const a = label(), b = steps(), c = birth(); tight(); if (!(a && b && c) && ++n < 60) setTimeout(go, 150); }
+  if (document.readyState === 'complete') setTimeout(go, 0); else window.addEventListener('load', () => setTimeout(go, 0));
+  (mq.addEventListener ? mq.addEventListener('change', label) : mq.addListener(label));
+})();
+</script>
 <style id="map-extras-fold-19dec">
   /* the map's extra stories sit in the toolbar row; their contents drop down over the map (tools/map_extras_fold_19dec.js) */
   html body #mf-tools > .mxf { position: relative; flex: none; display: flex; align-items: center; order: 5; }
@@ -6462,20 +6801,45 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   html body #mf-tools.mxf-icons #ffs-fit, html body #mf-tools.mxf-icons #ffs-style { min-width: 44px; padding-left: 0 !important; padding-right: 0 !important; justify-content: center; }
   /* one Explore patterns control: ‹ [pattern ▾] › (as on the Wheel), the family's patterns inside its menu */
   html body #mf-tools .mxp-wrap { display: flex; align-items: center; gap: 4px; flex: none; order: -1; }
-  html body #mf-tools .mxp-wrap #map-pick { order: 0 !important; width: 190px; max-width: 190px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body #mf-tools .mxp-wrap #map-pick, html body #mf-tools #map-pick.mxp-fixed { flex: 0 0 190px !important; order: 0 !important; width: 190px; max-width: 190px;
+    display: inline-flex !important; flex-direction: row !important; align-items: center; justify-content: center; text-align: center !important; height: 44px !important; min-height: 44px; padding: 0 10px !important; box-sizing: border-box;
+    font: 600 14px/1.2 Inter, system-ui, sans-serif !important; text-align: left; white-space: normal !important; overflow: hidden; word-break: normal; overflow-wrap: normal; hyphens: none; }
+  /* a long pattern name wraps onto a second line at a space, centred in the same 44 px pill; never cut mid-word (Halley 19 Dec) */
+  /* the On the map panel offers Play only when something picked can play (a journey); Stories, Graveyards and other places have nothing to play (Halley 19 Dec: "why crowd up the screen?") */
+  /* the label sits in the middle of its pill wherever the button stands (in the row of one line it has no arrows; 06 F-hf-a) */
+  html body #mf-tools #map-pick.ffs-ctl, html body #mf-tools #map-pick { display: inline-flex !important; flex-direction: row !important; align-items: center !important; justify-content: center !important; }
+  html body .ffl-play:disabled, html body .ffl-play[disabled] { display: none !important; }
+  html body .ffl-play:disabled + .ffl-off, html body .ffl-play[disabled] + .ffl-off { flex: 1 1 100%; }
+  @media (max-width: 1279px) { html body #mf-tools .mxp-wrap #map-pick, html body #mf-tools #map-pick.mxp-fixed { flex-basis: 150px !important; width: 150px; max-width: 150px; } }
   html body #mf-tools .mxp-arrow { flex: none; width: 44px; height: 44px; border: 1px solid #e4dccf; border-radius: 10px; background: #fff; color: #2a1a2c; font: 600 20px/1 Inter, system-ui, sans-serif; cursor: pointer; }
   html body #mf-tools .mxp-arrow[hidden] { display: none; }
   html body #mf-tools .mxp-arrow:focus-visible { outline: 3px solid #b79fba; outline-offset: 2px; }
   html body .mxp-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   html body .mxp-sec { border-top: 1px solid #e4dccf; margin-top: 8px; padding-top: 6px; }
   html body .mxp-sec[hidden] { display: none !important; }
-  html body .mxp-sec > h3 { margin: 4px 6px; font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b5c6e; }
   html body .mxp-sec #gh-story-context, html body .mxp-sec #map-context { display: block; padding: 0 6px 4px !important; background: transparent !important; }
   html body .mxp-sec #gh-story-context[hidden], html body .mxp-sec #map-context[hidden] { display: none !important; }
   html body .mxp-sec #gh-story-context summary { min-height: 44px !important; display: flex; align-items: center; cursor: pointer; font: 500 15px/1.3 Inter, system-ui, sans-serif; }
   html body .mxp-sec p { font: 400 14px/1.45 Inter, system-ui, sans-serif; margin: 4px 0 8px; white-space: normal; }
   html body .mxp-sec #gh-story-context p > button { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: #351f38; font: 600 15px/1.3 Inter, system-ui, sans-serif; text-decoration: underline; text-align: left; cursor: pointer; }
   html body .mxp-sec a { text-decoration: underline; color: #5a3d6b; font-weight: 600; }
+  /* one look for the whole menu (Halley 19 Dec: "the pills and the patterns in the family don't look cohesive"): both
+     sections get the same small heading, and the family's patterns are the same pills as the map layers */
+  html body .mxp-h, html body .mxp-sec > h3 { margin: 2px 4px 6px; font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b5c6e; }
+  html body .mxp-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 2px; }
+  /* slimmer pills inside the Explore patterns menu (Halley 19 Dec: "they need to be slimmer"); each still has a 44 px tap area */
+  html body #ffx-bar.qc-picker .ffx-row, html body #ffx-bar.qc-picker .mxp-chips { gap: 10px 6px; }
+  html body #ffx-bar.qc-picker button.ffx-chip, html body #ffx-bar.qc-picker #ffl-btn { position: relative; height: 34px !important; min-height: 34px !important; padding: 0 12px 0 5px !important; gap: 6px !important;
+    font: 600 14px/1.15 Inter, system-ui, sans-serif !important; box-shadow: none !important; }
+  html body #ffx-bar.qc-picker button.ffx-chip::after, html body #ffx-bar.qc-picker #ffl-btn::after { content: ''; position: absolute; left: 0; right: 0; top: -7px; bottom: -7px; }   /* 46 px tap area round a 34 px pill (C7, 19 Dec) */
+  html body #ffx-bar.qc-picker .ffx-ic { width: 24px !important; height: 24px !important; }
+  html body #ffx-bar.qc-picker .ffx-ic svg { width: 14px !important; height: 14px !important; }
+  html body #ffx-bar .mxp-chips .mxp-chip { max-width: 100% !important; height: auto !important; min-height: 34px !important; white-space: normal !important; text-align: left; line-height: 1.25; }
+  html body .mxp-sec #gh-story-context > details > summary, html body .mxp-sec #map-context > button { display: none !important; }
+  html body .mxp-sec #gh-story-context > details:not([open]) { display: none; }
+  html body .mxp-sec #gh-story-context > details[open] > div, html body .mxp-sec #map-context-panel:not([hidden]) { display: block; margin: 8px 0 2px; padding: 4px 12px; background: #f6f0e6; border-radius: 12px; }
+  html body .mxp-sec #gh-story-context, html body .mxp-sec #map-context { padding: 0 !important; }
+  html body #ffx-bar.qc-picker .pick-close { position: sticky; bottom: -12px; z-index: 2; width: calc(100% + 24px); margin: 10px -12px -12px; border-radius: 0 0 13px 13px; box-shadow: 0 -8px 10px -4px #fff; }
   @media (max-width: 600px) { html body #mf-tools > .mxf > .mxf-pop { position: fixed; left: 12px; right: 12px; width: auto; top: auto; bottom: 12px; max-height: 70vh; } }
 </style>
 <script id="map-extras-fold-19dec-js">
@@ -6539,6 +6903,35 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
     if (p.d) p.d.open = true; else if (p.t.getAttribute('aria-expanded') !== 'true') p.t.click();
     pick.textContent = p.label + ' ▾'; pick.setAttribute('aria-label', 'Explore patterns: ' + p.label);
     label.textContent = 'Showing ' + p.label + ', pattern ' + (cur + 1) + ' of ' + list.length;
+    paint();
+  }
+  // a second press on the pattern that is showing takes it off the map again
+  function clear(pick, label) {
+    const mc = document.getElementById('map-context'), t = mc && mc.querySelector(':scope > button');
+    if (t && t.getAttribute('aria-expanded') === 'true') t.click();
+    [].forEach.call(document.querySelectorAll('#gh-story-context > details'), (d) => { d.open = false; });
+    cur = -1; pick.textContent = 'Explore patterns ▾'; pick.removeAttribute('aria-label');
+    if (label) label.textContent = 'No pattern shown';
+    paint();
+  }
+  let paint = () => {};
+  // the family's patterns as pills, built like the layer pills above them (same .ffx-chip, same round icon)
+  const ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="17" r="2.4"/><circle cx="18" cy="17" r="2.4"/><circle cx="12" cy="6.5" r="2.4"/><path d="M7.4 15l3.4-6.4M16.6 15l-3.4-6.4"/></svg>';
+  const GEN = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v4M7 7h10M7 7v5M17 7v5M4 12h6M14 12h6M4 12v5M10 12v5M14 12v5M20 12v5"/></svg>';
+  function chips(sec, pick) {
+    let row = sec.querySelector('.mxp-chips');
+    if (!row) { row = document.createElement('div'); row.className = 'mxp-chips'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Patterns in the family'); sec.querySelector('h3').after(row); }
+    const list = patterns(), key = list.map((p) => p.label).join('|');
+    if (row.dataset.key !== key) {
+      row.dataset.key = key; row.textContent = '';
+      list.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ffx-chip mxp-chip'; b.setAttribute('aria-pressed', 'false');
+        b.innerHTML = '<span class="ffx-ic" style="--c:#5a3d6b">' + (p.t ? GEN : ICON) + '</span>'; b.append(document.createTextNode(p.label));
+        b.addEventListener('click', () => { const live = document.querySelector('.mxp-live'); if (cur === i) clear(pick, live); else { show(i, pick, live || document.createElement('span'));
+          setTimeout(() => { const c = sec.querySelector('#gh-story-context > details[open] > div, #map-context-panel:not([hidden])'); if (c && c.scrollIntoView) try { c.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 120); } });
+        row.append(b); });
+    }
+    paint = () => { [].forEach.call(row.children, (b, i) => b.setAttribute('aria-pressed', String(i === cur))); };
+    paint();
   }
   function unify() {
     const pick = document.getElementById('map-pick'), bar = pick && document.getElementById(pick.getAttribute('aria-controls'));
@@ -6549,16 +6942,19 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
       const h = document.createElement('h3'); h.textContent = 'Patterns in the family'; sec.append(h);
       const done = bar.querySelector('.pick-close'); if (done) bar.insertBefore(sec, done); else bar.append(sec); }
     blocks.forEach((b) => { if (b.parentElement !== sec) sec.append(b); });
-    const syncSec = () => { const empty = blocks.every((b) => b.hidden || !b.childElementCount); sec.hidden = empty; arrows(); };
+    if (!bar.querySelector('.mxp-h')) { const first = bar.querySelector('.ffx-row'); if (first) { const h = document.createElement('h3'); h.className = 'mxp-h'; h.textContent = 'Show on the map'; first.before(h); } }
+    const syncSec = () => { const empty = blocks.every((b) => b.hidden || !b.childElementCount); sec.hidden = empty; arrows(); chips(sec, pick); };
     blocks.forEach((b) => { if (!b.dataset.mxp) { b.dataset.mxp = '1'; new MutationObserver(syncSec).observe(b, { attributes: true, attributeFilter: ['hidden'], childList: true }); } });
     function arrows() {
-      let wrap = pick.closest('.mxp-wrap');
+      // one wrap only: the controls-row script can move the picker out of it, and then it goes back between its arrows
+      let wrap = pick.closest('.mxp-wrap') || document.querySelector('.mxp-wrap');
+      if (wrap && pick.parentElement !== wrap) wrap.insertBefore(pick, wrap.querySelector('.mxp-next'));
       if (!wrap) {
         wrap = document.createElement('div'); wrap.className = 'mxp-wrap'; pick.before(wrap);
         const mk = (cls, txt, aria, d) => { const a = document.createElement('button'); a.type = 'button'; a.className = 'mxp-arrow ' + cls; a.textContent = txt; a.setAttribute('aria-label', aria);
           a.addEventListener('click', () => show(cur < 0 ? (d > 0 ? 0 : -1) : cur + d, pick, live)); return a; };
         const live = document.createElement('span'); live.className = 'mxp-live'; live.setAttribute('aria-live', 'polite');
-        wrap.append(mk('mxp-prev', '‹', 'Previous pattern', -1), pick, mk('mxp-next', '›', 'Next pattern', 1), live);
+        pick.classList.add('mxp-fixed'); wrap.append(mk('mxp-prev', '‹', 'Previous pattern', -1), pick, mk('mxp-next', '›', 'Next pattern', 1), live);
       }
       const n = patterns().length; [].forEach.call(wrap.querySelectorAll('.mxp-arrow'), (a) => { a.hidden = n < 2; });
     }
@@ -6574,12 +6970,14 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   if (document.readyState === 'complete') setTimeout(go, 0); else window.addEventListener('load', () => setTimeout(go, 0));
   // Map style menu (Halley 19 Dec: "you can't see satellite"): on a short map the menu ran past the map's bottom edge and
   // its last choice was cut off. It now always fits inside the map; when there is not room for every choice it scrolls.
-  function fitStyleMenu() {
-    const menu = document.getElementById('ffs-menu'), mapEl = document.getElementById('map');
-    if (!menu || !mapEl) return setTimeout(fitStyleMenu, 200);
+  function fitStyleMenu(id) {
+    id = id || 'ffs-menu';
+    const menu = document.getElementById(id), mapEl = document.getElementById('map');
+    if (!menu || !mapEl) return setTimeout(() => fitStyleMenu(id), 200);
     if (menu.dataset.mxfFit) return; menu.dataset.mxfFit = '1';
     const fit = () => {
       if (menu.hidden) { menu.style.removeProperty('max-height'); return; }
+      const keep = menu.scrollTop;
       menu.style.removeProperty('max-height');
       const z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, m = mapEl.getBoundingClientRect(), r = menu.getBoundingClientRect();
       let edge = Math.min(m.bottom, window.innerHeight);
@@ -6589,12 +6987,44 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
         const q = e.getBoundingClientRect(); if (q.height && q.bottom >= window.innerHeight - 2 && q.top > r.top && q.top < edge) edge = q.top; });
       const bottom = edge - 8;
       if (r.bottom > bottom) { menu.style.setProperty('max-height', Math.max(96, Math.floor((bottom - r.top) / z)) + 'px', 'important'); menu.style.setProperty('overflow-y', 'auto', 'important'); }
+      menu.scrollTop = keep;
       const on = menu.querySelector('.ffs-on'); if (on && on.scrollIntoView) try { on.scrollIntoView({ block: 'nearest' }); } catch (e) {}
     };
-    new MutationObserver(() => setTimeout(fit, 0)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
-    window.addEventListener('resize', () => setTimeout(fit, 0));
+    new MutationObserver(() => setTimeout(fit, 30)).observe(menu, { attributes: true, attributeFilter: ['hidden'] });
+    // and when something inside opens or closes (More, Journeys, a pattern), so the menu never runs under the play bar
+    // (Halley 19 Dec: "still not navigable and hidden behind the play timer")
+    new MutationObserver((ms) => {
+      if (menu.hidden) return;
+      setTimeout(() => {
+        fit();
+        // a part that has just opened (More's list, the journeys list) is scrolled into sight inside the menu
+        ms.forEach((m) => { const t = m.target; if (m.attributeName === 'aria-expanded' && t.getAttribute('aria-expanded') === 'true') {
+          const part = document.getElementById(t.getAttribute('aria-controls') || ''); if (part && menu.contains(part) && part.scrollIntoView) try { part.scrollIntoView({ block: 'nearest' }); } catch (e) {} } });
+      }, 30); }).observe(menu, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'open', 'aria-expanded'] });
+    window.addEventListener('resize', () => setTimeout(fit, 30));
   }
   fitStyleMenu();
+  // The map's first view is fitted while the page is still settling (header, toolbar row, Bigger text); when the map's
+  // box then changes size, the family drifted off one side (Halley 19 Dec: "skewed to the left"). Until the visitor
+  // touches the map or Play runs, a size change in the first 8 seconds fits the overview again.
+  (function refitWhileSettling() {
+    const el = document.getElementById('map');
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    let touched = false, t = 0, last = el.clientWidth + 'x' + el.clientHeight;
+    ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach((ev) => document.addEventListener(ev, () => { touched = true; }, { capture: true, once: true }));
+    const ro = new ResizeObserver(() => {
+      const now = el.clientWidth + 'x' + el.clientHeight; if (now === last) return; last = now;
+      clearTimeout(t); t = setTimeout(() => {
+        try {
+          if (touched || typeof OV === 'undefined' || typeof ovFit !== 'function' || OV.timer || !(typeof state !== 'undefined' && state.overview)) return;
+          map.invalidateSize(); ovFit(OV.fitWhat || 'all');
+        } catch (e) {}
+      }, 120);
+    });
+    ro.observe(el); setTimeout(() => ro.disconnect(), 8000);
+  })();
+  // the Explore patterns menu too (Halley 19 Dec screenshot: its Done button was cut off under the play bar)
+  fitStyleMenu('ffx-bar');
   // Fit and Map style back in the toolbar row (Halley 19 Dec: "this is where terrain and fit were before and i like it").
   // The Explore patterns button (#map-pick) also carries the class .ffs-ctl, so the controls-row script moved it instead of
   // the real Fit / Map style control, which stayed on the map. Put each where it belongs: the picker beside Places, the
@@ -6605,6 +7035,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   let iconBusy = false;
   function icons(tools) {
     const fit = document.getElementById('ffs-fit'); if (fit && !fit.getAttribute('aria-label')) fit.setAttribute('aria-label', 'Fit the map');
+    if (tools._mcDecide) return;   // the controls-row script now decides words or icons with the one-line choice, in one frame (20 Dec)
     if (iconBusy) return; iconBusy = true;
     const bar = document.getElementById('mf-bar') || tools, h = () => bar.getBoundingClientRect().height;
     const wait = (f) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(f)), 30);
@@ -6617,13 +7048,200 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
     const sb = document.getElementById('ffs-style'), tools = document.getElementById('mf-tools'), row = tools && tools.querySelector(':scope > .mc-row');
     if (!sb || !row) { if (++ctlTries < 60) setTimeout(ctlRow, 150); return; }
     const ctl = sb.closest('.ffs-ctl'), pick = document.getElementById('map-pick');
-    if (pick && pick.parentElement === row) { const places = document.getElementById('mf-places'); if (places && places.parentElement === tools) places.after(pick); else tools.insertBefore(pick, row); }
+    const wrap = tools.querySelector('.mxp-wrap'), places = document.getElementById('mf-places');
+    if (pick && wrap) {   // the picker lives between its arrows; the controls-row script may have moved it (it carries .ffs-ctl too)
+      if (pick.parentElement !== wrap) { const nx = wrap.querySelector('.mxp-next'); wrap.insertBefore(pick, nx); }
+      if (wrap.parentElement === row) { if (places && places.parentElement === tools) places.after(wrap); else tools.insertBefore(wrap, row); }
+    } else if (pick && pick.parentElement === row) { if (places && places.parentElement === tools) places.after(pick); else tools.insertBefore(pick, row); }
     if (ctl && ctl.parentElement !== row) { ctl.classList.remove('ffs-tight'); row.appendChild(ctl); try { map.invalidateSize(); } catch (e) {} icons(tools); }
     if (ctl && !tools.dataset.mxfIcons) { tools.dataset.mxfIcons = '1'; const re = () => setTimeout(() => icons(tools), 60);
       window.addEventListener('resize', re); new MutationObserver(re).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); }
     if (++ctlTries < 60) setTimeout(ctlRow, 250);   // the controls-row script may move things again while the page settles
   }
   if (document.readyState === 'complete') setTimeout(ctlRow, 0); else window.addEventListener('load', () => setTimeout(ctlRow, 0));
+})();
+</script>
+<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=c3ef9e02"></script><!-- /PHOTO-TAGS-14DEC -->
+<script id="map-shared-lines-19dec-js">
+/* tools/map_shared_lines_19dec.js: a move made by several family lines is drawn as thin lines side by side, one per line */
+(function () {
+  if (typeof L === 'undefined' || !L.Polyline) return;
+  // the stroke is moved sideways by off px, at right angles to the route, after Leaflet projects it (so it holds at every zoom)
+  function offsetRings(rings, off) {
+    rings.forEach((ring) => {
+      const n = ring.length; if (n < 2 || !off) return;
+      const src = ring.map((p) => p.clone());
+      for (let i = 0; i < n; i++) {
+        const a = src[Math.max(0, i - 1)], b = src[Math.min(n - 1, i + 1)];
+        const dx = b.x - a.x, dy = b.y - a.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+        ring[i].x = src[i].x - dy / len * off; ring[i].y = src[i].y + dx / len * off;
+      }
+    });
+  }
+  function shift(poly, off) {
+    poly._ffOff = off;
+    poly._project = function () { L.Polyline.prototype._project.call(this); offsetRings(this._rings || [], this._ffOff);
+      if (this._pxBounds) { const pad = Math.abs(this._ffOff) + 1; this._pxBounds = L.bounds(this._pxBounds.min.subtract([pad, pad]), this._pxBounds.max.add([pad, pad])); } };
+  }
+  function sideBySide(poly) {
+    const d = poly._data || {}, cols = d.sharedCols;
+    if (!cols || cols.length < 2 || poly._ffMates) return;
+    const base = poly._baseStyle || poly.options, w = +base.weight || 3, thin = Math.max(2.5, Math.round(w * 0.75 * 10) / 10), k = thin / w;
+    const offs = cols.map((c, i) => (i - (cols.length - 1) / 2) * thin);
+    poly._ffK = k;
+    if (poly._baseStyle) { poly._baseStyle.weight = thin; poly._baseStyle.color = cols[0]; }
+    poly.setStyle({ weight: thin, color: cols[0] });
+    shift(poly, offs[0]);
+    poly._ffMates = cols.slice(1).map((c, i) => {
+      const m = L.polyline(poly.getLatLngs(), Object.assign({}, poly.options, { color: c, weight: thin, interactive: false }));
+      m._ffCol = c; shift(m, offs[i + 1]); return m;
+    });
+    const mates = poly._ffMates;
+    const setStyle = poly.setStyle;
+    poly.setStyle = function (s) {
+      s = s || {}; const t = Object.assign({}, s); if (t.weight != null) t.weight = Math.max(1.5, t.weight * k);
+      if (t.color != null) t.color = cols[0];
+      setStyle.call(this, t);
+      mates.forEach((m) => m.setStyle(Object.assign({}, t, { color: m._ffCol })));
+      return this;
+    };
+    const setLatLngs = poly.setLatLngs;
+    poly.setLatLngs = function (ll) { setLatLngs.call(this, ll); mates.forEach((m) => m.setLatLngs(ll)); return this; };
+    const front = poly.bringToFront;
+    poly.bringToFront = function () { front.call(this); mates.forEach((m) => { if (m._map) m.bringToFront(); }); return this; };
+    const back = poly.bringToBack;
+    poly.bringToBack = function () { mates.forEach((m) => { if (m._map) m.bringToBack(); }); back.call(this); return this; };
+    poly.on('add', function () { const map = this._map; mates.forEach((m) => { if (!m._map) m.addTo(map); m.setStyle(Object.assign({}, this.options, { color: m._ffCol, interactive: false })); }); });
+    poly.on('remove', () => mates.forEach((m) => m.remove()));
+    if (poly._map) { const map = poly._map; poly._project(); poly.redraw(); mates.forEach((m) => m.addTo(map)); }
+  }
+  window.ffSideBySide = sideBySide;
+  function all() {
+    try { (typeof arcPolylines !== 'undefined' ? arcPolylines : []).forEach(sideBySide); } catch (e) {}
+    try { (typeof compactArcPolylines !== 'undefined' ? compactArcPolylines : []).forEach(sideBySide); } catch (e) {}
+  }
+  if (typeof buildArcsFrom === 'function') { const ba = window.buildArcsFrom; window.buildArcsFrom = function () { const r = ba.apply(this, arguments); all(); return r; }; }
+  all();
+})();
+</script>
+<style id="line-colours-19dec">
+  /* the Map key strip lands on whole items and fades the edge that has more (tools/line_colours_19dec.js) */
+  html body #mf-tools #map-legend { scroll-padding-inline: 14px; }
+  html body #mf-tools #map-legend.lc-snap { scroll-snap-type: x mandatory; }   /* only when every item fits in the strip: an item wider than the strip scrolls freely, so none of it is out of reach */
+  html body #mf-tools #map-legend > *, html body #mf-tools #map-legend #legend-line-keys > * { scroll-snap-align: start; }
+  /* a note longer than the strip ("Paler line: …", "Tap any place …" at 320 + Bigger text) wraps onto at most two lines (never taller than the strip), and the last item snaps to the end, so nothing is out of reach and the last item can be reached (C7, 19 Dec) */
+  html body #mf-tools #map-legend > div:not(#legend-line-keys):not(:first-child) { white-space: normal !important; max-width: max(calc(100% - 8px), 13em); line-height: 1.25; }
+  html body #mf-tools #map-legend > div:not(#legend-line-keys):not(:first-child) > span:not(:last-child) { flex: none; }
+  html body #mf-tools #map-legend > :last-child { scroll-snap-align: end; }
+  html body #mf-tools #map-legend.lc-more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent calc(100% - 4px)); mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent calc(100% - 4px)); }
+  html body #mf-tools #map-legend.lc-more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent calc(100% - 4px)); mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent calc(100% - 4px)); }
+  html body #mf-tools #map-legend.lc-more-l.lc-more-r { -webkit-mask-image: linear-gradient(to right, transparent 4px, #000 56px, #000 calc(100% - 56px), transparent calc(100% - 4px)); mask-image: linear-gradient(to right, transparent 4px, #000 56px, #000 calc(100% - 56px), transparent calc(100% - 4px)); }
+</style>
+<script id="line-colours-19dec-js">
+/* tools/line_colours_19dec.js: mark which edges of the Map key strip have more to scroll to */
+(function () {
+  function hook() {
+    const k = document.getElementById('map-legend'); if (!k) return setTimeout(hook, 300);
+    if (k.dataset.lc) return; k.dataset.lc = '1';
+    const sync = () => { const over = k.scrollWidth > k.clientWidth + 2;
+      const fit = [].every.call(k.querySelectorAll(':scope > div:not(:first-child):not(#legend-line-keys), #legend-line-keys > *'), (x) => !x.offsetParent || x.offsetWidth <= k.clientWidth - 28);
+      k.classList.toggle('lc-snap', fit);
+      k.classList.toggle('lc-more-l', over && k.scrollLeft > 2); k.classList.toggle('lc-more-r', over && k.scrollLeft + k.clientWidth < k.scrollWidth - 2); };
+    k.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync);
+    new MutationObserver(() => setTimeout(sync, 0)).observe(k, { attributes: true, childList: true, subtree: true, attributeFilter: ['class', 'style'] });
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(k);
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+})();
+</script>
+<style id="map-patterns-side-19dec">
+  /* a family pattern is explained beside the map (tools/map_patterns_side_19dec.js) */
+  #mxp-card { flex: none; margin: 12px 16px 4px; padding: 10px 14px 12px; background: #fff; border: 1px solid #e4dccf; border-left: 4px solid #5a3d6b; border-radius: 12px;
+    max-height: 46%; overflow: auto; font: 400 15px/1.45 Inter, system-ui, sans-serif; color: #2a1a2c; }
+  #mxp-card[hidden] { display: none !important; }
+  #mxp-card .mxp-card-top { display: flex; align-items: flex-start; gap: 8px; }
+  #mxp-card .mxp-card-eb { margin: 0; font: 700 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5a3d6b; }
+  #mxp-card h2 { margin: 2px 0 6px; font: 700 18px/1.25 'Playfair Display', Georgia, serif; }
+  #mxp-card .mxp-card-x { margin-left: auto; flex: none; width: 44px; height: 44px; margin-top: -6px; margin-right: -8px; border: 0; border-radius: 50%; background: transparent; color: #2a1a2c; font: 400 26px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  #mxp-card .mxp-card-x:hover { background: #f3eee4; }
+  #mxp-card .mxp-card-x:focus-visible, #mxp-card button:focus-visible, #mxp-card a:focus-visible { outline: 3px solid #b79fba; outline-offset: 2px; }
+  #mxp-card .mxp-card-body > * { display: block !important; position: static !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; max-height: none !important; }
+  #mxp-card .mxp-card-body p { margin: 0 0 10px !important; }
+  #mxp-card .mxp-card-body button { display: block; min-height: 44px; padding: 0 !important; border: 0; background: none; color: #2a1a2c; font: 700 15px/1.3 Inter, system-ui, sans-serif; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #mxp-card .mxp-card-body button[aria-pressed="true"] { color: #5a3d6b; }
+  #mxp-card .mxp-card-body a { color: #5a3d6b; font-weight: 600; text-decoration: underline; }
+  #mxp-card .mxp-card-body strong { display: block; margin-top: 6px; }
+</style>
+<script id="map-patterns-side-19dec-js">
+/* tools/map_patterns_side_19dec.js: the pattern that is on the map is explained in a card at the top of the right-hand panel */
+(function () {
+  let home = null;   // where the explanation came from, so it goes back when the pattern is taken off
+  function card() {
+    const side = document.getElementById('mf-side'); if (!side) return null;
+    let c = document.getElementById('mxp-card');
+    if (!c) {
+      c = document.createElement('section'); c.id = 'mxp-card'; c.hidden = true; c.setAttribute('aria-labelledby', 'mxp-card-h');
+      c.innerHTML = '<div class="mxp-card-top"><div><p class="mxp-card-eb">A pattern in the family</p><h2 id="mxp-card-h"></h2></div>' +
+        '<button type="button" class="mxp-card-x" aria-label="Take this pattern off the map">\u00d7</button></div><div class="mxp-card-body" aria-live="polite"></div>';
+      c.querySelector('.mxp-card-x').addEventListener('click', off);
+      side.prepend(c);
+    }
+    return c;
+  }
+  function showing() {
+    const d = document.querySelector('#gh-story-context > details[open]');
+    if (d) { d._mxpBody = d._mxpBody || d.querySelector(':scope > div'); return d._mxpBody && { node: d._mxpBody, home: d, title: d.querySelector('summary').textContent.trim() }; }
+    const t = document.querySelector('#map-context > button[aria-expanded="true"]'), pn = document.getElementById('map-context-panel');
+    if (t && pn) return { node: pn, home: document.getElementById('map-context'), title: t.textContent.replace(/\s*\u25be\s*$/, '').trim() };
+    return null;
+  }
+  function putBack() { if (home && home.node.parentElement && home.node.parentElement.classList.contains('mxp-card-body')) home.home.appendChild(home.node); home = null; }
+  function sync() {
+    const c = card(); if (!c) return;
+    const s = showing();
+    if (!s) { putBack(); c.hidden = true; return; }
+    if (!home || home.node !== s.node) { putBack(); c.querySelector('.mxp-card-body').replaceChildren(s.node); home = s; }
+    s.node.hidden = false;
+    const h = c.querySelector('#mxp-card-h'), was = c.hidden ? '' : h.textContent;
+    h.textContent = s.title; c.hidden = false;
+    const side = document.getElementById('mf-side'); if (side) side.scrollTop = 0;
+    // after the visitor's own pick (not a link or a page load): focus goes to the card's heading (06 L-pt-b), and on a
+    // phone, where the panel is under the map, the card is brought into sight (06 M-pt-a); a desktop card is already there
+    if (was !== s.title && Date.now() - picked < 2000) {
+      picked = 0; h.setAttribute('tabindex', '-1');
+      try { h.focus({ preventScroll: true }); } catch (e) {}
+      const r = c.getBoundingClientRect(), low = window.innerHeight - (document.querySelector('.ffs-tabs') ? document.querySelector('.ffs-tabs').getBoundingClientRect().height : 0);
+      if (r.top < 0 || r.top > low - 80) try { c.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) {}
+    }
+  }
+  let picked = 0;   // time of the visitor's last pattern pick
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.mxp-chips .mxp-chip, .mxp-arrow, .mpr-steps button')) picked = Date.now(); }, true);
+  function off() {   // the same as pressing the pattern's pill again
+    const on = document.querySelector('.mxp-chips .mxp-chip[aria-pressed="true"]');
+    if (on) on.click();
+    else { const d = document.querySelector('#gh-story-context > details[open]'); if (d) d.open = false;
+      const t = document.querySelector('#map-context > button[aria-expanded="true"]'); if (t) t.click(); }
+    setTimeout(sync, 0);
+    const pick = document.getElementById('map-pick'); if (pick) pick.focus();
+  }
+  let t = 0; const later = () => { clearTimeout(t); t = setTimeout(sync, 40); };
+  document.addEventListener('toggle', later, true);
+  document.addEventListener('click', (e) => {
+    const chip = e.target.closest && e.target.closest('.mxp-chips .mxp-chip');
+    if (chip) setTimeout(() => {   // a pattern was picked: close the menu so the map shows it
+      const bar = document.getElementById('ffx-bar'), done = bar && bar.querySelector('.pick-close');
+      if (bar && !bar.hidden && done && chip.getAttribute('aria-pressed') === 'true') done.click();
+    }, 60);
+    later();
+  }, true);
+  function watch() {
+    const mc = document.getElementById('map-context');
+    if (mc && !mc.dataset.mxpSide) { mc.dataset.mxpSide = '1'; new MutationObserver(later).observe(mc, { subtree: true, attributes: true, attributeFilter: ['aria-expanded', 'hidden'] }); }
+    sync();
+  }
+  if (document.readyState === 'complete') setTimeout(watch, 300); else window.addEventListener('load', () => setTimeout(watch, 300));
+  document.addEventListener('ff-map-scope-change', () => setTimeout(watch, 200));
 })();
 </script>
 </body>

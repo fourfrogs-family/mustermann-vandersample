@@ -80,7 +80,7 @@ CSS = r'''<style id="papers-daily-15dec">
 .pd-mini .bd { display: block; margin-top: 8px; font-size: 12px; line-height: 1.4; text-align: justify; hyphens: auto; }
 .pd-st:not(.lead) .pd-mini .bd { display: none; }
 .pd-t { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; height: 5.6em; font-size: 14px; line-height: 1.4; text-align: justify; hyphens: auto; }
-.pd-t::first-letter { font-weight: 700; }
+.pd-t::first-letter { font-weight: 700; font-size: 1.15em; line-height: 0; }   /* FQC-029 (18 Dec): the bold first letter a little taller, on the same baseline; line spacing unchanged */
 .pd-m { margin-top: auto; display: flex; justify-content: space-between; gap: 8px; height: 1.35em; overflow: hidden; font: 500 11px/1.35 Inter, system-ui, sans-serif; color: #4a4250; white-space: nowrap; }
 .pd-m .pp { flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #2a1a2c; }
 .pd-m .pp svg { width: 12px; height: 12px; }
@@ -113,6 +113,8 @@ html.ff-big .pd-page { --c: 3; }
   .pd-line .pd-where { flex-direction: column; align-items: center; min-height: 2.7em; letter-spacing: .02em; } }   /* section over count: two lines on every page, so the arrows never move */
 @media (max-width: 600px) { html.ff-big .pd-secs .pd-l { display: none; } html.ff-big .pd-s { display: inline; } html.ff-big .pd-secs .pd-tb { padding: 0 5px; letter-spacing: .02em; } }   /* the index wraps, never pans (C7 F-gz-a) */
 @media (max-width: 900px) { html.ff-big .pd-page { --c: 1; } html.ff-big .pd-st.lead { grid-column: span 1; } }
+html.ff-big .pd-secs .pd-l { display: none; } html.ff-big .pd-s { display: inline; } html.ff-big .pd-secs .pd-tb { padding-left: 11px; padding-right: 11px; }   /* 06 L-np-a: Bigger text keeps the seven sections on one row on a desktop */
+@media (max-width: 1180px) { .pd-secs .pd-l { display: none; } .pd-s { display: inline; } }   /* 06 L-np-b: short labels below 1180 px keep one row */
 /* the shared viewer in paper mode: one size for every clipping */
 #viewer .v-art, #viewer .v-marks[hidden] { display: none; }
 #viewer.np .vbox { height: min(92vh, 860px); }
@@ -166,7 +168,7 @@ HTML = '''  <!-- PAPERS-DAILY-15DEC page -->
     <article class="pd-page" id="pd-page" aria-labelledby="pd-name">
       <header class="pd-mast">
         <p class="pd-ear l" id="pd-earl"></p><h2 class="pd-name" id="pd-name">@@MASTHEAD@@</h2><p class="pd-ear r" id="pd-earr">Every story is about your family</p>
-        <nav class="pd-secs" aria-label="Sections of the paper"><button type="button" class="pd-tb" data-sec="front" aria-pressed="false"><span class="pd-l">Front page</span><span class="pd-s">Front</span> <span class="pd-c" data-n="front">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="news" aria-pressed="false"><span class="pd-l">Family news</span><span class="pd-s">News</span> <span class="pd-c" data-n="news">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="wed" aria-pressed="false">Weddings <span class="pd-c" data-n="wed">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="obit" aria-pressed="false"><span class="pd-l">Obituaries</span><span class="pd-s">Obits</span> <span class="pd-c" data-n="obit">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="all" aria-pressed="false"><span class="pd-l">All articles</span><span class="pd-s">All</span> <span class="pd-c" data-n="all">0</span><span class="sr-pd" data-w="1"> articles</span></button></nav>
+        <nav class="pd-secs" aria-label="Sections of the paper"><button type="button" class="pd-tb" data-sec="front" aria-pressed="false"><span class="pd-l">Front page</span><span class="pd-s">Front</span> <span class="pd-c" data-n="front">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="news" aria-pressed="false"><span class="pd-l">Family news</span><span class="pd-s">News</span> <span class="pd-c" data-n="news">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="wed" aria-pressed="false">Weddings <span class="pd-c" data-n="wed">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="obit" aria-pressed="false"><span class="pd-l">Obituaries</span><span class="pd-s">Obits</span> <span class="pd-c" data-n="obit">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="cook" aria-pressed="false">Cooking <span class="pd-c" data-n="cook">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="travel" aria-pressed="false">Travel <span class="pd-c" data-n="travel">0</span><span class="sr-pd" data-w="1"> articles</span></button><button type="button" class="pd-tb" data-sec="all" aria-pressed="false"><span class="pd-l">All articles</span><span class="pd-s">All</span> <span class="pd-c" data-n="all">0</span><span class="sr-pd" data-w="1"> articles</span></button></nav>
         <div class="pd-line" role="group" aria-label="Turn the paper"><button type="button" class="pd-tb rd" id="pd-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><p class="pd-where" style="margin:0"><span id="pd-sec"></span><span id="pd-n" aria-live="polite"></span><span id="pd-date"></span><span id="pd-pg"></span></p><select class="pd-sel" id="pd-yrs" aria-label="Years"><option value="">All years</option></select><button type="button" class="pd-tb rd" id="pd-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
       </header>
       <div class="pd-cols" id="pd-cols" role="list"></div>
@@ -183,9 +185,11 @@ JS = r'''
      story about this family, and each story opened in the shared picture viewer at one fixed size. Built by
      tools/papers_daily_15dec.py; do not edit by hand. */
   var PD_TX = window.FF_PAPER_TEXT || { texts: {}, boxes: {}, held: [] };
-  var PD_SEC = [['front', 'Front page'], ['news', 'Family news'], ['wed', 'Weddings'], ['obit', 'Obituaries'], ['all', 'All articles']];
-  var PD_KIND = { news: 'Family news', wed: 'Wedding', obit: 'Obituary' };
-  var pdSecBase = ppSec; ppSec = function (x) { return pdSecBase(x && x.head0 ? { head: x.head0, deck: x.deck } : x); };   // sections follow the clipping's own headline
+  var PD_SEC = [['front', 'Front page'], ['news', 'Family news'], ['wed', 'Weddings'], ['obit', 'Obituaries'], ['cook', 'Cooking'], ['travel', 'Travel'], ['all', 'All articles']];
+  var PD_KIND = { news: 'Family news', wed: 'Wedding', obit: 'Obituary', cook: 'Cooking', travel: 'Travel' };
+  var pdSecBase = ppSec; ppSec = function (x) {   // sections follow the clipping's own headline, unless the keeper put the story in one ("secs")
+    var S = (window.FF_PAPER_TEXT || {}).secs || {}, f = x && x.img ? String(x.img).split('?')[0].slice(String(x.img).split('?')[0].lastIndexOf('/') + 1) : '', k = x && (S[f] || S['head:' + (x.head0 || x.head)]);
+    return PD_KIND[k] ? k : pdSecBase(x && x.head0 ? { head: x.head0, deck: x.deck } : x); };
   var PD_BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   var pd = { pg: 0, dec: '', pages: [], keep: null, hl: false, at: null, all: false, has: {} };
   function pdBase(f) { f = String(f || ''); return f.slice(f.lastIndexOf('/') + 1); }
@@ -232,24 +236,24 @@ JS = r'''
   function pdFrontN() { return window.matchMedia('(max-width: 600px)').matches ? 2 : 4; }
   function pdList() { return ppListAll().filter(function (x) { return !pd.dec || ppDec(x) === pd.dec; }); }
   function pdBuild() {
-    var L = pdList(), per = pdPer(), pages = [], by = { news: [], wed: [], obit: [] };
+    var L = pdList(), per = pdPer(), pages = [], by = { news: [], wed: [], obit: [], cook: [], travel: [] };
     L.forEach(function (x) { by[ppSec(x)].push(x); });
-    var order = by.news.concat(by.wed, by.obit);
+    var order = by.news.concat(by.wed, by.obit, by.cook, by.travel);
     if (L.length) {   // the front page: the story with the most family in it leads, then the best of each section
       var score = function (x) { return pdWho(x).length * 10 + (pdScan(x) || !x.img ? 3 : 0) + (x.y ? 1 : 0); };
       var best = function (a) { return a.slice().sort(function (p, q) { return score(q) - score(p) || (p.y || 9999) - (q.y || 9999); }); };
       var lead = best(order)[0], front = [lead], want = pdFrontN();
-      ['obit', 'wed', 'news'].forEach(function (s) { var c = best(by[s]).filter(function (x) { return front.indexOf(x) < 0; })[0]; if (c && front.length <= want) front.push(c); });
+      ['obit', 'wed', 'news', 'cook', 'travel'].forEach(function (s) { var c = best(by[s]).filter(function (x) { return front.indexOf(x) < 0; })[0]; if (c && front.length <= want) front.push(c); });
       best(order).forEach(function (x) { if (front.length <= want && front.indexOf(x) < 0) front.push(x); });
       pages.push({ sec: 'front', items: front, from: 1 });
     }
-    ['news', 'wed', 'obit'].forEach(function (s) { for (var i = 0; i < by[s].length; i += per) pages.push({ sec: s, items: by[s].slice(i, i + per), n: i / per + 1, of: Math.ceil(by[s].length / per), from: i + 1, tot: by[s].length }); });
+    ['news', 'wed', 'obit', 'cook', 'travel'].forEach(function (s) { for (var i = 0; i < by[s].length; i += per) pages.push({ sec: s, items: by[s].slice(i, i + per), n: i / per + 1, of: Math.ceil(by[s].length / per), from: i + 1, tot: by[s].length }); });
     if (pd.all) {   // Halley 15 Dec: an "All" filter, every article in date order
       var A = L.slice().sort(function (p, q) { return (p.y || 9999) - (q.y || 9999); }); pages = [];
       for (var j = 0; j < A.length; j += per) pages.push({ sec: 'all', items: A.slice(j, j + per), from: j + 1, tot: A.length });
     }
-    pd.pages = pages; pd.order = order; pd.cnt = { front: pages.length && !pd.all ? pages[0].items.length : Math.min(L.length, pdFrontN() + 1), news: by.news.length, wed: by.wed.length, obit: by.obit.length, all: L.length };
-    pd.has = { front: !!L.length, news: !!by.news.length, wed: !!by.wed.length, obit: !!by.obit.length, all: !!L.length };
+    pd.pages = pages; pd.order = order; pd.cnt = { front: pages.length && !pd.all ? pages[0].items.length : Math.min(L.length, pdFrontN() + 1), news: by.news.length, wed: by.wed.length, obit: by.obit.length, cook: by.cook.length, travel: by.travel.length, all: L.length };
+    pd.has = { front: !!L.length, news: !!by.news.length, wed: !!by.wed.length, obit: !!by.obit.length, cook: !!by.cook.length, travel: !!by.travel.length, all: !!L.length };
   }
   function pdPic(x) {
     if (pdScan(x)) { var th = (typeof frThumb === 'function' && frThumb(x.img)) || x.img; return '<img data-ffpic src="' + esc(th) + '" alt="" loading="lazy" decoding="async">'; }
@@ -307,6 +311,8 @@ JS = r'''
   function pdOpen(i, from) {
     var x = (window.DISCOVERY_PAPERS || [])[i]; if (!x) return;
     var L = pd.order.indexOf(x) >= 0 ? pd.order : pdList(), list = L.map(pdItem), at = L.indexOf(x);
+    if (at < 0) return;   // KEEP-ARTICLE-21DEC: an article that is not in the list never opens as the first one in it (G3 20 Dec)
+    pdGone(false);
     pd.at = i; try { history.replaceState(null, '', url() + (url().indexOf('?') < 0 ? '?' : '&') + 'paper=' + i); } catch (e) {}
     openViewer(list, Math.max(0, at), '', from || null);
   }
@@ -383,6 +389,23 @@ JS = r'''
       var s = document.querySelector('#pd-cols [data-pp="' + ppGlobal(x) + '"]'); if (s) s.focus({ preventScroll: false });
     }
   }).observe(V, { attributes: true, attributeFilter: ['hidden'] });
+  /* KEEP-ARTICLE-21DEC (G3 20 Dec): a saved article keeps its identity. Outside the remembered branches it widens the
+     view to every branch; outside what this visitor may see at all it says so and opens nothing. An open article
+     follows a branch change: the same article in the new list, or the viewer closes. */
+  function pdGone(on) {
+    var n = document.getElementById('pd-gone'); if (!on) { if (n) n.remove(); return; }
+    if (!n) { n = document.createElement('p'); n.id = 'pd-gone'; n.setAttribute('role', 'status'); n.style.cssText = 'margin:8px 0;font-weight:600'; var p = document.getElementById('pd'); p.parentNode.insertBefore(n, p); }
+    n.textContent = 'That newspaper article is not part of what is shared here.';
+  }
+  function pdKeepOpen() {
+    if (V.hidden || !viewer.list) return; var d = viewer.list[viewer.pos]; if (!d || !d.np) return;
+    if (ppListAll().indexOf(d.x) < 0) {   // 06 F-ka-b: the article's slot is gone, so focus lands on the paper, not the page body
+      closeViewer();
+      setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && a.isConnected && !V.contains(a)) return; var s = document.getElementById('pd');   /* the paper itself: its slots are redrawn on a branch change */ if (s) { if (!s.hasAttribute('tabindex') && s.tagName !== 'BUTTON') s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: true }); } }, 0);
+      return;
+    }
+    pdOpen(ppGlobal(d.x), viewer.back);
+  }
   /* the Newspapers view now always shows the paper; ?paper=N opens that story over it */
   renderPapers = function () {
     var v = document.getElementById('view-papers'); v.setAttribute('data-mode', 'daily'); papers.mode = 'daily';
@@ -390,12 +413,14 @@ JS = r'''
     pdBuild();
     if (want !== null && want !== undefined) {
       var x = (window.DISCOVERY_PAPERS || [])[want];
+      if (x && ppListAll().indexOf(x) < 0 && !isAll()) { state.branch = 'all'; renderPills(); try { if (window.FFExplore && FFExplore.everyone && FFExplore.branches && FFExplore.branches().length) FFExplore.everyone(); } catch (e) {} pdBuild(); }   // KEEP-ARTICLE-21DEC: the header choice too, so the page, the address and the header agree
+      if (x && ppListAll().indexOf(x) < 0) { x = null; pdGone(true); try { history.replaceState(null, '', url()); } catch (e) {} } else pdGone(false);
       if (x && pd.dec && ppDec(x) !== pd.dec) { pd.dec = ''; document.getElementById('pd-yrs').value = ''; pdBuild(); }
       var w = -1; pd.pages.forEach(function (p, i) { if (w < 0 && p.sec !== 'front' && p.items.indexOf(x) >= 0) w = i; }); if (w >= 0) pd.pg = w;
       pdRender(); if (x) setTimeout(function () { pdOpen(+want, document.querySelector('#pd-cols [data-pp="' + want + '"]')); }, 0);
       return;
     }
-    pdRender();
+    pdRender(); pdKeepOpen();   // KEEP-ARTICLE-21DEC
   };
   turnPaper = function (d) {
     var a = document.activeElement; if (a && a.tagName === 'SELECT') return;
@@ -455,24 +480,8 @@ JS = r'''
     if (w.length > 1 && /^[A-ZÀ-ɏ][a-zÀ-ɏ]{2,}$/.test(w[0])) out.push(w[0]);
     return out.filter(function (f, k) { return f && out.indexOf(f) === k; });
   }
-  function pcText(t, ids) {   // the caption, with the first mention of each person linked to their Wheel card
-    t = String(t || ''); var forms = [], owner = {};
-    ids.forEach(function (id) { pcForms(PC_P[id]).forEach(function (f) { owner[f] = owner[f] && owner[f] !== id ? '-' : id; forms.push(f); }); });
-    forms = forms.filter(function (f, k) { return owner[f] !== '-' && forms.indexOf(f) === k; }).sort(function (a, b) { return b.length - a.length; });
-    var hits = [], done = {};
-    forms.forEach(function (f) {
-      var id = owner[f]; if (done[id]) return;
-      var re = new RegExp('(^|[^A-Za-zÀ-ɏ])(' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-zÀ-ɏ])', 'g'), m;
-      while ((m = re.exec(t)) && PC_P[id].s !== 'F' && /Mrs\.?\s$/.test(t.slice(Math.max(0, m.index + m[1].length - 5), m.index + m[1].length))) {}
-      if (!m) return;
-      var s0 = m.index + m[1].length, e0 = s0 + m[2].length;
-      if (hits.some(function (h) { return s0 < h[1] && e0 > h[0]; })) return;
-      hits.push([s0, e0, id]); done[id] = 1;
-    });
-    hits.sort(function (a, b) { return a[0] - b[0]; });
-    var html = '', at = 0;
-    hits.forEach(function (h) { html += esc(t.slice(at, h[0])) + '<a class="pc-n" href="wheel.html?person=' + esc(h[2]) + '">' + esc(t.slice(h[0], h[1])) + '</a>'; at = h[1]; });
-    return html + esc(t.slice(at));
+  function pcText(t, ids) {   // the caption, linked by the archive's one name linker (spText: married names, variants, places; sitewide QC 19 Dec)
+    return spText({ d: String(t || ''), who: ids || [] }).replace(/<a class="who" href="wheel\.html/g, '<a class="pc-n" href="wheel.html');
   }
   function pcKey(d) { return d.np ? (d.x && d.x.img ? pdBase(d.x.img) : 'head:' + (d.x && (d.x.head0 || d.x.head) || '')) : pdBase(d.f); }
   var PC_US = /^(United States|USA|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Dakota Territory)$/;
@@ -582,7 +591,7 @@ def data_js():
     d = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
     out = {'texts': d.get('texts', {}), 'boxes': d.get('boxes', {}), 'held': sorted(d.get('incopyright', {}).keys()),
            'ctx': {k: v for k, v in d.get('context', {}).items() if isinstance(v, dict) and v.get('ctx') and v.get('desk')},
-           'nation': d.get('nation', ''), 'heads': d.get('heads', {})}   # "Back then": only notes the Research Desk checked
+           'nation': d.get('nation', ''), 'heads': d.get('heads', {}), 'secs': d.get('secs', {})}   # "Back then": only notes the Research Desk checked
     return ('/* Newspapers transcripts and name boxes (Finds > Newspapers), from tools/papers_text.json by tools/papers_daily_15dec.py.\n'
             '   Do not edit by hand. A clipping from 1964 on, or listed in "held", is never shown as a scan or transcribed (copyright). */\n'
             'window.FF_PAPER_TEXT = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n' + HEADS_JS)
