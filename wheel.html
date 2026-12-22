@@ -254,7 +254,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=ab352514" />
+<link rel="stylesheet" href="brand.css?v=9765a38d" />
 <script src="brand.js?v=2c57553b" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
@@ -334,7 +334,6 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     .wheel-workspace { flex: 1 0 auto; overflow: visible; }
     /* Reserve drawing space above the floating zoom controls. */
     #chart-container { flex: 1 0 auto; min-height: 20rem; padding-bottom: 112px; }
-    #fan-svg { height: 13rem; }
   }
 </style>
 <script src="family-lines-data.js?v=a82119f9"></script><script id="branch-share-sides">
@@ -504,7 +503,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   }
 })();
 </script>
-<!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.14/explore.js"></script><script src="/assets/engine/explore/v1.1.14/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
+<!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.15/explore.js"></script><script src="/assets/engine/explore/v1.1.15/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
 
 <style id="wheel-readable-names-style">
@@ -2148,7 +2147,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           .filter(d => d.person && !d.person.private && d.person.name && d.ahn !== WHEEL_HOME);
         // Geometric overview labels can fall below the existing 12 px phone target at the fitted scale.
         const scale = a11yFitScale();
-        const needsReadableNames = scale * ffDeepPx() < 12;
+        // HOT-FIX 19 Dec: names rail switched off (it hid every slice name on live and pushed the Wheel down). Slice labels show as before.
+        const needsReadableNames = false && scale * ffDeepPx() < 12;
         panel.hidden = covered || !slots.length || !needsReadableNames;
         const sixGenerationFit = !panel.hidden && shownGen() === 6 && drawingWidth() >= 360;
         const usingSvg = sixGenerationFit && panel.open;
@@ -2159,7 +2159,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           .attr('aria-hidden', String(!usingSvg));
         svgNames.hidden = !usingSvg;
         list.hidden = sixGenerationFit;
-        if (railChanged) fitChartToViewport(false);
+        if (railChanged && zoomBehavior) fitChartToViewport(false);   // not before the zoom exists (first paint)
         updateFittedLabelVisibility();
         const active = document.activeElement;
         const focused = (panel.contains(active) || svgNames.contains(active)) ? active.dataset.slot : null;
@@ -3774,6 +3774,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           #wh-dock .seg-btn { white-space:nowrap; padding-left:8px; padding-right:8px; }
           #wh-reset { white-space:nowrap; padding:0 10px; }
         }
+        @media (max-width:360px) { #wh-dock { flex-wrap:wrap; } }   /* 320 px + Bigger text: Reset wheel wraps instead of running 8 px off screen */
         #wh-bar #wh-country-row #legend-items.more { -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 36px), transparent); mask-image:linear-gradient(to right, #000 calc(100% - 36px), transparent); }
         #lens-btn { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 10px; width:252px; border:1px solid #e4dccf; border-radius:8px; background:#fff; cursor:pointer; font:600 12px/1 Inter,system-ui,sans-serif; color:#2a1a2c; }
         #lens-btn::before { content:'Colour by'; font:600 10px/1 Inter,system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#6a5f6d; }
@@ -3986,6 +3987,14 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   btn.textContent = bar.classList.contains('wh-open') ? 'Hide search and filters' : 'Search and filters';
   row.appendChild(btn);
   stage.parentNode.insertBefore(row, stage);
+  // 21 Dec 2026: on a phone "Show as a list" sits beside this button instead of on top of the drawing
+  function seatList() {
+    const list = document.querySelector('.tl-toggle'); if (!list) return;
+    const home = getComputedStyle(row).display === 'none' ? stage : row;
+    if (list.parentNode !== home) home.appendChild(list);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(seatList, 0)); else setTimeout(seatList, 0);
+  window.addEventListener('resize', seatList);
   function sync() {
     const open = bar.classList.contains('wh-open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -4139,6 +4148,6 @@ function ffRecentBand(p) { const n = ffRecentAge(p); return n === null || n > 30
 })();
 </script>
 <script id="wheel-card-14dec" src="wheel-card.js?v=329994ac"></script>
-<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=c3ef9e02"></script><!-- /PHOTO-TAGS-14DEC -->
+<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=b4619e4d"></script><!-- /PHOTO-TAGS-14DEC -->
 </body>
 </html>
