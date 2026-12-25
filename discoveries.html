@@ -1632,6 +1632,24 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
 #v-close { min-height: 44px; min-width: 44px; }
 .openbook .where > .ss-btn { min-height: 44px; min-width: 44px; }
 #fr-sur .ff-nav button, .dz-nav button { flex: none; min-width: 44px; min-height: 44px; }
+/* VIEWER-FOOTER-25DEC: zoom in the button row, styled like its neighbours; a taller fixed caption so its people list shows */
+#v-zg { position: static !important; left: auto !important; top: auto !important; box-shadow: none; border: 1px solid #2a1a2c; border-radius: 999px; background: #fff; order: -1; flex: none; }
+#v-zg button { min-height: 42px; min-width: 44px; padding: 0 11px; font: 600 12px Inter, system-ui, sans-serif; color: #2a1a2c; border-left-color: #d9d0bf; }
+#v-zg button span { font-size: 15px; }
+#v-zg .zl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#v-zfit { min-width: 44px; }
+#viewer #v-tag-btn.in-row { position: static !important; left: auto !important; top: auto !important; order: -1; background: #fff; color: #2a1a2c; border: 1px solid #2a1a2c; min-height: 44px; padding: 0 13px; font: 600 12px Inter, system-ui, sans-serif; box-shadow: none; }
+#viewer #v-tag-btn.in-row[aria-pressed="true"] { background: #2a1a2c; color: #fff; }
+#viewer #v-tag-btn.in-row[hidden] { display: inline-flex !important; visibility: hidden; }   /* the slot stays, so the row never moves */
+@media (min-width: 641px) and (min-height: 700px) { #viewer:not(.np) #v-caption, #viewer:not(.np) #v-caption.pc { height: 7.2em; } }
+@media (max-width: 640px) {
+  #viewer:not(.np) .vbtns { grid-template-rows: 44px 44px 44px; }
+  #viewer:not(.np) #v-zg { grid-area: 1 / 1 / 2 / 5; display: flex; }
+  #viewer:not(.np) #v-zg button { flex: 1 1 0; min-width: 0; min-height: 42px; }
+  #viewer:not(.np) .vbtns > #v-tag-btn.in-row { grid-area: 1 / 5 / 2 / 7 !important; justify-content: center; min-height: 44px; }
+  #viewer:not(.np) .vbtns > .zoom-btn:not(#v-src-btn):not(#v-ppl-btn):not(#v-zoom-btn) { grid-row: 2; }
+  #viewer:not(.np) #v-src-btn { grid-area: 3 / 1 / 4 / 3; } #viewer:not(.np) #v-ppl-btn { grid-area: 3 / 3 / 4 / 5; } #viewer:not(.np) #v-zoom-btn { grid-area: 3 / 5 / 4 / 7; }
+}
 </style>
 </head>
 <body>
@@ -2669,7 +2687,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   /*STORY-PEOPLE-JS: names link to the Wheel, "People in this story", "Back then" (tools/stories/story_people.py) */
   var SP_BY = {}, SP_PAR = {};
   PEOPLE.forEach(function (p) { SP_BY[p.id] = p; });
-  var SP_AKA = /*NAME-ALIASES*/{}/*NAME-ALIASES-END*/, SP_LINKS = /*NAME-LINKS*/[["Remi Vandersample","person",""],["Anton Gerlach","person",""],["Great Freeze","event","freeze"],["New Orleans","place","New Orleans, Louisiana"],["Le Havre","place","Le Havre, France"]]/*NAME-LINKS-END*/, SP_PLACE_IDS = /*PLACE-IDS*/{"Le Havre, France":["LE_HAVRE","lefaux"],"New Orleans, Louisiana":["NEW_ORLEANS","lefaux"]}/*PLACE-IDS-END*/, SP_PLAIN = /*NAME-PLAIN*/[]/*NAME-PLAIN-END*/;
+  var SP_AKA = /*NAME-ALIASES*/{}/*NAME-ALIASES-END*/, SP_LINKS = /*NAME-LINKS*/[["Remi Vandersample","person",""],["Anton Gerlach","person",""],["Great Freeze","event","freeze"],["New Orleans","place","New Orleans, Louisiana"],["Le Havre","place","Le Havre, France"]]/*NAME-LINKS-END*/, SP_PLACE_ALL = /*PLACE-ALL*/{"antwerp docks, belgium":["ANTWERP_PORT","vandersample"],"baltimore, maryland":["BALTIMORE","tresample"],"bolbec, normandy, france":["BOLBEC","lefaux"],"bordeaux, france":["BORDEAUX","lefaux"],"brakel, westphalia, germany":["BRAKEL","tresample"],"calumet, michigan":["CALUMET_MI","tresample"],"camborne, cornwall, united kingdom":["CAMBORNE","tresample"],"châtenois, alsace, france":["CHATENOIS","lefaux"],"fredericksburg, texas":["FREDERICKSBURG_TX","mustermann"],"galveston, texas":["GALVESTON_TX","mustermann"],"hamburg harbor, germany":["HAMBURG_PORT","mustermann"],"hosingen, luxembourg":["HOSINGEN","lefaux"],"le havre, france":["LE_HAVRE","lefaux"],"lichtervelde, west flanders, belgium":["LICHTERVELDE","vandersample"],"liverpool docks, united kingdom":["LIVERPOOL_PORT","tresample"],"moline, illinois":["MOLINE_IL","vandersample"],"new braunfels, texas":["NEW_BRAUNFELS_TX","mustermann"],"new orleans, louisiana":["NEW_ORLEANS","lefaux"],"new york harbor":["NEW_YORK_PORT","vandersample"],"philadelphia, pennsylvania":["PHILADELPHIA","tresample"],"portland, oregon":["PORTLAND_OR","mustermann"],"pottsville, pennsylvania":["POTTSVILLE_PA","tresample"],"redruth, cornwall, united kingdom":["REDRUTH","tresample"],"roeselare, west flanders, belgium":["ROESELARE","vandersample"],"romrod, upper hesse, germany":["ROMROD","mustermann"],"rotterdam, holland america quay, netherlands":["ROTTERDAM_PORT","lefaux"],"salem, oregon":["SALEM_OR","mustermann"],"san antonio, florida":["SAN_ANTONIO_FL","tresample"],"st. louis, missouri":["ST_LOUIS_MO","lefaux"],"weilburg, nassau, germany":["WEILBURG","mustermann"],"wildeshausen, oldenburg, germany":["WILDESHAUSEN","mustermann"]}/*PLACE-ALL-END*/, SP_PLACE_IDS = /*PLACE-IDS*/{"Le Havre, France":["LE_HAVRE","lefaux"],"New Orleans, Louisiana":["NEW_ORLEANS","lefaux"]}/*PLACE-IDS-END*/, SP_PLAIN = /*NAME-PLAIN*/[]/*NAME-PLAIN-END*/;
   PEOPLE.forEach(function (p) { (p.ev || []).forEach(function (e) { if (e[1] === 'child' && SP_BY[e[4]]) (SP_PAR[e[4]] = SP_PAR[e[4]] || []).push(p.id); }); });
   function spOf(p, kind) { var o = []; (p.ev || []).forEach(function (e) { if (e[1] === kind && SP_BY[e[4]] && o.indexOf(e[4]) < 0) o.push(e[4]); }); return o; }
   function spYears(p) {
@@ -2801,7 +2819,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       if (!at) return;
       // a first name followed by one of the person's surnames, even spelled another way ("Elmer Georgsen"): link both words
       var nx = t.slice(at[1]).match(/^ (?:[A-Z][A-Za-zÀ-ɏ-]*\.? ){0,2}([A-Z][A-Za-zÀ-ɏ-]+)/);   // "Clitus Josef Georgsen", "Clinton B. Harris" too
-      if (nx && spSurnames(SP_BY[id]).some(function (sn) { return sn.slice(0, 4) === nx[1].slice(0, 4); })) at[1] += nx[0].length;
+      if (nx && spSurnames(SP_BY[id]).some(function (sn) { return sn.slice(0, 4).toLowerCase() === nx[1].slice(0, 4).toLowerCase(); })) at[1] += nx[0].length;
       // ...and a given name or initial of theirs just before a shorter form ("L. B. Harris", "Niels Johannesen", "Anna Jonsdatter Rand"): link it too (06 L-b2-c)
       var pv = t.slice(0, at[0]).match(/([A-Z][A-Za-zÀ-ɏ-]*)(\.?) $/), gw = spFull(SP_BY[id]).split(' ').slice(0, -1);
       var near = function (x, y) {   // the same given name, or one letter off ("Niels"/"Nils", "Anna"/"Anne")
@@ -2824,9 +2842,32 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       }
       add(at[0], at[1], 'storymap.html?view=timeline&tlq=' + encodeURIComponent(l[2] || l[0]), l[1]);
     });
+    // VIEWER-FOOTER-25DEC: a place chain ending in a state or country links to the most specific place on the family map (down to the state)
+    var SPRG = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|England|Scotland|Wales|Ireland|United Kingdom|Germany|Norway|Sweden|Denmark|Belgium|Netherlands|France|Luxembourg|Canada|Czech Republic|Bohemia|Moravia';
+    var spN = function (x) { return x.replace(/\b(Township|Twp\.?)(?![A-Za-z])/g, '').replace(/\s+/g, ' ').replace(/ ,/g, ',').trim().toLowerCase(); };
+    var reC = new RegExp('((?:[A-Z][\\w\\u00c0-\\u024f.\'-]*(?: [A-Z][\\w\\u00c0-\\u024f.\'-]*){0,3}, ){0,3})(' + SPRG + ')(?![\\w\\u00c0-\\u024f]| [A-Z])', 'g'), mc;
+    while ((mc = reC.exec(t))) {
+      var parts = (mc[1] + mc[2]).split(', '), st = mc.index, en = mc.index + mc[0].length, off = 0;
+      for (var pi = 0; pi < parts.length; pi++) { var pp2 = SP_PLACE_ALL[spN(parts.slice(pi).join(', '))];
+        if (pp2 && add(st + off, en, 'storymap.html?place=' + encodeURIComponent(pp2[0]) + '&branch=' + encodeURIComponent(pp2[1]), 'place')) break;
+        off += parts[pi].length + 2; }
+    }
+    // ...and a full date opens the Calendar on that day
+    var SPM = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], md;
+    var reD = /(?:\b(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December),? (\d{4})|\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}),? (\d{4}))\b/g;
+    while ((md = reD.exec(t))) { var mo = SPM.indexOf(md[2] || md[4]) + 1, dy = +(md[1] || md[5]); if (dy >= 1 && dy <= 31) add(md.index, md.index + md[0].length, 'calendar.html?d=' + mo + '-' + dy, 'date'); }
     hits.sort(function (a, b) { return a[0] - b[0]; });
     var html = '', at = 0;
     hits = hits.filter(function (h) { return h[2]; });
+    // VIEWER-FOOTER-25DEC (Halley: "need to be two different locations? no"): a place chain is one link, to its most specific place
+    var REGION = /^(Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|USA|United States|England|Scotland|Wales|Ireland|United Kingdom|Germany|Norway|Sweden|Denmark|Belgium|Netherlands|France|Luxembourg|Canada|Czech Republic|Bohemia|Moravia)(?![A-Za-z\u00c0-\u024f])/;
+    var isPl = function (h) { return /^storymap\.html\?place=/.test(h[2]); };
+    for (var hi = 0; hi < hits.length; hi++) { var h0 = hits[hi]; if (!isPl(h0)) continue;
+      for (;;) { var nx = hits[hi + 1], gap = t.slice(h0[1], nx ? nx[0] : t.length);
+        if (nx && isPl(nx) && /^,\s+$/.test(gap)) { h0[1] = nx[1]; hits.splice(hi + 1, 1); continue; }
+        var rg = t.slice(h0[1]).match(/^,\s+/), rw = rg && t.slice(h0[1] + rg[0].length).match(REGION);
+        if (rw && (!nx || nx[0] >= h0[1] + rg[0].length + rw[0].length)) { h0[1] += rg[0].length + rw[0].length; continue; }
+        break; } }
     hits.forEach(function (h) {
       var out = /^https:/.test(h[2]) ? ' target="_blank" rel="noopener noreferrer"' : '';
       html += esc(t.slice(at, h[0])) + '<a class="who" href="' + esc(h[2]) + '"' + out + '>' + esc(t.slice(h[0], h[1])) + '</a>'; at = h[1];
@@ -3015,8 +3056,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   function zSync() {
     var z = zLevel(), g = document.getElementById('v-zg'); if (!g) return;
     var img = document.getElementById('v-img'), off = img.hidden, box = img.parentNode;
-    g.hidden = off;
-    if (!off) { g.style.left = (box.offsetLeft + 8) + 'px'; g.style.top = (box.offsetTop + 8) + 'px';
+    g.hidden = false; g.style.visibility = off ? 'hidden' : '';   // VIEWER-FOOTER-25DEC: keeps its slot, so the row never moves
+    if (false) { g.style.left = (box.offsetLeft + 8) + 'px'; g.style.top = (box.offsetTop + 8) + 'px';
       var pv = document.getElementById('v-prev');   // a short picture box: keep the row clear of Previous's column
       if (pv && pv.offsetParent) { var a = pv.getBoundingClientRect(), r = g.getBoundingClientRect();
         if (!(a.right <= r.left || a.left >= r.right || a.bottom <= r.top || a.top >= r.bottom)) g.style.left = (parseFloat(g.style.left) + a.right - r.left + 8) + 'px'; } }   // 06 F-zp-b: top corner of the picture, clear of Previous, Next and the button row
@@ -3036,7 +3077,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     g.innerHTML = '<button type="button" id="v-zin"><span aria-hidden="true">+</span><b class="zl"> Zoom in</b></button>' +
       '<button type="button" id="v-zout"><span aria-hidden="true">\u2212</span><b class="zl"> Zoom out</b></button>' +
       '<button type="button" id="v-zfit">Fit<b class="zl"> to window</b></button>';
-    host.appendChild(g);
+    var row = document.querySelector('#viewer .vbtns');   // VIEWER-FOOTER-25DEC: in the button row, never on the picture
+    if (row) row.insertBefore(g, row.firstChild); else host.appendChild(g);
     window.addEventListener('resize', zSync);
     document.getElementById('v-zin').addEventListener('click', function (e) { e.stopPropagation(); setZoom(zLevel() + 1); });
     document.getElementById('v-zout').addEventListener('click', function (e) { e.stopPropagation(); setZoom(zLevel() - 1); });
@@ -5313,7 +5355,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   function vfUnmark(root) { root.querySelectorAll('mark').forEach(function (m) { var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); }
   function vfCaption() {
     var d = viewer.list[viewer.pos], cap = document.getElementById('v-caption'); if (!d || d.np) return;
-    vfUnmark(cap); if (pd.hl && d.hlx && d.names && d.names.length) vfMark(cap, d.names);
+    vfUnmark(cap);   // VIEWER-FOOTER-25DEC: the caption is never marked; names are marked on the scan itself
   }
   function vfMark(root, names) {   // like pdMark, but a name ending in a letter such as á or ý still counts as a whole word
     var alt = names.map(function (n) { return n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
@@ -5326,7 +5368,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   showInViewer = function () {
     vfShowBase();
     var d = viewer.list[viewer.pos]; if (!d || d.np) return;
-    if (d.pp && d.pp.length && !d.hlx) { if (!d.names) d.names = pdNames({ who: d.pp }); d.hlx = true; if (!d.bx) d.bx = []; }
+    if (!d.bx) d.bx = []; d.hlx = !!d.bx.length;   // VIEWER-FOOTER-25DEC (Halley: highlight the names in the image, not the caption): only scans with marked names
     VHL.hidden = !d.hlx; VHL.disabled = false; VHL.setAttribute('aria-pressed', String(!!(d.hlx && pd.hl)));
     vfCaption();
   };
