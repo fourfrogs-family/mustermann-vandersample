@@ -24,7 +24,7 @@ M = {
    against=('Still missing', 'No record names his parents.')),
  'jan-parents': dict(h=L, t="Probably Petrus and Isabella. His death record names them, from details a grandson gave.",
    against=('Against it', 'A grandson may not have known. No record from his own lifetime names them.')),
- 'which-richard': dict(h=U, t="Two Richards were baptised close together. His age at burial points to the one born about 1696, but an age alone can't tell them apart."),
+ 'which-richard': dict(h=U, t="Two Richards were baptised close together. His age at burial points to one of them, but an age alone can't tell them apart."),
  'anton-parents': dict(h=U, t="Konrad and Katharina are a working theory. No record we have names his parents."),
 }
 esc = lambda s: html.escape(s, quote=True)
