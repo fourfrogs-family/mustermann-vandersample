@@ -512,7 +512,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   }
 })();
 </script>
-<!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.20/explore.js"></script><script src="/assets/engine/explore/v1.1.20/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
+<!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="ff-linker-data.js?v=1b2d4999"></script><script src="ff-linker.js?v=cb9299c0"></script><script src="/assets/engine/explore/v1.1.20/explore.js"></script><script src="/assets/engine/explore/v1.1.20/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
 
 <style id="wheel-readable-names-style">
@@ -1327,7 +1327,8 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
     }
     // "<Name>'s family tree" (or notes) links to that person's card, only when the viewer can see that card:
     // one exact name match on the Wheel, not a private placeholder. A living tree owner is usually not on it, so no link.
-    function ffNoteHtml(str) {
+    function ffNoteHtml(str, pid) {
+      if (window.FFLink && pid !== false) return FFLink.html(ffVisitorText(str), [], pid || '');   // LINKER-25DEC: the one linking rule (ff-linker.js)
       let h = escapeHtml(ffVisitorText(str));
       if (!/(?:'|’)s (?:family tree|notes)/.test(h) || typeof ANCESTORS === 'undefined') return h;
       const seen = {};
@@ -2913,7 +2914,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           ${p.notes ? `
             <div class="pt-3 border-t border-hairline">
               <h3 class="text-[10px] uppercase tracking-widest font-semibold text-muted mb-1.5">Biographical Notes</h3>
-              <p class="text-[13px] text-ink leading-relaxed">${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.notes) : p.notes)}</p>
+              <p class="text-[13px] text-ink leading-relaxed">${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.notes) : p.notes, p.pid)}</p>
             </div>
           ` : ''}
 
@@ -2922,14 +2923,14 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
             <div class="p-3.5 rounded-lg border border-hairline bg-[#F6F3EC]">
               <div class="text-[10px] uppercase tracking-widest font-semibold text-muted">Military Service &bull; ${escapeHtml(m.conflict)}</div>
               ${m.unit ? `<div class="text-xs font-semibold text-ink mt-1">${escapeHtml(m.unit)}${m.dates ? ` (${escapeHtml(m.dates)})` : ''}</div>` : ''}
-              ${m.notes ? `<p class="text-xs text-muted leading-relaxed mt-1">${ffNoteHtml(window.FFPlace ? FFPlace.prose(m.notes) : m.notes)}</p>` : ''}
+              ${m.notes ? `<p class="text-xs text-muted leading-relaxed mt-1">${ffNoteHtml(window.FFPlace ? FFPlace.prose(m.notes) : m.notes, p.pid)}</p>` : ''}
             </div>
           `).join('')}
 
           <!-- Research Uncertainty Note (only when uncertain) -->
           ${p.uncertainty && p.proofNote ? `
             <div class="p-3 rounded-md bg-parchment border border-hairline text-xs text-muted leading-relaxed">
-              <span class="font-semibold text-ink">Research Note (${escapeHtml(p.uncertainty)}):</span> ${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.proofNote) : p.proofNote)}
+              <span class="font-semibold text-ink">Research Note (${escapeHtml(p.uncertainty)}):</span> ${ffNoteHtml(window.FFPlace ? FFPlace.prose(p.proofNote) : p.proofNote, p.pid)}
             </div>
           ` : ''}
           <!-- FF-MYST-SOLVE -->${({P107:1,P115:1,P116:1,P121:1,P123:1,P124:1,P307:1,P309:1,P310:1,P421:1,P423:1,P424:1})[p.pid] ? `<a class="ff-myst-link" href="mysteries.html?person=${p.pid}&amp;from=${p.pid}" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 15px Inter,system-ui,sans-serif;color:#2a1a2c;text-decoration:underline;text-underline-offset:.3em"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>${({P107:1,P115:1,P116:1,P121:1,P123:1,P124:1,P307:1,P309:1,P310:1,P421:1,P423:1,P424:1})[p.pid] > 1 ? `Solve ${({P107:1,P115:1,P116:1,P121:1,P123:1,P124:1,P307:1,P309:1,P310:1,P421:1,P423:1,P424:1})[p.pid]} mysteries` : `Solve a mystery`}</a>` : ''}
@@ -2949,11 +2950,11 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
           ${p.source ? (imgs.length > 0 ? `
             <details class="pt-3 border-t border-hairline text-[11px] text-muted leading-relaxed">
               <summary class="cursor-pointer font-semibold text-ink">Written source list</summary>
-              <div class="mt-1.5">${ffNoteHtml(p.source)}</div>
+              <div class="mt-1.5">${ffNoteHtml(p.source, false)}</div>
             </details>
           ` : `
             <div class="pt-3 border-t border-hairline text-[11px] text-muted leading-relaxed">
-              <span class="font-semibold text-ink">Primary Sources:</span> ${ffNoteHtml(p.source)}
+              <span class="font-semibold text-ink">Primary Sources:</span> ${ffNoteHtml(p.source, false)}
             </div>
           `) : ''}
         </div>
@@ -4245,6 +4246,6 @@ function ffRecentBand(p) { const n = ffRecentAge(p); return n === null || n > 30
 })();
 </script>
 <script id="wheel-card-14dec" src="wheel-card.js?v=329994ac"></script>
-<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=b4619e4d"></script><!-- /PHOTO-TAGS-14DEC -->
+<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=99cc86ca"></script><!-- /PHOTO-TAGS-14DEC -->
 </body>
 </html>
