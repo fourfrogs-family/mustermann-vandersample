@@ -695,3 +695,6 @@ html body a.ff-add:focus-visible { outline: 3px solid #351F38; outline-offset: 2
 @media (min-width: 900px) and (max-width: 1099px) { html.ff-big body .ffs-end > a.ff-add { width: 44px; padding: 0; gap: 0; }
   html.ff-big body .ffs-end > a.ff-add::after { content: none; } }
 /* /ADD-15DEC */
+
+/* text floor 26 Dec 2026: the map library's controls and credits at 15 px (vendor/leaflet/leaflet.css says 12) */
+.leaflet-container, .leaflet-container .leaflet-control-attribution, .leaflet-control-scale-line, .leaflet-popup-content-wrapper { font-size: 15px; }
