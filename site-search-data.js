@@ -419,7 +419,4 @@ window.FF_SEARCH = {
 {"n":"M. Lefaux","u":"discoveries.html?view=papers&paper=6","y":"St. Louis, Mo., Wednesday, 6 April 1966","s":"Riverfront Ledger","b":["lefaux"],"x":"Marcel Lefaux; Margaret Thill; June Lefaux; Catherine Weydert; Cooper’s son, corporal in France;"},
 {"n":"Moline Woman Dies, Age 91","u":"discoveries.html?view=papers&paper=7","y":"Moline, Ill., Monday, 2 July 1979","s":"Rock River Anvil","b":["vandersample"],"x":"Elodie Desmet; Cyriel \"Charles\" Vandersample; Henry \"Hank\" Vandersample; Came from Flanders in 1920;"}],
 "mystery":[
-{"n":"Who were Johann Mustermann’s parents?","u":"mysteries.html?open=johann-parents","s":"Mustermann family","b":["mustermann"]},
-{"n":"Who were Jan Vandersample’s parents?","u":"mysteries.html?open=jan-parents","s":"Vandersample family","b":["vandersample"]},
-{"n":"Which Richard Tresample is ours?","u":"mysteries.html?open=which-richard","s":"Tresample family","b":["tresample"]},
-{"n":"Who were Anton Mustermann’s parents?","u":"mysteries.html?open=anton-parents","s":"Mustermann family","b":["mustermann"]}]};
+{"n":"Family Mysteries","u":"mysteries.html","s":"What the family is still working out","b":["mustermann","lefaux","vandersample","tresample"],"a":"mystery mysteries unsolved puzzle unknown"}]};
