@@ -241,7 +241,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   }
 })();
 </script>
-<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=f6c18e97"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=0f828109"></script><!-- /SITE-SEARCH-26DEC -->
+<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=6c93d21b"></script><!-- /SITE-SEARCH-26DEC -->
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=c1d3b904" />
@@ -288,7 +288,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
   <div id="formwrap">
     <h1>Add a date</h1>
-    <p class="sh-lede">Share a birth, a wedding, a move or another family date you know, even if you only know part of it.</p>
+    <p class="sh-lede">Know when someone was born, got married, or moved? Share the date you know, even if you only know part of it.</p>
     <div class="sh-practice practice-only" id="practice" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
       <p><b>This is a practice form.</b> Nothing you enter is sent or saved.</p>
@@ -299,7 +299,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     <form id="f" novalidate>
       <!-- 1. Who -->
       <fieldset class="q" id="q-who">
-        <legend><span class="num" aria-hidden="true"></span>Whose date it is</legend>
+        <legend><span class="num" aria-hidden="true"></span>Whose date is it?</legend>
         <span class="hint" id="who-hint">Search by name, or choose from the family tree. For a wedding, add the other person if you know who they were.</span>
         <ul class="chips" id="chips" aria-label="People"></ul>
         <p class="note" id="pnote" role="status" hidden></p>
@@ -322,7 +322,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 2. What -->
       <fieldset class="q" id="q-event">
-        <legend><span class="num" aria-hidden="true"></span>What happened</legend>
+        <legend><span class="num" aria-hidden="true"></span>What happened?</legend>
         <div class="kinds ev">
           <label class="kind"><input type="radio" name="event" value="Born" /><span><b>Born</b></span></label>
           <label class="kind"><input type="radio" name="event" value="Baptized" /><span><b>Baptized</b></span></label>
@@ -331,13 +331,13 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
           <label class="kind"><input type="radio" name="event" value="Buried" /><span><b>Buried</b></span></label>
           <label class="kind"><input type="radio" name="event" value="Something else" /><span><b>Something else</b></span></label>
         </div>
-        <div class="f" id="otherwrap" hidden><label for="other">What it was</label><input type="text" id="other" maxlength="120" placeholder="Moved, emigrated, graduated" aria-describedby="event-err" /></div>
+        <div class="f" id="otherwrap" hidden><label for="other">What was it?</label><input type="text" id="other" maxlength="120" placeholder="Moved, emigrated, graduated" aria-describedby="event-err" /></div>
         <span class="err" id="event-err" hidden></span>
       </fieldset>
 
       <!-- 3. When and where -->
       <fieldset class="q" id="q-when">
-        <legend><span class="num" aria-hidden="true"></span>When and where</legend>
+        <legend><span class="num" aria-hidden="true"></span>When and where?</legend>
         <span class="hint" id="when-hint">Enter as much of the date as you know. You can enter just the year, or the day and month without the year.</span>
         <div class="dmy">
           <div><label for="day">Day</label><select id="day" aria-describedby="when-hint when-err"><option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select></div>
@@ -355,7 +355,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
           <input type="text" id="aswritten" maxlength="200" aria-describedby="aw-hint" />
         </div>
         <div class="f">
-          <label for="where">Where <span class="opt">(if you know)</span></label>
+          <label for="where">Where? <span class="opt">(if you know)</span></label>
           <input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="psugg" />
           <span class="ff-sr-only" id="where-live" role="status" aria-live="polite"></span>
           <ul class="sugg" id="psugg" aria-label="Places already on the site" hidden></ul>
@@ -364,7 +364,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 4. How do you know -->
       <fieldset class="q" id="q-how">
-        <legend><span class="num" aria-hidden="true"></span>How you know</legend>
+        <legend><span class="num" aria-hidden="true"></span>How do you know?</legend>
         <span class="hint">Tell us whether you found it in a record, remember it yourself, or heard it from someone else.</span>
         <div class="choices">
           <label class="choice"><input type="radio" name="how" value="A record shows it" /><span>A record shows it<small>A certificate, family Bible, gravestone or church book</small></span></label>
@@ -373,9 +373,9 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
           <label class="choice"><input type="radio" name="how" value="Not sure" checked /><span>I'm not sure</span></label>
         </div>
         <div class="f" id="recwrap" hidden>
-          <label for="record">The record you used <span class="opt">(if you like)</span></label>
+          <label for="record">What record did you use? <span class="opt">(if you like)</span></label>
           <input type="text" id="record" maxlength="250" placeholder="Gravestone at St. Mary's, Fredericksburg" />
-          <p class="hint practice-only" style="margin:6px 0 0">You can <a href="share.html?kind=photo" id="share-link" style="font-weight:600;color:var(--ink)">Share a photo</a> after this.</p>
+          <p class="hint practice-only" style="margin:6px 0 0">Have a photo of it? <a href="share.html?kind=photo" id="share-link" style="font-weight:600;color:var(--ink)">Share a photo</a> after this.</p>
         </div>
       </fieldset>
 
@@ -408,8 +408,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <span class="small practice-only">Nothing is sent from this page.</span>
       </div>
     </form>
-    <p class="alt live-only" hidden>If it won't send, email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20date">ribbit@fourfrogs.family</a> and say whose date it is.</p>
-    <p class="alt">A photo, a memory or a correction: <a href="share.html">Share with the family</a></p>
+    <p class="alt live-only" hidden>Having trouble sending? Email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20date">ribbit@fourfrogs.family</a> and say whose date it is.</p>
+    <p class="alt">Have a photo, a memory or a correction? <a href="share.html">Share with the family</a></p>
   </div>
 
   <section id="done" tabindex="-1" aria-labelledby="done-t" hidden>
@@ -639,7 +639,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     $('cancel').hidden = false;
   }
   syncBack();
-  // ---- Places already on the site, under "Where"
+  // ---- Places already on the site, under "Where?"
   var PLACES = /*PLACES-START*/[["ANTWERP_PORT","Antwerp docks"],["BALTIMORE","Baltimore, Maryland"],["BOLBEC","Bolbec, Normandy"],["BORDEAUX","Bordeaux"],["BRAKEL","Brakel, Westphalia"],["BREMEN_PORT","Bremerhaven (port of Bremen)"],["CALUMET_MI","Calumet, Michigan"],["CAMBORNE","Camborne, Cornwall"],["CHATENOIS","Châtenois, Alsace"],["FREDERICKSBURG_TX","Fredericksburg, Texas"],["GALVESTON_TX","Galveston, Texas"],["HAMBURG_PORT","Hamburg harbor"],["HOSINGEN","Hosingen, Luxembourg"],["INDIANOLA_TX","Indianola (Carlshafen), Texas"],["LE_HAVRE","Le Havre"],["LICHTERVELDE","Lichtervelde, West Flanders"],["LIVERPOOL_PORT","Liverpool docks"],["MOLINE_IL","Moline, Illinois"],["NEW_BRAUNFELS_TX","New Braunfels, Texas"],["NEW_ORLEANS","New Orleans, Louisiana"],["NEW_YORK_PORT","New York harbor"],["PHILADELPHIA","Philadelphia, Pennsylvania"],["PORTLAND_OR","Portland, Oregon"],["POTTSVILLE_PA","Pottsville, Pennsylvania"],["REDRUTH","Redruth, Cornwall"],["ROESELARE","Roeselare, West Flanders"],["ROMROD","Romrod, Upper Hesse"],["ROTTERDAM_PORT","Rotterdam, Holland America quay"],["SALEM_OR","Salem, Oregon"],["SAN_ANTONIO_FL","San Antonio, Florida"],["ST_LOUIS_MO","St. Louis, Missouri"],["WEILBURG","Weilburg, Nassau"],["WILDESHAUSEN","Wildeshausen, Oldenburg"]]/*PLACES-END*/;
   var whereIn = $('where'), psugg = $('psugg'), placePick = null;
   var PINDEX = PLACES.map(function (p) { return { p: p, n: norm(p[1]).split(' ') }; });
