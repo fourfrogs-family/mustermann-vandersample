@@ -1283,7 +1283,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   html body :is(#zoom-in, #zoom-out, .leaflet-container, .leaflet-control-zoom a, .leaflet-control-attribution a):focus-visible { outline-offset: -4px !important; }
 </style>
 <style id="demo-note-css">.demo-note{font:500 13px/1.35 Inter,system-ui,sans-serif;color:#3b2f12;background:#FFF3C4;border-bottom:1px solid #E8D48A;text-align:center;padding:6px 12px;margin:0}.demo-note.float{position:fixed;left:8px;bottom:8px;z-index:9999;border:1px solid #E8D48A;border-radius:999px;padding:4px 12px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.15);max-width:calc(100vw - 16px)}@media print{.demo-note.float{position:static}}@media (min-width:768px){nav.site-nav,.site-home{top:40px !important}}</style>
-<script src="family-lines-data.js?v=a82119f9"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=f6c18e97"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC -->
+<script src="family-lines-data.js?v=a82119f9"></script><!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=0f828109"></script><!-- /SITE-SEARCH-26DEC -->
 <style id="fl-host-css">#fl-host{display:flex;padding:8px 16px;border-bottom:1px solid var(--hair,#e4dccf)}#fl-host>#ff-lines{flex:1 1 0;min-width:0}</style>
 <style id="numbers-fix-13dec">
 /* 06 Numbers QA, 13 Dec 2026: same in all three archives */
@@ -2014,11 +2014,11 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       <div class="dz-copy"><p class="q"></p><p class="dz-acts"><a class="dz-more" href="discoveries.html?view=numbers">See every chart</a></p></div><a class="dz-go" href="discoveries.html?view=numbers">Open this chart</a></div></section>
   <section class="dz-card" id="dz-boat" aria-labelledby="dz-boat-h"><div class="dz-head"><h2 id="dz-boat-h"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30c6 3 12 3 16 0s10-3 16 0" fill="none" stroke="#ffda8a" stroke-width="2.4" stroke-linecap="round"/><path d="M11 25h18l-3 5H14z" fill="#ffda8a"/><path d="M20 7v17M20 8l9 12h-9" fill="none" stroke="#ffe9b8" stroke-width="2"/></svg>Boat race</h2></div>
     <div class="dz-row"><div class="dz-board" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30c6 3 12 3 16 0s10-3 16 0" fill="none" stroke="#ffda8a" stroke-width="2.4" stroke-linecap="round"/><path d="M11 25h18l-3 5H14z" fill="#ffda8a"/><path d="M20 7v17M20 8l9 12h-9" fill="none" stroke="#ffe9b8" stroke-width="2"/></svg><b>Every ocean crossing</b></div>
-      <div class="dz-copy"><p class="q">Every ocean crossing in the family sets sail at once. Watch which ship reaches land first.</p></div><a class="dz-go" href="across.html">Start the race</a></div></section>
+      <div class="dz-copy"><p class="q">Every ocean crossing in the family sets sail at once. Which ship reaches land first?</p></div><a class="dz-go" href="across.html">Start the race</a></div></section>
 </div>
 <script>/* DISC-BLOCKS-19DEC */
 (function () {
-  var FIRST = "", CHARTS = [["age", "At your age", "Your ancestors at your age"], ["world", "Same world", "Shared lifetimes and how long they overlapped"], ["year", "Family in a year", "One year for the whole family"], ["two", "Two lives", "Two lives side by side"], ["names", "Name garden", "First names that keep coming back"], ["cal", "Family calendar", "The days of the year full of family dates"], ["countries", "Countries", "The countries the family comes from"]];
+  var FIRST = "", CHARTS = [["age", "At your age", "What were your ancestors doing at your age?"], ["world", "Same world", "Who shared the same world, and for how long?"], ["year", "Family in a year", "What did one year look like for the whole family?"], ["two", "Two lives", "How do two lives line up, side by side?"], ["names", "Name garden", "Which first names keep coming back?"], ["cal", "Family calendar", "Which days of the year are full of family dates?"], ["countries", "Countries", "Which countries does the family come from?"]];
   function $(s, r) { return (r || document).querySelector(s); }
   function deck(card, list, draw, start) {
     var i = Math.max(0, start || 0), pos = $('.dz-pos', card), pv = $('.dz-prev', card), nx = $('.dz-next', card);
@@ -2036,7 +2036,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   deck(num, CHARTS, function (c) { $('.dz-t', num).textContent = c[1]; $('.q', num).textContent = c[2];
     $('.dz-go', num).href = 'discoveries.html?view=numbers&chart=' + c[0]; $('.dz-go', num).setAttribute('aria-label', 'Open this chart: ' + c[1]); });
   /* A family mystery: read from the Mysteries page itself, so it is never out of date; the family picked on the page is respected */
-  var my = $('#dz-myst'), all = [], dk = null; if (my) my.remove(); return;   /* NO-QUESTIONS-25DEC: mysteries appear only in Family Mysteries */
+  var my = $('#dz-myst'), all = [], dk = null;
   function picked() { try { return (window.FFExplore && FFExplore.branches ? FFExplore.branches() : window.FFLines && FFLines.branches ? FFLines.branches() : []) || []; } catch (e) { return []; } }
   function fill() {
     var b = picked(), S = window.FFShare, l = all.filter(function (m) {
@@ -2284,17 +2284,17 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       <div class="vbtns"><button type="button" class="zoom-btn" id="v-read-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v13M12 6C9.500 4.300 6.500 4.300 4 5.500v13c2.500-1.200 5.500-1.200 8 .5M12 6c2.500-1.700 5.500-1.700 8-.5v13c-2.500-1.200-5.500-1.200-8 .5"/></svg><span> Read the text</span></button>
       <button type="button" class="zoom-btn" id="v-src-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.5"/></svg><span> Source</span></button>
       <button type="button" class="zoom-btn" id="v-ppl-btn" aria-label="People in this record"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.400 3.600-7 8-7s8 2.600 8 7"/></svg><span> 0</span></button>
-      <button type="button" class="zoom-btn" id="v-hl-btn" aria-pressed="false" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h7M14.5 4.5l5 5L10 19H5v-5z"/></svg> Highlight names</button><!-- /PAPERS-DAILY-15DEC button --><button type="button" class="zoom-btn" id="v-zoom-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg><span> Zoom in</span></button></div><!-- /PAPERS-DAILY-15DEC vbtns -->
+      <button type="button" class="zoom-btn" id="v-hl-btn" aria-pressed="false" hidden><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h7M14.5 4.5l5 5L10 19H5v-5z"/></svg> Highlight</button><!-- /PAPERS-DAILY-15DEC button --><button type="button" class="zoom-btn" id="v-zoom-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.300-4.300M11 8v6M8 11h6"/></svg><span> Zoom in</span></button></div><!-- /PAPERS-DAILY-15DEC vbtns -->
     </div>
     <div id="v-tx" class="tx-panel" hidden></div>
   </div>
 </div>
 
 <script src="calendar-data.js?v=6b97cf08"></script>
-<script src="discoveries-data.js?v=e069a52c"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=598771ef"></script>
+<script src="discoveries-data.js?v=e069a52c"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=f3b46583"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script src="papers-data.js?v=5cfb4fb5"></script>
-<script src="papers-text.js?v=d5a7ab8a"></script>
+<script src="papers-text.js?v=d5a7ab8a"></script><script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
 <script src="album-records-data.js?v=e40954ac"></script>
 <script>
 (function () {
@@ -4139,7 +4139,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     for (var y = alive.y0; y <= alive.y1; y++) { var n = 0; alive.L.forEach(function (x) { if (x.p.b.y <= y && x.p.d.y >= y) n++; }); alive.counts.push(n); if (n > alive.peak) { alive.peak = n; best = y; } }
     if (!alive.y || alive.y < alive.y0 || alive.y > alive.y1 || alive.branch !== state.branch) alive.y = best;
     alive.branch = state.branch; alive.best = best;
-    return '<section class="rec"><h2>Who was alive when</h2><p class="how">Drag the year. Everything below it changes together: how many ancestors were alive, who was the eldest and who had just been born. Counts the ' + alive.L.length + ' with both a birth and a death year.</p>' +
+    return '<section class="rec"><h2>Who was alive when?</h2><p class="how">Drag the year. Everything below it changes together: how many ancestors were alive, who was the eldest and who had just been born. Counts the ' + alive.L.length + ' with both a birth and a death year.</p>' +
       '<div class="panel"><div class="alive-top"><span class="big" id="alive-n">0</span><span class="lab">ancestors alive in <b id="alive-y"></b><br><span id="alive-c"></span></span></div>' +
       '<p class="alive-who" id="alive-who"></p><svg id="alive-chart" viewBox="0 0 1000 220" role="img" aria-label="How many ancestors were alive in each year"></svg>' +
       '<div class="alive-ctl"><button type="button" class="btn" id="alive-play" aria-pressed="false">Play</button><input type="range" id="alive-range" min="' + alive.y0 + '" max="' + alive.y1 + '" step="1" value="' + alive.y + '" aria-label="Year"></div>' +
@@ -4207,7 +4207,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       var parts = BR.map(function (b) { var n = G.filter(function (p) { return p.br === b[0]; }).length; return n ? '<b data-w="' + (n / poss * 100 * (poss > 64 ? poss / 64 : 1)).toFixed(2) + '%" style="background:' + col(b[0]) + '"></b>' : ''; }).join('');
       rows += '<div class="gen"><span class="t">' + genName(g) + '<small>Generation ' + g + '</small></span><span class="track"' + (poss > 64 ? ' title="Bar drawn against 64 so it can be seen"' : '') + '>' + parts + '</span><span class="n">' + G.length + ' <small>of ' + fmt(poss) + (pct < 99.5 ? ' &middot; ' + (pct >= 1 ? Math.round(pct) + '%' : pct >= 0.05 ? pct.toFixed(1) + '%' : 'under 0.1%') : ' &middot; all') + '</small></span></div>';
     }
-    return '<section class="rec"><h2>How full the Wheel is</h2><p class="how">Every generation back has room for twice as many ancestors. This is how many of those places have a name. From the 6th great-grandparents on, a full row would be too long to draw, so those bars are measured against 64.</p><div class="panel"><div class="gens">' + rows + '</div></div></section>';
+    return '<section class="rec"><h2>How full is the Wheel?</h2><p class="how">Every generation back has room for twice as many ancestors. This is how many of those places have a name. From the 6th great-grandparents on, a full row would be too long to draw, so those bars are measured against 64.</p><div class="panel"><div class="gens">' + rows + '</div></div></section>';
   }
 
   /* --- Every life as a dot, placed by the age reached. --- */
@@ -5416,15 +5416,16 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   /* /VIEWER-FIX-19DEC */
 
   /* PAPER-PEOPLE-22DEC (Founder QC 21 Dec 2026, items 8 and 13; tools/paper_people_22dec.py): an article with nobody matched
-     yet. A printed name that could be more than one person reads "Same name" (papers-data "which") and never
+     yet. A printed name that could be more than one person reads "Which Taylor Ledford?" (papers-data "which") and never
      links a profile; with nothing to ask, the People button is left out instead of a dimmed "People 0".
      "see" links related articles, "myst" the Family Mystery about the article. */
   function ppqIdx(id) { var L = window.DISCOVERY_PAPERS || []; for (var i = 0; i < L.length; i++) if (L[i].id === id) return i; return -1; }
   function ppqExtra(d) {
     var x = d.x || {}, out = '', my = x.myst || [];
-    if (!d.pp.length && x.which) out += '<span class="pc-who pc-which" tabindex="-1"><span class="pc-h">Same name: ' + esc(x.which) + '</span><span>The paper prints the name ' + esc(x.which) + '. More than one person had that name, so this one is not matched to anyone in the family yet.</span></span>';
+    if (!d.pp.length && x.which) out += '<span class="pc-who pc-which" tabindex="-1"><span class="pc-h">Which ' + esc(x.which) + '?</span><span>The paper prints the name ' + esc(x.which) + '. More than one person had that name, so this one is not matched to anyone in the family yet.' + (my.length ? ' The Family Mystery below asks which one it is.' : '') + '</span></span>';
     var see = (x.see || []).map(ppqIdx).filter(function (i) { return i >= 0; });
     if (see.length) out += '<span class="pc-see"><span class="pc-h">See also</span>' + see.map(function (i) { var y = window.DISCOVERY_PAPERS[i]; return '<a href="discoveries.html?view=papers&amp;paper=' + i + '" data-ppq-open="' + i + '">' + esc(y.head) + (y.y ? ' (' + y.y + ')' : '') + '</a>'; }).join('') + '</span>';
+    if (my.length) out += '<span class="pc-see"><span class="pc-h">Family Mystery</span>' + my.map(function (m) { return '<a href="mysteries.html?open=' + encodeURIComponent(m[0]) + '&amp;from=finds">' + esc(m[1]) + '</a>'; }).join('') + '</span>';
     return out;
   }
   var ppqShowBase = showInViewer;
@@ -5438,7 +5439,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (d.pp.length) return;
     var w = d.x && d.x.which;
     b.hidden = false; b.disabled = !w; b.style.visibility = w ? '' : 'hidden';   // left out, but its slot is kept (the "fixed" rule)
-    if (w) { b.lastChild.textContent = ' Same name'; b.setAttribute('aria-label', 'Same name: ' + w); }
+    if (w) { b.lastChild.textContent = ' Which?'; b.setAttribute('aria-label', 'Which? ' + w); }
   };
   var ppqPanelBase = showPanel;
   showPanel = function (k) {
@@ -5480,7 +5481,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (window.FFLines) FFLines.sync(isAll() ? [] : SEL());   // remember the branches for the other pages
   }
   function shareLink(kind, id) { return 'discoveries.html?view=' + (kind === 'book' ? 'stories&book=' : 'crossings&boat=') + encodeURIComponent(id); }
-  function url() { var q = []; if (state.view !== 'cards') q.push('view=' + state.view); if (state.branch !== 'all') q.push('branch=' + state.branch); if (state.view === 'numbers' && state.chart && state.chart !== 'age') q.push('chart=' + state.chart); if (state.draft) q.push('draft=1'); arUrl(q); frUrl(q); return 'discoveries.html' + (q.length ? '?' + q.join('&') : ''); }
+  function url() { var q = []; if (state.view !== 'cards') q.push('view=' + state.view); if (state.branch !== 'all') q.push('branch=' + state.branch); if (state.view === 'numbers' && state.chart && state.chart !== 'age') q.push('chart=' + state.chart); if (state.draft) q.push('draft=1'); arUrl(q); frUrl(q); /* SHARE-URL-26DEC */ var sh0 = new URLSearchParams(location.search).get('share'); if (sh0 && !q.some(function (x) { return /^share=/.test(x); })) q.push('share=' + encodeURIComponent(sh0)); return 'discoveries.html' + (q.length ? '?' + q.join('&') : ''); }
   function show() {
     var inside = !!VIEWS[state.view];   /* DISC-SPLIT-19DEC: 'all' (Collection) and 'cards' (Discoveries) both show the room */
     Object.keys(VIEWS).concat('cards').forEach(function (v) { document.getElementById('view-' + v).hidden = v !== state.view; });
@@ -5611,7 +5612,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 })();
 </script>
 <script id="picker-arrows-15dec" src="picker-arrows.js?v=a6bc6d31"></script>
-<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=c3ed44bb"></script><!-- /PHOTO-TAGS-14DEC -->
+<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=99cc86ca"></script><!-- /PHOTO-TAGS-14DEC -->
 <script id="disc-journey-maps-21dec">
 /* Family journey maps on Discoveries (tools/journey_list_21dec.js; Halley 21 Dec 2026: "i didn't see it under discoveries").
    One closer-look map at a time, in the same kind of block as the others; the branches picked on the page are respected. */

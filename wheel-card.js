@@ -441,7 +441,7 @@
     // ----- Level 2: the existing card, in a calmer order with plain headings -----
     var l2 = document.createElement('div'); l2.className = 'wc-l2'; l2.hidden = true;
     var top = document.createElement('div'); top.className = 'wc-l2-top';
-    top.innerHTML = '<button type="button" class="wc-back" aria-label="Back to the short card for ' + esc(who) + '">&lsaquo; ' + esc(who) + '</button><h2 tabindex="-1">' + esc(who) + '’s life</h2>';
+    top.innerHTML = '<button type="button" class="wc-back" aria-label="Back to the short card for ' + esc(who) + '">&lsaquo; Back</button><h2 tabindex="-1">' + esc(who) + '’s life</h2>';
     l2.appendChild(top);
     var secs = [];
     if (by.stories) {
@@ -577,7 +577,9 @@
     if (cousin) l1.querySelector('.wc-cousin').replaceWith(cousin); else l1.querySelector('.wc-cousin').remove();
     if (badge) {
       var bw = l1.querySelector('.wc-badge'); bw.appendChild(badge);
-      if (by.research) { var why = document.createElement('a'); why.href = '#'; why.textContent = 'Why?'; why.dataset.wcGo = 'about'; bw.appendChild(why); }
+      /* WC-WHY-OFF-25DEC: Halley 25 Dec "remove the 'why' from the slice profiles. for now." The link beside the proof badge is off;
+         set window.FF_WC_WHY = true before this file loads to bring it back. The About section it opened is unchanged. */
+      if (by.research && window.FF_WC_WHY) { var why = document.createElement('a'); why.href = '#'; why.textContent = 'Why?'; why.dataset.wcGo = 'about'; bw.appendChild(why); }
     }
     var acts = l1.querySelector('.wc-acts');
     var myst = by.mystery ? (by.mystery[0].matches('a') ? by.mystery[0] : by.mystery[0].querySelector('a.ff-myst-link')) : null;
