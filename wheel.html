@@ -255,7 +255,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=c1d3b904" />
-<script src="brand.js?v=23e5e53f" defer></script>
+<script src="brand.js?v=2c57553b" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
   /* 900-1199 px: pills on the second row, level with the Calendar's (owner, 3 Dec 2026) */
@@ -512,7 +512,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   }
 })();
 </script>
-<!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=6c93d21b"></script><!-- /SITE-SEARCH-26DEC -->
+<!-- EXPLORE-NAV-FL <script src="/assets/engine/v1.8.0/family-lines.js"></script> EXPLORE-NAV-FL --><!-- EXPLORE-NAV-14DEC --><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=f6c18e97"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=6c93d21b"></script><!-- /SITE-SEARCH-26DEC -->
 <script src="/assets/engine/v1.8.0/place-names.js"></script>
 
 <style id="wheel-readable-names-style">
@@ -534,6 +534,13 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   visibility:hidden;
 }
 #fan-svg path.fit-name-active{stroke:#302035;stroke-width:3;stroke-dasharray:none}
+</style>
+<style id="depth-box">html body:not(#ff-x):not(#ff-y) #wh-bar span.lens-pick > .whb-box:has(> #gen-select){position:relative}
+html body:not(#ff-x):not(#ff-y) #wh-bar span.lens-pick > .whb-box:has(> #gen-select) > label{position:absolute!important;left:28px;top:7px;margin:0!important}
+html body:not(#ff-x):not(#ff-y):not(#ff-z) #wh-bar span.lens-pick > .whb-box > #gen-select{position:absolute!important;inset:0!important;z-index:1;width:100%!important;height:100%!important;margin:0!important;padding:21px 6px 7px 28px!important;border-radius:0}</style>
+<style id="wheel-banner-25dec">/* the "Now showing only" line stays clear of the Fan, Wheel and Reset buttons */
+@media (min-width: 641px) { #root-banner { margin-left: 312px !important; margin-right: 12px !important; white-space: normal !important; border-radius: 16px; } }
+@media (max-width: 640px) { #root-banner { margin-bottom: 68px !important; } }
 </style>
 </head>
 <body class="wheel-page flex flex-col h-screen w-screen overflow-hidden bg-parchment text-ink">
@@ -3350,7 +3357,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
         <button type="button" onclick="closeShare()" aria-label="Close" style="border:1px solid #e4dccf;background:#fff;border-radius:999px;width:28px;height:28px;font-size:16px;line-height:1;cursor:pointer;color:#4a4250">&times;</button>
       </div>
       <p id="share-for" style="margin:6px 0 12px;font-size:13px;color:#4a4250"></p>
-      <p style="margin:0 0 6px;font-size:13px;line-height:1.5">Have something that belongs with this family? It helps to have ready:</p>
+      <p style="margin:0 0 6px;font-size:13px;line-height:1.5">Add something that belongs with this family It helps to have ready:</p>
       <ul style="margin:0 0 12px 18px;padding:0;font-size:13px;line-height:1.6">
         <li>who is in it, or whose record it is</li>
         <li>the year and place, as near as you know</li>
@@ -3391,7 +3398,7 @@ body > header { padding-top:9px !important; } body > header > div:first-child { 
   </script>
 
   <!-- More ways to colour the wheel. One entry per lens: remove an entry to drop that option. -->
-<script id="wheel-patterns-19dec" src="wheel-patterns.js?v=c4118a3a"></script>
+<script id="wheel-patterns-19dec" src="wheel-patterns.js?v=51d68329"></script>
   <script>
     const LENS_BLANK = '#EFEBE2';   // nothing known, or a living person
     // a birth year only when the date is not an estimate (c., about, before, after ...)
@@ -4192,8 +4199,8 @@ function ffRecentBand(p) { const n = ffRecentAge(p); return n === null || n > 30
   } } catch (e) {}
 })();
 </script>
-<script id="wheel-card-14dec" src="wheel-card.js?v=538c0dd8"></script>
+<script id="wheel-card-14dec" src="wheel-card.js?v=2ca7a868"></script>
 <script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
-<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=99cc86ca"></script><!-- /PHOTO-TAGS-14DEC -->
+<!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=c3ed44bb"></script><!-- /PHOTO-TAGS-14DEC -->
 </body>
 </html>

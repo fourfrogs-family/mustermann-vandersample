@@ -74,12 +74,12 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 /* The home page's bar is one row: there, at the same widths, the pills move to the row under the bar and the switch sits at the right. */
 @media (min-width: 900px) and (max-width: 1151px) { .sitebar > .fam { display:none !important; } .sitebar > nav.site-nav { margin-left:auto; flex:none; } .fam-phone { display:flex !important; justify-content:flex-start; flex-wrap:wrap; gap:6px; padding:10px 24px 0 128px; } }
 </style>
-<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=0c34c83d"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=6c93d21b"></script><!-- /SITE-SEARCH-26DEC -->
+<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=f6c18e97"></script><script src="/assets/engine/explore/v1.1.21/explore.js"></script><script src="/assets/engine/explore/v1.1.21/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.0/ff-search.js" data-index="site-search-data.js?v=6c93d21b"></script><!-- /SITE-SEARCH-26DEC -->
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=c1d3b904" />
 <script src="pictures-web.js?v=f8d7dc2a"></script><script src="pictures.js?v=025cdd3f"></script>
-<script src="brand.js?v=23e5e53f" defer></script>
+<script src="brand.js?v=2c57553b" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
@@ -139,7 +139,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     <form id="f" novalidate>
       <!-- 1. Who -->
       <fieldset class="q" id="q-who">
-        <legend><span class="num" aria-hidden="true"></span>Who is it about?</legend>
+        <legend><span class="num" aria-hidden="true"></span>Who it is about</legend>
         <span class="hint" id="who-hint">Search by name, or choose from the family tree. Add everyone it's about. Leave it empty if you're not sure.</span>
         <ul class="chips" id="chips" aria-label="People it's about"></ul>
         <p class="note" id="pnote" role="status" hidden></p>
@@ -162,7 +162,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 2. What -->
       <fieldset class="q" id="q-kind">
-        <legend><span class="num" aria-hidden="true"></span>What would you like to share?</legend>
+        <legend><span class="num" aria-hidden="true"></span>What you'd like to share</legend>
         <div class="kinds">
           <label class="kind"><input type="radio" name="kind" value="photo" checked /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg><span><b>A photo or document</b><small>A picture, letter, certificate or clipping</small></span></label>
           <label class="kind"><input type="radio" name="kind" value="memory" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>A memory</b><small>A story you remember or were told</small></span></label>
@@ -192,17 +192,17 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
         <div id="d-fix" hidden>
           <div class="f">
-            <label for="wrong">What looks wrong?</label>
+            <label for="wrong">What looks wrong</label>
             <span class="hint" id="wrong-hint">For example: &ldquo;Otto's birth year says 1885&rdquo;.</span>
             <input type="text" id="wrong" maxlength="300" aria-describedby="wrong-hint wrong-err" />
             <span class="err" id="wrong-err" hidden></span>
           </div>
           <div class="f">
-            <label for="right">What should it say? <span class="opt">(if you know)</span></label>
+            <label for="right">What it should say <span class="opt">(if you know)</span></label>
             <input type="text" id="right" maxlength="300" />
           </div>
           <fieldset class="sub" id="q-how">
-            <legend class="sub-h">How do you know?</legend>
+            <legend class="sub-h">How you know</legend>
             <span class="hint">Tell us whether you found it in a record, remember it yourself, or heard it from someone else.</span>
             <div class="choices">
               <label class="choice"><input type="radio" name="how" value="A record shows it" /><span>A record or document shows it<small>You can add a photo of it below</small></span></label>
@@ -211,18 +211,18 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
               <label class="choice"><input type="radio" name="how" value="Not sure" checked /><span>I'm not sure</span></label>
             </div>
           </fieldset>
-          <p class="hint fix-rights">Is it about you? <a href="https://fourfrogs.family/faq/q/what-if-information-about-me-appears-in-someone-elses-archive/">Request privacy or removal of information about you</a></p>
+          <p class="hint fix-rights">If it is about you: <a href="https://fourfrogs.family/faq/q/what-if-information-about-me-appears-in-someone-elses-archive/">Request privacy or removal of information about you</a></p>
         </div>
 
         <div id="d-when" class="row2 f">
-          <div><label for="when">Roughly when? <span class="opt">(if you know)</span></label><input type="text" id="when" maxlength="200" placeholder="About 1955" /></div>
-          <div><label for="where">Where? <span class="opt">(if you know)</span></label><input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="psugg" />
+          <div><label for="when">Roughly when <span class="opt">(if you know)</span></label><input type="text" id="when" maxlength="200" placeholder="About 1955" /></div>
+          <div><label for="where">Where <span class="opt">(if you know)</span></label><input type="text" id="where" maxlength="250" autocomplete="off" placeholder="A town, farm or church" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="psugg" />
             <span class="ff-sr-only" id="where-live" role="status" aria-live="polite"></span>
             <ul class="sugg" id="psugg" aria-label="Places already on the site" hidden></ul></div>
         </div>
 
         <div class="f" id="d-note">
-          <label for="note">Anything else? <span class="opt">(if you like)</span></label>
+          <label for="note">Anything else <span class="opt">(if you like)</span></label>
           <span class="hint" id="note-hint">Who kept it, what's written on the back, the story behind it.</span>
           <textarea id="note" maxlength="3000" aria-describedby="note-hint"></textarea>
         </div>
@@ -230,7 +230,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
       <!-- 4. Privacy -->
       <fieldset class="q" id="q-see">
-        <legend><span class="num" aria-hidden="true"></span>Who can see it?</legend>
+        <legend><span class="num" aria-hidden="true"></span>Who can see it</legend>
         <span class="hint">The archive’s keepers review your contribution first. If they add it, who can see it depends on your sharing choice and the privacy settings for the people it includes.</span>
         <div class="choices" role="radiogroup" aria-label="Who can see it">
           <label class="choice"><input type="radio" name="see" value="family" checked /><span>Family members with access to this archive</span></label>
@@ -268,8 +268,8 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
         <span class="small practice-only">Nothing is sent from this page.</span>
       </div>
     </form>
-    <p class="alt live-only" hidden>Having trouble sending? Email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20photo%20or%20document">ribbit@fourfrogs.family</a> and say who it is about.</p>
-    <p class="alt">Only have a date? <a href="add-date.html">Add a date</a></p>
+    <p class="alt live-only" hidden>If it won't send, email it to <a href="mailto:ribbit@fourfrogs.family?subject=Family%20photo%20or%20document">ribbit@fourfrogs.family</a> and say who it is about.</p>
+    <p class="alt">Only a date: <a href="add-date.html">Add a date</a></p>
   </div>
 
   <section id="done" tabindex="-1" aria-labelledby="done-t" hidden>
@@ -507,7 +507,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
     $('done-back').href = backHref; $('done-back').textContent = t;
   }
   syncBack();
-  // ---- Places already on the site, under "Where?"
+  // ---- Places already on the site, under "Where"
   var PLACES = 
 /*PLACES-START*/[["ANTWERP_PORT","Antwerp docks"],["BALTIMORE","Baltimore, Maryland"],["BOLBEC","Bolbec, Normandy"],["BORDEAUX","Bordeaux"],["BRAKEL","Brakel, Westphalia"],["BREMEN_PORT","Bremerhaven (port of Bremen)"],["CALUMET_MI","Calumet, Michigan"],["CAMBORNE","Camborne, Cornwall"],["CHATENOIS","Châtenois, Alsace"],["FREDERICKSBURG_TX","Fredericksburg, Texas"],["GALVESTON_TX","Galveston, Texas"],["HAMBURG_PORT","Hamburg harbor"],["HOSINGEN","Hosingen, Luxembourg"],["INDIANOLA_TX","Indianola (Carlshafen), Texas"],["LE_HAVRE","Le Havre"],["LICHTERVELDE","Lichtervelde, West Flanders"],["LIVERPOOL_PORT","Liverpool docks"],["MOLINE_IL","Moline, Illinois"],["NEW_BRAUNFELS_TX","New Braunfels, Texas"],["NEW_ORLEANS","New Orleans, Louisiana"],["NEW_YORK_PORT","New York harbor"],["PHILADELPHIA","Philadelphia, Pennsylvania"],["PORTLAND_OR","Portland, Oregon"],["POTTSVILLE_PA","Pottsville, Pennsylvania"],["REDRUTH","Redruth, Cornwall"],["ROESELARE","Roeselare, West Flanders"],["ROMROD","Romrod, Upper Hesse"],["ROTTERDAM_PORT","Rotterdam, Holland America quay"],["SALEM_OR","Salem, Oregon"],["SAN_ANTONIO_FL","San Antonio, Florida"],["ST_LOUIS_MO","St. Louis, Missouri"],["WEILBURG","Weilburg, Nassau"],["WILDESHAUSEN","Wildeshausen, Oldenburg"]]/*PLACES-END*/;
   var whereIn = $('where'), psugg = $('psugg'), placePick = null;
