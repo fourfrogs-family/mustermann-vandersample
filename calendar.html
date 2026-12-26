@@ -144,6 +144,14 @@
   .yjump button { border:1px solid var(--hair); background:#fff; border-radius:999px; padding:6px 12px; font:600 12px Inter,sans-serif; color:var(--ink); cursor:pointer; }
   .yjump button:hover { border-color:var(--ink); }
   .decade { margin:26px 0 10px; padding-top:14px; border-top:1px solid var(--hair); font:700 22px 'Playfair Display',Georgia,serif; scroll-margin-top:12px; }
+/* CAL-MENTIONS-CSS */
+  .ment { margin:12px 0 0; }
+  .ment h3 { margin:0 0 4px; font:600 16px/1.4 Inter,sans-serif; color:var(--ink); }
+  .ment ul { list-style:none; margin:0; padding:0; }
+  .ment li { padding:8px 0; border-top:1px solid #E4DDCF; }
+  .ment a { display:block; padding:6px 0; font:600 16px/1.4 Inter,sans-serif; color:var(--ink); text-underline-offset:.2em; }
+  .ment span { font:400 14px/1.4 Inter,sans-serif; color:var(--muted); }
+/* CAL-MENTIONS-CSS-END */
   .none-msg { border:1px dashed #C9C1B2; border-radius:14px; padding:16px; font:400 14px/1.5 Inter,sans-serif; color:var(--muted); }
   .adddate { max-width:1320px; margin:0 auto; padding:0 24px 44px; font:400 15px/1.5 Inter,sans-serif; color:var(--muted); text-align:center; }
   .adddate a { color:var(--ink); font-weight:600; text-underline-offset: .3em; }
@@ -614,16 +622,28 @@ function nearest(m, d) {
   const key = (e) => ((e.m - m + 12) % 12) * 40 + (e.d - d) + (e.m === m && e.d < d ? 480 : 0);
   return EVENTS.filter((e) => e.d && shown(e)).sort((a, b) => key(a) - key(b))[0];   /* FQC-017: month-only rows are not days */
 }
+/* CAL-MENTIONS-25DEC */
+const MENTIONS = [];
+function mentions(m, d) {
+  let fam = []; try { fam = (window.FFExplore && FFExplore.branches && FFExplore.branches()) || []; } catch (e) {}
+  const S = window.FFShare;
+  return MENTIONS.filter((x) => x.m === m && x.d === d && (!fam.length || x.b.some((b) => fam.includes(b))) && !(S && S.on && !x.b.some((b) => S.keys.includes(b))));
+}
+function mentionList(list) {
+  return `<div class="ment"><h3>Named in the collection</h3><ul>${list.map((x) => `<li><a href="${esc(x.h)}">${esc(x.t)}</a> <span>${x.k} \u00b7 ${x.d} ${MN[x.m - 1]} ${x.y}</span></li>`).join('')}</ul></div>`;
+}
+/* CAL-MENTIONS-25DEC-END */
 function renderDay() {
-  const ev = onDay(state.m, state.d);
+  const ev = onDay(state.m, state.d), men = mentions(state.m, state.d);   /* CAL-MENTIONS-25DEC */
   document.getElementById('day-title').textContent = `${state.d} ${MN[state.m - 1]}`;
   document.getElementById('day-sub').style.display = 'none';
   const box = document.getElementById('day-list');
-  if (!ev.length) {
+  if (!ev.length && men.length) box.innerHTML = mentionList(men);
+  else if (!ev.length) {
     const n = nearest(state.m, state.d);
     box.innerHTML = `<div class="none-msg">Nothing is recorded for this day yet.${n ? ` The next date with something on it is ${relDay(n.m, n.d)}<button class="linkbtn" id="jump">${n.d} ${MN[n.m - 1]}</button>.` : ''}</div>`;
     const j = document.getElementById('jump'); if (j) j.addEventListener('click', () => { state.m = n.m; state.d = n.d; rememberDay(); render(); });
-  } else box.innerHTML = ev.map((e) => card(e, false)).join('');
+  } else box.innerHTML = ev.map((e) => card(e, false)).join('') + (men.length ? mentionList(men) : '');
   // Every day offers to add a date for it (the form fills in the day and month).
   box.insertAdjacentHTML('beforeend', `<p class="day-add"><a id="calendar-add-date" href="add-date.html?from=calendar-day&amp;month=${state.m}&amp;day=${state.d}">+ Add a date for ${state.d} ${MN[state.m - 1]}</a></p>`);
 }
@@ -742,7 +762,7 @@ document.getElementById('prev').addEventListener('click', () => { if (state.m ==
 document.getElementById('next').addEventListener('click', () => { if (state.m === 12) { state.m = 1; state.y++; } else state.m++; state.d = 1; rememberDay(); render(); });
 document.getElementById('today').addEventListener('click', () => { state.y = now.getFullYear(); state.m = now.getMonth() + 1; state.d = now.getDate(); rememberDay(); render(); });
 document.getElementById('day-list').addEventListener('click', (event) => {
-  const link = event.target.closest('a[href^="wheel.html?person="]');
+  const link = event.target.closest('a[href]:not([target])');
   if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     rememberDay(link.getAttribute('href'));
   }
@@ -770,7 +790,7 @@ window.addEventListener('pageshow', (event) => {
   const profileHref = history.state?.calendarDay?.profileHref;
   if (!profileHref || (!event.persisted && navigation?.type !== 'back_forward')) return;
   holdReturnFocus(() => {
-    const links = document.querySelectorAll('#day-list a[href^="wheel.html?person="]');
+    const links = document.querySelectorAll('#day-list a[href]');
     return Array.from(links).find((item) => item.getAttribute('href') === profileHref) || document.querySelector('#grid .day.sel');
   });
   rememberDay();
