@@ -1,0 +1,241 @@
+{
+ "sources": [
+  "tools/caption_alone.json",
+  "tools/paper_people_22dec.py",
+  "tools/home_album_site.json",
+  "tools/discoveries_blocks_19dec.py", "tools/photo_tags/photo-tags.js"
+ ],
+ "text": [
+  [
+   "Know when someone was born, got married, or moved? Share the date you know",
+   "Share a birth, a wedding, a move or another family date you know"
+  ],
+  [
+   "Whose date is it?",
+   "Whose date it is"
+  ],
+  [
+   "What happened?",
+   "What happened"
+  ],
+  [
+   "What was it?",
+   "What it was"
+  ],
+  [
+   "When and where?",
+   "When and where"
+  ],
+  [
+   "How do you know?",
+   "How you know"
+  ],
+  [
+   "What record did you use? <span",
+   "The record you used <span"
+  ],
+  [
+   "Have a photo of it? <a",
+   "You can <a"
+  ],
+  [
+   "Having trouble sending? Email it to",
+   "If it won't send, email it to"
+  ],
+  [
+   "Have a photo, a memory or a correction? <a",
+   "A photo, a memory or a correction: <a"
+  ],
+  [
+   "Who is it about?",
+   "Who it is about"
+  ],
+  [
+   "What would you like to share?",
+   "What you'd like to share"
+  ],
+  [
+   "What looks wrong?",
+   "What looks wrong"
+  ],
+  [
+   "What should it say? <span",
+   "What it should say <span"
+  ],
+  [
+   "Is it about you? <a",
+   "If it is about you: <a"
+  ],
+  [
+   "Roughly when? <span",
+   "Roughly when <span"
+  ],
+  [
+   "Where? <span",
+   "Where <span"
+  ],
+  [
+   "under \"Where?\"",
+   "under \"Where\""
+  ],
+  [
+   "Anything else? <span",
+   "Anything else <span"
+  ],
+  [
+   "Who can see it?",
+   "Who can see it"
+  ],
+  [
+   "Only have a date? <a",
+   "Only a date: <a"
+  ],
+  [
+   "Have something that belongs with this family?",
+   "Add something that belongs with this family"
+  ],
+  [
+   "Have a photo or record that belongs on this timeline?",
+   "Add a photo or record to this timeline"
+  ],
+  [
+   "Know a family date that is missing?",
+   "Add a family date that is missing"
+  ],
+  [
+   "'Know something about ' + who + '?'",
+   "'Add what you know about ' + who"
+  ],
+  [
+   "Who would you like to explore?",
+   "Choose who to explore"
+  ],
+  [
+   "What would you like to explore?",
+   "Choose what to explore"
+  ],
+  [
+   "Who shared the same world, and for how long?",
+   "Shared lifetimes and how long they overlapped"
+  ],
+  [
+   "Who shared the same world?",
+   "Who shared the same world"
+  ],
+  [
+   "What were your ancestors doing at your age?",
+   "Your ancestors at your age"
+  ],
+  [
+   "What did one year look like for the whole family?",
+   "One year for the whole family"
+  ],
+  [
+   "How do two lives line up, side by side?",
+   "Two lives side by side"
+  ],
+  [
+   "Which first names keep coming back?",
+   "First names that keep coming back"
+  ],
+  [
+   "Which days of the year are full of family dates?",
+   "The days of the year full of family dates"
+  ],
+  [
+   "Which countries does the family come from?",
+   "The countries the family comes from"
+  ],
+  [
+   "Who was alive when?",
+   "Who was alive when"
+  ],
+  [
+   "How full is the Wheel?",
+   "How full the Wheel is"
+  ],
+  [
+   "(\"Who was alive when Grandma was born?\")",
+   "(who was alive when Grandma was born)"
+  ],
+  [
+   "Every ocean crossing in the family sets sail at once. Which ship reaches land first?",
+   "Every ocean crossing in the family sets sail at once. Watch which ship reaches land first."
+  ],
+  [
+   "(FF_TAGS.unk: the photos with a \"Who else is in this photo?\" question)",
+   "(FF_TAGS.unk: the photos with people nobody has named)"
+  ],
+  [
+   "'aria-label', 'Who is this?'",
+   "'aria-label', 'Name this person'"
+  ],
+  [
+   "aria-label=\"Who is this? Type any name\"",
+   "aria-label=\"Name this person: type any name\""
+  ],
+  [
+   ">Where are they?</label>",
+   ">Where they are</label>"
+  ],
+  [
+   "<span class=\"pc-h\">Which ' + esc(x.which) + '?</span>",
+   "<span class=\"pc-h\">Same name: ' + esc(x.which) + '</span>"
+  ],
+  [
+   "' + (my.length ? ' The Family Mystery below asks which one it is.' : '') + '",
+   ""
+  ],
+  [
+   "b.lastChild.textContent = ' Which?'; b.setAttribute('aria-label', 'Which? ' + w);",
+   "b.lastChild.textContent = ' Same name'; b.setAttribute('aria-label', 'Same name: ' + w);"
+  ],
+  [
+   "reads \"Which Taylor Ledford?\" (papers-data \"which\")",
+   "reads \"Same name\" (papers-data \"which\")"
+  ],
+  [
+   "var my = $('#dz-myst'), all = [], dk = null;",
+   "var my = $('#dz-myst'), all = [], dk = null; if (my) my.remove(); return;   /* NO-QUESTIONS-25DEC: mysteries appear only in Family Mysteries */"
+  ],
+  [
+   "    if (my.length) out += '<span class=\"pc-see\"><span class=\"pc-h\">Family Mystery</span>' + my.map(function (m) { return '<a href=\"mysteries.html?open=' + encodeURIComponent(m[0]) + '&amp;from=finds\">' + esc(m[1]) + '</a>'; }).join('') + '</span>';\n",
+   ""
+  ],
+  [
+   "<li data-b=\"tresample\"><a href=\"mysteries.html?open=which-richard&amp;from=home\"><span class=\"fa-nthumb fa-ico\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/></svg></span><span class=\"fa-nt\"><b>Which Richard Tresample is ours?</b><small>3 Dec 2026 · A family mystery</small></span></a></li>",
+   ""
+  ],
+  [
+   ">Got a photo of the family?<",
+   ">Share a photo of the family<"
+  ],
+  [
+   "No photo?",
+   "No photo:"
+  ],
+  [
+   "Is anyone in these photos under 18 today?",
+   "Anyone in these photos under 18 today"
+  ],
+  [
+   "Who's in it?",
+   "Who's in it"
+  ],
+  [
+   "Roughly when?",
+   "Roughly when"
+  ],
+  [
+   "Anything you remember about it?",
+   "Anything you remember about it"
+  ]
+ ],
+ "re": [
+  [
+   ",\\s*\"myst\":\\s*\\[\\s*\\[\\s*\"[^\"]*\",\\s*\"[^\"]*\"\\s*\\](?:\\s*,\\s*\\[\\s*\"[^\"]*\",\\s*\"[^\"]*\"\\s*\\])*\\s*\\]",
+   ""
+  ]
+ ],
+ "allow": []
+}
