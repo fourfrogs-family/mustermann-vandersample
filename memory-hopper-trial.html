@@ -133,7 +133,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=c1d3b904" />
 <script src="pictures-web.js?v=f8d7dc2a"></script><script src="pictures.js?v=025cdd3f"></script>
-<script src="brand.js?v=2c57553b" defer></script>
+<script src="brand.js?v=23e5e53f" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="hdr-one-row">
   /* one header row from 1152 px (owner, 4 Dec 2026): "All" for "All branches", slimmer pills */
@@ -237,13 +237,13 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 
   <section class="mh-card on" data-k="start" aria-labelledby="mh-title">
     <svg class="frog hop" width="120" height="96" viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="30" cy="74" rx="12" ry="5" fill="#556b36"/><ellipse cx="70" cy="74" rx="12" ry="5" fill="#556b36"/><ellipse cx="50" cy="52" rx="34" ry="24" fill="#688243"/><circle cx="34" cy="28" r="12" fill="#688243"/><circle cx="66" cy="28" r="12" fill="#688243"/><circle cx="34" cy="28" r="8" fill="#f1e7cf"/><circle cx="66" cy="28" r="8" fill="#f1e7cf"/><circle cx="35" cy="29" r="4" fill="#2a1a2c"/><circle cx="67" cy="29" r="4" fill="#2a1a2c"/><path d="M38 52 Q50 62 62 52" stroke="#2a1a2c" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-    <h1 id="mh-title" tabindex="-1">Got a photo of the family?</h1>
+    <h1 id="mh-title" tabindex="-1">Share a photo of the family</h1>
     <p class="soft" style="text-align:center">Pick one or a few. That's all you have to do.</p>
     <input type="file" id="mh-cam" accept="image/*" capture="environment" class="sr" tabindex="-1" aria-hidden="true">
     <input type="file" id="mh-files" accept="image/*,application/pdf" multiple class="sr" tabindex="-1" aria-hidden="true">
     <button type="button" class="big lime" id="mh-take">Take a photo now</button>
     <button type="button" class="big" id="mh-choose">Choose from my photos</button>
-    <button type="button" class="mh-link" id="mh-nophoto" style="font-size:17px!important;align-self:center">No photo? Tell a memory instead</button>
+    <button type="button" class="mh-link" id="mh-nophoto" style="font-size:17px!important;align-self:center">No photo: Tell a memory instead</button>
     <p class="soft" id="mh-files-msg" role="alert" hidden></p>
   </section>
 
@@ -255,7 +255,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   </section>
 
   <section class="mh-card" data-k="kids" aria-labelledby="mh-h-kids">
-    <h2 id="mh-h-kids" tabindex="-1">Is anyone in these photos under 18 today?</h2>
+    <h2 id="mh-h-kids" tabindex="-1">Anyone in these photos under 18 today</h2>
     <div role="group" aria-labelledby="mh-h-kids" style="display:flex;flex-direction:column;gap:10px">
       <button type="button" class="opt" data-kids="no" aria-pressed="false">No, everyone's an adult now</button>
       <button type="button" class="opt" data-kids="yes" aria-pressed="false">Yes, someone's under 18</button>
@@ -265,20 +265,20 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
   </section>
 
   <section class="mh-card" data-k="who" aria-labelledby="mh-h-who">
-    <h2 id="mh-h-who" tabindex="-1">Who's in it?</h2>
+    <h2 id="mh-h-who" tabindex="-1">Who's in it</h2>
     <div class="grid2" id="mh-people"></div>
     <label for="mh-who-other" style="font-size:16px;font-weight:600">Someone else</label>
     <input type="text" id="mh-who-other" placeholder="Type a name" autocomplete="off">
   </section>
 
   <section class="mh-card" data-k="when" aria-labelledby="mh-h-when">
-    <h2 id="mh-h-when" tabindex="-1">Roughly when?</h2>
+    <h2 id="mh-h-when" tabindex="-1">Roughly when</h2>
     <div class="grid3" id="mh-decades"></div>
     <div class="grid2"><button type="button" class="opt" data-when="when I was a child" aria-pressed="false">When I was a child</button><button type="button" class="opt" data-when="not sure" aria-pressed="false">Not sure</button></div>
   </section>
 
   <section class="mh-card" data-k="memory" aria-labelledby="mh-h-memory">
-    <h2 id="mh-h-memory" tabindex="-1">Anything you remember about it?</h2>
+    <h2 id="mh-h-memory" tabindex="-1">Anything you remember about it</h2>
     <button type="button" class="rec" id="mh-rec" hidden>Tap and talk</button>
     <div class="box" id="mh-rec-done" hidden><span id="mh-rec-len">Recording saved.</span> <audio id="mh-audio" controls style="width:100%;margin-top:8px"></audio></div>
     <label for="mh-memory-text" style="font-size:16px;font-weight:600" id="mh-type-lab">Or type it</label>
