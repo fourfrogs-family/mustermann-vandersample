@@ -563,7 +563,7 @@
     if (ahn > 1 && state.rootAhn === ahn) centreBtn = '<button type="button" class="wc-btn" onclick="centreWheelOn(1)">Return to the whole family Wheel</button>';
     else if (ahn > 1 && (ANCESTORS[ahn * 2] || ANCESTORS[ahn * 2 + 1])) centreBtn = '<button type="button" class="wc-btn" data-wc-centre="1" title="Redraw the Wheel with ' + esc(p.name) + ' in the middle">See ' + esc(who) + '’s ancestors</button>';
     l1.innerHTML = '<div class="wc-top"><div class="wc-eyebrow">' + (br ? '<i style="background:' + esc(br.color) + '"></i>' : '') + '<span>' + esc(line) + '</span></div></div>' +
-      '<div class="wc-id"><div class="wc-pic"></div><div style="min-width:0;flex:1"><h2 id="wc-name" tabindex="-1">' + esc(p.name) + '</h2>' +
+      '<div class="wc-id"><div class="wc-pic"></div><div style="min-width:0;flex:1"><h2 id="wc-name" tabindex="-1">' + esc(p.name) + '</h2>' + (p.goesBy ? '<p style="margin:2px 0;font-size:14px">Goes by ' + esc(p.goesBy) + '</p>' : '') +
       (p.lifespan && !(yearOf(p.birthDate) && yearOf(p.deathDate)) ? '<p class="wc-life">' + esc(String(p.lifespan).replace(/\s*[–-]\s*/, '–')) + '</p>' : '') +
       (sum.length ? '<p class="wc-sum">' + sum.map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</p>' : '') +
       (rel ? '<p class="wc-anchor">' + esc(rel) + '</p>' : '') + '<div class="wc-cousin"></div>' +
