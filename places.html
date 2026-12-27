@@ -359,7 +359,7 @@ header.top { padding-top:9px !important; padding-bottom:9px !important; min-heig
 <script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=d629fd64" />
+<link rel="stylesheet" href="brand.css?v=981b90ee" />
 <script src="pictures-web.js?v=f8d7dc2a"></script><script src="pictures.js?v=025cdd3f"></script>
 <script src="brand.js?v=cac84e72" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
@@ -512,7 +512,7 @@ function idxRow(id, p) {
 function renderIndex() {
   let list = Object.entries(PLACES).filter(([id, p]) => (!state.sel.size || p.br.some((b) => state.sel.has(b))) && (!window.FFLines || !FFLines.active().length || p.ev.some((e) => shown(e.b) && onLines(e))));
   list.sort((a, b) => b[1].ev.length - a[1].ev.length || a[1].n.localeCompare(b[1].n));
-  document.getElementById('pl').innerHTML = `<h1 style="margin-bottom:6px">Places</h1><p class="lede">Every town in the family story, the busiest first. Tap one to see who lived there and what happened.</p><div class="idx">${list.map(([id, p]) => idxRow(id, p)).join('')}</div>`;
+  document.getElementById('pl').innerHTML = `<h1 style="margin-bottom:6px">Places</h1><p class="lede">Every town in the family story, the busiest first.</p><div class="idx">${list.map(([id, p]) => idxRow(id, p)).join('')}</div>`;
 }
 function renderPerson(pid) {
   const who = PEOPLE.find((x) => x.id === pid);
