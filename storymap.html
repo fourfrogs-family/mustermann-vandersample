@@ -560,7 +560,7 @@ body > header { padding-top:9px !important; padding-bottom:9px !important; min-h
 </style>
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
-<link rel="stylesheet" href="brand.css?v=d629fd64" />
+<link rel="stylesheet" href="brand.css?v=cee451fb" />
 <script src="brand.js?v=cac84e72" defer></script>
 <script src="/assets/engine/v1.9.0/ff-footer.js" data-variant="archive" defer></script>
 <style id="pills-1024-css">
@@ -6971,7 +6971,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
   function later() { clearTimeout(t); t = setTimeout(paint, 40); }
   function countsStart() {
     row = document.createElement('div'); row.id = 'fc-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'What is here');
-    row.innerHTML = KIND.map((k) => '<button type="button" data-k="' + k[0] + '" aria-expanded="false"' + (k[0] === 'places' ? '' : ' aria-controls="fc-list"') + '><b><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k[0]] + '</svg><i style="font-style:normal">0</i></b><span>' + k[1] + '</span></button>').join('');
+    row.innerHTML = KIND.map((k) => '<button type="button" data-k="' + k[0] + '" aria-expanded="false"' + (k[0] === 'places' ? '' : ' aria-controls="fc-list"') + '><b><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[k[0]] + '</svg><i style="font-style:normal">0</i></b> <span>' + k[1] + '</span></button>').join('');
     list = document.createElement('div'); list.id = 'fc-list'; list.hidden = true; side.prepend(row, list);
     row.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, box = document.querySelector('#ph-panel .ph-listbox');
