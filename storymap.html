@@ -1678,11 +1678,12 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
         </div>`;
     }
     // The picture at the top of a featured-document card.
+    const DOC_ROOM = {"img-2kn7xmef8i.jpg":1.33,"img-37qtn4mreb.jpg":1.33,"img-5xzz656epe.jpg":1.33,"img-6tiinfvk37.jpg":1.33,"img-6vhzu8nzzv.jpg":1.33,"img-7apkpn7vdj.jpg":1.5,"img-8ixv2ftdqc.jpg":1.35,"img-9pxy4j3ys5.jpg":1.33,"img-fbn9v5bcte.jpg":1.5,"img-ishq4hthxt.jpg":1.33,"img-jz7kvmein4.jpg":1.33,"img-mchtstzuj8.jpg":1.33,"img-nx62kr7jsk.jpg":1.33,"img-r3jb9u7g5s.jpg":1.5,"img-umjcci9gd5.jpg":1.33,"img-yeww7n6yy5.jpg":1.33,"img-zk7kd654p6.jpg":1.33};   // ENGINE-FIXES-27DEC: width / height, built by tools/engine_fixes_27dec.py
     function docHeroHtml(it) {
       if (!it.isDoc) return '';
       return `
         <button type="button" onclick="openDocs([${it.docList.join(',')}], ${it.docPos})" class="group block w-full mb-2.5 rounded-lg overflow-hidden border border-hairline bg-[#181C1A]">
-          <img src="${escAttr(it.doc.u)}" alt="${escAttr(it.doc.t)}" loading="lazy" class="w-full max-h-56 object-contain group-hover:opacity-90 transition" />
+          <img src="${escAttr(it.doc.u)}" alt="${escAttr(it.doc.t)}" width="${Math.round((DOC_ROOM[it.doc.f] || 0.8) * 100)}" height="100" loading="lazy" class="w-full max-h-56 object-contain group-hover:opacity-90 transition" />
         </button>`;
     }
 
@@ -4861,7 +4862,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
         else if (pick.length > 1) { state.tlBranches = new Set(pick); state.tlLines = new Set(); paintBranchTabs(); renderTimeline(); }
         else { tlAllBranches(); state.tlLines = new Set(); renderTimeline(); }
       }
-      else setTimeout(() => { if (state.view === 'storymap' && !state.overview) ovEnter(); }, 900);
+      else setTimeout(function go() { if (typeof ovEnter !== 'function') return setTimeout(go, 150); if (state.view === 'storymap' && !state.overview) ovEnter(); }, 900);   // ENGINE-FIXES-27DEC
     }
     paintBranchTabs();
     syncWheelLink();
@@ -6581,7 +6582,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
     }
     if (!tools || !ctl || !zoom || !document.getElementById('ffs-style')) return setTimeout(place, tools ? 50 : 30);
     const waited = row.classList.contains('mc-wait');
-    if (zoom.parentElement !== row) row.appendChild(zoom);
+    if (zoom.parentElement !== row) row.insertBefore(zoom, row.firstChild);   // ENGINE-FIXES-27DEC: zoom is always first
     if (ctl.parentElement !== row) row.appendChild(ctl);
     if (waited) { row.classList.remove('mc-wait'); if (tools._mcDecide) tools._mcDecide(); }   // decide in the same frame, so the row never flickers
     ctl.classList.remove('ffs-tight');
