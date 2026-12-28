@@ -1,7 +1,7 @@
 {
   "family": "The Mustermann, Lefaux, Vandersample & Tresample family",
   "kicker": "An example family album",
-  "keep_intro": true,
+  "keep_intro": false,
   "cover": true,
   "review_line": "Try it: in this sample nothing you enter is sent.",
   "_clearing": "Every picture here is made up for this example archive; cleared by Claude (CTO) within delegation because the whole archive is labelled fictional.",
@@ -164,5 +164,6 @@
       "b": "tresample"
     }
   ],
-  "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it."
+  "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it.",
+  "_intro": "G1 QC 15 Dec (FQC-003): the example Home keeps only the fictional-records line above the album; the intro and purchase-status lines are off."
 }
