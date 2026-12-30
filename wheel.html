@@ -3459,7 +3459,11 @@ html body:not(#ff-x):not(#ff-y):not(#ff-z) #wh-bar span.lens-pick > .whb-box > #
   <!-- More ways to colour the wheel. One entry per lens: remove an entry to drop that option. -->
 <script id="birthkind-30dec" src="birth-kind-data.js?v=1cd7e087"></script>
 <script id="work-30dec" src="work-data.js?v=0689c50d"></script>
-<script id="wheel-patterns-19dec" src="wheel-patterns.js?v=9e291677"></script>
+<<<<<<< HEAD
+<script id="wheel-patterns-19dec" src="wheel-patterns.js?v=0209e534"></script>
+=======
+<script id="wheel-patterns-19dec" src="wheel-patterns.js?v=0209e534"></script>
+>>>>>>> claude/wheel-council-b-1798668100
   <script>
     const LENS_BLANK = '#EFEBE2';   // nothing known, or a living person
     // a birth year only when the date is not an estimate (c., about, before, after ...)
@@ -3539,7 +3543,7 @@ html body:not(#ff-x):not(#ff-y):not(#ff-z) #wh-bar span.lens-pick > .whb-box > #
       if (kind === 'service') { if (v.line && m.dates) v.line += ` (${m.dates})`; return v; }
       const cited = /cited in an? [^)]*application/i.test(v.war);
       v.head = kind === 'draft' ? 'Draft registration' : cited ? 'Named in an application' : 'Possible military service';
-      v.line = v.line.replace(/^Not stated\b.*$/i, '');
+      v.line = v.line.replace(/^Not stated\b.*$/i, '').replace(/^Possible(?::\s*|$)/i, '');   // FACTS-30DEC
       if (cited) v.war = v.war.replace(/\s*\(cited in an? [^)]*application\)/i, '');
       if (kind === 'draft') {
         v.war = v.war.replace(/\s*\(draft registration\)/i, '');
@@ -4290,7 +4294,7 @@ function ffRecentBand(p) { const n = ffRecentAge(p); return n === null || n > 30
 })();
 </script>
 <script id="card-facts-30dec" src="card-facts-data.js?v=65f899a1"></script>
-<script id="wheel-facts-30dec" src="wheel-facts.js?v=9409e58b"></script>
+<script id="wheel-facts-30dec" src="wheel-facts.js?v=5477c0a6"></script>
 <script id="wheel-card-14dec" src="wheel-card.js?v=f4b732b0"></script>
 <script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
 <!-- FF-VIEWER2-26DEC --><script>window.FF_VIEWER2 = {"code":"","same":{}};</script><script src="ff-viewer2.js?v=3fabfb1e" defer></script><!-- /FF-VIEWER2-26DEC -->
