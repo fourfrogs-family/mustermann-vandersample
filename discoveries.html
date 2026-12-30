@@ -2256,7 +2256,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
         <div class="keyrow" id="x-keyrow" role="group" aria-label="Kinds of ship"></div>
         <div class="keycard" id="x-keycard" hidden></div>
       </div>
-      <p class="xfine">Four branches, four lanes, and a boat for every family that crossed. Each branch has its own lane, drawn for the race and not the real route; each story has its own map. No ship is named in this example family's records, so every boat is an educated guess from the year, the country and the usual route, and its story says so. A fainter boat means the route is a theory. Crossing times: T. J. Hatton, &ldquo;Time on the crossing&rdquo; (European Review of Economic History, 2024); Norway Heritage.</p>
+      <p class="xfine">Four branches, four lanes, and a boat for every crossing. Each branch has its own lane, drawn for the race and not the real route; each story has its own map. Three ships are named on this example family’s passenger lists: the <i>Hessenland</i>, the <i>Belle Rive</i> and the <i>Flandria Star</i>. The others are the usual kind of ship for the year and the route. A fainter boat means the route is a theory. Crossing times: T. J. Hatton, &ldquo;Time on the crossing&rdquo; (European Review of Economic History, 2024); Norway Heritage.</p>
     </div>
     <div id="x-side">
       <div id="x-head">
@@ -2304,8 +2304,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   </div>
 </div>
 
-<script src="calendar-data.js?v=69fb2a7f"></script>
-<script src="discoveries-data.js?v=e7c9da91"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=2add3387"></script>
+<script src="calendar-data.js?v=b2e47333"></script>
+<script src="discoveries-data.js?v=a122a1f4"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=2add3387"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script src="papers-data.js?v=5cfb4fb5"></script>
 <script src="papers-text.js?v=d5a7ab8a"></script><script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
@@ -5666,7 +5666,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 /* Family journey maps on Discoveries (tools/journey_list_21dec.js; Halley 21 Dec 2026: "i didn't see it under discoveries").
    One closer-look map at a time, in the same kind of block as the others; the branches picked on the page are respected. */
 (function () {
-  var MAPS = [{"t":"Across the ocean","s":"Europe to America","n":"14 crossings","h":"across.html","b":["mustermann","lefaux","tresample","vandersample"]}];
+  var MAPS = [{"t":"Across the ocean","s":"Europe to America","n":"13 crossings","h":"across.html","b":["mustermann","lefaux","tresample","vandersample"]}];
   function go() {
     var dz = document.getElementById('dz'); if (!dz) return;
     if (document.getElementById('dz-maps')) return;
@@ -5674,7 +5674,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     c.innerHTML = '<div class="dz-head"><h2 id="dz-maps-h"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10l9-4 12 4 9-4v24l-9 4-12-4-9 4z" fill="none" stroke="#ffda8a" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 6v24M26 10v24" stroke="#f4cb69" stroke-width="2"/></svg>Family journey maps</h2>' +
       '<span class="dz-nav"><button type="button" class="dz-prev" aria-label="Previous map">&#8249;</button><span class="dz-pos" aria-live="polite"></span><button type="button" class="dz-next" aria-label="Next map">&#8250;</button></span></div>' +
       '<div class="dz-row"><div class="dz-board" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30c6-10 12-4 16-12s8-8 12-10" fill="none" stroke="#ffda8a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="1 5"/><circle cx="6" cy="30" r="3" fill="#ffda8a"/><circle cx="34" cy="8" r="3" fill="#ffe9b8"/></svg><b class="dz-t"></b></div>' +
-      '<div class="dz-copy"><p class="q"></p><p class="dz-acts"><a class="dz-more" href="storymap.html#journeys">See every map</a></p></div><a class="dz-go" href="#">Open this map</a></div>';
+      '<div class="dz-copy"><p class="q"></p><p class="dz-acts"><a class="dz-go" href="#">Open this map</a><a class="dz-more" href="storymap.html#journeys">See every map</a></p></div></div>';
     dz.appendChild(c);
     var i = 0, list = MAPS, row = c.querySelector('.dz-row');
     function $(s) { return c.querySelector(s); }
