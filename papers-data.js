@@ -59,7 +59,7 @@ window.DISCOVERY_PAPERS = [
     who: ["P201", "P202", "P200", "P206"] },
 
   { b: "vandersample", y: 1979, mast: "Rock River Anvil", date: "Moline, Ill., Monday, 2 July 1979", vol: "XCIV", price: "20¢",
-    head: "Moline Woman Dies, Age 91", deck: "Came from Flanders in 1920",
+    fact: "Elodie Desmet was 83 when she died", head: "Moline Woman Dies, Age 91", deck: "Came from Flanders in 1920",
     body: ["MOLINE, Ill. (Prairie Wire) — Until two weeks ago, her neighbors say, Mrs. Elodie Vandersample never spent a night in a hospital. On Saturday she died at the age of 91.",
       "She came from Belgium in 1920 with her husband, Charles, whom she married at Roeselare the year before. He worked for many years at the plow works and died in 1961. A son, Henry Vandersample, of Moline, survives."],
     note: "She was 83. Somewhere between the family and the wire, the age grew by eight years.",

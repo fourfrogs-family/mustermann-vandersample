@@ -1660,6 +1660,9 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
 }
 @media (max-width: 999px) and (min-height: 701px) { #viewer.np #v-caption { height: 9.3em; } }
 </style>
+<style id="council-31dec">/* COUNCIL-31DEC */
+@media (max-width:480px){html body #disc-sub .dseg{flex-wrap:wrap!important;overflow:visible!important;row-gap:4px}html body #disc-sub .dseg .site-tab{flex:1 0 auto!important;min-width:0!important;min-height:44px;justify-content:center;padding:7px 8px!important;white-space:nowrap}}
+</style>
 </head>
 <body>
 <div class="demo-note ff-bar"><p class="ff-bar-note" role="note">Example family archive: all people and records are fictional.</p></div>
@@ -2004,7 +2007,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   <section class="fr-col" aria-labelledby="fr-col-h"><h2 class="fr-h" id="fr-col-h">From the family collection</h2>
     <ul class="fr-grid" id="fr-grid"></ul>
     <p class="fr-none" id="fr-none" hidden></p>
-    <button type="button" class="fr-more" id="fr-more" hidden>Show more finds</button>
+    <button type="button" class="fr-more" id="fr-more" hidden>Show more</button>
   </section>
   <a class="fr-myst" href="mysteries.html" data-finds="mysteries"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="none" stroke="#6B4E9B" stroke-width="3.5"/><path d="M25 25l9 9" stroke="#6B4E9B" stroke-width="4" stroke-linecap="round"/><text x="17" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2A7F86">?</text></svg><span><b>Family Mysteries</b><small>Questions the family is still working on. You might know the answer.</small></span><span class="go">Open the Mysteries &rarr;</span></a>
   <section class="fr-sur" id="fr-sur" aria-labelledby="fr-sur-h"><h2 class="fr-h" id="fr-sur-h">A surprising find</h2>
@@ -2032,7 +2035,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 </div>
 <script>/* DISC-BLOCKS-19DEC */
 (function () {
-  var FIRST = "", CHARTS = [["age", "At your age", "Your ancestors at your age"], ["world", "Same world", "Shared lifetimes and how long they overlapped"], ["year", "Family in a year", "One year for the whole family"], ["two", "Two lives", "Two lives side by side"], ["names", "Name garden", "First names that keep coming back"], ["cal", "Family calendar", "The days of the year full of family dates"], ["countries", "Countries", "The countries the family comes from"]];
+  var FIRST = "", CHARTS = [["age", "At this age", "What the family was doing at one age"], ["world", "Same world", "Shared lifetimes and how long they overlapped"], ["year", "Family in a year", "One year for the whole family"], ["two", "Two lives", "Two lives side by side"], ["names", "Name garden", "First names that keep coming back"], ["cal", "Family calendar", "The days of the year full of family dates"], ["countries", "Countries", "The countries the family comes from"]];
   function $(s, r) { return (r || document).querySelector(s); }
   function deck(card, list, draw, start) {
     var i = Math.max(0, start || 0), pos = $('.dz-pos', card), pv = $('.dz-prev', card), nx = $('.dz-next', card);
@@ -2305,10 +2308,10 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 </div>
 
 <script src="calendar-data.js?v=b2e47333"></script>
-<script src="discoveries-data.js?v=a122a1f4"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=2add3387"></script>
+<script src="discoveries-data.js?v=aa3e9e2f"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=6d60c638"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
-<script src="papers-data.js?v=5cfb4fb5"></script>
-<script src="papers-text.js?v=d5a7ab8a"></script><script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
+<script src="papers-data.js?v=46cf815c"></script>
+<script src="papers-text.js?v=04aab346"></script><script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
 <script src="album-records-data.js?v=36b5a1e4"></script>
 <script>
 (function () {
@@ -2492,7 +2495,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   }
   /* Ways to sort the shelf: [button label, group name for a story]. A century with more than 20 stories is split in half. */
   var SORTS = {
-    time: ['Oldest first', function (x, S) { var c = Math.floor(x.y / 100) * 100, n = S.filter(function (o) { return Math.floor(o.y / 100) * 100 === c; }).length; return n > 20 ? (x.y < c + 50 ? c + ' to ' + (c + 49) : (c + 50) + ' to ' + (c + 99)) : c + 's'; }],
+    time: ['Oldest first', function (x, S) { if (!x.y) return 'Date not recorded'; var c = Math.floor(x.y / 100) * 100, n = S.filter(function (o) { return Math.floor(o.y / 100) * 100 === c; }).length; return n > 20 ? (x.y < c + 50 ? c + ' to ' + (c + 49) : (c + 50) + ' to ' + (c + 99)) : c + 's'; }],
     place: ['By place', function (x) { var parts = String(x.pl || '').split(','); return parts[parts.length - 1].trim() || 'Place unknown'; }],
     topic: ['By topic', function (x) { return x.tp || 'Not sorted yet'; }],
     gen: ['Generation', function (x) { return genLabel(storyGen(x)); }]
@@ -2556,6 +2559,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
   function renderStories() {
     var wasOpen = shelf.open >= 0 && document.querySelector('#bookstage .openbook') ? shelf.list[shelf.open] : null;   // a re-render keeps the open book (06 F-ss-b: ?book= links)
     shelf.list = (window.DISCOVERY_STORIES || []).filter(storySeen);
+    shelf.list.sort(function (a, b) { return (a.y || 9999) - (b.y || 9999); });   // oldest first, undated last (Council 30 Dec)
     shelf.open = -1;
     var wantBook = state.book; state.book = null;
     var S = shelf.list;
@@ -2568,7 +2572,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (sort === 'topic') order.sort(function (a, b) { return (a === 'Not sorted yet') - (b === 'Not sorted yet') || groups[b].length - groups[a].length; });
     if (sort === 'place') {   // a place with a single story would be a divider for one book; those go together at the end
       var rest = []; order = order.filter(function (k) { if (groups[k].length > 1) return true; rest.push(groups[k][0]); return false; });
-      if (rest.length) { rest.sort(function (a, b) { return a.y - b.y; }); groups['Elsewhere'] = rest; order.push('Elsewhere'); }
+      if (rest.length) { rest.sort(function (a, b) { return (a.y || 9999) - (b.y || 9999); }); groups['Elsewhere'] = rest; order.push('Elsewhere'); }
     }
     shelf.list = []; shelf.label = [];
     order.forEach(function (k) { groups[k].forEach(function (x, n) { shelf.list.push(x); shelf.label.push(n ? '' : k); }); });
@@ -3721,18 +3725,15 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     }
     var E = P.filter(function (p) { return p.em; }), EA = E.map(function (p) { return { p: p, a: ageBetween(p.b, { y: p.em, q: '' }) }; }).filter(function (x) { return x.a; }).sort(function (a, b) { return a.a.n - b.a.n; });
     if (E.length > 1) { var ys = E.map(function (p) { return p.em; }); add(E.length, 'ancestors crossed an ocean, the first in ' + Math.min.apply(null, ys) + ' and the last in ' + Math.max.apply(null, ys) + '. <a href="across.html">See the crossings</a>.'); }
-    if (EA.length > 1) add(EA[EA.length - 1].a.n - EA[0].a.n, 'years in age between the youngest to cross, ' + link(EA[0].p) + ', and the oldest, ' + link(EA[EA.length - 1].p) + '.');
     var W = (window.FAMILY_EVENTS || []).filter(function (e) { return e.m && e.e === 'Marriage' && eventSeen(e); }), wc = [0,0,0,0,0,0,0,0,0,0,0,0]; W.forEach(function (e) { wc[e.m - 1]++; });
     var wm = Math.max.apply(null, wc); if (W.length >= 12 && wc.filter(function (v) { return v === wm; }).length === 1) add(wm, 'of the ' + W.length + ' weddings we can date were in ' + MN[wc.indexOf(wm)] + ', the favourite month.');
     var cc = countryCounts(P), ck = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; });
     if (ck.length > 1) { add(ck.length, 'countries on the Wheel' + selIn() + '.'); add(cc[ck[0]], 'ancestors lived in ' + esc(ck[0]) + ', more than in any other country.'); }
     var gens = P.reduce(function (m, p) { return Math.max(m, p.g || 0); }, 0); if (gens) add(gens, 'generations deep: that is how far back the Wheel goes' + selIn() + '.');
     var wb = P.filter(function (p) { return p.b && p.b.q !== 'a' && p.b.q !== 'b'; }).sort(function (a, b) { return a.b.y - b.b.y; })[0];
-    if (wb) add(wb.b.y, 'is the earliest birth year on the Wheel: ' + link(wb) + '.', wb.b.q === 'c' ? 'about' : '', true);
     var St = (window.DISCOVERY_STORIES || []).filter(storySeen);
     if (St.length) add(St.length, 'family stories on the <a href="discoveries.html?view=stories" data-view="stories">Bookshelf</a>. The oldest is from ' + St[0].y + '.');
     var old = L.slice().sort(function (a, b) { return b.a - a.a; })[0];
-    if (old) add(old.a, 'birthdays for ' + link(old.p) + ', more than anyone else on the Wheel.', old.p.b.q === 'c' || old.p.d.q === 'c' ? 'about' : '');
 
     /* --- the playful ones; these go to the front of the list --- */
     var fun = [], f = function (n, text, pre, year) { fun.push({ n: n, t: text, pre: pre || '', year: !!year }); };
@@ -3758,7 +3759,6 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (dat >= 3) f(dat, 'women whose last name ends in “datter” or “dotter”. It means “daughter of”: they were named for their fathers.');
     var letters = function (p) { return p.n.replace(/\([^)]*\)|"[^"]*"/g, '').replace(/[^A-Za-z\u00C0-\u024F]/g, '').length; };
     var longest = P.slice().sort(function (a, b) { return letters(b) - letters(a); })[0];
-    if (longest) f(letters(longest), 'letters in the longest name on the Wheel: ' + link(longest) + '.');
     var cen = {}; P.forEach(function (p) { if (p.b && p.b.q !== 'a' && p.b.q !== 'b') { var c = Math.floor(p.b.y / 100) * 100; cen[c] = (cen[c] || 0) + 1; } });
     var ck2 = Object.keys(cen).sort(function (a, b) { return cen[b] - cen[a]; }); if (ck2.length > 1) f(cen[ck2[0]], 'ancestors were born in the ' + ck2[0] + 's, more than in any other century.');
     var dec = {}; E.forEach(function (p) { var d = Math.floor(p.em / 10) * 10; dec[d] = (dec[d] || 0) + 1; });
@@ -4607,7 +4607,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     if (q) {
       var words = q.split(/\s+/);
       fr.feat = null; fr.list = frMix(all.filter(function (o) { return words.every(function (w) { return o.s.indexOf(w) >= 0; }); }), null);
-      document.getElementById('fr-col-h').textContent = fr.list.length ? 'Discoveries for “' + fr.q.trim() + '”' : 'From the family collection';
+      document.getElementById('fr-col-h').textContent = fr.list.length ? 'Results for “' + fr.q.trim() + '”' : 'From the family collection';
     } else {
       fr.feat = frFeature(all); fr.list = frMix(all, fr.feat);
       document.getElementById('fr-col-h').textContent = 'From the family collection';
@@ -5078,7 +5078,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       tag = (n ? n + (n === 1 ? ' person' : ' people') + ' linked' : '') + (m ? (n ? ', ' + m + ' more named' : m + (m === 1 ? ' person' : ' people') + ' named') : ''),
       chip = n + m ? (n + m) + (n + m === 1 ? ' person' : ' people') : '';   // PAIR-A-COUNT-22DEC: the card shows everyone the clipping names, as its People list does (short, so the paper's name keeps its room); the label and tooltip say how many are linked
     return '<button type="button" class="pd-st' + (lead ? ' lead' : '') + '" role="listitem" data-pp="' + ppGlobal(x) + '" aria-label="' + esc(x.head + ', ' + when + (tag ? ', ' + tag : '')) + '">' +
-      '<span class="pd-k">' + esc((pd.curSec === 'front' || pd.curSec === 'all' || !pd.curSec ? PD_KIND[ppSec(x)] + ' · ' : '') + when) + '</span><span class="pd-h">' + esc(x.head) + '</span><span class="pd-pic">' + pdPic(x) + '</span>' +
+      '<span class="pd-k">' + esc((pd.curSec === 'front' || pd.curSec === 'all' || !pd.curSec ? PD_KIND[ppSec(x)] + ' · ' : '') + when) + '</span><span class="pd-h">' + esc(x.head) + '</span>' + (x.fact ? '<span class="pd-t"><b>' + esc(x.fact) + '</b></span>' : '') + '<span class="pd-pic">' + pdPic(x) + '</span>' +
       '<span class="pd-t">' + esc(pdText(x)) + '</span><span class="pd-m"><span class="pa">' + esc(paper) + '</span>' + (chip ? '<span class="pp" title="' + esc(tag) + '">' + PD_PERSON + esc(chip) + '</span>' : '') + '</span></button>';
   }
   function pdRender() {
@@ -5118,7 +5118,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
       bx: pdScan(x) ? (PD_TX.boxes[pdBase(x.img)] || []) : [], names: pdNames(x), art: ''
     };
     if (!pdScan(x)) {
-      d.art = '<p class="ms">' + esc(paper || 'Newspaper') + (x.date ? ' · ' + esc(x.date) : x.y ? ' · ' + x.y : '') + '</p><h4 class="lb">' + esc(x.head) + '</h4>' + (x.deck ? '<p class="dk">' + esc(x.deck) + '</p>' : '') +
+      d.art = '<p class="ms">' + esc(paper || 'Newspaper') + (x.date ? ' · ' + esc(x.date) : x.y ? ' · ' + x.y : '') + '</p>' + (x.fact ? '<p class="ct"><b>' + esc(x.fact) + '</b></p>' : '') + '<h4 class="lb">' + esc(x.head) + '</h4>' + (x.deck ? '<p class="dk">' + esc(x.deck) + '</p>' : '') +
         (held ? '<p>' + spText({ d: x.cap || '', who: pdWho(x).map(function (w) { return w[1]; }).filter(Boolean), yr: x.y }) + '</p><p class="why">This clipping is still under copyright, so its story is told in brief here.</p><p class="ct">' + esc(x.cite || '') + '</p>'
               : (window.FFLink ? FFLink.paras(x.body || [], pdWho(x).map(function (w) { return w[1]; }).filter(Boolean), '', x.y) : (x.body || []).map(esc)).map(function (t) { return '<p>' + t + '</p>'; }).join('') + (x.note ? '<p class="ct">' + esc(x.note) + '</p>' : ''));
     }
