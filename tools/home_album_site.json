@@ -154,14 +154,6 @@
       "sub": "Crossings, in Discoveries",
       "href": "discoveries.html?view=crossings",
       "icon": "ship"
-    },
-    {
-      "date": "3 Dec 2026",
-      "title": "Which Richard Tresample is ours?",
-      "sub": "A family mystery",
-      "href": "mysteries.html?open=which-richard&from=home",
-      "icon": "doc",
-      "b": "tresample"
     }
   ],
   "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it.",
