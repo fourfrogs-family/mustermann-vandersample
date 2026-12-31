@@ -85,8 +85,10 @@ CSS_A, CSS_Z = '/* MYST-EVIDENCE-25DEC */', '/* MYST-EVIDENCE-25DEC-END */'
 CSS = CSS_A + ' .my .inf-alt{margin-top:.35em} .my a.rec-see{text-decoration:underline;text-underline-offset:2px;min-height:28px} ' + CSS_Z
 s0 = s = open('mysteries.html', encoding='utf-8').read()
 n = 0
+COUNCIL = json.load(open('tools/mysteries/council_31dec.json', encoding='utf-8'))['q'] if os.path.exists('tools/mysteries/council_31dec.json') else {}
 def sub(x):
     global n
+    if x[1] in COUNCIL: n += 1; return x[0]   # 31 Dec: worded by tools/mysteries/council_31dec.json
     if x[1] not in M: raise SystemExit('no wording for ' + x[1])
     n += 1; return block(x[0], x[1])
 s = re.sub(r'<details class="my" id="([^"]+)".*?</script>', sub, s, flags=re.S)
