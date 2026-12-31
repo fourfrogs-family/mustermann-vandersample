@@ -1,0 +1,45 @@
+{
+ "q": {
+  "johann-parents": {
+   "q": "Does a family paper say where Johann Mustermann lived before the 1846 crossing?",
+   "clue": "The passenger list gives his age and the ship's route from Bremen to Galveston, but no home village.",
+   "h": "What we don't know",
+   "inf": "The family tree places Johann in Romrod, but the passenger list doesn't. Until a record names his village, Heinrich and Anna Elisabeth are only a lead.",
+   "alt": [
+    "Still missing",
+    "A record that names his home village or his parents."
+   ],
+   "rows": {
+    "Passenger list, ship Hessenland": "Gives Johann's age, 30. It doesn't name his home village or his parents."
+   },
+   "s2": "A paper naming his home village",
+   "s3": "Working theory",
+   "quizfix": [
+    [
+     "Right. It gives his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
+     "Right. It gives his age and the ship's ports. It names neither his parents nor his village."
+    ],
+    [
+     "Look again: the list gives only his age and his village. The link to Heinrich and Anna Elisabeth comes from who else lived in Romrod, which is a strong hint but not a record that names them.",
+     "Look again: the list gives his age and the ship's ports. It names neither his parents nor his village."
+    ],
+    [
+     "Open Johann on the Family Wheel to read the list. It gives only his age and his village, so the link to his parents is still a strong hint, not proof.",
+     "Open Johann on the Family Wheel to read the list. It gives his age and the ship's ports, but not his parents or his village."
+    ]
+   ]
+  },
+  "jan-parents": {
+   "q": "Does an earlier family record name Jan Vandersample's parents?",
+   "clue": "His 1889 death record names Petrus and Isabella, from what a grandson said."
+  },
+  "which-richard": {
+   "q": "Does a marriage record tell apart the two Richards baptised in Camborne?",
+   "clue": "Two boys named Richard Tresample were baptised there within three years of each other."
+  },
+  "anton-parents": {
+   "q": "Does a Romrod record name Anton Mustermann with either parent?",
+   "clue": "Konrad and Katharina had a son of the right age. We haven't found Anton's baptism."
+  }
+ }
+}
