@@ -1661,6 +1661,9 @@ html body #fr-sur .ff-row > .ff-act { min-height: 48px; }
 @media (max-width: 999px) and (min-height: 701px) { #viewer.np #v-caption { height: 9.3em; } }
 </style>
 <style id="openbook-fix-31dec">
+/* Groups on the shelf stand apart from each other by one set gap (Halley, 31 Dec 2026). */
+.shelfrow > .book + .divider { margin-left:25px; }
+@media (max-width:640px) { .shelfrow > .book + .divider { margin-left:20px; } }
 /* The open book (31 Dec 2026), fixes only: the same places and spacing as the family archives' bookshelf-spines.css. */
 @media (min-width:900px) and (min-height:760px) { #bookstage .openbook { padding:26px 32px 24px; column-gap:60px; } }
 #bookstage .openbook .pic:not(.blank) > .pfoot { order:1; margin-top:10px; padding-top:0; line-height:1.4; text-wrap:balance; }
@@ -2605,10 +2608,11 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     var box = document.getElementById('st-list'), S = shelf.list;
     if (!S.length) { box.innerHTML = '<div class="empty" style="margin:14px 0">No stories in this branch yet.</div>'; return; }
     var cs = getComputedStyle(box), phone = window.innerWidth <= 640;
-    var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (phone ? 4 : 8), gap = phone ? 2 : 3;
+    var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (phone ? 4 : 8), gap = phone ? 2 : 3, apart = phone ? 20 : 25;   // apart: the set space before a new group, the same as .shelfrow > .book + .divider
     var rows = [[]], used = state.draft ? 60 : 0;   // draft: room for the gold "Surprise me" book at the start of the top shelf
     S.forEach(function (x, i) {
       var z = bookSize(x), w = z.w + 4 + (shelf.label[i] ? 32 + gap : 0);
+      if (shelf.label[i] && rows[rows.length - 1].length) used += apart;
       if (used + w > room && rows[rows.length - 1].length) { rows.push([]); used = 0; }
       rows[rows.length - 1].push(i); used += w + gap;
     });
