@@ -399,7 +399,7 @@ header.top .orient a { color: inherit; font-weight: 600; text-decoration: underl
   }
 })();
 </script>
-<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=f6c18e97"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.2/ff-search.js" data-index="site-search-data.js?v=6c93d21b"></script><!-- /SITE-SEARCH-26DEC -->
+<script src="/assets/engine/v1.9.3/branch-share.js" data-branches="mustermann:Mustermann,lefaux:Lefaux,vandersample:Vandersample,tresample:Tresample"></script><!-- EXPLORE-NAV-14DEC --><script src="family-lines-data.js?v=a82119f9"></script><script>window.FF_SHELL_SITE={title:"The Mustermann, Lefaux, Vandersample & Tresample family"};</script><script src="explore-people-data.js?v=f6c18e97"></script><script src="/assets/engine/explore/v1.1.23/explore.js"></script><script src="/assets/engine/explore/v1.1.23/nav-shell.js"></script><!-- /EXPLORE-NAV-14DEC --><!-- SITE-SEARCH-26DEC --><script src="/assets/engine/search/v1.0.2/ff-search.js" data-index="site-search-data.js?v=9f1b4a01"></script><!-- /SITE-SEARCH-26DEC -->
 <script>try{if(localStorage.getItem("ff-bigger-text")==="1")document.documentElement.classList.add("ff-big")}catch(e){}</script>
 <style>.ff-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}</style>
 <link rel="stylesheet" href="brand.css?v=2cd56cbc" />
@@ -903,7 +903,7 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   if (rows.length) { document.getElementById('fa-cal-list').innerHTML = rows.join(''); document.getElementById('fa-cal-month').hidden = false; }
 });</script>
 <!-- /HOME-ALBUM-14DEC -->
-<script src="calendar-data.js?v=b2e47333"></script>
+<script src="calendar-data.js?v=f68d76e6"></script>
 <script>
 (function () {
   var E = window.FAMILY_EVENTS; if (!E || !E.length) return;
@@ -912,7 +912,7 @@ html body:has(.fa-album) .fam-phone { display: none !important; } /* the header'
   var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
   var ev = E.filter(function (e) { return e.m === m && e.d === d; }).sort(function (a, b) { return (a.y || 0) - (b.y || 0); });
-  var VERB = { Birth: ['was born', 'were born'], Death: ['died', 'died'], Marriage: ['married', 'married'], Baptism: ['was baptized', 'were baptized'], Burial: ['was buried', 'were buried'], Engagement: ['was engaged', 'were engaged'], 'Declaration of intention': ['took the first step toward citizenship', 'took the first step toward citizenship'], Land: ['was granted land', 'were granted land'], 'Birth and death': ['was born and died the same day', 'were born and died the same day'], Census: ['was counted in the census', 'were counted in the census'], Military: ['served', 'served'], Milestone: ['', ''], Emigration: ['emigrated', 'emigrated'], Immigration: ['arrived', 'arrived'], Naturalization: ['became a citizen', 'became citizens'] };
+  var VERB = { Birth: ['was born', 'were born'], Death: ['died', 'died'], Marriage: ['married', 'married'], Baptism: ['was baptized', 'were baptized'], Burial: ['was buried', 'were buried'], Engagement: ['was engaged', 'were engaged'], 'Declaration of intention': ['took the first step toward citizenship', 'took the first step toward citizenship'], Land: ['was granted land', 'were granted land'], 'Birth and death': ['was born and died the same day', 'were born and died the same day'], Census: ['was counted in the census', 'were counted in the census'], Military: ['served', 'served'], 'Draft registration': ['registered for the draft', 'registered for the draft'], Milestone: ['', ''], Emigration: ['emigrated', 'emigrated'], Immigration: ['arrived', 'arrived'], Naturalization: ['became a citizen', 'became citizens'] };
   var line = function (e) {
     var who = e.p.map(function (p) { return p[1] ? '<a href="wheel.html?person=' + esc(p[1]) + '">' + esc(p[0]) + '</a>' : esc(p[0]); }).join(' &amp; '), v = VERB[e.e];
     var vb = v ? v[e.p.length > 1 ? 1 : 0] : '', note = (e.e === 'Military' || e.e === 'Milestone') && e.t ? (e.s === undefined ? e.t : e.s) : e.pl;
