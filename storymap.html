@@ -5022,9 +5022,9 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
   <script>
     // The family line that stands for each branch in the overview (the line the branch is named for).
     const OV_TRUNK = {"mustermann": "Mustermann", "lefaux": "Lefaux", "vandersample": "Vandersample", "tresample": "Tresample"};
-    // A move shorter than this is a move between neighbouring places. At this scale it would only make the dot
-    // twitch, so the overview keeps the dot where it is and just updates the place name. Branch views show every move.
-    const OV_LOCAL_KM = 150;
+    // Stops closer than this are one place, told in two ways. Anything farther apart gets its own dot, so a label never names
+    // a town its dot does not stand on (tools/map_labels_31dec.js; checked by tools/storymap/check_moves.py E6).
+    const OV_LOCAL_KM = 3;
     const OV = { mode: 'journeys', layer: null, labels: null, year: null, min: 0, max: 0, years: [], timer: null, prevLayout: null, chains: null, bar: null };
 
     // The branch pills work as they do on the Wheel and the Timeline: each one switches its branch on or off.
@@ -5192,7 +5192,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     // One label per branch at the head of its path: the family in bold, the place under it (tools/map_labels_31dec.js).
     // The town a stop's dot stands on, with its state or country. AT holds the stops whose dot is not on the first town they name.
     function ovTown(loc) {
-      const AT = { 'St. Clair Township & Hamilton': 'Hamilton, Ohio', 'Delaware & Floyd Counties': 'Floyd County, Iowa', 'Washington & Scott Counties': 'Scott County, Virginia', 'McLeod, Carver & Douglas Counties': 'McLeod County, Minnesota', 'Benton, Illinois, and West Grove': 'West Grove, Iowa' };
+      const AT = { 'St. Clair Township & Hamilton': 'Hamilton, Ohio', 'Delaware & Floyd Counties': 'Floyd County, Iowa', 'Washington & Scott Counties': 'Scott County, Virginia', 'McLeod, Carver & Douglas Counties': 'McLeod County, Minnesota', 'Benton, Illinois, and West Grove': 'West Grove, Iowa', 'Radsted (Lolland)': 'Sønder Alslev, Denmark' };
       const raw = String(loc || ''), k = Object.keys(AT).find((x) => raw.startsWith(x)); if (k) return AT[k];
       const parts = (window.FFPlace ? FFPlace.short(raw) : raw.replace(/\s*\([^)]*\)/g, '')).split(/[,;]/).map((x) => x.trim()).filter(Boolean);
       if (!parts.length) return '';
@@ -5375,11 +5375,10 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     // A wave row was tapped: the year moves to that wave, the map closes in on it, and one line shows the way across.
     function ovShowWave(n) {
       const w = OV_WAVES[n]; if (!w) return;
+      const cardTop = () => { const c = document.querySelector(`[data-ov-wave="${n}"]`); return c ? c.getBoundingClientRect().top : 0; }, top0 = cardTop();
       ovStop(); map.closePopup();
       if (OV.mode !== 'everyone') {
-        const pan = document.getElementById('ov-panel'), top = pan.scrollTop, h0 = pan.scrollHeight;
         OV.mode = 'everyone'; ovRange(); ovPanelRender(); ovSlider();
-        pan.scrollTop = top + (pan.scrollHeight - h0);   // the list stays where the finger is
       }
       OV.fresh = false; OV.wave = n;
       ovDraw(w.y1);
@@ -5391,12 +5390,23 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       OV.fitWhat = 'all';
       map.fitBounds(L.latLngBounds(pts), OV.phone ? { paddingTopLeft: [20, 40], paddingBottomRight: [26, 90] } : { paddingTopLeft: [50, 50], paddingBottomRight: [50, 100] });
       ovWaveMarks(); ovLink();
+      const pad = document.createElement('div'); pad.setAttribute('aria-hidden', 'true'); pad.style.margin = '0'; document.getElementById('ov-panel').appendChild(pad);
+      const hold = () => {   // the list stays where the finger is; a short list gets just enough room at its end
+        let d = cardTop() - top0; if (!pad.isConnected || Math.abs(d) < 1) return;
+        const z = (el) => (el.offsetHeight && el.getBoundingClientRect().height / el.offsetHeight) || 1;   // Bigger text enlarges the panel
+        if (d > 0) pad.style.height = pad.offsetHeight + Math.ceil(d / z(pad.parentElement)) + 'px';
+        let sc = pad.parentElement;
+        while (sc && !(/auto|scroll/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight + 1)) sc = sc.parentElement;
+        if (sc && sc !== document.scrollingElement && sc !== document.body) d /= z(sc); sc = sc || document.scrollingElement; sc.scrollTop += d;
+        pad.style.height = Math.max(0, pad.offsetHeight - Math.max(0, Math.floor(sc.scrollHeight - sc.clientHeight - sc.scrollTop))) + 'px';
+      };
+      hold(); requestAnimationFrame(hold);
     }
     function ovWaveMarks() {
       document.querySelectorAll('[data-ov-wave]').forEach((b) => {
         const on = Number(b.dataset.ovWave) === OV.wave;
         const edge = on ? '#2a1a2c' : '#e4dccf';
-        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge;   // the left edge keeps its branch colour b.setAttribute('aria-pressed', String(on));
+        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge; b.setAttribute('aria-pressed', String(on));   // the left edge keeps its branch colour
       });
     }
     function ovWaveClear() { OV.wave = -1; if (OV.hl) OV.hl.clearLayers(); ovWaveMarks(); }
@@ -5409,8 +5419,8 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
         : 'Each coloured path follows the family the branch is named for. Short moves between neighbouring places are shown as one stop; each branch\'s own map shows every move. Tap a path to open that branch.';
       const waves = ovWaves();
       const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
-            <span style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c"><span style="display:inline-block;min-width:104px;margin-right:10px;font-variant-numeric:tabular-nums">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span>${escAttr(w.from)} &rarr; ${escAttr(w.to)}</span>
-            <span style="display:block;margin-top:2px;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250">${escAttr(w.who)}</span>
+            <span class="ovw-route" style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c">${escAttr(w.from.charAt(0).toUpperCase() + w.from.slice(1))} &rarr;&nbsp;${escAttr(w.to)}</span>
+            <span class="ovw-who" style="display:block;margin-top:2px;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250"><span style="white-space:nowrap">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span> &middot; ${escAttr(w.who)}</span>
           </button>`).join('');
       return `<div role="group" aria-label="What the map shows" style="display:flex;gap:4px;padding:4px;border:1px solid #e4dccf;border-radius:999px;background:#F3EFE6">${seg('journeys', 'Journeys')}${seg('everyone', 'Everyone')}</div>
         ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 15px Inter,system-ui,sans-serif;color:#4a4250">Zoom to</span>${chip('midwest', 'Midwest')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
@@ -6365,7 +6375,7 @@ document.addEventListener('click',function(e){if(!p.hidden&&!document.getElement
 <!-- BIG-JOURNEYS-13DEC -->
 <script src="map-layers-data.js?v=6b6a4821"></script>
 <script src="map-explore-data.js?v=775d3fab"></script>
-<script src="/assets/engine/map-layers-1.8.3.js"></script>
+<script src="/assets/engine/map-layers-1.8.4.js"></script>
 <script>if (window.FFMapLayers) window.ffMapLayers = FFMapLayers.attach({ map: map, sets: [basemaps, americasBasemaps, europeBasemaps] });</script>
 <!-- /BIG-JOURNEYS-13DEC -->
 <script id="map-repairs-14dec">
