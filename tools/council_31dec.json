@@ -1,0 +1,81 @@
+{
+ "fact": true,
+ "edits": [
+  [
+   [
+    "discoveries-data.js",
+    "map-explore-data.js",
+    "site-search-data.js",
+    "storymap.html",
+    "tools/stories/voice_13dec.json",
+    "wheel*.html"
+   ],
+   ", addressed to a grandfather who had left it seventy years earlier",
+   ", which his grandfather had left sixty-six years earlier"
+  ],
+  [
+   [
+    "discoveries-data.js",
+    "discoveries-home.js"
+   ],
+   "{\"n\":70,\"t\":\"years after his grandfather left Normandy, Marcel Lefaux sent home a postcard of it from the war.\",\"pre\":\"about\"",
+   "{\"n\":66,\"t\":\"years after his grandfather left Normandy, Marcel Lefaux sent home a postcard of it from the war.\",\"pre\":\"\""
+  ],
+  [
+   [
+    "tools/build_discoveries.py"
+   ],
+   "(70, 'years after his grandfather left Normandy, Marcel Lefaux sent home a postcard of it from the war.', 'about', False)",
+   "(66, 'years after his grandfather left Normandy, Marcel Lefaux sent home a postcard of it from the war.', '', False)"
+  ],
+  [
+   [
+    "papers-data.js"
+   ],
+   "head: \"Moline Woman Dies, Age 91\", deck",
+   "fact: \"Elodie Desmet was 83 when she died\", head: \"Moline Woman Dies, Age 91\", deck"
+  ],
+  [
+   [
+    "papers-text.js"
+   ],
+   "\"secs\":{}",
+   "\"secs\":{\"head:M. Lefaux\":\"obit\"}"
+  ],
+  [
+   [
+    "discoveries.html"
+   ],
+   "    if (EA.length > 1) add(EA[EA.length - 1].a.n - EA[0].a.n, 'years in age between the youngest to cross, ' + link(EA[0].p) + ', and the oldest, ' + link(EA[EA.length - 1].p) + '.');\n",
+   ""
+  ],
+  [
+   [
+    "discoveries.html"
+   ],
+   "    if (wb) add(wb.b.y, 'is the earliest birth year on the Wheel: ' + link(wb) + '.', wb.b.q === 'c' ? 'about' : '', true);\n",
+   ""
+  ],
+  [
+   [
+    "discoveries.html"
+   ],
+   "    if (old) add(old.a, 'birthdays for ' + link(old.p) + ', more than anyone else on the Wheel.', old.p.b.q === 'c' || old.p.d.q === 'c' ? 'about' : '');\n",
+   ""
+  ],
+  [
+   [
+    "discoveries.html"
+   ],
+   "    if (longest) f(letters(longest), 'letters in the longest name on the Wheel: ' + link(longest) + '.');\n",
+   ""
+  ],
+  [
+   [
+    "tools/papers_text.json"
+   ],
+   "\"secs\": {}",
+   "\"secs\": {\"head:M. Lefaux\": \"obit\"}"
+  ]
+ ]
+}

@@ -444,7 +444,7 @@ STORY_FACTS = {
     'The sister who stayed': (44, 'years of monthly letters between Louis Lefaux in St. Louis and his sister Célestine in New Orleans.', '', False),
     'Eight days up the river': (8, 'days up the Mississippi by sternwheeler, with a canary named Monsieur singing the whole way.', '', False),
     'A hundred and one candles': (101, 'candles for Catherine Weydert in 1966, and she said that was about right.', '', False),
-    'Marcel in France': (70, 'years after his grandfather left Normandy, Marcel Lefaux sent home a postcard of it from the war.', 'about', False),
+    'Marcel in France': (66, 'years after his grandfather left Normandy, Marcel Lefaux sent home a postcard of it from the war.', '', False),
     'The round trip that took seven years': (6, 'weeks was the plan when Charles Vandersample went home in 1913. The war kept him in Flanders for five years.', '', False),
     'Two presents or none': (2, 'presents or none: Isabella Maes was baptised on Christmas Day 1795, and never once accepted none.', '', False),
     'Remi went first': (1906, 'is when Remi Vandersample crossed first, and wrote home about the plow works and the bowling lane.', '', True),
