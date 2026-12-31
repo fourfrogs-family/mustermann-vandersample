@@ -178,12 +178,11 @@ PORTS_FOR_MOVE = {
     'M07': ('mustermann|Brandt|4', 'doc', ''),
     'M09': ('mustermann|Schulte|4', 'doc', ''),
     'M10': ('lefaux|Lefaux|11', 'doc', ''),
-    'M13': ('lefaux|Schaeffer|11', 'doc', ''),
     'M14': ('lefaux|Rousseau|11', 'doc', ''),
     'M15': ('lefaux|Thill|13', 'doc', ''),
     'M16': ('vandersample|Vandersample|16', 'doc', ''),
-    'M19': ('vandersample|Vandersample|19', 'doc', ''),
-    'M20': ('vandersample|Desmet|19', 'doc', ''),
+    'M17': ('vandersample|Vandersample|17', 'doc', 'Sailed home from New York on 7 June 1913 on the Red Star Line to Antwerp.'),
+    'M19': ('vandersample|Vandersample|19', 'doc', 'Sailed from Antwerp on 13 March 1920 on the Red Star Line and landed at New York on 24 March.'),
     'M21': ('tresample|Tresample|22', 'doc', ''),
     'M24': ('tresample|Penrose|22', 'doc', ''),
     'M25': ('tresample|Gerlach|24', 'doc', ''),
@@ -195,17 +194,16 @@ PORTS_FOR_MOVE = {
 #   named: True when a record names the ship; otherwise the line is an educated guess
 #          (the owner allows these) and must read as one: "probably", "perhaps".
 SHIPS = {
-    'M01': ('bark', False, 'A bark: ten weeks under sail from Bremen to Galveston.'),
-    'M04': ('bark', False, 'A bark, like most ships in the Bremen to Texas trade of the 1840s.'),
+    'M01': ('bark', True, 'The Hessenland, a bark, Bremen to Galveston (passenger list).'),
+    'M04': ('sail', False, 'A sailing ship, as usual from Bremen to Texas in the 1840s.'),
     'M07': ('sail', False, 'Still a sailing ship: steam was only beginning to take the Bremen trade.'),
     'M09': ('steam', False, 'A Hamburg line steamer: thirteen days to New York.'),
-    'M10': ('sail', False, 'A cotton ship under sail, going back to New Orleans for the next load.'),
-    'M13': ('sail', False, 'A cotton ship under sail, going back to New Orleans for the next load.'),
+    'M10': ('sail', True, 'The Belle Rive, a cotton ship under sail, Le Havre to New Orleans (passenger list).'),
     'M14': ('sail', False, 'A wine ship under sail, from Bordeaux to New Orleans.'),
     'M15': ('steam2', False, "One of the Holland America Line's steamers out of Rotterdam."),
-    'M16': ('liner', False, 'The Flandria Star, Antwerp to New York (passenger list).'),
+    'M16': ('liner', True, 'The Flandria Star, Antwerp to New York (passenger list).'),
+    'M17': ('liner', False, 'A Red Star Line liner, New York to Antwerp.'),
     'M19': ('liner1', False, 'A Red Star Line liner, Antwerp to New York.'),
-    'M20': ('liner1', False, 'A Red Star Line liner, Antwerp to New York.'),
     'M21': ('steam', False, 'An American Line steamer, Liverpool to Philadelphia.'),
     'M24': ('steam2', False, 'A mail steamer out of Liverpool.'),
     'M25': ('steam', False, 'A North German Lloyd steamer, Bremen to Baltimore.'),
@@ -302,7 +300,7 @@ def load_crossings(path, anc, people_ids):
     def xy(p):
         return [round((p[1] - land['lng0']) * land['k'], 1), round(land['lat1'] - p[0], 1)]
 
-    atl = [m for m in moves if m.get('branch') in BRANCHES and m['fLng'] > -30 and m['tLng'] < -30]
+    atl = [m for m in moves if m.get('branch') in BRANCHES and (m['fLng'] > -30) != (m['tLng'] > -30)]
     ids = set(m['id'] for m in atl)
     for mid, (key, _, _) in PORTS_FOR_MOVE.items():
         if mid not in ids:
