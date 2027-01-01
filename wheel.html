@@ -1888,8 +1888,8 @@ html body:not(#ff-x):not(#ff-y):not(#ff-z) #wh-bar span.lens-pick > .whb-box > #
     function renderChart() {
       { const gs = document.getElementById('gen-select'); if (gs) gs.value = String(shownGen()); }
       { const h = document.getElementById('chart-hint'); let dn = document.getElementById('wheel-deep-note');
-        if (h && !dn) { dn = document.createElement('span'); dn.id = 'wheel-deep-note'; dn.style.cssText = 'flex-basis:100%;text-align:right'; h.after(dn); Object.assign(h.parentElement.style, { maxWidth: '230px', textAlign: 'right', flexWrap: 'wrap', justifyContent: 'flex-end' }); }
-        if (dn) { const deep = shownGen() > WHEEL_CLASSIC; dn.hidden = !deep; if (h) { h.hidden = deep; h.parentElement.style.maxWidth = deep ? '300px' : '230px'; }   // the note stands in for the hint, so the box stays small (06 L-wd-a)
+        if (h && !dn) { dn = document.createElement('span'); dn.id = 'wheel-deep-note'; dn.style.cssText = 'flex-basis:100%;text-align:right'; h.after(dn); Object.assign(h.parentElement.style, { maxWidth: '300px', textAlign: 'right', flexWrap: 'wrap', justifyContent: 'flex-end' }); }
+        if (dn) { const deep = shownGen() > WHEEL_CLASSIC; dn.hidden = !deep; if (h) { h.hidden = deep; h.parentElement.style.maxWidth = '300px'; }   // the note stands in for the hint, so the box stays small (06 L-wd-a)
           dn.textContent = deep ? `${shownGen() === WHEEL_DEEPEST ? "All " : ""}${shownGen()} generations. Lines with more known ancestors get more room.` : ''; } }
       const slots = buildSlots();
       ffSizeRings(slots);   // WHEEL-23DEC
@@ -4328,7 +4328,7 @@ function ffRecentBand(p) { const n = ffRecentAge(p); return n === null || n > 30
 </script>
 <script id="card-facts-30dec" src="card-facts-data.js?v=65f899a1"></script>
 <script id="wheel-facts-30dec" src="wheel-facts.js?v=f2bedc72"></script>
-<script id="wheel-card-14dec" src="wheel-card.js?v=f4e231fc"></script>
+<script id="wheel-card-14dec" src="wheel-card.js?v=c8b66af4"></script>
 <script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
 <!-- FF-VIEWER2-26DEC --><script>window.FF_VIEWER2 = {"code":"","same":{}};</script><script src="ff-viewer2.js?v=a62b2d83" defer></script><!-- /FF-VIEWER2-26DEC -->
 <!-- PHOTO-TAGS-14DEC --><script src="photo-tags-data.js?v=7ca49cb9"></script><script src="photo-tags.js?v=1a7ee930"></script><!-- /PHOTO-TAGS-14DEC -->
