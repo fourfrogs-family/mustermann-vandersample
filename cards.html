@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <script src="/assets/feedback/ff-feedback.js?v=c29ee2d9" defer></script>
 <title>Family trading cards: Mustermann &amp; Vandersample Family Archive</title>
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <meta name="robots" content="noindex" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Family trading cards: Mustermann &amp; Vandersample Family Archive" />
@@ -503,7 +506,7 @@ var CARDS = {"walt": {"id": "walt", "b": "mustermann", "pid": "P100", "name": "W
       if (big) fun = '<div class="fun on-c">' + esc(d.fun) + '</div>';
       return '<span class="tc branch' + g + '" style="--c:' + d.c + '">' + win + '<span class="cd-no">' + n + '</span><span class="plate"><span class="cd-nm">' + esc(nm) + '</span><span class="cd-yr">' + esc(yr) + '</span></span>' + fun + '</span>';
     }
-    var c = CARDS[id], viewer = c.pid ? 'wheel.html?person=' + c.pid + '&amp;doc=' + encodeURIComponent((c.photo || '').split('/').pop()) + '&amp;from=cards' : '';
+    var c = CARDS[id], viewer = c.pid ? 'wheel.html?person=' + c.pid + '&amp;doc=' + encodeURIComponent(c.doc || (c.photo || '').split('/').pop()) + '&amp;from=cards' : '';
     var pic = c.photo ? '<img src="' + esc(c.photo) + '" alt="' + (big ? esc(c.name) : '') + '"' + (big ? '' : ' loading="lazy"') + '>' : art(c.art, d.c);
     if (big && c.photo && viewer) win = '<span class="win"><a class="pic" href="' + viewer + '" tabindex="-1" aria-hidden="true">' + pic + '</a><a class="photo-link" href="' + viewer + '">Photo' + (c.py ? ', ' + esc(c.py) : '') + ' &rsaquo;</a></span>';
     else win = '<span class="win">' + pic + (big && !c.photo ? '<span class="drawn">A drawing: no photo yet</span>' : '') + '</span>';
