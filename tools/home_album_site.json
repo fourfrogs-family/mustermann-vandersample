@@ -135,6 +135,13 @@
   ],
   "recent": [
     {
+      "date": "1 Jan 2027",
+      "title": "Who sailed on each crossing, and why",
+      "sub": "Across the ocean",
+      "href": "across.html",
+      "icon": "ship"
+    },
+    {
       "date": "3 Dec 2026",
       "title": "Charles Vandersample's seven-year round trip",
       "sub": "A family story",
@@ -147,13 +154,6 @@
         "date": "2026-12-14",
         "basis": "Made-up example picture already on the Bookshelf."
       }
-    },
-    {
-      "date": "3 Dec 2026",
-      "title": "Ocean crossings from seven ports",
-      "sub": "Crossings, in Discoveries",
-      "href": "discoveries.html?view=crossings",
-      "icon": "ship"
     }
   ],
   "_pricing": "No pricing link on Home (Halley, 14 Dec 2026): the footer Prices link and the account page reach it.",
