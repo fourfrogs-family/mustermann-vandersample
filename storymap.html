@@ -5364,13 +5364,13 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
     const OV_SUMMARY = "Between 1844 and 1920 the family made thirteen Atlantic crossings, from Germany, France, Luxembourg, Flanders and Cornwall, landing at Galveston, Carlshafen, New Orleans, New York, Philadelphia and Baltimore. The German families went to Texas, the French to New Orleans, the Cornish to the Pennsylvania mines and the Flemish to Moline by way of New York. From there they moved again: up the Mississippi to St. Louis, north to the Michigan copper country, and west to Oregon. One of them crossed home and back again. Every person, date and ship here is fictional.";
     const OV_LINE = "13 crossings we know of, 1844 to 1920: 12 from Europe to America and one trip home.";  // W5: the one line the panel shows; OV_SUMMARY sits behind the (i)
     const OV_WAVES = [
-      {"y0": 1844, "y1": 1846, "b": "mustermann", "who": "Weber and Mustermann", "from": "Nassau and Hesse", "to": "Texas", "a": [50.6, 9.0], "z": [29.3, -94.8]},
-      {"y0": 1849, "y1": 1852, "b": "lefaux", "who": "Rousseau, Lefaux and Schaeffer", "from": "Bordeaux, Normandy and Alsace", "to": "New Orleans", "a": [47.0, 1.0], "z": [29.95, -90.07]},
-      {"y0": 1866, "y1": 1881, "b": "mustermann", "who": "Brandt and Schulte", "from": "Oldenburg", "to": "Texas", "a": [52.9, 8.43], "z": [29.7, -98.12]},
-      {"y0": 1879, "y1": 1887, "b": "tresample", "who": "Tresample and Penrose", "from": "Cornwall", "to": "Pennsylvania", "a": [50.22, -5.26], "z": [40.69, -76.2]},
-      {"y0": 1883, "y1": 1883, "b": "tresample", "who": "Gerlach", "from": "Westphalia", "to": "Florida", "a": [51.72, 9.18], "z": [28.34, -82.28]},
-      {"y0": 1891, "y1": 1891, "b": "lefaux", "who": "Thill", "from": "Luxembourg", "to": "St. Louis", "a": [50.01, 6.09], "z": [38.63, -90.2]},
-      {"y0": 1910, "y1": 1920, "b": "vandersample", "who": "Vandersample and Desmet", "from": "Flanders", "to": "Moline", "a": [51.03, 3.14], "z": [41.51, -90.52]},
+      {"y0": 1844, "y1": 1846, "b": "mustermann", "who": "Weber and Mustermann", "from": "Nassau and Hesse", "to": "Texas", "j": "mustermann-1846", "a": [50.6, 9.0], "z": [29.3, -94.8]},
+      {"y0": 1849, "y1": 1852, "b": "lefaux", "who": "Rousseau, Lefaux and Schaeffer", "from": "Bordeaux, Normandy and Alsace", "to": "New Orleans", "j": "lefaux-schaeffer-1852", "a": [47.0, 1.0], "z": [29.95, -90.07]},
+      {"y0": 1866, "y1": 1881, "b": "mustermann", "who": "Brandt and Schulte", "from": "Oldenburg", "to": "Texas", "j": "lina-schulte-1881", "a": [52.9, 8.43], "z": [29.7, -98.12]},
+      {"y0": 1879, "y1": 1887, "b": "tresample", "who": "Tresample and Penrose", "from": "Cornwall", "to": "Pennsylvania", "j": "william-tresample-1879", "a": [50.22, -5.26], "z": [40.69, -76.2]},
+      {"y0": 1883, "y1": 1883, "b": "tresample", "who": "Gerlach", "from": "Westphalia", "to": "Florida", "j": "gerlach-1883", "a": [51.72, 9.18], "z": [28.34, -82.28]},
+      {"y0": 1891, "y1": 1891, "b": "lefaux", "who": "Thill", "from": "Luxembourg", "to": "St. Louis", "j": "thill-1891", "a": [50.01, 6.09], "z": [38.63, -90.2]},
+      {"y0": 1910, "y1": 1920, "b": "vandersample", "who": "Vandersample and Desmet", "from": "Flanders", "to": "Moline", "j": "charles-vandersample-1910", "a": [51.03, 3.14], "z": [41.51, -90.52]},
     ];
     function ovWaves() { const l = ovList(); return OV_WAVES.map((w, n) => ({ w, n })).filter((x) => l.includes(x.w.b) && ovLineOn(x.w.b, x.w.who)); }
 
@@ -5408,7 +5408,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       document.querySelectorAll('[data-ov-wave]').forEach((b) => {
         const on = Number(b.dataset.ovWave) === OV.wave;
         const edge = on ? '#2a1a2c' : '#e4dccf';
-        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge; b.setAttribute('aria-pressed', String(on));   // the left edge keeps its branch colour
+        b.style.background = on ? '#F3EFE6' : '#fff'; b.style.borderTopColor = edge; b.style.borderRightColor = edge; b.style.borderBottomColor = edge; if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(on));   // the left edge keeps its branch colour
       });
     }
     function ovWaveClear() { OV.wave = -1; if (OV.hl) OV.hl.clearLayers(); ovWaveMarks(); }
@@ -5420,10 +5420,10 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       const note = every ? 'A filled dot is a place the family was living in that year. A ring is a place they had already left. Tap a dot to see who lived there.'
         : 'Each coloured path follows the family the branch is named for. Short moves between neighbouring places are shown as one stop; each branch\'s own map shows every move. Tap a path to open that branch.';
       const waves = ovWaves();
-      const rows = waves.map(({ w, n }) => `<button type="button" data-ov-wave="${n}" aria-pressed="false" style="display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;cursor:pointer">
+      const rows = waves.map(({ w, n }) => `<a href="across.html?j=${w.j}" data-ov-wave="${n}" style="display:block;width:100%;text-align:left;padding:8px 12px;border:1px solid #e4dccf;border-left:5px solid ${BRANCH_META[w.b].color};border-radius:10px;background:#fff;box-sizing:border-box;text-decoration:none">
             <span class="ovw-route" style="display:block;font:600 15px/1.35 Inter,system-ui,sans-serif;color:#2a1a2c">${escAttr(w.from.charAt(0).toUpperCase() + w.from.slice(1))} &rarr;&nbsp;${escAttr(w.to)}</span>
             <span class="ovw-who" style="display:block;margin-top:2px;font:400 15px/1.4 Inter,system-ui,sans-serif;color:#4a4250"><span style="white-space:nowrap">${w.y0 === w.y1 ? w.y0 : w.y0 + '–' + w.y1}</span> &middot; ${escAttr(w.who)}</span>
-          </button>`).join('');
+          </a>`).join('');
       return `<div role="group" aria-label="What the map shows" style="display:flex;gap:4px;padding:4px;border:1px solid #e4dccf;border-radius:999px;background:#F3EFE6">${seg('journeys', 'Journeys')}${seg('everyone', 'Everyone')}</div>
         ${every ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="font:500 15px Inter,system-ui,sans-serif;color:#4a4250">Zoom to</span>${chip('midwest', 'Midwest')}${chip('europe', 'Europe')}${chip('all', 'Whole map')}</div>` : ''}
         <div class="bg-parchmentDark/70 border border-hairline rounded-xl p-4">
@@ -5489,7 +5489,7 @@ html body:not(#ff-r4):not(.ff-r4) #sm-opts-btn { display: none; }
       panel.querySelectorAll('[data-ov-branch]').forEach((b) => b.addEventListener('click', () => ovOpenBranch(b.dataset.ovBranch)));
       panel.querySelectorAll('[data-ov-mode]').forEach((b) => b.addEventListener('click', () => ovSetMode(b.dataset.ovMode)));
       panel.querySelectorAll('[data-ov-zoom]').forEach((b) => b.addEventListener('click', () => ovFit(b.dataset.ovZoom)));
-      panel.querySelectorAll('[data-ov-wave]').forEach((b) => b.addEventListener('click', () => ovShowWave(Number(b.dataset.ovWave))));
+      panel.querySelectorAll('button[data-ov-wave]').forEach((b) => b.addEventListener('click', () => ovShowWave(Number(b.dataset.ovWave))));
       ovWaveMarks();
     }
     function ovFit(what) {
@@ -6375,7 +6375,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)s
 document.addEventListener('click',function(e){if(!p.hidden&&!document.getElementById('tl-key-w').contains(e.target)&&!p.contains(e.target))set(false)});})();
 </script>
 <!-- BIG-JOURNEYS-13DEC -->
-<script src="map-layers-data.js?v=6b6a4821"></script>
+<script src="map-layers-data.js?v=f4054ccc"></script>
 <script src="map-explore-data.js?v=775d3fab"></script>
 <script src="/assets/engine/map-layers-1.8.4.js"></script>
 <script>if (window.FFMapLayers) window.ffMapLayers = FFMapLayers.attach({ map: map, sets: [basemaps, americasBasemaps, europeBasemaps] });</script>
