@@ -1006,6 +1006,13 @@
   .openbook .where > .ss-pop { top:calc(100% + 8px); }
 }
 /*STORY-SOURCE-CSS-END*/
+/*WHOLE-STORY-CSS: how the people join the family, under the title (tools/stories/whole_stories_2jan.py) */
+.openbook .page .tie { margin:8px 0 0; font:600 16px/1.4 Inter,sans-serif; color:#2a1a2c; }
+.openbook .page p .gap, .openbook .spill p .gap { display:block; height:.7em; }
+.openbook .nextstory { margin:12px 0 0; font:500 15px/1.4 Inter,sans-serif; color:#4a4250; }
+.openbook .nextstory a { display:inline-block; padding:10px 0; font-weight:600; color:#2a1a2c; text-decoration:underline; text-underline-offset:3px; }
+@media (min-width:641px) { .openbook.crowd .whois .rel { display:none; } }
+/*WHOLE-STORY-CSS-END*/
 @media (max-width:640px) { .openbook .page, .openbook .pic:not(.blank) { min-height:0; } .openbook .pfoot { margin-top:12px; padding-top:0; } }
 /* "Put it back on the shelf" stays whole and still while a page turns: it sits above the turning sheet and does not fade. */
 .openbook .bar2 { position:relative; z-index:5; }
@@ -2366,7 +2373,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
 </div>
 
 <script src="calendar-data.js?v=f68d76e6"></script>
-<script src="discoveries-data.js?v=1cd5ea81"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=6d60c638"></script>
+<script src="discoveries-data.js?v=be34fa1a"></script><script src="ff-linker-data.js?v=75aa81bc"></script><script src="ff-linker.js?v=e602e20b"></script><script src="charts-14dec.js?v=6d60c638"></script>
 <script>if (window.FFPlace) FFPlace.tidyData();</script>
 <script src="papers-data.js?v=46cf815c"></script>
 <script src="papers-text.js?v=04aab346"></script><script src="ff-highlight-boxes.js?v=9fbf5e93"></script>
@@ -2756,6 +2763,7 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
           else p2.insertBefore(n, p2.firstChild);
         }
         if (p2.firstChild && p2.firstChild.nodeType === 3) p2.firstChild.nodeValue = p2.firstChild.nodeValue.replace(/^\s+/, '');
+        while (p2.firstChild && p2.firstChild.className === 'gap') p2.firstChild.remove();   // no gap at the top of a page
         if (!p2.textContent) p2.remove();
       }
       if (!imgs.length && pic.offsetHeight > avail + 1) pic.classList.add('tight');   // no room for the year and the note: keep only the share button
@@ -3062,8 +3070,8 @@ const slots=Array.from({length:7},()=>{let e=document.createElement('span');e.cl
     // A cloth-bound cover: spine on the left, gilt frame, title stamped in gold. Its inside face is a marbled endpaper.
     el.innerHTML = '<div class="cover" aria-hidden="true"><div class="cv-front"><div class="cv-frame"><i class="cv-orn">&#10086;</i><span class="cv-t">' + esc(x.t) + '</span><i class="cv-rule"></i><small>' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + '</small></div></div><div class="cv-back"></div></div>' +
       '<div class="flyleaf" aria-hidden="true"></div>' +
-      '<div class="page"><h3 tabindex="-1">' + esc(x.t) + '</h3>' +
-      '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x) + '</p>' + spWho(x) + spBack(x) + '<div class="pfoot k">' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + ' branch</div></div>' +
+      '<div class="page"><h3 tabindex="-1">' + esc(x.t) + '</h3>' + (x.w ? '<div class="tie">' + esc(x.w) + '</div>' : '') +
+      '<div class="where">' + (x.pl ? PIN + '<span>' + esc(x.pl) + '</span>' : '') + ssHtml(x) + '</div>' + '<p>' + spText(x).replace(/\n\n/g, '<span class="gap"></span>') + '</p>' + spWho(x) + spBack(x) + (x.nx != null ? '<div class="nextstory">Next in this story: <a href="discoveries.html?view=stories&amp;book=' + x.nx + '">' + esc(window.DISCOVERY_STORIES[x.nx].t) + '</a></div>' : '') + '<div class="pfoot k">' + esc(x.y) + ' &middot; ' + esc(BRNAME[x.b]) + ' branch</div></div>' +
       (x.f && x.f.length ? '<div class="pic">' + x.f.map(function (f, n) { return '<button type="button" class="open" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><img alt="' + esc(f.t) + '" src="' + src(f.f) + '"></button><button type="button" class="ss-enl" data-view-pic="' + n + '" aria-label="' + esc('Enlarge photo: ' + f.t) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Enlarge photo</button>'; }).join('') +
         '<div class="pfoot">' + x.f.map(function (f) { return esc([f.t, f.k, f.kd].filter(Boolean).join(' \u00B7 ')); }).join('<br>') + '</div></div>'
         // A story with no picture still opens as two pages: the right-hand page shows the year and asks for a picture.
