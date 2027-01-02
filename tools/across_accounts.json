@@ -1,0 +1,1133 @@
+{
+ "_note": "Across the ocean accounts. Edit here, then run node tools/across_accounts.js. A year (y) needs a source for the passage itself; a birth, wedding, land or death year never becomes one. route = the places joined by an approximate path. slug = the journey's own address (never change one that is live; add an alias instead). facts = who, ship, time, why: t is what this family's records or own account say, u is what was usual at the time, always shown under that heading. bg = where the u facts and the ship's history come from. rt = the route shared with other journeys. Everyone here is made up; the towns, ports and history are real.",
+ "teaser": {
+  "text": "Joseph and Odile met on the quay at Le Havre in 1852. By the time their ship reached New Orleans, they were engaged.",
+  "go": "See their journey"
+ },
+ "accounts": [
+  {
+   "id": "M04",
+   "b": "mustermann",
+   "who": "Friedrich and Katharina Weber",
+   "y": 1844,
+   "when": "12 October 1844",
+   "line": "Sailed from Bremen, Germany, for Texas",
+   "note": "Friedrich and Katharina landed on an open beach on 20 December 1844. They had a barrel of nails, two featherbeds and his cooper’s tools.",
+   "more": "The landing place grew into the port of Indianola. Hurricanes washed it away in 1875 and 1886. Katharina outlived the town by thirteen years.",
+   "src": "Landing note, December 1844",
+   "ppl": [
+    "P109",
+    "P110"
+   ],
+   "from": "Weilburg, Nassau",
+   "to": "Indianola (Carlshafen), Texas",
+   "places": [
+    {
+     "n": "Weilburg, Nassau",
+     "at": [
+      50.4836,
+      8.2636
+     ],
+     "t": "Home in Germany"
+    },
+    {
+     "n": "Bremen, Germany",
+     "at": [
+      53.08,
+      8.8
+     ],
+     "t": "Sailed 12 October 1844"
+    },
+    {
+     "n": "Indianola (Carlshafen), Texas",
+     "at": [
+      28.5197,
+      -96.5069
+     ],
+     "t": "Landed 20 December 1844"
+    },
+    {
+     "n": "New Braunfels, Texas",
+     "at": [
+      29.703,
+      -98.1245
+     ],
+     "t": "Here the next year"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “The town the sea took”",
+     "discoveries.html?view=stories&book=1"
+    ]
+   ],
+   "slug": "weber-1844",
+   "facts": {
+    "who": {
+     "t": "Friedrich was 27 and Katharina 22. They had married the year before."
+    },
+    "ship": {
+     "u": "A wooden sailing ship. Passengers shared bunks below deck."
+    },
+    "time": {
+     "t": "Sixty-nine days."
+    },
+    "why": {
+     "t": "They joined a society of German noblemen that was sending families to settle in Texas."
+    }
+   },
+   "bg": [
+    [
+     "The Adelsverein",
+     "https://en.wikipedia.org/wiki/Adelsverein"
+    ],
+    [
+     "University of Essex: Time on the crossing",
+     "https://repository.essex.ac.uk/35902/1/Time%20on%20the%20Crossing%20ReRev.pdf"
+    ]
+   ],
+   "rt": "Germany to Texas"
+  },
+  {
+   "id": "M01",
+   "b": "mustermann",
+   "who": "Johann and Anna Maria Mustermann",
+   "y": 1846,
+   "when": "28 January 1846",
+   "line": "Sailed from Bremen, Germany, for Texas",
+   "note": "Johann and Anna Maria landed at Galveston on 11 April 1846 with four children. The oxcart was full, so Johann walked most of the way to Fredericksburg. They got there in May.",
+   "more": "Wilhelm was born in a log house there that August. Konrad didn’t live through the first winter.",
+   "src": "Passenger list of the Hessenland",
+   "ppl": [
+    "P107",
+    "P108"
+   ],
+   "from": "Romrod, Upper Hesse",
+   "to": "Fredericksburg, Texas",
+   "places": [
+    {
+     "n": "Romrod, Upper Hesse",
+     "at": [
+      50.7136,
+      9.2214
+     ],
+     "t": "Home in Germany"
+    },
+    {
+     "n": "Bremen, Germany",
+     "at": [
+      53.08,
+      8.8
+     ],
+     "t": "Sailed 28 January 1846 on the Hessenland"
+    },
+    {
+     "n": "Galveston, Texas",
+     "at": [
+      29.3,
+      -94.8
+     ],
+     "t": "Landed 11 April 1846"
+    },
+    {
+     "n": "Fredericksburg, Texas",
+     "at": [
+      30.2752,
+      -98.872
+     ],
+     "t": "Arrived May 1846"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “Four children and one oxcart”",
+     "discoveries.html?view=stories&book=2"
+    ]
+   ],
+   "slug": "mustermann-1846",
+   "facts": {
+    "who": {
+     "t": "Johann was about 30 and Anna Maria 26. Johann Georg, seven, and Konrad, three, were two of the four children."
+    },
+    "ship": {
+     "t": "The *Hessenland*, a bark, which is a kind of sailing ship."
+    },
+    "time": {
+     "t": "Seventy-three days at sea, then the road to Fredericksburg."
+    },
+    "why": {
+     "u": "Harvests failed in Hesse in the 1840s, and farms had been split too small to feed a family."
+    }
+   },
+   "bg": [
+    [
+     "National Bureau of Economic Research: German migrations",
+     "https://www.nber.org/chapters/c5114.pdf"
+    ]
+   ],
+   "rt": "Germany to Texas"
+  },
+  {
+   "id": "M14",
+   "b": "lefaux",
+   "who": "Pierre and Marie Rousseau",
+   "y": 1849,
+   "when": "20 January 1849",
+   "line": "Sailed from Bordeaux, France, for New Orleans",
+   "note": "Pierre and Marie landed at New Orleans on 18 March 1849. Pierre had been a wine merchant’s clerk, and they crossed on a wine ship.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P209",
+    "P210"
+   ],
+   "from": "Bordeaux",
+   "to": "New Orleans, Louisiana",
+   "places": [
+    {
+     "n": "Bordeaux, France",
+     "at": [
+      44.8378,
+      -0.5792
+     ],
+     "t": "Sailed 20 January 1849"
+    },
+    {
+     "n": "New Orleans, Louisiana",
+     "at": [
+      29.9511,
+      -90.0715
+     ],
+     "t": "Landed 18 March 1849"
+    }
+   ],
+   "route": [
+    0,
+    1
+   ],
+   "slug": "rousseau-1849",
+   "facts": {
+    "who": {
+     "t": "Pierre was 24. Marie turned 21 ten days out from Bordeaux. They had married the year before."
+    },
+    "ship": {
+     "t": "A wine ship, under sail. Its name isn’t known."
+    },
+    "time": {
+     "t": "Fifty-seven days."
+    },
+    "why": {
+     "t": "Not written down. They left in the winter after the revolution of 1848."
+    }
+   },
+   "rt": "France to New Orleans"
+  },
+  {
+   "id": "M10",
+   "b": "lefaux",
+   "who": "Joseph Lefaux and Odile Schaeffer",
+   "y": 1852,
+   "when": "9 March 1852",
+   "line": "Sailed from Le Havre, France, for New Orleans",
+   "note": "Joseph and Odile met on the quay at Le Havre, waiting for the same ship. They were engaged by the time it docked at New Orleans on 1 May 1852.",
+   "more": "They didn’t speak quite the same French. They married in New Orleans that June, and Odile spent fifty years correcting his pronunciation.",
+   "src": "Passenger list of the Belle Rive",
+   "ppl": [
+    "P207",
+    "P208"
+   ],
+   "from": "Bolbec, Normandy",
+   "to": "New Orleans, Louisiana",
+   "places": [
+    {
+     "n": "Châtenois, Alsace",
+     "at": [
+      48.27,
+      7.4
+     ],
+     "t": "Odile’s home",
+     "k": "area"
+    },
+    {
+     "n": "Bolbec, Normandy",
+     "at": [
+      49.5733,
+      0.4733
+     ],
+     "t": "Joseph’s home"
+    },
+    {
+     "n": "Le Havre, France",
+     "at": [
+      49.49,
+      0.11
+     ],
+     "t": "Sailed 9 March 1852 on the Belle Rive"
+    },
+    {
+     "n": "New Orleans, Louisiana",
+     "at": [
+      29.9511,
+      -90.0715
+     ],
+     "t": "Landed 1 May 1852"
+    }
+   ],
+   "route": [
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “Strangers at Le Havre, engaged in New Orleans”",
+     "discoveries.html?view=stories&book=3"
+    ]
+   ],
+   "slug": "lefaux-schaeffer-1852",
+   "facts": {
+    "who": {
+     "t": "Joseph was 25, a mill hand. Odile was 20, a vine-grower’s daughter."
+    },
+    "ship": {
+     "t": "The *Belle Rive*, a cotton ship going back to New Orleans under sail."
+    },
+    "time": {
+     "t": "Fifty-three days."
+    },
+    "why": {
+     "t": "Not written down."
+    }
+   },
+   "bg": [
+    [
+     "A look at Le Havre",
+     "https://19thcenturyrhinelandlive.blogspot.com/2011/10/look-at-le-havre-less-known-port-for.html"
+    ]
+   ],
+   "rt": "France to New Orleans"
+  },
+  {
+   "id": "M07",
+   "b": "mustermann",
+   "who": "Gerhard and Margarethe Brandt",
+   "y": 1866,
+   "when": "29 September 1866",
+   "line": "Sailed from Bremen, Germany, for Texas",
+   "note": "Gerhard and Margarethe landed at Galveston on 14 November 1866 with their son August. Gerhard was a blacksmith, and August became one too.",
+   "more": "August never forgot the little girl next door. Fifteen years later she crossed the ocean to marry him.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P111",
+    "P112",
+    "P105"
+   ],
+   "from": "Wildeshausen, Oldenburg",
+   "to": "New Braunfels, Texas",
+   "places": [
+    {
+     "n": "Wildeshausen, Oldenburg",
+     "at": [
+      52.8986,
+      8.4344
+     ],
+     "t": "Home in Germany"
+    },
+    {
+     "n": "Bremen, Germany",
+     "at": [
+      53.08,
+      8.8
+     ],
+     "t": "Sailed 29 September 1866"
+    },
+    {
+     "n": "Galveston, Texas",
+     "at": [
+      29.3,
+      -94.8
+     ],
+     "t": "Landed 14 November 1866"
+    },
+    {
+     "n": "New Braunfels, Texas",
+     "at": [
+      29.703,
+      -98.1245
+     ],
+     "t": "Home in Texas"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "with": [
+    [
+     "P106",
+     "August’s future wife"
+    ]
+   ],
+   "slug": "brandt-1866",
+   "facts": {
+    "who": {
+     "t": "Gerhard was 37, Margarethe 33 and August eight."
+    },
+    "ship": {
+     "u": "A sailing ship. Steamships were only beginning to take over the trips from Bremen."
+    },
+    "time": {
+     "t": "Forty-six days."
+    },
+    "why": {
+     "u": "Factories were taking work from craftsmen, and wars in 1864 and 1866 pushed more Germans to leave."
+    }
+   },
+   "bg": [
+    [
+     "National Bureau of Economic Research: German migrations",
+     "https://www.nber.org/chapters/c5114.pdf"
+    ],
+    [
+     "University of Essex: Time on the crossing",
+     "https://repository.essex.ac.uk/35902/1/Time%20on%20the%20Crossing%20ReRev.pdf"
+    ]
+   ],
+   "rt": "Germany to Texas"
+  },
+  {
+   "id": "M21",
+   "b": "tresample",
+   "who": "William Tresample",
+   "y": 1879,
+   "when": "1 March 1879",
+   "line": "Sailed from Liverpool, England, for Philadelphia",
+   "note": "William left Cornwall at sixteen with his father’s mining skills and his mother’s pasty recipe. He landed at Philadelphia on 13 March 1879.",
+   "more": "He went down the mines in Pennsylvania, and later in Michigan.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P403"
+   ],
+   "from": "Camborne, Cornwall",
+   "to": "Pottsville, Pennsylvania",
+   "places": [
+    {
+     "n": "Camborne, Cornwall",
+     "at": [
+      50.213,
+      -5.3005
+     ],
+     "t": "Home in England"
+    },
+    {
+     "n": "Liverpool, England",
+     "at": [
+      53.41,
+      -2.98
+     ],
+     "t": "Sailed 1 March 1879"
+    },
+    {
+     "n": "Philadelphia, Pennsylvania",
+     "at": [
+      39.95,
+      -75.17
+     ],
+     "t": "Landed 13 March 1879"
+    },
+    {
+     "n": "Pottsville, Pennsylvania",
+     "at": [
+      40.6856,
+      -76.1955
+     ],
+     "t": "Worked in the mines"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "with": [
+    [
+     "P404",
+     "his future wife, who followed in 1887"
+    ]
+   ],
+   "links": [
+    [
+     "Read “A pasty in every lunch pail”",
+     "discoveries.html?view=stories&book=5"
+    ]
+   ],
+   "slug": "william-tresample-1879",
+   "facts": {
+    "who": {
+     "t": "William was 16."
+    },
+    "ship": {
+     "t": "An American Line steamship. Its name isn’t known."
+    },
+    "time": {
+     "t": "Twelve days."
+    },
+    "why": {
+     "u": "Mining was failing in Cornwall, and American mines wanted skilled Cornish miners."
+    }
+   },
+   "bg": [
+    [
+     "Michigan Tech: Cornish immigrants",
+     "https://ethnicity.lib.mtu.edu/groups_Cornish.html"
+    ]
+   ],
+   "rt": "Cornwall to Pennsylvania"
+  },
+  {
+   "id": "M09",
+   "b": "mustermann",
+   "who": "Lina Schulte",
+   "y": 1881,
+   "when": "2 April 1881",
+   "line": "Sailed from Hamburg, Germany, for New York",
+   "note": "August Brandt wrote to the girl he had grown up next door to. He sent one letter, one steamship ticket and one question. Lina crossed alone, looked him over on the station platform and said yes.",
+   "src": "August’s letter of 1880; sample record made for this example family",
+   "ppl": [
+    "P106"
+   ],
+   "from": "Wildeshausen, Oldenburg",
+   "to": "New Braunfels, Texas",
+   "places": [
+    {
+     "n": "Wildeshausen, Oldenburg",
+     "at": [
+      52.8986,
+      8.4344
+     ],
+     "t": "Home in Germany"
+    },
+    {
+     "n": "Hamburg, Germany",
+     "at": [
+      53.55,
+      9.99
+     ],
+     "t": "Sailed 2 April 1881"
+    },
+    {
+     "n": "New York City",
+     "at": [
+      40.71,
+      -74.01
+     ],
+     "t": "Landed 15 April 1881 at Castle Garden"
+    },
+    {
+     "n": "New Braunfels, Texas",
+     "at": [
+      29.703,
+      -98.1245
+     ],
+     "t": "Four days away by train"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "with": [
+    [
+     "P105",
+     "her future husband, who crossed in 1866"
+    ]
+   ],
+   "links": [
+    [
+     "Read “A letter, a ticket and a proposal”",
+     "discoveries.html?view=stories&book=6"
+    ],
+    [
+     "See August’s letter",
+     "discoveries.html?view=records&photo=img-yffqpmsb88.jpg"
+    ]
+   ],
+   "slug": "lina-schulte-1881",
+   "facts": {
+    "who": {
+     "t": "Lina was 18 and alone."
+    },
+    "ship": {
+     "t": "A Hamburg steamship. Its name isn’t known."
+    },
+    "time": {
+     "t": "Thirteen days at sea, then four days by train."
+    },
+    "why": {
+     "t": "August had asked her to marry him. They married in June 1882."
+    }
+   },
+   "rt": "Germany to Texas"
+  },
+  {
+   "id": "M25",
+   "b": "tresample",
+   "who": "Franz and Theresia Gerlach",
+   "y": 1883,
+   "when": "26 May 1883",
+   "line": "Sailed from Bremen, Germany, for Baltimore",
+   "note": "Franz and Theresia crossed with a six-week-old baby, Joseph. They landed at Baltimore on 9 June 1883 and went on to Florida to grow oranges.",
+   "more": "One February night in 1895 froze every tree. That summer the family moved to Michigan.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P405",
+    "P406"
+   ],
+   "from": "Brakel, Westphalia",
+   "to": "San Antonio, Florida",
+   "places": [
+    {
+     "n": "Brakel, Westphalia",
+     "at": [
+      51.7167,
+      9.1833
+     ],
+     "t": "Home in Germany"
+    },
+    {
+     "n": "Bremen, Germany",
+     "at": [
+      53.08,
+      8.8
+     ],
+     "t": "Sailed 26 May 1883"
+    },
+    {
+     "n": "Baltimore, Maryland",
+     "at": [
+      39.29,
+      -76.61
+     ],
+     "t": "Landed 9 June 1883"
+    },
+    {
+     "n": "San Antonio, Florida",
+     "at": [
+      28.3364,
+      -82.2754
+     ],
+     "t": "Grew oranges here until 1895"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “The night the oranges froze”",
+     "discoveries.html?view=stories&book=10"
+    ]
+   ],
+   "slug": "gerlach-1883",
+   "facts": {
+    "who": {
+     "t": "Franz was 24, Theresia 22 and Joseph six weeks old."
+    },
+    "ship": {
+     "t": "A North German Lloyd steamship. Its name isn’t known."
+    },
+    "time": {
+     "t": "Fourteen days."
+    },
+    "why": {
+     "t": "To grow oranges in a German Catholic colony in Florida."
+    }
+   }
+  },
+  {
+   "id": "M24",
+   "b": "tresample",
+   "who": "Jane Penrose",
+   "y": 1887,
+   "when": "23 April 1887",
+   "line": "Sailed from Liverpool, England, for New York",
+   "note": "Jane landed at New York on 3 May 1887. A month later, on 4 June, she married William Tresample at Pottsville, Pennsylvania.",
+   "more": "Her pasties later got so famous at the Calumet mine in Michigan that the Finnish miners brought their own to compare.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P404"
+   ],
+   "from": "Redruth, Cornwall",
+   "to": "Pottsville, Pennsylvania",
+   "places": [
+    {
+     "n": "Redruth, Cornwall",
+     "at": [
+      50.233,
+      -5.226
+     ],
+     "t": "Home in England"
+    },
+    {
+     "n": "Liverpool, England",
+     "at": [
+      53.41,
+      -2.98
+     ],
+     "t": "Sailed 23 April 1887"
+    },
+    {
+     "n": "New York City",
+     "at": [
+      40.71,
+      -74.01
+     ],
+     "t": "Landed 3 May 1887"
+    },
+    {
+     "n": "Pottsville, Pennsylvania",
+     "at": [
+      40.6856,
+      -76.1955
+     ],
+     "t": "Married here 4 June 1887"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "with": [
+    [
+     "P403",
+     "her husband, who crossed in 1879"
+    ]
+   ],
+   "links": [
+    [
+     "Read “A pasty in every lunch pail”",
+     "discoveries.html?view=stories&book=5"
+    ]
+   ],
+   "slug": "jane-penrose-1887",
+   "facts": {
+    "who": {
+     "t": "Jane was 22."
+    },
+    "ship": {
+     "t": "A mail steamship. Its name isn’t known."
+    },
+    "time": {
+     "t": "Ten days."
+    },
+    "why": {
+     "t": "To marry William."
+    }
+   },
+   "rt": "Cornwall to Pennsylvania"
+  },
+  {
+   "id": "M15",
+   "b": "lefaux",
+   "who": "Nicolas and Catherine Thill",
+   "y": 1891,
+   "when": "4 April 1891",
+   "line": "Sailed from Rotterdam, Netherlands, for New York",
+   "note": "Nicolas and Catherine landed at New York on 16 April 1891, the spring after their wedding. They settled in St. Louis, where Nicolas worked in a brewery.",
+   "more": "Catherine lived to 101.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P205",
+    "P206"
+   ],
+   "from": "Hosingen, Luxembourg",
+   "to": "St. Louis, Missouri",
+   "places": [
+    {
+     "n": "Hosingen, Luxembourg",
+     "at": [
+      50.0122,
+      6.0908
+     ],
+     "t": "Home in Luxembourg"
+    },
+    {
+     "n": "Rotterdam, Netherlands",
+     "at": [
+      51.92,
+      4.48
+     ],
+     "t": "Sailed 4 April 1891"
+    },
+    {
+     "n": "New York City",
+     "at": [
+      40.71,
+      -74.01
+     ],
+     "t": "Landed 16 April 1891"
+    },
+    {
+     "n": "St. Louis, Missouri",
+     "at": [
+      38.627,
+      -90.1994
+     ],
+     "t": "Home in America"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “A hundred and one candles”",
+     "discoveries.html?view=stories&book=20"
+    ]
+   ],
+   "slug": "thill-1891",
+   "facts": {
+    "who": {
+     "t": "Nicolas was 29 and Catherine 25."
+    },
+    "ship": {
+     "t": "A Holland America Line steamship. Its name isn’t known."
+    },
+    "time": {
+     "t": "Twelve days."
+    },
+    "why": {
+     "u": "Luxembourg’s farms had been divided until many were too small to live on. Over the century about a third of its people left."
+    }
+   },
+   "bg": [
+    [
+     "Luxembourgish Americans",
+     "https://en.wikipedia.org/wiki/Luxembourgish_Americans"
+    ]
+   ]
+  },
+  {
+   "id": "M16",
+   "b": "vandersample",
+   "who": "Charles Vandersample",
+   "y": 1910,
+   "when": "16 April 1910",
+   "line": "Sailed from Antwerp, Belgium, for New York",
+   "note": "Charles left with one suitcase and a promise to send money home. From New York he took the train to Moline, Illinois, where his brother Remi was.",
+   "src": "Passenger list of the Flandria Star",
+   "ppl": [
+    "P301"
+   ],
+   "from": "Lichtervelde, West Flanders",
+   "to": "Moline, Illinois",
+   "places": [
+    {
+     "n": "Lichtervelde, West Flanders",
+     "at": [
+      51.0333,
+      3.1417
+     ],
+     "t": "Home in Belgium"
+    },
+    {
+     "n": "Antwerp, Belgium",
+     "at": [
+      51.22,
+      4.4
+     ],
+     "t": "Sailed 16 April 1910 on the Flandria Star"
+    },
+    {
+     "n": "New York City",
+     "at": [
+      40.71,
+      -74.01
+     ],
+     "t": "Landed here"
+    },
+    {
+     "n": "Moline, Illinois",
+     "at": [
+      41.5067,
+      -90.5151
+     ],
+     "t": "Worked in a foundry"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “Remi went first”",
+     "discoveries.html?view=stories&book=11"
+    ]
+   ],
+   "slug": "charles-vandersample-1910",
+   "facts": {
+    "who": {
+     "t": "Charles was 20 and alone."
+    },
+    "ship": {
+     "t": "The *Flandria Star*, an ocean liner."
+    },
+    "time": {
+     "u": "About ten days from Antwerp to New York."
+    },
+    "why": {
+     "t": "Remi had gone in 1906 and wrote home that the plow works in Moline were hiring."
+    }
+   },
+   "bg": [
+    [
+     "VRT: The Red Star Line",
+     "https://www.vrt.be/vrtnws/en/2020/02/04/two-million-people-travelled-to-the-us-and-canada-on-the-red-sta/"
+    ]
+   ],
+   "rt": "Flanders to Illinois, and back"
+  },
+  {
+   "id": "M17",
+   "b": "vandersample",
+   "who": "Charles Vandersample goes home",
+   "y": 1913,
+   "when": "7 June 1913",
+   "line": "Sailed from New York for Antwerp, Belgium",
+   "note": "A letter said Charles’s father was failing, so he went back to say goodbye. His father, Pieter, died on 8 July 1913.",
+   "more": "He planned to stay six weeks. Then the war came, and he was stuck in Flanders until 1920.",
+   "src": "Family story; sample record made for this example family",
+   "ppl": [
+    "P301"
+   ],
+   "from": "Moline, Illinois",
+   "to": "Lichtervelde, West Flanders",
+   "places": [
+    {
+     "n": "Moline, Illinois",
+     "at": [
+      41.5067,
+      -90.5151
+     ],
+     "t": "Home in America"
+    },
+    {
+     "n": "New York City",
+     "at": [
+      40.71,
+      -74.01
+     ],
+     "t": "Sailed 7 June 1913"
+    },
+    {
+     "n": "Antwerp, Belgium",
+     "at": [
+      51.22,
+      4.4
+     ],
+     "t": "Where the ship was bound"
+    },
+    {
+     "n": "Lichtervelde, West Flanders",
+     "at": [
+      51.0333,
+      3.1417
+     ],
+     "t": "Home in Belgium"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "with": [
+    [
+     "P303",
+     "his father"
+    ]
+   ],
+   "links": [
+    [
+     "Read “The round trip that took seven years”",
+     "discoveries.html?view=stories&book=13"
+    ]
+   ],
+   "slug": "charles-vandersample-1913",
+   "facts": {
+    "who": {
+     "t": "Charles was 23."
+    },
+    "ship": {
+     "t": "A Red Star Line ocean liner. Its name isn’t known."
+    },
+    "time": {
+     "u": "About ten days from New York to Antwerp."
+    },
+    "why": {
+     "t": "To see his father one last time."
+    }
+   },
+   "bg": [
+    [
+     "VRT: The Red Star Line",
+     "https://www.vrt.be/vrtnws/en/2020/02/04/two-million-people-travelled-to-the-us-and-canada-on-the-red-sta/"
+    ]
+   ],
+   "rt": "Flanders to Illinois, and back"
+  },
+  {
+   "id": "M19",
+   "b": "vandersample",
+   "who": "Charles and Elodie Vandersample",
+   "y": 1920,
+   "when": "13 March 1920",
+   "line": "Sailed from Antwerp, Belgium, for New York",
+   "note": "Charles and Elodie had been married nine months. They landed at New York on 24 March 1920 and went on to Moline, Illinois.",
+   "more": "Elodie brought her lace pillow in her trunk. She sold her lace at the Moline church bazaar for forty years.",
+   "src": "Sample record made for this example family",
+   "ppl": [
+    "P301",
+    "P302"
+   ],
+   "from": "Roeselare, West Flanders",
+   "to": "Moline, Illinois",
+   "places": [
+    {
+     "n": "Roeselare, West Flanders",
+     "at": [
+      50.9465,
+      3.1227
+     ],
+     "t": "Married here 25 June 1919"
+    },
+    {
+     "n": "Antwerp, Belgium",
+     "at": [
+      51.22,
+      4.4
+     ],
+     "t": "Sailed 13 March 1920"
+    },
+    {
+     "n": "New York City",
+     "at": [
+      40.71,
+      -74.01
+     ],
+     "t": "Landed 24 March 1920"
+    },
+    {
+     "n": "Moline, Illinois",
+     "at": [
+      41.5067,
+      -90.5151
+     ],
+     "t": "Home in America"
+    }
+   ],
+   "route": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "links": [
+    [
+     "Read “The round trip that took seven years”",
+     "discoveries.html?view=stories&book=13"
+    ]
+   ],
+   "slug": "charles-elodie-vandersample-1920",
+   "facts": {
+    "who": {
+     "t": "Charles was 30 and Elodie 24."
+    },
+    "ship": {
+     "t": "A Red Star Line ocean liner. Its name isn’t known."
+    },
+    "time": {
+     "t": "Eleven days."
+    },
+    "why": {
+     "t": "Charles had meant to go back to Moline in 1913. The war kept him in Flanders."
+    }
+   },
+   "rt": "Flanders to Illinois, and back"
+  }
+ ],
+ "map": {},
+ "moves": [],
+ "rows": [
+  [
+   "Weber and Mustermann",
+   "Nassau and Hesse",
+   "Texas",
+   "mustermann-1846"
+  ],
+  [
+   "Rousseau, Lefaux and Schaeffer",
+   "Bordeaux, Normandy and Alsace",
+   "New Orleans",
+   "lefaux-schaeffer-1852"
+  ],
+  [
+   "Brandt and Schulte",
+   "Oldenburg",
+   "Texas",
+   "lina-schulte-1881"
+  ],
+  [
+   "Tresample and Penrose",
+   "Cornwall",
+   "Pennsylvania",
+   "william-tresample-1879"
+  ],
+  [
+   "Gerlach",
+   "Westphalia",
+   "Florida",
+   "gerlach-1883"
+  ],
+  [
+   "Thill",
+   "Luxembourg",
+   "St. Louis",
+   "thill-1891"
+  ],
+  [
+   "Vandersample and Desmet",
+   "Flanders",
+   "Moline",
+   "charles-vandersample-1910"
+  ]
+ ]
+}

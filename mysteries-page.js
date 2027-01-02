@@ -577,7 +577,7 @@
     }).catch(function (e) {
       go.disabled = false; go.textContent = 'Try again';
       if (e && e.message === 'country_needed') err.innerHTML = 'We need to know which country you live in first. Your answer is still here. <a href="/add/" target="_blank" rel="noopener">Tell us in Add something</a>, then come back and try again.';
-      else if (e && e.message === 'country_held') err.textContent = 'We can\'t take answers from your country yet, so this wasn\'t sent.';
+      else if (e && e.message === 'country_held') err.textContent = 'We can\'t accept contributions from where you live yet. We did not accept your answer.';
       else err.textContent = 'That didn\'t send. Please try again in a moment.';
       err.hidden = false;
     });
